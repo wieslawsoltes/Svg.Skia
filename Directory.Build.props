@@ -1,12 +1,12 @@
 ﻿<Project>
   <PropertyGroup>
-    <VersionPrefix>5.2.4</VersionPrefix>
+    <VersionPrefix>5.2.5</VersionPrefix>
     <VersionSuffix></VersionSuffix>
-    <AvaloniaVersionPrefix>12.2.0</AvaloniaVersionPrefix>
+    <AvaloniaVersionPrefix>12.2.0.1</AvaloniaVersionPrefix>
     <AvaloniaVersionSuffix>$(VersionSuffix)</AvaloniaVersionSuffix>
-    <UnoVersionPrefix>7.0.5.0</UnoVersionPrefix>
+    <UnoVersionPrefix>7.0.5.1</UnoVersionPrefix>
     <UnoVersionSuffix>$(VersionSuffix)</UnoVersionSuffix>
-    <MauiVersionPrefix>10.0.0.14</MauiVersionPrefix>
+    <MauiVersionPrefix>10.0.0.15</MauiVersionPrefix>
     <MauiVersionSuffix>$(VersionSuffix)</MauiVersionSuffix>
     <Authors>Wiesław Šoltés</Authors>
     <Company>Wiesław Šoltés</Company>
