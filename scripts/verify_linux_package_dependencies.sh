@@ -11,9 +11,10 @@ fi
 
 core_package="$(find "$packages_dir" -maxdepth 1 -type f -name 'Svg.Skia.[0-9]*.nupkg' -print -quit)"
 controls_package="$(find "$packages_dir" -maxdepth 1 -type f -name 'Svg.Controls.Skia.Avalonia.[0-9]*.nupkg' -print -quit)"
+generator_package="$(find "$packages_dir" -maxdepth 1 -type f -name 'Svg.SourceGenerator.Skia.[0-9]*.nupkg' -print -quit)"
 
-if [[ -z "$core_package" || -z "$controls_package" ]]; then
-  echo "Svg.Skia and Svg.Controls.Skia.Avalonia packages are required." >&2
+if [[ -z "$core_package" || -z "$controls_package" || -z "$generator_package" ]]; then
+  echo "Svg.Skia, Svg.Controls.Skia.Avalonia and Svg.SourceGenerator.Skia packages are required." >&2
   exit 1
 fi
 
@@ -83,3 +84,43 @@ if [[ ! -f "$work_dir/publish/libSkiaSharp.so" ]]; then
 fi
 
 echo "Verified linux-x64 package graph with SkiaSharp $managed_version."
+
+# Use only the freshly packed generator and a separate compiler process so that
+# project outputs or dependencies already loaded by Roslyn cannot hide missing DLLs.
+generator_version="$(basename "$generator_package" .nupkg)"
+generator_version="${generator_version#Svg.SourceGenerator.Skia.}"
+mkdir "$work_dir/generator"
+cat > "$work_dir/generator/GeneratorConsumer.csproj" <<EOF
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <WarningsAsErrors>CS8785;CS8032</WarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Svg.SourceGenerator.Skia" Version="[$generator_version]" />
+    <AdditionalFiles Include="logo.svg" NamespaceName="Generated" ClassName="Logo" />
+  </ItemGroup>
+</Project>
+EOF
+cat > "$work_dir/generator/logo.svg" <<'EOF'
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+  <rect width="32" height="32" fill="blue" />
+</svg>
+EOF
+cat > "$work_dir/generator/Consumer.cs" <<'EOF'
+public static class Consumer
+{
+    public static SkiaSharp.SKPicture Logo => Generated.Logo.Picture;
+}
+EOF
+
+dotnet restore "$work_dir/generator/GeneratorConsumer.csproj" \
+  --packages "$work_dir/generator-packages" \
+  --source "$packages_dir" \
+  --source https://api.nuget.org/v3/index.json
+dotnet build "$work_dir/generator/GeneratorConsumer.csproj" \
+  --configuration Release \
+  --no-restore \
+  -p:UseSharedCompilation=false
+
+echo "Verified source generation with Svg.SourceGenerator.Skia $generator_version."
