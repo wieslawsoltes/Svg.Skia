@@ -129,7 +129,11 @@ public class SyntheticFontStyleTests : SvgUnitTest
     [InlineData("oblique")]
     public void SvgRendering_SynthesizedSlantChangesGlyphPixels(string style)
     {
-        using var typeface = OpenTypeface("NotoSans-Regular.ttf");
+        using var data = SkiaSharp.SKData.Create(GetFontsPath("SourceSansPro-Regular.ttf"));
+        Assert.NotNull(data);
+        using var typeface = SkiaSharp.SKTypeface.FromData(data);
+        Assert.NotNull(typeface);
+        Assert.Equal(SkiaSharp.SKFontStyleSlant.Upright, typeface.FontSlant);
         using var upright = RenderSvg(typeface, "normal");
         using var slanted = RenderSvg(typeface, style);
 
