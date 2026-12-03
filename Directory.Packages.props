@@ -1,14 +1,15 @@
 ﻿<Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <AvaloniaVersion>12.1.5</AvaloniaVersion>
-    <SkiaSharpVersion Condition="'$(SkiaSharpVersion)' == ''">4.148.0</SkiaSharpVersion>
-    <HarfBuzzSharpVersion Condition="'$(HarfBuzzSharpVersion)' == ''">14.2.1.400</HarfBuzzSharpVersion>
+    <AvaloniaVersion>12.2.0</AvaloniaVersion>
+    <!-- Keep Svg.Skia and Uno's renderer on the managed/native ABI selected by Uno.Sdk. -->
+    <SkiaSharpVersion Condition="'$(SkiaSharpVersion)' == ''">4.151.1</SkiaSharpVersion>
+    <HarfBuzzSharpVersion Condition="'$(HarfBuzzSharpVersion)' == ''">14.4.0</HarfBuzzSharpVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="Avalonia" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
-    <PackageVersion Include="ProDiagnostics" Version="$(AvaloniaVersion)" />
+    <PackageVersion Include="ProDiagnostics" Version="12.1.5" />
     <PackageVersion Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
     <PackageVersion Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
@@ -20,6 +21,9 @@
     <PackageVersion Include="Microsoft.Maui.Controls.Compatibility" Version="10.0.120" />
     <PackageVersion Include="Microsoft.Build.Tasks.Core" Version="18.11.0" />
     <PackageVersion Include="Microsoft.Extensions.Logging.Debug" Version="10.0.14" />
+    <PackageVersion Include="ModelContextProtocol.Core" Version="2.4.0" />
+    <PackageVersion Include="ModelContextProtocol" Version="2.4.0" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.0" />
     <PackageVersion Include="Mono.Cecil" Version="0.11.6" />
     <PackageVersion Include="Svg" Version="3.4.8" />
     <PackageVersion Include="ExCSS" Version="4.3.2" />

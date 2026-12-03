@@ -101,12 +101,18 @@ processing limits and how to handle `SvgProcessingLimitException`.
 
 ## UnoDraw SVG editor
 
-[UnoDraw](samples/UnoDraw/README.md) is the SVG editor built with Uno Platform
+[UnoDraw](samples/UnoDraw/README.md) is the SVG editor built with Uno Platform 7
 and the existing Svg.Skia rendering pipeline. Desktop is the default target;
 browser, Android and iOS builds are opt-in. The editable SVG document stays the
-source of truth. Its direct `SKCanvasElement` surface replays cached Skia pictures
+source of truth. Its `SKCanvasElement` surface replays cached Skia pictures
 while panning, zooming, and previewing gestures, with acceleration provided by the
 desktop host when available.
+
+The browser host uses Skia with WebGL by default and falls back to software
+rendering when WebGL is unavailable. `?renderer=webgpu` opts into WebGPU
+composition with Skia fallback. Both paths preserve the existing SVG renderer;
+the [migration guide](docs/unodraw-uno7.md) explains backend selection, the
+optional WebGPU compatibility copy and validation.
 
 ![UnoDraw SVG workspace in its dark theme](docs/images/unodraw-workspace-dark.png)
 
@@ -132,6 +138,12 @@ dotnet run --project samples/UnoDraw/UnoDraw.csproj -f net10.0-desktop
 See the [UnoDraw guide](docs/unodraw.md) for tools and shortcuts, platform build
 and publish commands, metadata portability, print limitations, and revision-specific
 validation records.
+
+UnoDraw also exposes the live workspace through MCP on desktop and in the
+browser. The [MCP guide](docs/unodraw-mcp.md) covers local HTTP and stdio
+connections, the browser bridge, typed editing tools, resources, prompts,
+read-only sessions and native-quality exports. See the
+[complete tool reference](docs/unodraw-mcp-tools.md) for every input schema.
 
 ## NuGet
 

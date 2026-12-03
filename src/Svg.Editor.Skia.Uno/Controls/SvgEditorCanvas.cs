@@ -1,7 +1,9 @@
 using System.Diagnostics;
+using System.Threading;
 using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using SkiaSharp;
 using Svg.Editor.Core;
 using Svg.Editor.Svg;
@@ -14,12 +16,13 @@ using Shim = ShimSkiaSharp;
 namespace Svg.Editor.Skia.Uno;
 
 /// <summary>
-/// SVG editing directly on Uno's compositor canvas. The host chooses the rendering backend;
-/// document pictures are reused through camera changes and pointer previews.
+/// SVG editing through Uno's Skia canvas element. The host supplies a Skia canvas or
+/// a compatibility bridge for another compositor; document pictures are reused
+/// through camera changes and pointer previews.
 /// </summary>
-public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
+public sealed partial class SvgEditorCanvas : SKCanvasElement, ISkiaCanvasRenderer, IDisposable
 {
-    private enum Gesture { None, Pan, Pinch, Marquee, Move, Resize, Rotate, Create, Node, Vertex }
+    private enum Gesture { None, Pan, Pinch, Marquee, Move, Resize, Rotate, Create, Node, Vertex, Transform, Zoom, Gradient, Artboard, EditorShape, AreaType, Scissors, CutSweep, Lasso, Anchor, ShapeBuilder, Deformation, SymbolSpray, SymbolBrush, PathRefinement, BlobStroke, Measure }
 
     private readonly record struct PenNode(SKPoint Position, SKPoint Tangent);
 
@@ -30,6 +33,7 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
     private readonly List<SKPoint> _freehandPoints = new();
     private readonly List<PenNode> _penNodes = new();
     private readonly SvgEditorTouchNavigation _touchNavigation = new();
+    private readonly SvgEditorArtboardCache _artboardCache = new();
     private readonly PathService _nodePreview = new();
     private SvgEditorController? _controller;
     private SvgEditorToolKind _tool;
@@ -59,14 +63,41 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
     private bool _needsFit = true;
     private bool _disposed;
     private CanvasResources? _resources;
+    private readonly InteractionSurface _interactionSurface;
+    private readonly SvgEditorCanvasRenderSchedule _renderSchedule = new();
+    private readonly SvgEditorCanvasRenderTopology _renderTopology = new();
+    private double _lastDocumentRenderMilliseconds;
+    private double _lastInteractionRenderMilliseconds;
+    private int _fullInvalidatePending;
+    private bool _hasDocumentRenderState;
+    private DocumentRenderState _documentRenderState;
+
+    private readonly record struct DocumentRenderState(SvgEditorRenderStamp Content,
+        SKMatrix Camera, double Width, double Height, bool Grid, double GridSize, bool Transparency, bool DarkTheme);
+
+    private DocumentRenderState CaptureDocumentRenderState() => new(SvgEditorRenderStamp.Capture(Controller),
+        Viewport.Matrix, Viewport.Width, Viewport.Height, ShowGrid, Controller?.Selection.GridSize ?? 10,
+        ShowTransparency, IsDarkTheme);
 
     public SvgEditorCanvas()
     {
+        // Full paints combine document and interaction content. A retained child
+        // handles subsequent feedback changes without repainting the document.
+        _interactionSurface = new InteractionSurface(this) { IsHitTestVisible = false };
+        // A compositor bridge can append its document island after construction.
+        // Keep interaction feedback above that host-owned content as well.
+        Microsoft.UI.Xaml.Controls.Canvas.SetZIndex(_interactionSurface, 1);
+        Children.Add(_interactionSurface);
+
+        // Uno 7 uses a border visual; a brush supplies its hit-test geometry.
+        Background = new SolidColorBrush(Microsoft.UI.Colors.Transparent);
+
         // The canvas handles touch directly; parent scrollers must not take over.
         ManipulationMode = ManipulationModes.None;
         Viewport.Changed += OnViewportChanged;
         PointerPressed += OnPointerPressed;
         PointerMoved += OnPointerMoved;
+        PointerExited += (_, _) => { _brushPointerInside = false; InvalidateInteraction(); };
         PointerReleased += OnPointerReleased;
         PointerCanceled += OnPointerCanceled;
         PointerCaptureLost += OnPointerCaptureLost;
@@ -74,9 +105,11 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
         DoubleTapped += OnDoubleTapped;
         KeyDown += OnKeyDown;
         KeyUp += OnKeyUp;
+        LostFocus += (_, _) => RestoreStandaloneNavigation();
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
         SizeChanged += OnSizeChanged;
+        ActualThemeChanged += OnCanvasThemeChanged;
     }
 
     public event EventHandler? ViewportChanged;
@@ -89,7 +122,79 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
     public double Zoom => Viewport.Zoom;
     public double ZoomPercent => Viewport.Zoom * 100;
     public SKPoint PointerPosition { get; private set; }
-    public double LastRenderMilliseconds { get; private set; }
+    /// <summary>
+    /// Sum of the most recent document and interaction preparation times.
+    /// Raster uploads and compositor presentation are measured by the host.
+    /// </summary>
+    public double LastRenderMilliseconds => _lastDocumentRenderMilliseconds + _lastInteractionRenderMilliseconds;
+
+    /// <summary>
+    /// Uses the original canvas for both document and interaction painting. This
+    /// per-instance option must be selected before the canvas first loads or paints.
+    /// </summary>
+    /// <param name="onFirstPaintCompleted">
+    /// An optional notification after both painters first return successfully.
+    /// This does not indicate that the host uploaded or presented the frame.
+    /// </param>
+    public void UseSingleCanvasRendering(Action? onFirstPaintCompleted = null)
+    {
+        if (DispatcherQueue is { HasThreadAccess: false })
+            throw new InvalidOperationException("Canvas rendering must be configured on the UI thread.");
+        if (_layerLease is not null)
+            throw new InvalidOperationException("Canvas rendering cannot change while its layers are owned.");
+
+        _renderTopology.UseSingleCanvas(onFirstPaintCompleted);
+        // Configure before the workspace is attached to its window: the child
+        // never loads, requests an island, or contributes a compositor visual.
+        Children.Remove(_interactionSurface);
+        _interactionSurface.Dispose();
+    }
+
+    /// <summary>Invalidates the document and its interaction feedback together.</summary>
+    public new void Invalidate()
+    {
+        if (_disposed)
+            return;
+        // Match the base API's cross-thread guarantee while marking both layers
+        // together on the UI thread, rather than posting independent updates.
+        if (DispatcherQueue is { } dispatcher && !dispatcher.HasThreadAccess)
+        {
+            if (Interlocked.Exchange(ref _fullInvalidatePending, 1) == 0 && !dispatcher.TryEnqueue(() =>
+            {
+                Volatile.Write(ref _fullInvalidatePending, 0);
+                Invalidate();
+            }))
+                Volatile.Write(ref _fullInvalidatePending, 0);
+            return;
+        }
+        if (!_renderTopology.IsSingleCanvas)
+            _renderSchedule.InvalidateDocument();
+        base.Invalidate();
+    }
+
+    private void InvalidateInteraction()
+    {
+        if (_disposed)
+            return;
+
+        if (_renderTopology.IsSingleCanvas)
+        {
+            base.Invalidate();
+            return;
+        }
+
+        if (_layerLease is { } layers)
+        {
+            layers.InvalidateInteraction();
+            return;
+        }
+
+        var invalidation = _renderSchedule.InvalidateInteraction();
+        if ((invalidation & SvgEditorCanvasInvalidation.Document) != 0)
+            base.Invalidate();
+        if ((invalidation & SvgEditorCanvasInvalidation.Interaction) != 0)
+            _interactionSurface.Invalidate();
+    }
 
     public SvgEditorController? Controller
     {
@@ -109,6 +214,7 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
             }
 
             _controller = value;
+            _artboardCache.Clear();
             if (_controller is not null && _isLoaded)
             {
                 _controller.Changed += OnControllerChanged;
@@ -136,7 +242,7 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
             _tool = value;
             RefreshNodePreview();
             UpdateCursor();
-            Invalidate();
+            InvalidateInteraction();
         }
     }
 
@@ -172,8 +278,19 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
             return;
         }
 
-        Viewport.Fit(picture.CullRect);
+        Viewport.Fit(Controller.GetArtboardsBounds());
         _needsFit = false;
+    }
+
+    public void FitActiveArtboard()
+    {
+        if (Controller?.ActiveArtboard is { } artboard && Viewport.Width > 0 && Viewport.Height > 0)
+        {
+            Viewport.Fit(artboard.Bounds);
+            _needsFit = false;
+        }
+        else
+            FitDocument();
     }
 
     public void FitSelection()
@@ -199,11 +316,15 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
         ReleasePointerCaptures();
         RefreshNodePreview();
         UpdateCursor();
-        Invalidate();
+        InvalidateInteraction();
     }
 
     private void CancelDrawingPreview()
     {
+        ClearPathUtilityPreview();
+        ClearAdvancedBrushPreview();
+        ClearAnchorPreview();
+        CancelGuidePreview();
         // Tools mutate only their preview until release. Clearing it cancels the
         // entire provisional stroke/path without adding a document undo entry.
         ReleaseSelectionGhost();
@@ -222,7 +343,10 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
 
     private void OnControllerChanged(object? sender, EventArgs e)
     {
-        if (_gesture is Gesture.Move or Gesture.Resize or Gesture.Rotate or Gesture.Node or Gesture.Vertex)
+        if (_movingGuideId is not null || _gesture is Gesture.Move or Gesture.Resize or Gesture.Rotate or Gesture.Node or Gesture.Vertex
+            or Gesture.Transform or Gesture.Gradient or Gesture.Artboard or Gesture.Scissors or Gesture.CutSweep or Gesture.Lasso or Gesture.Anchor
+            or Gesture.ShapeBuilder or Gesture.Deformation or Gesture.SymbolSpray or Gesture.SymbolBrush
+            or Gesture.PathRefinement or Gesture.BlobStroke or Gesture.Measure)
         {
             // A command or selection change invalidates the gesture's retained snapshot.
             CancelGesture();
@@ -238,7 +362,10 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
             FitDocument();
         }
 
-        Invalidate();
+        if (_hasDocumentRenderState && _documentRenderState == CaptureDocumentRenderState())
+            InvalidateInteraction();
+        else
+            Invalidate();
     }
 
     private void OnViewportChanged(object? sender, EventArgs e)
@@ -264,6 +391,7 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
         }
 
         _isLoaded = true;
+        _renderTopology.Start();
         if (Controller is not null)
         {
             Controller.Changed += OnControllerChanged;
@@ -277,10 +405,12 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
 
         RefreshNodePreview();
         UpdateCursor();
+        Invalidate();
     }
 
     private void OnUnloaded(object sender, RoutedEventArgs e)
     {
+        RestoreStandaloneNavigation();
         _isLoaded = false;
         if (Controller is not null)
         {
@@ -292,10 +422,15 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
     }
 
     private void UpdateCursor() => ProtectedCursor = PanMode || _gesture is Gesture.Pan or Gesture.Pinch
-        ? s_hand : IsSelectionTool(Tool) ? s_arrow : s_cross;
+        ? s_hand : InteractionMode != SvgEditorInteractionMode.None || ZoomMode ? s_cross
+        : IsSelectionTool(Tool) ? s_arrow : s_cross;
 
     private void HandleInteractionFailure(Exception exception)
     {
+        ClearPathUtilityPreview();
+        ClearAdvancedBrushPreview();
+        ClearAnchorPreview();
+        CancelGuidePreview();
         // Controller commands roll back their own transactions. Clear only transient canvas
         // state here; rebuilding a broken node preview while handling failure could throw again.
         ReleaseSelectionGhost();
@@ -315,7 +450,7 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
         _nodeOutline = null;
         ReleasePointerCaptures();
         UpdateCursor();
-        Invalidate();
+        InvalidateInteraction();
         InteractionFailed?.Invoke(this, new SvgEditorInteractionFailedEventArgs(exception));
     }
 
@@ -363,19 +498,34 @@ public sealed partial class SvgEditorCanvas : SKCanvasElement, IDisposable
 
         CancelGesture();
         _disposed = true;
+        _renderTopology.Dispose();
         if (Controller is not null)
         {
             Controller.Changed -= OnControllerChanged;
         }
 
         Viewport.Changed -= OnViewportChanged;
+        ActualThemeChanged -= OnCanvasThemeChanged;
+        _canvasBrushSubscriptions?.Dispose();
+        _canvasBrushSubscriptions = null;
         _controller = null;
         ReleaseResources();
+        if (!_renderTopology.IsSingleCanvas)
+        {
+            Children.Remove(_interactionSurface);
+            _interactionSurface.Dispose();
+        }
         base.Dispose();
     }
 
     private void ReleaseResources()
     {
+        _renderTopology.CancelPaint();
+        _layerLease?.Dispose();
+        _renderSchedule.Reset();
+        _hasDocumentRenderState = false;
+        _documentRenderState = default;
+        _artboardCache.Clear();
         ReleaseSelectionGhost();
         _nodePreview.Stop();
         ClearVertexPreview();
