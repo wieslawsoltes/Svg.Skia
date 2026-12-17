@@ -6,7 +6,7 @@
 Steps: generated-file freshness (barrels/registry, enum/LUT/style-name proofs) → `lake build
 --wfail` → kernel axiom audit (`Audit.lean`, writes build/laws-manifest.json) → optional
 independent kernel replay (`leanchecker`) → conformance zero-drift → source contracts → 100%
-codebase coverage → spec coverage → corpus coverage → naming/organisation → change-proof gate.
+codebase coverage → spec coverage → spec statements → corpus coverage → naming/organisation → change-proof gate.
 """
 from __future__ import annotations
 
@@ -75,6 +75,7 @@ def main() -> int:
         run("contracts", [PY, str(TOOLS / "check_contracts.py")])
         run("codebase coverage", [PY, str(TOOLS / "check_codebase_coverage.py"), "--json", str(FORMAL / "build" / "codebase-coverage.json")])
         run("spec coverage", [PY, str(TOOLS / "check_spec_coverage.py"), "--json", str(FORMAL / "build" / "spec-coverage.json"), *gaps])
+        run("spec statements", [PY, str(TOOLS / "check_spec_statements.py"), "--json", str(FORMAL / "build" / "spec-statements.json")])
         run("corpus coverage", [PY, str(TOOLS / "check_corpus_coverage.py"), *gaps])
         run("naming & organisation", [PY, str(TOOLS / "check_naming_and_organization.py")])
     if a.base_ref:

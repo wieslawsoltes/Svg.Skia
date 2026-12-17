@@ -13,6 +13,8 @@
 | W3C SVG 1.1 spec (all 23 chapters + Appendix F/G) | ✅ done | **870/870** catalog ids (515 sections, 80 elements, 61 properties, 214 attributes), 477 `.spec` laws, 75 modules |
 | Backend-agnostic rendering contract | ✅ done | `RenderBackend`/`LawfulRenderBackend`, reference semantics, lawful SkiaSharp backend, template backend for future renderers |
 | Implementation proofs (7 units) | ✅ done | **209/209** production files (ShimSkiaSharp 55, Svg.Model 20, Svg.SceneGraph 39, Svg.Custom 58, Svg.Animation 10, Svg.Skia 24, Svg.CodeGen.Skia 3) |
+| Implementation proof depth | ✅ done | 180 files carry hand-written or table-derived functional laws; the other 29 are declaration-only enum files (no control flow), checked by the depth gate in `check_codebase_coverage.py` |
+| Per-statement W3C review | 🔄 in progress | 467 normative sentences (must/shall/should/required/is an error) extracted to `spec_statements.json`; every one needs a disposition in `spec_statement_dispositions.json` (proved / out of scope / unsupported + issue), checked by `check_spec_statements.py` |
 | Performance & memory proofs | ✅ done | 20 `.perf` + 16 `.memory` laws |
 | Tooling / gates / CI | ✅ done | `verify.py`, 4 generators with drift checks, 7 gates, `.github/workflows/lean-formal-verification.yml` |
 | Conformance vectors + C# replay | ✅ done | 132 vectors in 8 families replayed by `LeanConformanceTests` (all pass) |
@@ -83,6 +85,7 @@ re-run here.
 | F28 [#609](https://github.com/wieslawsoltes/Svg.Skia/issues/609) | Svg.Custom/SvgDocumentLoadOptions | external resources enabled by default (non-secure mode) | `SvgExternalResourceResolver.default_options_allow_everything` | security posture |
 | F29 [#604](https://github.com/wieslawsoltes/Svg.Skia/issues/604) | Svg.Custom/SvgElementAddress | address creation via `IndexOf` is quadratic in sibling count | `SvgElementAddress.create_all_children_quadratic` | perf |
 | F30 [#605](https://github.com/wieslawsoltes/Svg.Skia/issues/605) | Svg.Skia/AnimationLayers | depth sort recomputes O(depth) walks per comparison | `SKSvgAnimationLayers.depth_comparator_cost` | perf |
+| F31 [#620](https://github.com/wieslawsoltes/Svg.Skia/issues/620) | Svg.SceneGraph/SvgSceneRenderer | `RestoreNode` pops the mask layer under a weaker condition than the save uses; balance relies on an unstated `MaskNode → MaskPaint` invariant | `SvgSceneRendererBracketing.mask_condition_mismatch_unbalances` | hardening |
 
 Spec-text findings and 30 implementation questions from the spec formalisation: `formal/SPEC_NOTES.md`.
 
@@ -91,7 +94,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 | Epic | Children |
 |---|---|
 | [#613 Geometry and bounds correctness](https://github.com/wieslawsoltes/Svg.Skia/issues/613) | [#583](https://github.com/wieslawsoltes/Svg.Skia/issues/583), [#584](https://github.com/wieslawsoltes/Svg.Skia/issues/584), [#585](https://github.com/wieslawsoltes/Svg.Skia/issues/585), [#586](https://github.com/wieslawsoltes/Svg.Skia/issues/586), [#587](https://github.com/wieslawsoltes/Svg.Skia/issues/587) |
-| [#614 Canvas/picture state and the backend rendering contract](https://github.com/wieslawsoltes/Svg.Skia/issues/614) | [#588](https://github.com/wieslawsoltes/Svg.Skia/issues/588), [#589](https://github.com/wieslawsoltes/Svg.Skia/issues/589), [#590](https://github.com/wieslawsoltes/Svg.Skia/issues/590), [#591](https://github.com/wieslawsoltes/Svg.Skia/issues/591), [#592](https://github.com/wieslawsoltes/Svg.Skia/issues/592) |
+| [#614 Canvas/picture state and the backend rendering contract](https://github.com/wieslawsoltes/Svg.Skia/issues/614) | [#588](https://github.com/wieslawsoltes/Svg.Skia/issues/588), [#589](https://github.com/wieslawsoltes/Svg.Skia/issues/589), [#590](https://github.com/wieslawsoltes/Svg.Skia/issues/590), [#591](https://github.com/wieslawsoltes/Svg.Skia/issues/591), [#592](https://github.com/wieslawsoltes/Svg.Skia/issues/592), [#620](https://github.com/wieslawsoltes/Svg.Skia/issues/620) |
 | [#615 SVG/CSS specification conformance](https://github.com/wieslawsoltes/Svg.Skia/issues/615) | [#593](https://github.com/wieslawsoltes/Svg.Skia/issues/593), [#594](https://github.com/wieslawsoltes/Svg.Skia/issues/594), [#595](https://github.com/wieslawsoltes/Svg.Skia/issues/595), [#596](https://github.com/wieslawsoltes/Svg.Skia/issues/596), [#597](https://github.com/wieslawsoltes/Svg.Skia/issues/597), [#598](https://github.com/wieslawsoltes/Svg.Skia/issues/598), [#599](https://github.com/wieslawsoltes/Svg.Skia/issues/599), [#600](https://github.com/wieslawsoltes/Svg.Skia/issues/600) |
 | [#616 Performance](https://github.com/wieslawsoltes/Svg.Skia/issues/616) | [#601](https://github.com/wieslawsoltes/Svg.Skia/issues/601), [#602](https://github.com/wieslawsoltes/Svg.Skia/issues/602), [#603](https://github.com/wieslawsoltes/Svg.Skia/issues/603), [#604](https://github.com/wieslawsoltes/Svg.Skia/issues/604), [#605](https://github.com/wieslawsoltes/Svg.Skia/issues/605) |
 | [#617 Memory and security hardening](https://github.com/wieslawsoltes/Svg.Skia/issues/617) | [#606](https://github.com/wieslawsoltes/Svg.Skia/issues/606), [#607](https://github.com/wieslawsoltes/Svg.Skia/issues/607), [#608](https://github.com/wieslawsoltes/Svg.Skia/issues/608), [#609](https://github.com/wieslawsoltes/Svg.Skia/issues/609) |
@@ -100,7 +103,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 ## Known limitations of this suite
 
 - Models are exact-rational; IEEE behaviour is covered by the explicit `FloatModel`, contracts and runtime replay, not proved for every float path.
-- Some per-file laws (mostly enum/record files and a few large text-layout files) are contract-level rather than deep functional proofs; E6 tracks deepening them.
+- Every file with control flow now has at least one functional law, but one law does not prove a whole file: large files (text layout, scene compiler) are covered by models of selected functions, not by end-to-end refinement proofs. #612 tracks widening them.
 - A few spec claims are proved on worked examples only (xml:space collapsing, class-list split, clock parsing, integer polygon winding) — see `SPEC_NOTES.md`.
 
 ## Log
@@ -111,3 +114,5 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 - All 209 production files covered; enum/LUT/style-name proofs generated from C# with drift checks.
 - Spec subagent delivered 72 modules / 455 laws covering every chapter; merged → 870/870.
 - Conformance replay (132 vectors) and corpus invariant run (2240 files) pass; 30 findings, 18 reproduced at runtime.
+- Added functional laws for 27 behaviour files previously anchored only by generated enum proofs (paint-order parsing, animation backend resolution, clock values, bidi depth, `var()` depth bound, typeface cache bounds, renderer save/restore balance, CSS filter regions, charnum clamping, hash keys, …) and a depth gate that rejects enum-only anchoring of files with control flow. Renderer bracketing model surfaced F31 (#620).
+- Extracted 467 normative SVG 1.1 statements; per-statement dispositions in progress.

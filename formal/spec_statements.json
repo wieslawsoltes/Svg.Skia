@@ -1,0 +1,3274 @@
+{
+ "spec": "SVG 1.1 (Second Edition)",
+ "statements": [
+  {
+   "id": "animate.TargetElement#1",
+   "section": "animate.TargetElement",
+   "keyword": "must",
+   "text": "The target element must be part of the current SVG document fragment .",
+   "sha": "844f58867122"
+  },
+  {
+   "id": "animate.TargetElement#2",
+   "section": "animate.TargetElement",
+   "keyword": "must",
+   "text": "<iri> must point to exactly one target element which is capable of being the target of the given animation.",
+   "sha": "5cad51f8a23c"
+  },
+  {
+   "id": "animate.TargetElement#3",
+   "section": "animate.TargetElement",
+   "keyword": "is in error",
+   "text": "If <iri> points to multiple target elements, if the given target element is not capable of being a target of the given animation, or if the given target element is not part of the current SVG document fragment, then the document is in error (see Error processing ).",
+   "sha": "319790cedc12"
+  },
+  {
+   "id": "animate.TargetAttributes#1",
+   "section": "animate.TargetAttributes",
+   "keyword": "must",
+   "text": "If the value for ‘attributeName’ has an XMLNS prefix, the implementation must use the associated namespace as defined in the scope of the target element.",
+   "sha": "ac96cdc3eace"
+  },
+  {
+   "id": "animate.TargetAttributes#2",
+   "section": "animate.TargetAttributes",
+   "keyword": "must",
+   "text": "The attribute must be defined as animatable in this specification.",
+   "sha": "7f66f128bcc5"
+  },
+  {
+   "id": "animate.TargetAttributes#3",
+   "section": "animate.TargetAttributes",
+   "keyword": "should",
+   "text": "The implementation should match the ‘attributeName’ to an attribute for the target element.",
+   "sha": "fb37234879dd"
+  },
+  {
+   "id": "animate.TargetAttributes#4",
+   "section": "animate.TargetAttributes",
+   "keyword": "must",
+   "text": "The implementation must first search through the list of CSS properties for a matching property name, and if none is found, search the default XML namespace for the element.",
+   "sha": "59de1a4b6348"
+  },
+  {
+   "id": "animate.complexDistances#1",
+   "section": "animate.complexDistances",
+   "keyword": "required",
+   "text": "SVG user agents may choose to perform the animation as if calcMode=\"linear\" , but this is not required.",
+   "sha": "00179a094fb8"
+  },
+  {
+   "id": "animate.TimingAttributes#1",
+   "section": "animate.TimingAttributes",
+   "keyword": "should",
+   "text": "Defines when the element should begin (i.e. become active).",
+   "sha": "cea97c0ee173"
+  },
+  {
+   "id": "animate.TimingAttributes#2",
+   "section": "animate.TimingAttributes",
+   "keyword": "must",
+   "text": "Value must be greater than 0.",
+   "sha": "27577b2e15ba"
+  },
+  {
+   "id": "animate.TimingAttributes#3",
+   "section": "animate.TimingAttributes",
+   "keyword": "must",
+   "text": "Values must be greater than 0.",
+   "sha": "adc91a764772"
+  },
+  {
+   "id": "animate.ValueAttributes#1",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "For animations specified with a ‘values’ list, the ‘keyTimes’ attribute if specified must have exactly as many values as there are in the ‘values’ attribute.",
+   "sha": "b17cc3d30d03"
+  },
+  {
+   "id": "animate.ValueAttributes#2",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "For from/to/by animations, the ‘keyTimes’ attribute if specified must have two values.",
+   "sha": "b214f962c690"
+  },
+  {
+   "id": "animate.ValueAttributes#3",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "Each successive time value must be greater than or equal to the preceding time value.",
+   "sha": "2b0d277fba78"
+  },
+  {
+   "id": "animate.ValueAttributes#4",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "For linear and spline animation, the first time value in the list must be 0, and the last time value in the list must be 1.",
+   "sha": "0bf0f4fce2bb"
+  },
+  {
+   "id": "animate.ValueAttributes#5",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "For discrete animation, the first time value in the list must be 0.",
+   "sha": "9f2c101688ce"
+  },
+  {
+   "id": "animate.ValueAttributes#6",
+   "section": "animate.ValueAttributes",
+   "keyword": "is in error",
+   "text": "If there are any errors in the ‘keyTimes’ specification (bad values, too many or too few values), the document fragment is in error (see error processing ).",
+   "sha": "ad5b682ff5a1"
+  },
+  {
+   "id": "animate.ValueAttributes#7",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "Thus, there must be one fewer sets of control points than there are ‘keyTimes’ .",
+   "sha": "f5e56c64aeab"
+  },
+  {
+   "id": "animate.ValueAttributes#8",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "The values must all be in the range 0 to 1.",
+   "sha": "419c4d2c7a17"
+  },
+  {
+   "id": "animate.ValueAttributes#9",
+   "section": "animate.ValueAttributes",
+   "keyword": "is in error",
+   "text": "If there are any errors in the ‘keySplines’ specification (bad values, too many or too few values), the document fragment is in error (see error processing ).",
+   "sha": "b74b19a4ef04"
+  },
+  {
+   "id": "animate.ValueAttributes#10",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "The animation values specified in the animation element must be legal values for the specified attribute.",
+   "sha": "2c4f75bf05d4"
+  },
+  {
+   "id": "animate.ValueAttributes#11",
+   "section": "animate.ValueAttributes",
+   "keyword": "must",
+   "text": "All values specified must be legal values for the specified attribute (as defined in the associated namespace).",
+   "sha": "0c06ecdfffe1"
+  },
+  {
+   "id": "animate.ValueAttributes#12",
+   "section": "animate.ValueAttributes",
+   "keyword": "is in error",
+   "text": "If any values are not legal, the document fragment is in error (see error processing ).",
+   "sha": "7b11226bee88"
+  },
+  {
+   "id": "animate.SetElement#1",
+   "section": "animate.SetElement",
+   "keyword": "must",
+   "text": "The argument value must match the attribute type.",
+   "sha": "7a460e995e61"
+  },
+  {
+   "id": "animate.AnimateMotionElement#1",
+   "section": "animate.AnimateMotionElement",
+   "keyword": "shall",
+   "text": "‘keyPoints’ takes a semicolon-separated list of floating point values between 0 and 1 and indicates how far along the motion path the object shall move at the moment in time specified by corresponding ‘keyTimes’ value.",
+   "sha": "72fda82ba17f"
+  },
+  {
+   "id": "animate.AnimateMotionElement#2",
+   "section": "animate.AnimateMotionElement",
+   "keyword": "must",
+   "text": "If a list of ‘keyPoints’ is specified, there must be exactly as many values in the ‘keyPoints’ list as in the ‘keyTimes’ list.",
+   "sha": "cf070e669913"
+  },
+  {
+   "id": "animate.AnimateMotionElement#3",
+   "section": "animate.AnimateMotionElement",
+   "keyword": "is in error",
+   "text": "If there are any errors in the ‘keyPoints’ specification (bad values, too many or too few values), then the document is in error (see Error processing ).",
+   "sha": "439552c260a2"
+  },
+  {
+   "id": "animate.AnimateMotionElement#4",
+   "section": "animate.AnimateMotionElement",
+   "keyword": "must",
+   "text": "If provided, the ‘values’ attribute must consists of a list of x, y coordinate pairs.",
+   "sha": "50f0a3ffd3b1"
+  },
+  {
+   "id": "animate.AnimateColorElement#1",
+   "section": "animate.AnimateColorElement",
+   "keyword": "should",
+   "text": "User agents should clamp color values to allow color range values as late as possible, but note that system differences might preclude consistent behavior across different systems.",
+   "sha": "02855a7544a3"
+  },
+  {
+   "id": "animate.DOMAnimationExample#1",
+   "section": "animate.DOMAnimationExample",
+   "keyword": "required",
+   "text": "If a base value is modified while an animation element is animating the corresponding attribute or property, the animations are required to adjust dynamically to the new base value.",
+   "sha": "171679d5cc91"
+  },
+  {
+   "id": "animate.InterfaceElementTimeControl#1",
+   "section": "animate.InterfaceElementTimeControl",
+   "keyword": "required",
+   "text": "Authors can (but are not required to) declare the timing to respond to the DOM using the following syntax:",
+   "sha": "78e3997b3be7"
+  },
+  {
+   "id": "color.ColorIntroduction#1",
+   "section": "color.ColorIntroduction",
+   "keyword": "shall",
+   "text": "At a minimum, SVG user agents shall conform to the color behavior requirements specified in the color units section and the minimal gamma correction rules defined in the CSS2 specification.",
+   "sha": "f9e7abc24deb"
+  },
+  {
+   "id": "color.ColorIntroduction#2",
+   "section": "color.ColorIntroduction",
+   "keyword": "must",
+   "text": "If ICC-based colors are provided and the SVG user agent supports ICC color, then the ICC-based color takes precedence over the sRGB color specification; otherwise, the RGB fallback colors must be used.",
+   "sha": "1e041b19fb9c"
+  },
+  {
+   "id": "color.ColorProfileAlternatives#1",
+   "section": "color.ColorProfileAlternatives",
+   "keyword": "shall",
+   "text": "If a color profile with the same name value has been identified by both a ‘color-profile’ element and @color-profile rules within a CSS style sheet, then the user agent shall first attempt to locate the profile by using the specifications in the @color-profile rules first.",
+   "sha": "0d6c6a70ed9a"
+  },
+  {
+   "id": "color.ColorProfileElement#1",
+   "section": "color.ColorProfileElement",
+   "keyword": "shall",
+   "text": "If both the ‘xlink:href’ and the ‘local’ attributes are specified, then the user agent shall search the local system for the locally stored color profile first, and, if not available locally, then attempt to use the resource identified by the ‘xlink:href’ attribute.",
+   "sha": "4de01270fa65"
+  },
+  {
+   "id": "color.ColorProfileElement#2",
+   "section": "color.ColorProfileElement",
+   "keyword": "shall",
+   "text": "For image content containing an embedded profile, it shall be assumed that the intent specified within the profile is the desired intent.",
+   "sha": "64f6f9d69885"
+  },
+  {
+   "id": "color.ColorProfileElement#3",
+   "section": "color.ColorProfileElement",
+   "keyword": "shall",
+   "text": "Otherwise, the user agent shall use the current profile and force the intent, overriding any intent that might be stored in the profile itself.",
+   "sha": "0bf70f0f2747"
+  },
+  {
+   "id": "color.InterfaceSVGColorProfileRule#1",
+   "section": "color.InterfaceSVGColorProfileRule",
+   "keyword": "required",
+   "text": "Support for the SVGColorProfileRule interface is only required in user agents that support styling with CSS .",
+   "sha": "bb62b83373ae"
+  },
+  {
+   "id": "concepts.UsageOptions#1",
+   "section": "concepts.UsageOptions",
+   "keyword": "should",
+   "text": "In this case, a parent Web page references a separately stored SVG document and specifies that the given SVG document should be embedded as a component of the parent Web page.",
+   "sha": "f54feaeb5d4b"
+  },
+  {
+   "id": "concepts.UsageOptions#2",
+   "section": "concepts.UsageOptions",
+   "keyword": "required",
+   "text": "One attribute that is required is ‘alt’ , used to give an alternate textual string for people browsing with images off, or who cannot see the images.",
+   "sha": "cfe3ac442623"
+  },
+  {
+   "id": "concepts.UsageOptions#3",
+   "section": "concepts.UsageOptions",
+   "keyword": "must",
+   "text": "When a user agent supports CSS-styled XML content [ CSS2 ] or XSL [ XSL ] and the user agent is a Conforming SVG Viewer , then that user agent must support the ability to reference SVG resources wherever CSS or XSL properties allow for the referencing of raster images, including the ability to tile SVG graphics wherever necessary and the ability to composite the SVG into the background if it has transparent portions.",
+   "sha": "1fe28659c360"
+  },
+  {
+   "id": "conform.ConformingSVGDocuments#1",
+   "section": "conform.ConformingSVGDocuments",
+   "keyword": "must",
+   "text": "Note, however, that since a Conforming SVG Document Fragment must have an ‘svg’ element as its root, the use of an individual non- ‘svg’ element from the SVG namespace is disallowed.",
+   "sha": "dd692c04e9ee"
+  },
+  {
+   "id": "conform.ConformingSVGGenerators#1",
+   "section": "conform.ConformingSVGGenerators",
+   "keyword": "required",
+   "text": "(Priorities 2 and 3 are encouraged but not required for conformance.)",
+   "sha": "f414b5ff4217"
+  },
+  {
+   "id": "conform.ConformingSVGServers#1",
+   "section": "conform.ConformingSVGServers",
+   "keyword": "must",
+   "text": "Conforming SVG Servers must meet all the requirements of a Conforming SVG Generator.",
+   "sha": "1898bf55f802"
+  },
+  {
+   "id": "conform.ConformingSVGServers#2",
+   "section": "conform.ConformingSVGServers",
+   "keyword": "must",
+   "text": "In addition, Conforming SVG Servers using HTTP or other protocols that use Internet Media types must serve SVG stand-alone files with the media type \"image/svg+xml\" .",
+   "sha": "4bf093a79a98"
+  },
+  {
+   "id": "conform.ConformingSVGServers#3",
+   "section": "conform.ConformingSVGServers",
+   "keyword": "must",
+   "text": "Also, if the SVG file is compressed with gzip or deflate, Conforming SVG Servers must indicate this with the appropriate header, according to what the protocol supports.",
+   "sha": "345d85375021"
+  },
+  {
+   "id": "conform.ConformingSVGServers#4",
+   "section": "conform.ConformingSVGServers",
+   "keyword": "must",
+   "text": "Specifically, for content compressed by the server immediately prior to transfer, the server must use the \"Transfer-Encoding: gzip\" or \"Transfer-Encoding: deflate\" headers as appropriate, and for content stored in a compressed format on the server (e.g. with the file extension \"svgz\"), the server must use the \"Content-Encoding: gzip\" or \"Content-Encoding: deflate\" headers as appropriate.",
+   "sha": "061adbce3fba"
+  },
+  {
+   "id": "conform.ConformingSVGInterpreters#1",
+   "section": "conform.ConformingSVGInterpreters",
+   "keyword": "must",
+   "text": "In a Conforming SVG Interpreter , the XML parser must be able to parse and process all XML constructs defined within XML 1.0 [ XML10 ] and Namespaces in XML [ XML-NS ].",
+   "sha": "76ba3acc19fa"
+  },
+  {
+   "id": "conform.ConformingSVGInterpreters#2",
+   "section": "conform.ConformingSVGInterpreters",
+   "keyword": "must",
+   "text": "Conforming Static SVG Interpreters must be able to parse and process the static language features of SVG that correspond to the feature string \"http://www.w3.org/TR/SVG11/feature#SVG-static\" (see Feature strings ).",
+   "sha": "f35d923caa12"
+  },
+  {
+   "id": "conform.ConformingSVGInterpreters#3",
+   "section": "conform.ConformingSVGInterpreters",
+   "keyword": "must",
+   "text": "In addition to the requirements for the static category, Conforming Dynamic SVG Interpreters must be able to parse and process the language features of SVG that correspond to the feature string \"http://www.w3.org/TR/SVG11/feature#SVG-dynamic\" (see Feature strings ) and which support all of the required features in the SVG DOM described in this specification.",
+   "sha": "accb7f2846f3"
+  },
+  {
+   "id": "conform.ConformingSVGInterpreters#4",
+   "section": "conform.ConformingSVGInterpreters",
+   "keyword": "must",
+   "text": "A Conforming SVG Interpreter must parse any SVG document correctly.",
+   "sha": "98b8c21a462a"
+  },
+  {
+   "id": "conform.ConformingSVGInterpreters#5",
+   "section": "conform.ConformingSVGInterpreters",
+   "keyword": "required",
+   "text": "It is not required to interpret the semantics of all features correctly.",
+   "sha": "095635198291"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#1",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The program must also be a Conforming SVG Interpreter ,",
+   "sha": "0328a2734d6f"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#2",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "For interactive user environments, facilities must exist for zooming and panning of stand-alone SVG documents or SVG document fragments embedded within parent XML documents.",
+   "sha": "58c3a6e18d20"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#3",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "In environments that have appropriate user interaction facilities, the viewer must support the ability to activate hyperlinks.",
+   "sha": "8a2ce1bbb0cd"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#4",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "If printing devices are supported, SVG content must be printable at printer resolutions with the same graphics features available as required for display (e.g., the specified colors must be rendered on color printers).",
+   "sha": "007e4b8303d9"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#5",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "On systems where this information is available, the parent environment must provide the viewer with information about physical device resolution.",
+   "sha": "0ce9cf1aecbf"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#6",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "shall",
+   "text": "In situations where this information is impossible to determine, the parent environment shall pass a reasonable value for device resolution which tends to approximate most common target devices.",
+   "sha": "fd59900c0e69"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#7",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The viewer must support JPEG and PNG image formats [ JPEG ] [ PNG ].",
+   "sha": "cc5e678262dc"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#8",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "Resampling of image data must be consistent with the specification of property ‘image-rendering’ .",
+   "sha": "be5f6d79624f"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#9",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The viewer must support alpha channel blending of the image of the SVG content onto the target canvas.",
+   "sha": "90f24da5845d"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#10",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "SVG implementations must correctly support gzip-encoded [ RFC1952 ] and deflate-encoded [ RFC1951 ] data streams, for any content type (including SVG, script files, images).",
+   "sha": "d204bbf54f22"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#11",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "SVG implementations that support HTTP must support these encodings according to the HTTP 1.1 specification [ RFC2616 ]; in particular, the client must specify with an \"Accept-Encoding:\" request header [ HTTP-ACCEPT-ENCODING ] those encodings that it accepts, including at minimum gzip and deflate, and then decompress any gzip-encoded and deflate-encoded data streams that are downloaded from the server.",
+   "sha": "6f38370c689c"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#12",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must not",
+   "text": "When an SVG viewer retrieves compressed content (e.g., an .svgz file) over HTTP, if the \"Content-Encoding\" and \"Transfer-Encoding\" response headers are missing or specify a value that does not match the compression method that has been applied to the content, then the SVG viewer must not render the content and must treat the document as being in error .",
+   "sha": "d963eba9be85"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#13",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The viewer must support base64 encoded content using the \"data:\" URL scheme [ RFC2397 ] wherever URI referencing of whole documents (such as raster images, SVG documents, fonts and color profiles) is permitted within SVG content.",
+   "sha": "b434bf78021d"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#14",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The viewer must support the following W3C Recommendations with regard to SVG content:",
+   "sha": "57e748181973"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#15",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "All visual rendering must be accurate to within one device pixel (px unit) to the mathematically correct result at the initial 1:1 zoom ratio.",
+   "sha": "d2dff37337a9"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#16",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "On systems which support accurate sRGB [ SRGB ] color, all sRGB color computations and all resulting color values must be accurate to within one sRGB color component value, where sRGB color component values range from 0 to 255.",
+   "sha": "d6b59b072f3f"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#17",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "In Web browser environments, the viewer must have the ability to search and select text strings within SVG content.",
+   "sha": "e8adf0dda675"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#18",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "If display devices are supported, the viewer must have the ability to select and copy text from SVG content to the system clipboard.",
+   "sha": "a436717d94b0"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#19",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The viewer must have complete support for an ECMAScript binding of the SVG Document Object Model [ ECMA-262 ].",
+   "sha": "6269af6021d9"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#20",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "Both a Conforming High-Quality Static SVG Viewer and a Conforming High-Quality Dynamic SVG Viewer must support the following additional features:",
+   "sha": "0c5c7d0a0593"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#21",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "Resampling of image data must conform to the requirements for Conforming High-Quality SVG Viewers as specified in the description of property ‘image-rendering’ .",
+   "sha": "1b1fdcf299f1"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#22",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "A Conforming High-Quality Dynamic SVG Viewer must support the following additional features:",
+   "sha": "46ecab2ac284"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#23",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "required",
+   "text": "Restricted screen updates (i.e., only required areas of the display are updated in response to redraw events).",
+   "sha": "65368e47e150"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#24",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "A Conforming SVG Viewer must be able to apply styling properties to SVG content using presentation attributes .",
+   "sha": "519f0bdeb2e7"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#25",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "If the user agent supports Cascading Style Sheets, level 2 [ CSS2 ], a Conforming SVG Viewer must support CSS styling of SVG content and must support all features from CSS2 that are described in this specification as applying to SVG (see properties shared with CSS and XSL , Styling with CSS and Facilities from CSS and XSL used by SVG ).",
+   "sha": "477142adaa99"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#26",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "The supported features from CSS2 must be implemented in accordance with the conformance definitions from the CSS2 specification ([ CSS2 ], section 3.2).",
+   "sha": "a5c5c0774cff"
+  },
+  {
+   "id": "conform.ConformingSVGViewers#27",
+   "section": "conform.ConformingSVGViewers",
+   "keyword": "must",
+   "text": "If the user agent includes an HTML or XHTML viewing capability or can apply CSS/XSL styling properties to XML documents, then a Conforming SVG Viewer must support resources of MIME type \"image/svg+xml\" wherever raster image external resources can be used, such as in the HTML or XHTML ‘img’ element and in CSS/XSL properties that can refer to raster image resources (e.g., ‘background-image’ ).",
+   "sha": "1ff9f93fa4ee"
+  },
+  {
+   "id": "coords.Introduction#1",
+   "section": "coords.Introduction",
+   "keyword": "required",
+   "text": "(highly desirable but not required) a real number value that indicates the size in real world units, such as millimeters, of a \"pixel\" (i.e., a px unit as defined in CSS2 ([ CSS2 ], section 4.3.2)",
+   "sha": "09638f8ddb0f"
+  },
+  {
+   "id": "coords.InitialCoordinateSystem#1",
+   "section": "coords.InitialCoordinateSystem",
+   "keyword": "should",
+   "text": "If the SVG implementation is part of a user agent which supports styling XML documents using CSS2 compatible px units, then the SVG user agent should get its initial value for the size of a px unit in real world units to match the value used for other XML styling operations; otherwise, if the user agent can determine the size of a px unit from its environment, it should use that value; otherwise, it should choose an appropriate size for one px unit.",
+   "sha": "5ca2a6f53b63"
+  },
+  {
+   "id": "coords.InitialCoordinateSystem#2",
+   "section": "coords.InitialCoordinateSystem",
+   "keyword": "must",
+   "text": "In all cases, the size of a px must be in conformance with the rules described in CSS2 ([ CSS2 ], section 4.3.2).",
+   "sha": "abeb9d64d462"
+  },
+  {
+   "id": "coords.ViewBoxAttribute#1",
+   "section": "coords.ViewBoxAttribute",
+   "keyword": "should",
+   "text": "The value of the ‘viewBox’ attribute is a list of four numbers <min-x> , <min-y> , <width> and <height> , separated by whitespace and/or a comma, which specify a rectangle in user space which should be mapped to the bounds of the viewport established by the given element, taking into account attribute ‘preserveAspectRatio’ .",
+   "sha": "5198dcb64f4e"
+  },
+  {
+   "id": "coords.ViewBoxAttribute#2",
+   "section": "coords.ViewBoxAttribute",
+   "keyword": "is an error",
+   "text": "A negative value for <width> or <height> is an error (see Error processing ).",
+   "sha": "67d4796de032"
+  },
+  {
+   "id": "coords.ViewBoxAttribute#3",
+   "section": "coords.ViewBoxAttribute",
+   "keyword": "should",
+   "text": "Example ViewBox illustrates the use of the ‘viewBox’ attribute on the outermost svg element to specify that the SVG content should stretch to fit bounds of the viewport.",
+   "sha": "1bb313ed7cc5"
+  },
+  {
+   "id": "coords.PreserveAspectRatioAttribute#1",
+   "section": "coords.PreserveAspectRatioAttribute",
+   "keyword": "should",
+   "text": "For ‘image’ elements, ‘preserveAspectRatio’ indicates how referenced images should be fitted with respect to the reference rectangle and whether the aspect ratio of the referenced image should be preserved with respect to the current user coordinate system.",
+   "sha": "84adfa6ca880"
+  },
+  {
+   "id": "coords.PreserveAspectRatioAttribute#2",
+   "section": "coords.PreserveAspectRatioAttribute",
+   "keyword": "should",
+   "text": "If the value of ‘preserveAspectRatio’ on an ‘image’ element starts with 'defer' then the value of the ‘preserveAspectRatio’ attribute on the referenced content if present should be used.",
+   "sha": "cfe0b33247e8"
+  },
+  {
+   "id": "coords.PreserveAspectRatioAttribute#3",
+   "section": "coords.PreserveAspectRatioAttribute",
+   "keyword": "should",
+   "text": "If the referenced content lacks a value for ‘preserveAspectRatio’ then the ‘preserveAspectRatio’ attribute should be processed as normal (ignoring 'defer' ).",
+   "sha": "8dc4b4b9f28a"
+  },
+  {
+   "id": "coords.PreserveAspectRatioAttribute#4",
+   "section": "coords.PreserveAspectRatioAttribute",
+   "keyword": "must",
+   "text": "The <align> parameter must be one of the following strings:",
+   "sha": "94584c815b22"
+  },
+  {
+   "id": "coords.PreserveAspectRatioAttribute#5",
+   "section": "coords.PreserveAspectRatioAttribute",
+   "keyword": "must",
+   "text": "The <meetOrSlice> parameter is optional and, if provided, is separated from the <align> value by one or more spaces and then must be one of the following strings:",
+   "sha": "684df8b2d8c5"
+  },
+  {
+   "id": "coords.ObjectBoundingBoxUnits#1",
+   "section": "coords.ObjectBoundingBoxUnits",
+   "keyword": "should not",
+   "text": "Keyword objectBoundingBox should not be used when the geometry of the applicable element has no width or no height, such as the case of a horizontal or vertical line, even when the line has actual thickness when viewed due to having a non-zero stroke width since stroke width is ignored for bounding box calculations.",
+   "sha": "f7e2dda274cb"
+  },
+  {
+   "id": "coords.IntrinsicSizing#1",
+   "section": "coords.IntrinsicSizing",
+   "keyword": "must",
+   "text": "The intrinsic width and height of the viewport of SVG content must be determined from the ‘width’ and ‘height’ attributes.",
+   "sha": "c7ca75d49322"
+  },
+  {
+   "id": "coords.IntrinsicSizing#2",
+   "section": "coords.IntrinsicSizing",
+   "keyword": "must",
+   "text": "If either of these are not specified, a value of '100%' must be assumed.",
+   "sha": "3e293621cefa"
+  },
+  {
+   "id": "coords.IntrinsicSizing#3",
+   "section": "coords.IntrinsicSizing",
+   "keyword": "must",
+   "text": "The intrinsic aspect ratio must be calculated based upon the following rules:",
+   "sha": "c570b07dc77a"
+  },
+  {
+   "id": "coords.GeographicCoordinates#1",
+   "section": "coords.GeographicCoordinates",
+   "keyword": "must",
+   "text": "Such metadata must be added under the ‘metadata’ element of the topmost ‘svg’ element describing the map, consisting of an RDF description of the Coordinate Reference System definition used to generate the SVG map [ RDF-PRIMER ].",
+   "sha": "3e8de200d835"
+  },
+  {
+   "id": "coords.GeographicCoordinates#2",
+   "section": "coords.GeographicCoordinates",
+   "keyword": "must",
+   "text": "The definition must be conformant to the XML grammar described in GML 3.2.1 , an OpenGIS Standard for encoding common CRS data types in XML [ GML ].",
+   "sha": "c9d847884e5e"
+  },
+  {
+   "id": "coords.GeographicCoordinates#3",
+   "section": "coords.GeographicCoordinates",
+   "keyword": "must",
+   "text": "In order to correctly map the 2-dimensional data used by SVG, the CRS must be of subtype ProjectedCRS or Geographic2dCRS .",
+   "sha": "4179c47305b3"
+  },
+  {
+   "id": "coords.GeographicCoordinates#4",
+   "section": "coords.GeographicCoordinates",
+   "keyword": "required",
+   "text": "However, typical SVG user agents are not required to perform these types of transformations, or even recognize the metadata.",
+   "sha": "7020bf4557d4"
+  },
+  {
+   "id": "coords.SVGGlobalTransformAttribute#1",
+   "section": "coords.SVGGlobalTransformAttribute",
+   "keyword": "required",
+   "text": "Different scaling values may be required depending on the particular CRS.",
+   "sha": "2b3938a353c2"
+  },
+  {
+   "id": "coords.InterfaceSVGPointList#1",
+   "section": "coords.InterfaceSVGPointList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "coords.InterfaceSVGMatrix#1",
+   "section": "coords.InterfaceSVGMatrix",
+   "keyword": "must not",
+   "text": "Must not be zero.",
+   "sha": "1d5bf2b4be16"
+  },
+  {
+   "id": "coords.InterfaceSVGTransformList#1",
+   "section": "coords.InterfaceSVGTransformList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "extend.ForeignObjectElement#1",
+   "section": "extend.ForeignObjectElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "extend.AnExample#1",
+   "section": "extend.AnExample",
+   "keyword": "required",
+   "text": "It is not required that SVG user agent support the ability to invoke other arbitrary user agents to handle embedded foreign object types; however, all conforming SVG user agents would need to support the ‘switch’ element and must be able to render valid SVG elements when they appear as one of the alternatives within a ‘switch’ element.",
+   "sha": "8e236b4b13cf"
+  },
+  {
+   "id": "filters.FilterProperty#1",
+   "section": "filters.FilterProperty",
+   "keyword": "shall",
+   "text": "An Functional IRI reference to a ‘filter’ element which defines the filter effects that shall be applied to this element.",
+   "sha": "3166c95dbfdb"
+  },
+  {
+   "id": "filters.FilterEffectsRegion#1",
+   "section": "filters.FilterEffectsRegion",
+   "keyword": "required",
+   "text": "The amount of memory and processing time required to apply the filter are related to the size of this rectangle and the ‘filterRes’ attribute of the filter.",
+   "sha": "ff5a4d0d294b"
+  },
+  {
+   "id": "filters.FilterEffectsRegion#2",
+   "section": "filters.FilterEffectsRegion",
+   "keyword": "should",
+   "text": "Care should be taken when assigning a non-default value to this attribute.",
+   "sha": "2a2d4045aeec"
+  },
+  {
+   "id": "filters.AccessingBackgroundImage#1",
+   "section": "filters.AccessingBackgroundImage",
+   "keyword": "must",
+   "text": "Because in-memory image buffers can take up significant system resources, SVG content must explicitly indicate to the SVG user agent that the document needs access to the background image before BackgroundImage and BackgroundAlpha pseudo input images can be used.",
+   "sha": "01944a4d93b9"
+  },
+  {
+   "id": "filters.AccessingBackgroundImage#2",
+   "section": "filters.AccessingBackgroundImage",
+   "keyword": "shall",
+   "text": "It indicates that a new (i.e., initially transparent black) background image canvas is established and that (in effect) all children of the current container element shall be rendered into the new background image canvas in addition to being rendered onto the target device.",
+   "sha": "cef06a511018"
+  },
+  {
+   "id": "filters.AccessingBackgroundImage#3",
+   "section": "filters.AccessingBackgroundImage",
+   "keyword": "shall",
+   "text": "Processing will proceed without interruption (i.e., no error message) and a transparent black image shall be provided in response to the request.",
+   "sha": "f94ec1afe963"
+  },
+  {
+   "id": "filters.CommonAttributes#1",
+   "section": "filters.CommonAttributes",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "filters.FilterPrimitiveSubRegion#1",
+   "section": "filters.FilterPrimitiveSubRegion",
+   "keyword": "should",
+   "text": "The filter output should be limited to the filter primitive subregion , so you should never see the circles themselves, just the rects that make up the filter primitive subregion .",
+   "sha": "fb69b2da7745"
+  },
+  {
+   "id": "filters.FilterPrimitiveSubRegion#2",
+   "section": "filters.FilterPrimitiveSubRegion",
+   "keyword": "should",
+   "text": "The upper left rect shows an ‘feFlood’ with flood-opacity=\"75%\" so the cross should be visible through the green rect in the middle.",
+   "sha": "6425aceaef6e"
+  },
+  {
+   "id": "filters.FilterPrimitiveSubRegion#3",
+   "section": "filters.FilterPrimitiveSubRegion",
+   "keyword": "should",
+   "text": "The rect should be dark green and the cross should not be visible through it.",
+   "sha": "9362d3b91c31"
+  },
+  {
+   "id": "filters.feSpotLightElement#1",
+   "section": "filters.feSpotLightElement",
+   "keyword": "should",
+   "text": "User agents should apply a smoothing technique such as anti-aliasing at the boundary of the cone.",
+   "sha": "27bfedbbd787"
+  },
+  {
+   "id": "filters.feComponentTransferElement#1",
+   "section": "filters.feComponentTransferElement",
+   "keyword": "must",
+   "text": "If any of the transfer function elements are unspecified, the ‘feComponentTransfer’ must be processed as if those transfer function elements were specified with their ‘type’ attributes set to 'identity' .",
+   "sha": "28d261985b08"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#1",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "should",
+   "text": "To make ‘feConvolveMatrix’ produce resolution-independent results, an explicit value should be provided for either the ‘filterRes’ attribute on the ‘filter’ element and/or attribute ‘kernelUnitLength’ .",
+   "sha": "9f1e256fd742"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#2",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "must",
+   "text": "When the image must be resampled to match the coordinate system defined by ‘kernelUnitLength’ prior to convolution, or resampled to match the device coordinate system after convolution, it is recommended that high quality viewers make use of appropriate interpolation techniques, for example bilinear or bicubic.",
+   "sha": "e8d2f180de1e"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#3",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "must",
+   "text": "The values provided must be <integer> s greater than zero.",
+   "sha": "dd8119ded664"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#4",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "must",
+   "text": "The number of entries in the list must equal <orderX> times <orderY>.",
+   "sha": "0cce210ffcad"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#5",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "is an error",
+   "text": "It is an error to specify a divisor of zero.",
+   "sha": "a49c45de3ad4"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#6",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "must",
+   "text": "The value must be such that: 0 <= targetX < orderX.",
+   "sha": "ae2055390af2"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#7",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "must",
+   "text": "The value must be such that: 0 <= targetY < orderY.",
+   "sha": "76ea0c3b15c9"
+  },
+  {
+   "id": "filters.feConvolveMatrixElement#8",
+   "section": "filters.feConvolveMatrixElement",
+   "keyword": "is an error",
+   "text": "A negative or zero value is an error (see Error processing ).",
+   "sha": "bffc8e435d85"
+  },
+  {
+   "id": "filters.feDiffuseLightingElement#1",
+   "section": "filters.feDiffuseLightingElement",
+   "keyword": "should",
+   "text": "To make ‘feDiffuseLighting’ produce resolution-independent results, an explicit value should be provided for either the ‘filterRes’ attribute on the ‘filter’ element and/or attribute ‘kernelUnitLength’ .",
+   "sha": "cf72321ab897"
+  },
+  {
+   "id": "filters.feDiffuseLightingElement#2",
+   "section": "filters.feDiffuseLightingElement",
+   "keyword": "must",
+   "text": "When the image must be resampled, it is recommended that high quality viewers make use of appropriate interpolation techniques, for example bilinear or bicubic.",
+   "sha": "ad79d564ca82"
+  },
+  {
+   "id": "filters.feDiffuseLightingElement#3",
+   "section": "filters.feDiffuseLightingElement",
+   "keyword": "should",
+   "text": "If ‘kernelUnitLength’ is not specified, the dx and dy values should represent very small deltas relative to a given (x,y) position, which might be implemented in some cases as one pixel in the intermediate image offscreen bitmap, which is a pixel-based coordinate system, and thus potentially not scalable.",
+   "sha": "25b4bde3d216"
+  },
+  {
+   "id": "filters.feDiffuseLightingElement#4",
+   "section": "filters.feDiffuseLightingElement",
+   "keyword": "is an error",
+   "text": "A negative or zero value is an error (see Error processing ).",
+   "sha": "bffc8e435d85"
+  },
+  {
+   "id": "filters.feDisplacementMapElement#1",
+   "section": "filters.feDisplacementMapElement",
+   "keyword": "must",
+   "text": "The ‘in’ source image must remain in its current color space.",
+   "sha": "05039e006f61"
+  },
+  {
+   "id": "filters.feGaussianBlurElement#1",
+   "section": "filters.feGaussianBlurElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "filters.feImageElement#1",
+   "section": "filters.feImageElement",
+   "keyword": "must",
+   "text": "When the referenced image must be resampled to match the device coordinate system, it is recommended that high quality viewers make use of appropriate interpolation techniques, for example bilinear or bicubic.",
+   "sha": "9c32ba6a9b45"
+  },
+  {
+   "id": "filters.feMorphologyElement#1",
+   "section": "filters.feMorphologyElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "filters.feOffsetElement#1",
+   "section": "filters.feOffsetElement",
+   "keyword": "should",
+   "text": "In this case a high quality viewer should make use of appropriate interpolation techniques, for example bilinear or bicubic.",
+   "sha": "e3f4909f20bd"
+  },
+  {
+   "id": "filters.feOffsetElement#2",
+   "section": "filters.feOffsetElement",
+   "keyword": "should",
+   "text": "Close attention should be made to the ‘image-rendering’ property setting to determine the authors intent.",
+   "sha": "9d0dd7f91d8a"
+  },
+  {
+   "id": "filters.feSpecularLightingElement#1",
+   "section": "filters.feSpecularLightingElement",
+   "keyword": "should",
+   "text": "If ‘kernelUnitLength’ is not specified, the dx and dy values should represent very small deltas relative to a given (x,y) position, which might be implemented in some cases as one pixel in the intermediate image offscreen bitmap, which is a pixel-based coordinate system, and thus potentially not scalable.",
+   "sha": "25b4bde3d216"
+  },
+  {
+   "id": "filters.feSpecularLightingElement#2",
+   "section": "filters.feSpecularLightingElement",
+   "keyword": "is an error",
+   "text": "A negative or zero value is an error (see Error processing ).",
+   "sha": "bffc8e435d85"
+  },
+  {
+   "id": "filters.feTileElement#1",
+   "section": "filters.feTileElement",
+   "keyword": "must",
+   "text": "Implementers must take appropriate measures in constructing the tiled image to avoid artifacts between tiles, particularly in situations where the user to device transform includes shear and/or rotation.",
+   "sha": "cc39a7d9fd08"
+  },
+  {
+   "id": "filters.feTurbulenceElement#1",
+   "section": "filters.feTurbulenceElement",
+   "keyword": "is an error",
+   "text": "A negative value for base frequency is an error (see Error processing ).",
+   "sha": "31924d0e22e9"
+  },
+  {
+   "id": "filters.feTurbulenceElement#2",
+   "section": "filters.feTurbulenceElement",
+   "keyword": "must",
+   "text": "When the seed number is handed over to the algorithm above it must first be truncated, i.e. rounded to the closest integer value towards zero.",
+   "sha": "a46ca74ffba3"
+  },
+  {
+   "id": "filters.feTurbulenceElement#3",
+   "section": "filters.feTurbulenceElement",
+   "keyword": "should",
+   "text": "Indicates whether the filter primitive should perform a noise or turbulence function.",
+   "sha": "6da7e2798fb7"
+  },
+  {
+   "id": "fonts.SVGFontsOverview#1",
+   "section": "fonts.SVGFontsOverview",
+   "keyword": "must",
+   "text": "SVG fonts that accompany Web pages must be supported only in browsing and viewing situations.",
+   "sha": "e8dffb847020"
+  },
+  {
+   "id": "fonts.SVGFontsOverview#2",
+   "section": "fonts.SVGFontsOverview",
+   "keyword": "must not",
+   "text": "Graphics editing applications or file translation tools must not attempt to convert SVG fonts into system fonts.",
+   "sha": "dd73834b8578"
+  },
+  {
+   "id": "fonts.FontElement#1",
+   "section": "fonts.FontElement",
+   "keyword": "required",
+   "text": "Glyph widths are required to be non-negative, even if the glyph is typically rendered right-to-left, as in Hebrew and Arabic scripts.",
+   "sha": "a08f736c5ccc"
+  },
+  {
+   "id": "fonts.FontElement#2",
+   "section": "fonts.FontElement",
+   "keyword": "must",
+   "text": "Each ‘font’ element must have a ‘font-face’ child element which describes various characteristics of the font.",
+   "sha": "3a4017a3b09c"
+  },
+  {
+   "id": "fonts.GlyphElement#1",
+   "section": "fonts.GlyphElement",
+   "keyword": "required",
+   "text": "Glyph widths are required to be non-negative, even if the glyph is typically rendered right-to-left, as in Hebrew and Arabic scripts.",
+   "sha": "a08f736c5ccc"
+  },
+  {
+   "id": "fonts.KernElements#1",
+   "section": "fonts.KernElements",
+   "keyword": "required",
+   "text": "This attribute is required.",
+   "sha": "07296237ba7b"
+  },
+  {
+   "id": "fonts.KernElements#2",
+   "section": "fonts.KernElements",
+   "keyword": "must",
+   "text": "At least one each of ‘u1’ or ‘g1’ and at least one of ‘u2’ or ‘g2’ must be provided.",
+   "sha": "4953541046a2"
+  },
+  {
+   "id": "fonts.FontFaceURIElement#1",
+   "section": "fonts.FontFaceURIElement",
+   "keyword": "must",
+   "text": "When a ‘font-face-uri’ is referencing an SVG font , then that reference must be to an SVG ‘font’ element, therefore requiring the use of a fragment identifier [ RFC3986 ].",
+   "sha": "12e1e9049ccb"
+  },
+  {
+   "id": "implnote.ErrorProcessing#1",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "The following error processing shall occur when a document is in error:",
+   "sha": "53ede4cf5edc"
+  },
+  {
+   "id": "implnote.ErrorProcessing#2",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "The document shall be rendered up to, but not including, the first element which has an error.",
+   "sha": "9847bbb8d707"
+  },
+  {
+   "id": "implnote.ErrorProcessing#3",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "If the document has animations, the animations shall stop at the point at which an error is encountered and the visual presentation of the document shall reflect the animated status of the document at the point the error was encountered.",
+   "sha": "ff371371ccdb"
+  },
+  {
+   "id": "implnote.ErrorProcessing#4",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "A highly perceivable indication of error shall occur.",
+   "sha": "2654c513e914"
+  },
+  {
+   "id": "implnote.ErrorProcessing#5",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "Because of situations where a block of scripting changes might cause a given SVG document fragment to go into and out of error, error processing shall occur only at times when document presentation (e.g., rendering to the display device) is updated.",
+   "sha": "b6697d747e53"
+  },
+  {
+   "id": "implnote.ErrorProcessing#6",
+   "section": "implnote.ErrorProcessing",
+   "keyword": "shall",
+   "text": "In particular, error processing shall be disabled whenever redraw has been suspended via DOM calls to suspendRedraw .",
+   "sha": "5df65ac43881"
+  },
+  {
+   "id": "implnote.VersionControl#1",
+   "section": "implnote.VersionControl",
+   "keyword": "must",
+   "text": "The SVG user agent must verify the reference to the PUBLIC identifier in the <!DOCTYPE> statement or the namespace reference in the ‘xmlns’ attribute on the ‘svg’ element to ensure that the given document (or document fragment) identifies a version of the SVG language which the SVG user agent supports.",
+   "sha": "2e7302eff91a"
+  },
+  {
+   "id": "implnote.VersionControl#2",
+   "section": "implnote.VersionControl",
+   "keyword": "required",
+   "text": "If the version information is missing or the version information indicates a version of the SVG language which the SVG user agent does not support, then the SVG user agent is not required to render that document or fragment.",
+   "sha": "3954f2ff469f"
+  },
+  {
+   "id": "implnote.VersionControl#3",
+   "section": "implnote.VersionControl",
+   "keyword": "required",
+   "text": "In particular, it is not required that an SVG user agent attempt to render future versions of the SVG language.",
+   "sha": "cac510e81412"
+  },
+  {
+   "id": "implnote.VersionControl#4",
+   "section": "implnote.VersionControl",
+   "keyword": "should",
+   "text": "If the user environment provides such an option, the user agent should alert or otherwise notify the user that the version of the file is not supported and suggest an alternate processing option (e.g., installing an updated version of the user agent) if such an option exists.",
+   "sha": "ecbb4455510c"
+  },
+  {
+   "id": "implnote.VersionControl#5",
+   "section": "implnote.VersionControl",
+   "keyword": "should",
+   "text": "An SVG user agent which supports the SVG Recommendation should alert or otherwise notify the user whenever it encounters an SVG document (or document fragment) whose <!DOCTYPE> statement or corresponding ‘xmlns’ attribute corresponds to a working draft version of the SVG specification.",
+   "sha": "77ea0a5576ce"
+  },
+  {
+   "id": "implnote.VersionControl#6",
+   "section": "implnote.VersionControl",
+   "keyword": "should",
+   "text": "All content based on working drafts of this specification should be updated to the SVG Recommendation.",
+   "sha": "7679f1917047"
+  },
+  {
+   "id": "implnote.RangeClamping#1",
+   "section": "implnote.RangeClamping",
+   "keyword": "shall",
+   "text": "When out-of-range values are provided, the user agent shall defer any error checking until after presentation time, as composited actions might produce intermediate values which are out-of-range but final values which are within range.",
+   "sha": "378cfd6dda32"
+  },
+  {
+   "id": "implnote.RangeClamping#2",
+   "section": "implnote.RangeClamping",
+   "keyword": "should",
+   "text": "Opacity values out-of-range are not in error and should be clamped to the range 0 to 1 at the time which opacity values have to be processed (e.g., at presentation time or when it is necessary to perform intermediate filter effect calculations).",
+   "sha": "ec4f6814d4aa"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#1",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "must",
+   "text": "A conforming SVG user agent must implement path rendering as follows:",
+   "sha": "d6814a1fcffa"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#2",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "shall",
+   "text": "The general rule for error handling in path data is that the SVG user agent shall render a ‘path’ element up to (but not including) the path command containing the first error in the path data specification.",
+   "sha": "789996966b8b"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#3",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "required",
+   "text": "The user agent is required to draw the line from (10,10) to (20,20) and then perform error reporting since 'L 20 20' is the last correctly defined segment of the path data specification.",
+   "sha": "3f483ceb6e26"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#4",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "shall",
+   "text": "Wherever possible, all SVG user agents shall report all errors to the user.",
+   "sha": "f8c7e27164e6"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#5",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "must",
+   "text": "As mentioned in Stroke Properties , linecaps must be painted for zero length subpaths when ‘stroke-linecap’ has a value of round or square .",
+   "sha": "360acdadf134"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#6",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "is an error",
+   "text": "A non-positive radius value is an error.",
+   "sha": "4e2b24217205"
+  },
+  {
+   "id": "implnote.PathElementImplementationNotes#7",
+   "section": "implnote.PathElementImplementationNotes",
+   "keyword": "is an error",
+   "text": "Unrecognized contents within a path data stream (i.e., contents that are not part of the path data grammar) is an error.",
+   "sha": "be69e51fd941"
+  },
+  {
+   "id": "implnote.ArcOutOfRangeParameters#1",
+   "section": "implnote.ArcOutOfRangeParameters",
+   "keyword": "must",
+   "text": "Arbitrary numerical values are permitted for all elliptical arc parameters, but where these values are invalid or out-of-range, an implementation must make sense of them as follows:",
+   "sha": "e79b9550bc36"
+  },
+  {
+   "id": "implnote.ArcConversionEndpointToCenter#1",
+   "section": "implnote.ArcConversionEndpointToCenter",
+   "keyword": "required",
+   "text": "They are computed as intermediate values on the way toward finding the required center parameterization variables.",
+   "sha": "02bb01f29f9f"
+  },
+  {
+   "id": "implnote.TextSelectionImplementationNotes#1",
+   "section": "implnote.TextSelectionImplementationNotes",
+   "keyword": "shall",
+   "text": "The algorithms to choose among the combinations of potential selection options shall choose the selection option which most closely matches the text string's visual rendering order.",
+   "sha": "3919679fffba"
+  },
+  {
+   "id": "implnote.TextSelectionImplementationNotes#2",
+   "section": "implnote.TextSelectionImplementationNotes",
+   "keyword": "required",
+   "text": "For systems which support pointer devices such as a mouse, the user agent is required to provide a mechanism for selecting text even when the given text has associated event handlers or links, which might block text selection due to event processing precedence rules (see Pointer events ).",
+   "sha": "dd3e830c470f"
+  },
+  {
+   "id": "implnote.PrintingImplementationNotes#1",
+   "section": "implnote.PrintingImplementationNotes",
+   "keyword": "should",
+   "text": "Thus, if the user zooms into a particular area of a map on the display device and then requests a hardcopy, the hardcopy should show the same view of the map as appears on the display device.",
+   "sha": "021a1d0509e3"
+  },
+  {
+   "id": "implnote.PrintingImplementationNotes#2",
+   "section": "implnote.PrintingImplementationNotes",
+   "keyword": "should",
+   "text": "If a user pauses an animation and prints, the hardcopy should show the same graphics as the currently paused picture on the display device.",
+   "sha": "d69a549ea574"
+  },
+  {
+   "id": "implnote.PrintingImplementationNotes#3",
+   "section": "implnote.PrintingImplementationNotes",
+   "keyword": "should",
+   "text": "If scripting has added or removed elements from the document, then the hardcopy should reflect the same changes that would be reflected on the display.",
+   "sha": "ee15d220d68a"
+  },
+  {
+   "id": "implnote.PrintingImplementationNotes#4",
+   "section": "implnote.PrintingImplementationNotes",
+   "keyword": "shall",
+   "text": "When an SVG document is rendered on a static-only device such as a printer which does not support SVG's animation and scripting and facilities, then the user agent shall ignore any animation and scripting elements in the document and render the remaining graphics elements according to the rules in this specification.",
+   "sha": "6e3a47ce4bf0"
+  },
+  {
+   "id": "interact.SVGEvents#1",
+   "section": "interact.SVGEvents",
+   "keyword": "required",
+   "text": "Referenced external resources that are required must be loaded, parsed and ready to render before the event is triggered.",
+   "sha": "bdf479d7f2c6"
+  },
+  {
+   "id": "interact.SVGEvents#2",
+   "section": "interact.SVGEvents",
+   "keyword": "required",
+   "text": "Optional external resources are not required to be ready for the event to be triggered.",
+   "sha": "4067e4b32849"
+  },
+  {
+   "id": "interact.hit-testing#1",
+   "section": "interact.hit-testing",
+   "keyword": "should",
+   "text": "If a pointer event does not result in a positive hit-test on a graphics element , then it should evoke any user-agent-specific window behavior, such as a presenting a context menu or controls to allow zooming and panning of an SVG document fragment.",
+   "sha": "7f81d2fd0ca9"
+  },
+  {
+   "id": "interact.event-processing#1",
+   "section": "interact.event-processing",
+   "keyword": "should",
+   "text": "If the element has an associated title or description, such as a ‘title’ element or an ‘xlink:title’ attribute, and the user agent supports the display of such information (e.g. via a tooltip or status-bar message), that information should be displayed, as appropriate to the type of pointer event;",
+   "sha": "8113078454b8"
+  },
+  {
+   "id": "interact.event-processing#2",
+   "section": "interact.event-processing",
+   "keyword": "must",
+   "text": "If the element and the event type are associated with the activation or cancelation of declarative animation though the use of event-value timing specifiers, any corresponding instance times must be resolved, and any conseqential actions of this instance time resolution (such as immediately starting or stopping the animation) must be performed;",
+   "sha": "40b41d018ad4"
+  },
+  {
+   "id": "interact.event-processing#3",
+   "section": "interact.event-processing",
+   "keyword": "should",
+   "text": "If the event type is one which the user agent associates with the evocation of special user-interface controls (e.g., a right-click or command-click evoking a context menu), the user agent should evoke such user-agent-specific behavior, such as presenting a context menu or controls to allow zooming and panning of an SVG document fragment.",
+   "sha": "5700d9d86c3d"
+  },
+  {
+   "id": "interact.PointerEventsProperty#1",
+   "section": "interact.PointerEventsProperty",
+   "keyword": "must",
+   "text": "A clip path is a geometric boundary, and a given point is clearly either inside or outside that boundary; thus, pointer events must be captured normally over the rendered areas of a clipped element, but must not be captured over the clipped areas, as described in the definition of clipping paths .",
+   "sha": "b176acaef129"
+  },
+  {
+   "id": "interact.PointerEventsProperty#2",
+   "section": "interact.PointerEventsProperty",
+   "keyword": "must",
+   "text": "By contrast, a mask is not a binary transition, but a pixel operation, and different behavior for fully transparent and almost-but-not-fully-transparent may be confusingly arbitrary; as a consequence, for elements with a mask applied, pointer-events must still be captured even in areas where the mask goes to zero opacity.",
+   "sha": "fa62c44afa55"
+  },
+  {
+   "id": "interact.PointerEventsProperty#3",
+   "section": "interact.PointerEventsProperty",
+   "keyword": "must",
+   "text": "The ‘filter’ property has no effect on pointer-events processing, and must in this context be treated as if the ‘filter’ wasn't specified.",
+   "sha": "b7a904f12049"
+  },
+  {
+   "id": "interact.EnableZoomAndPanControls#1",
+   "section": "interact.EnableZoomAndPanControls",
+   "keyword": "required",
+   "text": "SVG user agents that operate in interaction-capable user environments are required to support the ability to magnify and pan.",
+   "sha": "250ae08534e4"
+  },
+  {
+   "id": "interact.EnableZoomAndPanControls#2",
+   "section": "interact.EnableZoomAndPanControls",
+   "keyword": "shall",
+   "text": "If disable , the user agent shall disable any magnification and panning controls and not allow the user to magnify or pan on the given document fragment.",
+   "sha": "c337c4a4c306"
+  },
+  {
+   "id": "interact.EnableZoomAndPanControls#3",
+   "section": "interact.EnableZoomAndPanControls",
+   "keyword": "shall",
+   "text": "If magnify , in environments that support user interactivity, the user agent shall provide controls to allow the user to perform a \"magnify\" operation on the document fragment.",
+   "sha": "11d14ab05a79"
+  },
+  {
+   "id": "interact.CursorProperty#1",
+   "section": "interact.CursorProperty",
+   "keyword": "shall",
+   "text": "If the user agent cannot handle the first cursor of a list of cursors, it shall attempt to handle the second, etc.",
+   "sha": "6fc758653522"
+  },
+  {
+   "id": "interact.CursorProperty#2",
+   "section": "interact.CursorProperty",
+   "keyword": "must",
+   "text": "If the user agent cannot handle any user-defined cursor, it must use the generic cursor at the end of the list.",
+   "sha": "37010a777b22"
+  },
+  {
+   "id": "interact.CursorProperty#3",
+   "section": "interact.CursorProperty",
+   "keyword": "must",
+   "text": "The ‘cursor’ property for SVG is identical to the ‘cursor’ property defined in CSS2 ([ CSS2 ], section 18.1), with the additional requirement that SVG user agents must support cursors defined by the SVG ‘cursor’ element.",
+   "sha": "7af866552a42"
+  },
+  {
+   "id": "interact.CursorElement#1",
+   "section": "interact.CursorElement",
+   "keyword": "should",
+   "text": "If a different image format is used, this format should support the definition of a transparency mask (two options: provide an explicit alpha channel or use a particular pixel color to indicate transparency).",
+   "sha": "88a66e50f96c"
+  },
+  {
+   "id": "interact.CursorElement#2",
+   "section": "interact.CursorElement",
+   "keyword": "required",
+   "text": "SVG user agents are required to support PNG format images as targets of the ‘xlink:href’ attribute.",
+   "sha": "a63e62a5ce61"
+  },
+  {
+   "id": "intro.Terminology#1",
+   "section": "intro.Terminology",
+   "keyword": "must",
+   "text": "Within this specification, the key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\", \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"MAY\", and \"OPTIONAL\" are to be interpreted as described in Key words for use in RFCs to Indicate Requirement Levels [ RFC2119 ].",
+   "sha": "22f74b33d56d"
+  },
+  {
+   "id": "intro.Definitions#1",
+   "section": "intro.Definitions",
+   "keyword": "should",
+   "text": "A parameter that helps specify how a document should be rendered.",
+   "sha": "7c622a407bef"
+  },
+  {
+   "id": "intro.Definitions#2",
+   "section": "intro.Definitions",
+   "keyword": "must",
+   "text": "An SVG context is a document fragment where all elements within the fragment must be subject to processing by an SVG user agent according to the rules in this specification.",
+   "sha": "039e1e5cb60d"
+  },
+  {
+   "id": "linking.IRIandURI#1",
+   "section": "linking.IRIandURI",
+   "keyword": "must",
+   "text": "Previous versions of SVG, following XLink, defined an IRI reference type as a URI or as a sequence of characters which must result in an IRI after a particular escaping procedure was applied .",
+   "sha": "43fb377af982"
+  },
+  {
+   "id": "linking.processingIRI#1",
+   "section": "linking.processingIRI",
+   "keyword": "shall",
+   "text": "IRI references to nodes that do not exist shall be treated as invalid references.",
+   "sha": "b92a896b098f"
+  },
+  {
+   "id": "linking.processingIRI#2",
+   "section": "linking.processingIRI",
+   "keyword": "shall",
+   "text": "IRI references to elements which are inappropriate targets for the given reference shall be treated as invalid references (see list below for appropriate targets).",
+   "sha": "4978a7f2466c"
+  },
+  {
+   "id": "linking.processingIRI#3",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘altGlyph’ element must reference either an ‘altGlyphDef’ element or a ‘glyph’ element",
+   "sha": "f7f7e1bf9f2e"
+  },
+  {
+   "id": "linking.processingIRI#4",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘clip-path’ property must reference a ‘clipPath’ element",
+   "sha": "0a8e8c2d000a"
+  },
+  {
+   "id": "linking.processingIRI#5",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘color-profile’ element must reference an ICC profile resource",
+   "sha": "f7047c967175"
+  },
+  {
+   "id": "linking.processingIRI#6",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘color-profile’ property must reference an ICC profile resource or a ‘color-profile’ element",
+   "sha": "42fe8b651290"
+  },
+  {
+   "id": "linking.processingIRI#7",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the 'src' descriptor on an @color-profile definition must reference an ICC profile resource or a ‘color-profile’ element",
+   "sha": "0a59e1ee1b5a"
+  },
+  {
+   "id": "linking.processingIRI#8",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘cursor’ element must reference a resource that can provide an image for the cursor graphic",
+   "sha": "505579f422fb"
+  },
+  {
+   "id": "linking.processingIRI#9",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘cursor’ property must reference a resource that can provide an image for the cursor graphic",
+   "sha": "e7ca3a79a6d9"
+  },
+  {
+   "id": "linking.processingIRI#10",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘feImage’ element must reference any local or non-local resource",
+   "sha": "b1306192ad4c"
+  },
+  {
+   "id": "linking.processingIRI#11",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘filter’ element must reference a ‘filter’ element",
+   "sha": "0b4315d0c8ba"
+  },
+  {
+   "id": "linking.processingIRI#12",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘filter’ property must reference a ‘filter’ element",
+   "sha": "98267043ca8f"
+  },
+  {
+   "id": "linking.processingIRI#13",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘image’ element must reference any local or non-local resource",
+   "sha": "a23a86a1a786"
+  },
+  {
+   "id": "linking.processingIRI#14",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘linearGradient’ element must reference a ‘linearGradient’ or ‘radialGradient’ element",
+   "sha": "3abd07033508"
+  },
+  {
+   "id": "linking.processingIRI#15",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘marker’ , ‘marker-start’ , ‘marker-mid’ and ‘marker-end’ properties must reference a ‘marker’ element.",
+   "sha": "51842f7ba74a"
+  },
+  {
+   "id": "linking.processingIRI#16",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘mask’ property must reference a ‘mask’ element",
+   "sha": "0034201f2dda"
+  },
+  {
+   "id": "linking.processingIRI#17",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘pattern’ element must reference a ‘pattern’ element",
+   "sha": "d1d69f56ad20"
+  },
+  {
+   "id": "linking.processingIRI#18",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘radialGradient’ element must reference a ‘linearGradient’ or ‘radialGradient’ element",
+   "sha": "5d66657c2278"
+  },
+  {
+   "id": "linking.processingIRI#19",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘script’ element must reference an external resource that provides the script content",
+   "sha": "04c32b555c12"
+  },
+  {
+   "id": "linking.processingIRI#20",
+   "section": "linking.processingIRI",
+   "keyword": "must",
+   "text": "the ‘textPath’ element must reference a ‘path’ element",
+   "sha": "d77973da54a9"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#1",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "must",
+   "text": "The value of the ‘href’ attribute must be an Internationalized Resource Identifier .",
+   "sha": "0054594bc246"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#2",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "must",
+   "text": "If the IRI reference is relative, its absolute version must be computed by the method described in XML Base before use [ XML-BASE ].",
+   "sha": "a07f8da75b9f"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#3",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "must",
+   "text": "The value must be an IRI reference as defined in [ RFC3987 ], except that if the IRI scheme used is allowed to have absolute and relative forms, the IRI portion must be absolute.",
+   "sha": "443d20133fe8"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#4",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "shall",
+   "text": "When no value is supplied, no particular role value shall be inferred.",
+   "sha": "96995f681107"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#5",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "shall",
+   "text": "The title attribute shall be used to describe the meaning of a link or resource in a human-readable fashion, along the same lines as the role or arcrole attribute.",
+   "sha": "106367264c03"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#6",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "shall",
+   "text": "A value is optional; if a value is supplied, it shall contain a string that describes the resource.",
+   "sha": "bf75d62e4778"
+  },
+  {
+   "id": "linking.xlinkRefAttrs#7",
+   "section": "linking.xlinkRefAttrs",
+   "keyword": "must",
+   "text": "In all cases, for compliance with either the \"Namespaces in XML 1.0\" or the \"Namespaces in XML 1.1\" Recommendation [ XML-NS10 ][ XML-NS ], an explicit XLink namespace declaration must be provided whenever one of the above XLink attributes is used within SVG content.",
+   "sha": "984e08d3395f"
+  },
+  {
+   "id": "linking.Links#1",
+   "section": "linking.Links",
+   "keyword": "should",
+   "text": "This attribute provides documentation to XLink-aware processors that an application should traverse from the starting resource to the ending resource only on a post-loading event triggered for the purpose of traversal.",
+   "sha": "59f076ade8fb"
+  },
+  {
+   "id": "linking.Links#2",
+   "section": "linking.Links",
+   "keyword": "should",
+   "text": "This attribute should be used when there are multiple possible targets for the ending resource, such as when the parent document is a multi-frame HTML or XHTML document.",
+   "sha": "1e3fdbe6875d"
+  },
+  {
+   "id": "linking.ViewHighlight#1",
+   "section": "linking.ViewHighlight",
+   "keyword": "should",
+   "text": "The visual styling of this highlight should be decided by the document author, because the SVG User Agent has no way to determine what changes would make the elements more visible.",
+   "sha": "dd56b45124ca"
+  },
+  {
+   "id": "masking.InitialClippingPath#1",
+   "section": "masking.InitialClippingPath",
+   "keyword": "must",
+   "text": "When an ‘svg’ element is either the root element in the document or is embedded within a document whose layout is determined according to the layout rules of CSS or XSL, then the user agent must establish an initial clipping path for the SVG document fragment.",
+   "sha": "359d26353552"
+  },
+  {
+   "id": "masking.EstablishingANewClippingPath#1",
+   "section": "masking.EstablishingANewClippingPath",
+   "keyword": "must",
+   "text": "If a ‘use’ element is a child of a ‘clipPath’ element, it must directly reference ‘path’ , ‘text’ or basic shape elements.",
+   "sha": "bb7a57391a23"
+  },
+  {
+   "id": "masking.EstablishingANewClippingPath#2",
+   "section": "masking.EstablishingANewClippingPath",
+   "keyword": "must",
+   "text": "If the IRI reference is not valid (e.g it points to an object that doesn't exist or the object is not a ‘clipPath’ element) the ‘clip-path’ property must be treated as if it hadn't been specified.",
+   "sha": "df8d83738c10"
+  },
+  {
+   "id": "masking.clipPath-geometry#1",
+   "section": "masking.clipPath-geometry",
+   "keyword": "must",
+   "text": "The bounding box of a clipped element (that is, an element which references a ‘clipPath’ element via a ‘clip-path’ property, or a child of the referencing element) must remain the same as if it were not clipped.",
+   "sha": "49dff814d4b4"
+  },
+  {
+   "id": "masking.clipPath-geometry#2",
+   "section": "masking.clipPath-geometry",
+   "keyword": "must not",
+   "text": "By default, pointer-events must not be dispatched on the clipped (non-visible) regions of a shape.",
+   "sha": "7756424c6bfb"
+  },
+  {
+   "id": "masking.Masking#1",
+   "section": "masking.Masking",
+   "keyword": "is an error",
+   "text": "It is an error if the ‘mask’ property references a non-existent object or if the referenced object is not a ‘mask’ element (see Error Processing ).",
+   "sha": "f9189317b7f0"
+  },
+  {
+   "id": "masking.Masking#2",
+   "section": "masking.Masking",
+   "keyword": "must",
+   "text": "Note that when referencing a grayscale image file, the transfer curve relating the encoded grayscale values to linear light values must be taken into account when computing the color channels.",
+   "sha": "f8e1abf3683a"
+  },
+  {
+   "id": "masking.Masking#3",
+   "section": "masking.Masking",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "metadata.Introduction#1",
+   "section": "metadata.Introduction",
+   "keyword": "should",
+   "text": "Content creators should track these developments and include appropriate metadata in their SVG content which conforms to these various metadata standards as they emerge.",
+   "sha": "f6fb6a0a9363"
+  },
+  {
+   "id": "metadata.MetadataElement#1",
+   "section": "metadata.MetadataElement",
+   "keyword": "should",
+   "text": "Metadata which is included with SVG content should be specified within ‘metadata’ elements.",
+   "sha": "7a730093ef26"
+  },
+  {
+   "id": "metadata.MetadataElement#2",
+   "section": "metadata.MetadataElement",
+   "keyword": "should",
+   "text": "The contents of the ‘metadata’ should be elements from other XML namespaces, with these elements from these namespaces expressed in a manner conforming with the Namespaces in XML Recommendation [ XML-NS ].",
+   "sha": "9bf71e20b3a7"
+  },
+  {
+   "id": "metadata.MetadataElement#3",
+   "section": "metadata.MetadataElement",
+   "keyword": "should",
+   "text": "Authors should provide a ‘metadata’ child element to the outermost svg element within a stand-alone SVG document.",
+   "sha": "9450d21a89d1"
+  },
+  {
+   "id": "metadata.MetadataElement#4",
+   "section": "metadata.MetadataElement",
+   "keyword": "should",
+   "text": "If metadata-processing user agents need to choose among multiple ‘metadata’ elements for processing it should choose the first one.",
+   "sha": "049c2837d11c"
+  },
+  {
+   "id": "painting.SpecifyingPaint#1",
+   "section": "painting.SpecifyingPaint",
+   "keyword": "is in error",
+   "text": "If the IRI reference is not valid (e.g., it points to an object that doesn't exist or the object is not a valid paint server), then the paint method following the <funciri> (i.e., none | currentColor | <color> [<icccolor>] is used if provided; otherwise, the document is in error (see Error processing ).",
+   "sha": "a51ad46b753b"
+  },
+  {
+   "id": "painting.StrokeProperties#1",
+   "section": "painting.StrokeProperties",
+   "keyword": "must",
+   "text": "In all cases, all stroking properties which are affected by directionality, such as those having to do with dash patterns, must be rendered such that the stroke operation starts at the same point at which the graphics element starts.",
+   "sha": "14551314031a"
+  },
+  {
+   "id": "painting.StrokeProperties#2",
+   "section": "painting.StrokeProperties",
+   "keyword": "required",
+   "text": "For stroking properties such as dash patterns whose computations are dependent on progress along the outline of the graphics element, distance calculations are required to utilize the SVG user agent's standard Distance along a path algorithms.",
+   "sha": "f6991d5dc5ac"
+  },
+  {
+   "id": "painting.StrokeProperties#3",
+   "section": "painting.StrokeProperties",
+   "keyword": "must",
+   "text": "When stroking is performed using a complex paint server, such as a gradient or a pattern, the stroke operation must be identical to the result that would have occurred if the geometric shape defined by the geometry of the current graphics element and its associated stroking properties were converted to an equivalent ‘path’ element and then filled using the given paint server.",
+   "sha": "0c9381f62e48"
+  },
+  {
+   "id": "painting.StrokeProperties#4",
+   "section": "painting.StrokeProperties",
+   "keyword": "shall",
+   "text": "A subpath (see Paths ) consisting of a single moveto shall not be stroked.",
+   "sha": "aeee5a59e478"
+  },
+  {
+   "id": "painting.StrokeProperties#5",
+   "section": "painting.StrokeProperties",
+   "keyword": "shall",
+   "text": "Any zero length subpath shall not be stroked if the ‘stroke-linecap’ property has a value of butt but shall be stroked if the ‘stroke-linecap’ property has a value of round or square , producing respectively a circle or a square centered at the given point.",
+   "sha": "21c8d0618611"
+  },
+  {
+   "id": "painting.StrokeProperties#6",
+   "section": "painting.StrokeProperties",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "painting.StrokeProperties#7",
+   "section": "painting.StrokeProperties",
+   "keyword": "must",
+   "text": "The value of <miterlimit> must be a <number> greater than or equal to 1.",
+   "sha": "59090d1ea676"
+  },
+  {
+   "id": "painting.StrokeProperties#8",
+   "section": "painting.StrokeProperties",
+   "keyword": "is an error",
+   "text": "Any other value is an error (see Error processing ).",
+   "sha": "3edd6ad3d774"
+  },
+  {
+   "id": "painting.VisibilityControl#1",
+   "section": "painting.VisibilityControl",
+   "keyword": "shall",
+   "text": "A value of display: none indicates that the given element and its children shall not be rendered directly (i.e., those elements are not present in the rendering tree).",
+   "sha": "e0f1dca230fb"
+  },
+  {
+   "id": "painting.VisibilityControl#2",
+   "section": "painting.VisibilityControl",
+   "keyword": "shall",
+   "text": "Any value other than none or inherit indicates that the given element shall be rendered by the SVG user agent.",
+   "sha": "b11052ba2959"
+  },
+  {
+   "id": "painting.MarkersIntroduction#1",
+   "section": "painting.MarkersIntroduction",
+   "keyword": "should",
+   "text": "To indicate that a particular ‘marker’ element should be rendered at the vertices of a particular ‘path’ , ‘line’ , ‘polyline’ or ‘polygon’ element, set one or more marker properties ( ‘marker’ , ‘marker-start’ , ‘marker-mid’ or ‘marker-end’ ) to reference the given ‘marker’ element.",
+   "sha": "01ffa2d33c61"
+  },
+  {
+   "id": "painting.MarkerElement#1",
+   "section": "painting.MarkerElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "painting.MarkerElement#2",
+   "section": "painting.MarkerElement",
+   "keyword": "should",
+   "text": "If there is a path segment coming into the vertex and another path segment going out of the vertex, the marker's positive x-axis should point toward the angle bisector for the angle at the given vertex, where that angle has one side consisting of tangent vector for the path segment going into the vertex and the other side the tangent vector for the path segment going out of the vertex.",
+   "sha": "db28173336e7"
+  },
+  {
+   "id": "painting.MarkerElement#3",
+   "section": "painting.MarkerElement",
+   "keyword": "should",
+   "text": "If there is only a path segment going into the vertex (e.g., the last vertex on an open path), the marker's positive x-axis should point in the same direction as the tangent vector for the path segment going into the vertex.",
+   "sha": "36f072efe514"
+  },
+  {
+   "id": "painting.MarkerElement#4",
+   "section": "painting.MarkerElement",
+   "keyword": "should",
+   "text": "If there is only a path segment going out of the vertex (e.g., the first vertex on an open path), the marker's positive x-axis should point in the same direction as the tangent vector for the path segment going out of the vertex.",
+   "sha": "9372fca39d6a"
+  },
+  {
+   "id": "painting.MarkerProperties#1",
+   "section": "painting.MarkerProperties",
+   "keyword": "shall",
+   "text": "‘marker-start’ defines the arrowhead or polymarker that shall be drawn at the first vertex of the given ‘path’ element or basic shape . ‘marker-end’ defines the arrowhead or polymarker that shall be drawn at the final vertex. ‘marker-mid’ defines the arrowhead or polymarker that shall be drawn at every other vertex (i.e., every vertex except the first and last).",
+   "sha": "3220768be00a"
+  },
+  {
+   "id": "painting.MarkerProperties#2",
+   "section": "painting.MarkerProperties",
+   "keyword": "shall",
+   "text": "Indicates that no marker symbol shall be drawn at the given vertex (vertices).",
+   "sha": "5c3cc8f4a8db"
+  },
+  {
+   "id": "painting.MarkerProperties#3",
+   "section": "painting.MarkerProperties",
+   "keyword": "shall",
+   "text": "The <funciri> is a Functional IRI reference to the ‘marker’ element which shall be used as the arrowhead symbol or polymarker at the given vertex or vertices.",
+   "sha": "19de0b1c7a3d"
+  },
+  {
+   "id": "painting.MarkerProperties#4",
+   "section": "painting.MarkerProperties",
+   "keyword": "shall",
+   "text": "If the IRI reference is not valid (e.g., it points to an object that is undefined or the object is not a ‘marker’ element), then the marker(s) shall not be drawn.",
+   "sha": "990873ec5d73"
+  },
+  {
+   "id": "painting.MarkerProperties#5",
+   "section": "painting.MarkerProperties",
+   "keyword": "shall",
+   "text": "The ‘marker’ property specifies the marker symbol that shall be used for all points on the sets the value for all vertices on the given ‘path’ element or basic shape .",
+   "sha": "71fa479756e3"
+  },
+  {
+   "id": "painting.ColorInterpolationProperties#1",
+   "section": "painting.ColorInterpolationProperties",
+   "keyword": "should",
+   "text": "Indicates that color interpolation should occur in the sRGB color space.",
+   "sha": "ba9d7c5b8ec8"
+  },
+  {
+   "id": "painting.ColorInterpolationProperties#2",
+   "section": "painting.ColorInterpolationProperties",
+   "keyword": "should",
+   "text": "Indicates that color interpolation should occur in the linearized RGB color space as described above.",
+   "sha": "cb8e525f7c37"
+  },
+  {
+   "id": "painting.ColorInterpolationProperties#3",
+   "section": "painting.ColorInterpolationProperties",
+   "keyword": "should",
+   "text": "Indicates that filter effects color operations should occur in the sRGB color space.",
+   "sha": "9894639c9bb0"
+  },
+  {
+   "id": "painting.ColorInterpolationProperties#4",
+   "section": "painting.ColorInterpolationProperties",
+   "keyword": "should",
+   "text": "Indicates that filter effects color operations should occur in the linearized RGB color space.",
+   "sha": "bf4808f4af5c"
+  },
+  {
+   "id": "painting.ColorRenderingProperty#1",
+   "section": "painting.ColorRenderingProperty",
+   "keyword": "should",
+   "text": "In this case, the SVG user agent should perform color operations in a way that optimizes performance, which might mean sacrificing the color interpolation precision as specified by color-interpolation-filters: linearRGB .",
+   "sha": "3cb5dccd53db"
+  },
+  {
+   "id": "painting.ColorRenderingProperty#2",
+   "section": "painting.ColorRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall make appropriate tradeoffs to balance speed and quality, but quality shall be given more importance than speed.",
+   "sha": "4c33e347e1f3"
+  },
+  {
+   "id": "painting.ColorRenderingProperty#3",
+   "section": "painting.ColorRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize rendering speed over quality.",
+   "sha": "b5cc921c4f10"
+  },
+  {
+   "id": "painting.ColorRenderingProperty#4",
+   "section": "painting.ColorRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize quality over rendering speed.",
+   "sha": "a8c0643bcb6d"
+  },
+  {
+   "id": "painting.ShapeRenderingProperty#1",
+   "section": "painting.ShapeRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall make appropriate tradeoffs to balance speed, crisp edges and geometric precision, but with geometric precision given more importance than speed and crisp edges.",
+   "sha": "dd8c7dd5827a"
+  },
+  {
+   "id": "painting.ShapeRenderingProperty#2",
+   "section": "painting.ShapeRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize rendering speed over geometric precision and crisp edges.",
+   "sha": "acdf856de071"
+  },
+  {
+   "id": "painting.ShapeRenderingProperty#3",
+   "section": "painting.ShapeRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall attempt to emphasize the contrast between clean edges of artwork over rendering speed and geometric precision.",
+   "sha": "f4523018e6e4"
+  },
+  {
+   "id": "painting.ShapeRenderingProperty#4",
+   "section": "painting.ShapeRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize geometric precision over speed and crisp edges.",
+   "sha": "9112ee4a3b7e"
+  },
+  {
+   "id": "painting.TextRenderingProperty#1",
+   "section": "painting.TextRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall make appropriate tradeoffs to balance speed, legibility and geometric precision, but with legibility given more importance than speed and geometric precision.",
+   "sha": "a34ab67045a4"
+  },
+  {
+   "id": "painting.TextRenderingProperty#2",
+   "section": "painting.TextRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize rendering speed over legibility and geometric precision.",
+   "sha": "89a02b3fddcf"
+  },
+  {
+   "id": "painting.TextRenderingProperty#3",
+   "section": "painting.TextRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize legibility over rendering speed and geometric precision.",
+   "sha": "cb1c88c26cc0"
+  },
+  {
+   "id": "painting.TextRenderingProperty#4",
+   "section": "painting.TextRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize geometric precision over legibility and rendering speed.",
+   "sha": "5ded17f9d12e"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#1",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall make appropriate tradeoffs to balance speed and quality, but quality shall be given more importance than speed.",
+   "sha": "4c33e347e1f3"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#2",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "The user agent shall employ a resampling algorithm at least as good as nearest neighbor resampling, but bilinear resampling is strongly preferred.",
+   "sha": "5da4de8cb2f0"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#3",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "For Conforming High-Quality SVG Viewers , the user agent shall employ a resampling algorithm at least as good as bilinear resampling.",
+   "sha": "9c7e35904a73"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#4",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize quality over rendering speed.",
+   "sha": "a8c0643bcb6d"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#5",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "The user agent shall employ a resampling algorithm at least as good as bilinear resampling.",
+   "sha": "e5a1d9614234"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#6",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "shall",
+   "text": "Indicates that the user agent shall emphasize rendering speed over quality.",
+   "sha": "b5cc921c4f10"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#7",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "should",
+   "text": "The user agent should use a resampling algorithm which achieves the goal of fast rendering, with the requirement that the resampling algorithm shall be at least as good as nearest neighbor resampling.",
+   "sha": "740c30f84842"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#8",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "should",
+   "text": "If performance goals can be achieved with higher quality algorithms, then the user agent should use the higher quality algorithms instead of nearest neighbor resampling.",
+   "sha": "e8a6921c56d2"
+  },
+  {
+   "id": "painting.ImageRenderingProperty#9",
+   "section": "painting.ImageRenderingProperty",
+   "keyword": "must",
+   "text": "In all cases, resampling must be done in a truecolor (e.g., 24-bit) color space even if the original data and/or the target device is indexed color.",
+   "sha": "be41adc9a8aa"
+  },
+  {
+   "id": "painting.InterfaceSVGPaint#1",
+   "section": "painting.InterfaceSVGPaint",
+   "keyword": "must",
+   "text": "If paintType requires a URI, then uri must be non-null; otherwise, uri must be null.",
+   "sha": "ddc18134d6b6"
+  },
+  {
+   "id": "painting.InterfaceSVGPaint#2",
+   "section": "painting.InterfaceSVGPaint",
+   "keyword": "must",
+   "text": "If paintType requires an RGBColor , then rgbColor must be a string that matches <color> ; otherwise, rgbColor must be null.",
+   "sha": "cb671af6ebe8"
+  },
+  {
+   "id": "painting.InterfaceSVGPaint#3",
+   "section": "painting.InterfaceSVGPaint",
+   "keyword": "must",
+   "text": "If paintType requires an SVGICCColor , then iccColor must be a string that matches <icccolor> ; otherwise, iccColor must be null.",
+   "sha": "1d0cbd47686a"
+  },
+  {
+   "id": "paths.PathElement#1",
+   "section": "paths.PathElement",
+   "keyword": "is in error",
+   "text": "If an animation is specified and the list of path data commands is not the same, then the animation specification is in error (see Error Processing ).",
+   "sha": "d9781f6dd7d0"
+  },
+  {
+   "id": "paths.PathElement#2",
+   "section": "paths.PathElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "paths.PathDataGeneralInformation#1",
+   "section": "paths.PathDataGeneralInformation",
+   "keyword": "required",
+   "text": "+: 1 or more of the given parameter(s) is required",
+   "sha": "7e4bb29d318d"
+  },
+  {
+   "id": "paths.PathDataMovetoCommands#1",
+   "section": "paths.PathDataMovetoCommands",
+   "keyword": "must",
+   "text": "A path data segment (if there is one) must begin with a \"moveto\" command.",
+   "sha": "8e5c727bc759"
+  },
+  {
+   "id": "paths.PathDataBNF#1",
+   "section": "paths.PathDataBNF",
+   "keyword": "must",
+   "text": "The processing of the BNF must consume as much of a given BNF production as possible, stopping at the point when a character is encountered which no longer satisfies the production.",
+   "sha": "de335b922e75"
+  },
+  {
+   "id": "paths.InterfaceSVGPathSegList#1",
+   "section": "paths.InterfaceSVGPathSegList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "pservers.GradientsIntroduction#1",
+   "section": "pservers.GradientsIntroduction",
+   "keyword": "shall",
+   "text": "Once defined, gradients are then referenced using ‘fill’ or ‘stroke’ properties on a given graphics element to indicate that the given element shall be filled or stroked with the referenced gradient.",
+   "sha": "77083ec1f2f0"
+  },
+  {
+   "id": "pservers.GradientsIntroduction#2",
+   "section": "pservers.GradientsIntroduction",
+   "keyword": "should",
+   "text": "If a graphics element references a gradient, conceptually the graphics element should take a copy of the gradient vector and gradient normal and treat it as part of its own geometry.",
+   "sha": "033e9182c228"
+  },
+  {
+   "id": "pservers.RadialGradients#1",
+   "section": "pservers.RadialGradients",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "pservers.RadialGradients#2",
+   "section": "pservers.RadialGradients",
+   "keyword": "shall",
+   "text": "If the point defined by ‘fx’ and ‘fy’ lies outside the circle defined by ‘cx’ , ‘cy’ and ‘r’ , then the user agent shall set the focal point to the intersection of the line from ( ‘cx’ , ‘cy’ ) to ( ‘fx’ , ‘fy’ ) with the circle defined by ‘cx’ , ‘cy’ and ‘r’ .",
+   "sha": "2111703f4595"
+  },
+  {
+   "id": "pservers.GradientStops#1",
+   "section": "pservers.GradientStops",
+   "keyword": "shall",
+   "text": "If no stops are defined, then painting shall occur as if 'none' were specified as the paint style.",
+   "sha": "b565f561e356"
+  },
+  {
+   "id": "pservers.GradientStops#2",
+   "section": "pservers.GradientStops",
+   "keyword": "required",
+   "text": "Each gradient offset value is required to be equal to or greater than the previous gradient stop's offset value.",
+   "sha": "d6c0051dc71b"
+  },
+  {
+   "id": "pservers.Patterns#1",
+   "section": "pservers.Patterns",
+   "keyword": "shall",
+   "text": "Patterns are defined using a ‘pattern’ element and then referenced by properties ‘fill’ and ‘stroke’ on a given graphics element to indicate that the given element shall be filled or stroked with the referenced pattern.",
+   "sha": "726f5a35a955"
+  },
+  {
+   "id": "pservers.Patterns#2",
+   "section": "pservers.Patterns",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "render.Introduction#1",
+   "section": "render.Introduction",
+   "keyword": "required",
+   "text": "A real implementation is not required to implement the model in this way, but the result on any device supported by the implementation shall match that described by this model.",
+   "sha": "80d415b59b66"
+  },
+  {
+   "id": "render.PaintingRasterImages#1",
+   "section": "render.PaintingRasterImages",
+   "keyword": "required",
+   "text": "When a raster image is rendered, the original samples are \"resampled\" using standard algorithms to produce samples at the positions required on the output device.",
+   "sha": "30bd054a1dd6"
+  },
+  {
+   "id": "render.FilteringPaintRegions#1",
+   "section": "render.FilteringPaintRegions",
+   "keyword": "must",
+   "text": "In this case the result must be as though the paint operations had been applied to an intermediate canvas initialized to transparent black, of a size determined by the rules given in Filter Effects then filtered by the processes defined in Filter Effects .",
+   "sha": "d907d6d11f44"
+  },
+  {
+   "id": "render.ClippingMaskingObjectOpacity#1",
+   "section": "render.ClippingMaskingObjectOpacity",
+   "keyword": "must",
+   "text": "Any painting operation executed within the scope of the clipping must be rendered such that only those parts of the device that fall within the clipping region are affected by the painting operation.",
+   "sha": "0ad4dd7e1659"
+  },
+  {
+   "id": "render.ClippingMaskingObjectOpacity#2",
+   "section": "render.ClippingMaskingObjectOpacity",
+   "keyword": "must",
+   "text": "In all cases the SVG implementation must behave as though all painting and filtering is first performed to an intermediate canvas which has been initialized to transparent black.",
+   "sha": "c3c764e0e9a0"
+  },
+  {
+   "id": "script.DefaultScriptingLanguage#1",
+   "section": "script.DefaultScriptingLanguage",
+   "keyword": "must",
+   "text": "This language must be used for all instances of script that do not specify their own scripting language.",
+   "sha": "5769defb8c0c"
+  },
+  {
+   "id": "script.ScriptElement#1",
+   "section": "script.ScriptElement",
+   "keyword": "should",
+   "text": "To support the widest range of users, the ‘onactivate’ event attribute should be used instead of the ‘onclick’ event attribute.",
+   "sha": "ed24b2ed4958"
+  },
+  {
+   "id": "script.ScriptElement#2",
+   "section": "script.ScriptElement",
+   "keyword": "must",
+   "text": "Before attempting to execute the ‘script’ element the resolved media type value for ‘type’ must be inspected.",
+   "sha": "dde3f69fba5b"
+  },
+  {
+   "id": "script.ScriptElement#3",
+   "section": "script.ScriptElement",
+   "keyword": "must not",
+   "text": "If the SVG user agent does not support the scripting language then the ‘script’ element must not be executed.",
+   "sha": "7b0e7dcd7698"
+  },
+  {
+   "id": "script.ScriptElement#4",
+   "section": "script.ScriptElement",
+   "keyword": "shall",
+   "text": "If a ‘type’ is not provided, the value of ‘contentScriptType’ on the ‘svg’ element shall be used, which in turn defaults to \"application/ecmascript\" [ RFC4329 ].",
+   "sha": "239029ee9811"
+  },
+  {
+   "id": "script.ScriptElement#5",
+   "section": "script.ScriptElement",
+   "keyword": "must",
+   "text": "If a ‘script’ element falls outside of the outermost svg element and the ‘type’ is not provided, the ‘type’ must default to \"application/ecmascript\" [ RFC4329 ].",
+   "sha": "c595d875ec12"
+  },
+  {
+   "id": "shapes.RectElement#1",
+   "section": "shapes.RectElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "shapes.CircleElement#1",
+   "section": "shapes.CircleElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "shapes.EllipseElement#1",
+   "section": "shapes.EllipseElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "shapes.PolylineElement#1",
+   "section": "shapes.PolylineElement",
+   "keyword": "is in error",
+   "text": "If an odd number of coordinates is provided, then the element is in error, with the same user agent behavior as occurs with an incorrectly specified ‘path’ element.",
+   "sha": "427c69854609"
+  },
+  {
+   "id": "shapes.PolygonElement#1",
+   "section": "shapes.PolygonElement",
+   "keyword": "is in error",
+   "text": "If an odd number of coordinates is provided, then the element is in error, with the same user agent behavior as occurs with an incorrectly specified ‘path’ element.",
+   "sha": "427c69854609"
+  },
+  {
+   "id": "struct.Chapter#1",
+   "section": "struct.Chapter",
+   "keyword": "required",
+   "text": "5.9 Specifying whether external resources are required for proper rendering",
+   "sha": "a27205d2f0ed"
+  },
+  {
+   "id": "struct.NewDocumentOverview#1",
+   "section": "struct.NewDocumentOverview",
+   "keyword": "must",
+   "text": "In all cases, for compliance with the Namespaces in XML Recommendation [ XML-NS ], an SVG namespace declaration must be provided so that all SVG elements are identified as belonging to the SVG namespace.",
+   "sha": "bdfb6f53b2d1"
+  },
+  {
+   "id": "struct.NewDocumentOverview#2",
+   "section": "struct.NewDocumentOverview",
+   "keyword": "must",
+   "text": "If a namespace prefix is specified on the ‘xmlns’ attribute (e.g., xmlns:svg=\"http://www.w3.org/2000/svg\" ), then the corresponding namespace is not the default namespace, so an explicit namespace prefix must be assigned to the elements:",
+   "sha": "84aa78a52fdd"
+  },
+  {
+   "id": "struct.SVGElement#1",
+   "section": "struct.SVGElement",
+   "keyword": "should",
+   "text": "For SVG 1.1, the attribute should have the value '1.1' .",
+   "sha": "7b65bfc891ad"
+  },
+  {
+   "id": "struct.SVGElement#2",
+   "section": "struct.SVGElement",
+   "keyword": "should",
+   "text": "Each SVG profile should define the text that is appropriate for this attribute.",
+   "sha": "ad3099067fda"
+  },
+  {
+   "id": "struct.SVGElement#3",
+   "section": "struct.SVGElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#1",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "should",
+   "text": "In conforming SVG document fragments, any ‘title’ element should be the first child element of its parent.",
+   "sha": "73d80f0f5177"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#2",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "should",
+   "text": "Authors should always provide a ‘title’ child element to the outermost svg element within a stand-alone SVG document.",
+   "sha": "46ccefd70072"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#3",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "should",
+   "text": "Since users often consult documents out of context, authors should provide context-rich titles.",
+   "sha": "1f4f614da9f5"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#4",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "should",
+   "text": "Thus, instead of a title such as \"Introduction\", which doesn't provide much contextual background, authors should supply a title such as \"Introduction to Medieval Bee-Keeping\" instead.",
+   "sha": "23e2960f925a"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#5",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "should",
+   "text": "For reasons of accessibility, user agents should always make the content of the ‘title’ child element to the outermost svg element available to users.",
+   "sha": "6d930e761d80"
+  },
+  {
+   "id": "struct.DescriptionAndTitleElements#6",
+   "section": "struct.DescriptionAndTitleElements",
+   "keyword": "shall",
+   "text": "If user agents need to choose among multiple ‘desc’ or ‘title’ elements for processing (e.g., to decide which string to use for a tooltip), the user agent shall choose the first one.",
+   "sha": "01f99ca0c1da"
+  },
+  {
+   "id": "struct.UseElement#1",
+   "section": "struct.UseElement",
+   "keyword": "is an error",
+   "text": "However, a set of references that directly or indirectly reference a element to create a circular dependency is an error, as described in References and the ‘defs’ element .",
+   "sha": "b0df792dfade"
+  },
+  {
+   "id": "struct.UseElement#2",
+   "section": "struct.UseElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "struct.ImageElement#1",
+   "section": "struct.ImageElement",
+   "keyword": "should",
+   "text": "For content that clearly identifies a viewBox (e.g. an SVG file with the ‘viewBox’ attribute on the outermost svg element ) that value should be used.",
+   "sha": "ae2dd7d0d096"
+  },
+  {
+   "id": "struct.ImageElement#2",
+   "section": "struct.ImageElement",
+   "keyword": "should",
+   "text": "For most raster content (PNG, JPEG) the bounds of the image should be used (i.e. the ‘image’ element has an implicit ‘viewBox’ of '0 0 raster-image-width raster-image-height' ).",
+   "sha": "75ea672368a9"
+  },
+  {
+   "id": "struct.ImageElement#3",
+   "section": "struct.ImageElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "struct.ConditionalProcessingRequiredExtensionsAttribute#1",
+   "section": "struct.ConditionalProcessingRequiredExtensionsAttribute",
+   "keyword": "required",
+   "text": "The ‘requiredExtensions’ attribute defines a list of required language extensions.",
+   "sha": "0516aa284bf9"
+  },
+  {
+   "id": "struct.ConditionalProcessingRequiredExtensionsAttribute#2",
+   "section": "struct.ConditionalProcessingRequiredExtensionsAttribute",
+   "keyword": "required",
+   "text": "The value is a list of IRI reference s which identify the required extensions, with the individual values separated by white space.",
+   "sha": "2d7defbcd9ae"
+  },
+  {
+   "id": "struct.ConditionalProcessingRequiredExtensionsAttribute#3",
+   "section": "struct.ConditionalProcessingRequiredExtensionsAttribute",
+   "keyword": "must",
+   "text": "If a given IRI reference contains white space within itself, that white space must be escaped.",
+   "sha": "9a6961d4a5ff"
+  },
+  {
+   "id": "struct.ConditionalProcessingRequiredExtensionsAttribute#4",
+   "section": "struct.ConditionalProcessingRequiredExtensionsAttribute",
+   "keyword": "should",
+   "text": "The IRI names for the extension should include versioning information, such as \"http://example.org/SVGExtensionXYZ/1.0\", so that script writers can distinguish between different versions of a given extension.",
+   "sha": "a38cc3d998cc"
+  },
+  {
+   "id": "struct.ConditionalProcessingSystemLanguageAttribute#1",
+   "section": "struct.ConditionalProcessingSystemLanguageAttribute",
+   "keyword": "should",
+   "text": "Implementation note: When making the choice of linguistic preference available to the user, implementers should take into account the fact that users are not familiar with the details of language matching as described above, and should provide appropriate guidance.",
+   "sha": "1f273d51d06c"
+  },
+  {
+   "id": "struct.ConditionalProcessingSystemLanguageAttribute#2",
+   "section": "struct.ConditionalProcessingSystemLanguageAttribute",
+   "keyword": "should",
+   "text": "The user interface for setting user preferences should guide the user to add \"en\" to get the best matching behavior.",
+   "sha": "7244e6440a83"
+  },
+  {
+   "id": "struct.ConditionalProcessingSystemLanguageAttribute#3",
+   "section": "struct.ConditionalProcessingSystemLanguageAttribute",
+   "keyword": "should",
+   "text": "In this case, the ‘systemLanguage’ test attribute should only include \"en\".",
+   "sha": "517bb38f023f"
+  },
+  {
+   "id": "struct.ConditionalProcessingSystemLanguageAttribute#4",
+   "section": "struct.ConditionalProcessingSystemLanguageAttribute",
+   "keyword": "should",
+   "text": "Authoring note: Authors should realize that if several alternative language objects are enclosed in a ‘switch’ , and none of them matches, this may lead to situations where no content is displayed.",
+   "sha": "bdca033d57f3"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#1",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "5.9 Specifying whether external resources are required for proper rendering",
+   "sha": "a27205d2f0ed"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#2",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "In some cases, authors want to specify that particular resources are required for a document to be considered correct.",
+   "sha": "e53f70a7fe89"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#3",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "It specifies whether referenced resources that are not part of the current document are required for proper rendering of the given container element or graphics element.",
+   "sha": "8f03e3e01bd5"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#4",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "Indicates that resources external to the current document are required.",
+   "sha": "f123f36a591c"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#5",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "If an external resource is not available, progressive rendering is suspended, the document's SVGLoad event is not fired and the animation timeline does not begin until that resource and all other required resources become available, have been parsed and are ready to be rendered.",
+   "sha": "821fda762267"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#6",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "If a timeout event occurs on a required resource, then the document goes into an error state (see Error processing ).",
+   "sha": "545790706f53"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#7",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "required",
+   "text": "The document remains in an error state until all required resources become available.",
+   "sha": "cff6bdfb1008"
+  },
+  {
+   "id": "struct.ExternalResourcesRequired#8",
+   "section": "struct.ExternalResourcesRequired",
+   "keyword": "must",
+   "text": "In particular, if an element sets externalResourcesRequired=\"true\" , then all style sheets must be available since any style sheet might affect the rendering of that element.",
+   "sha": "30fa473faf91"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#1",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "should",
+   "text": "(If the parent uses CSS or XSL layout, then unitless values represent pixel units for the current CSS or XSL viewport, as described in the CSS2 specification.) If the parent element does not have a coordinate system, then the user agent should provide reasonable default values for this attribute.",
+   "sha": "70fd8895034e"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#2",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "shall",
+   "text": "Takes a time-out value which indicates that redraw shall not occur until:",
+   "sha": "c0d025c7e73f"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#3",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "shall",
+   "text": "In environments that do not support interactivity (e.g., print media), then redraw shall not be suspended.",
+   "sha": "30368b914750"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#4",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "should",
+   "text": "Calls to suspendRedraw() and unsuspendRedraw() should, but need not be, made in balanced pairs.",
+   "sha": "be84b3043fb8"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#5",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "must",
+   "text": "This value must be passed as the parameter to the corresponding unsuspendRedraw() method call.",
+   "sha": "4bdf5356b1d0"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#6",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "must",
+   "text": "The number supplied must be a value returned from a previous call to suspendRedraw().",
+   "sha": "aa390eee82f5"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#7",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "must not",
+   "text": "If not null, then any intersected element that doesn't have the referenceElement as ancestor must not be included in the returned NodeList.",
+   "sha": "fbf4be4aadd2"
+  },
+  {
+   "id": "struct.InterfaceSVGSVGElement#8",
+   "section": "struct.InterfaceSVGSVGElement",
+   "keyword": "must",
+   "text": "This NodeList must be implemented identically to the NodeList interface as defined in DOM Level 2 Core ([ DOM2 ], section 1.2) with the exception that the interface is not live .",
+   "sha": "c06ac5e63bdd"
+  },
+  {
+   "id": "struct.InterfaceGetSVGDocument#1",
+   "section": "struct.InterfaceGetSVGDocument",
+   "keyword": "required",
+   "text": "Such DOM objects are often also required to implement the EmbeddingElement defined in the Window specification [ WINDOW ].",
+   "sha": "284099cbcc63"
+  },
+  {
+   "id": "struct.InterfaceGetSVGDocument#2",
+   "section": "struct.InterfaceGetSVGDocument",
+   "keyword": "must",
+   "text": "This method must return the Document object embedded content in an embedding element, or null if there is no document.",
+   "sha": "f6c4ff520107"
+  },
+  {
+   "id": "styling.AlternativesForStyling#1",
+   "section": "styling.AlternativesForStyling",
+   "keyword": "required",
+   "text": "Conforming SVG Interpreters and Conforming SVG Viewers are required to support SVG's presentation attributes.",
+   "sha": "ba3060bd4149"
+  },
+  {
+   "id": "styling.AlternativesForStyling#2",
+   "section": "styling.AlternativesForStyling",
+   "keyword": "required",
+   "text": "Conforming SVG Interpreters and Conforming SVG Viewers that support CSS styling of generic (i.e., text-based) XML content are required to also support CSS styling of SVG content.",
+   "sha": "9edad69d0505"
+  },
+  {
+   "id": "styling.UsingPresentationAttributes#1",
+   "section": "styling.UsingPresentationAttributes",
+   "keyword": "required",
+   "text": "All versions of Conforming SVG Interpreters and Conforming SVG Viewers are required to support the presentation attributes.",
+   "sha": "0d84cd543f22"
+  },
+  {
+   "id": "styling.UsingPresentationAttributes#2",
+   "section": "styling.UsingPresentationAttributes",
+   "keyword": "must",
+   "text": "For user agents that support CSS, the presentation attributes must be translated to corresponding CSS style rules according to rules described in Precedence of non-CSS presentational hints ([ CSS2 ], section 6.4.4), with the additional clarification that the presentation attributes are conceptually inserted into a new author style sheet which is the first in the author style sheet collection.",
+   "sha": "0c358f0e4e09"
+  },
+  {
+   "id": "styling.UsingPresentationAttributes#3",
+   "section": "styling.UsingPresentationAttributes",
+   "keyword": "must",
+   "text": "User agents that do not support CSS must ignore any CSS style rules defined in CSS style sheets and ‘style’ attributes.",
+   "sha": "bd4591859225"
+  },
+  {
+   "id": "styling.StylingWithCSS#1",
+   "section": "styling.StylingWithCSS",
+   "keyword": "required",
+   "text": "SVG implementations that support CSS are required to support the following:",
+   "sha": "dd318f59a7c0"
+  },
+  {
+   "id": "styling.StylingWithCSS#2",
+   "section": "styling.StylingWithCSS",
+   "keyword": "required",
+   "text": "Implementations that support CSS are also required to support CSS inline style.",
+   "sha": "f10019ec5f3c"
+  },
+  {
+   "id": "styling.StylingWithCSS#3",
+   "section": "styling.StylingWithCSS",
+   "keyword": "must",
+   "text": "Note that property declarations inside the ‘style’ attribute must follow CSS style rules, see The 'style' attribute .",
+   "sha": "3c47ac734eb9"
+  },
+  {
+   "id": "styling.StylingWithCSS#4",
+   "section": "styling.StylingWithCSS",
+   "keyword": "must",
+   "text": "In an SVG user agent that supports CSS style sheets, the following facilities from CSS2 must be supported:",
+   "sha": "a0edf4fd6930"
+  },
+  {
+   "id": "styling.CaseSensitivity#1",
+   "section": "styling.CaseSensitivity",
+   "keyword": "must",
+   "text": "Because presentation attributes are expressed as XML attributes, presentation attributes are case-sensitive and must match the exact name as specified in the DTD (see the SVG.Presentation.attrib entity in the DTD, which expands to all of the presentation attributes).",
+   "sha": "13b7772cd87f"
+  },
+  {
+   "id": "styling.CaseSensitivity#2",
+   "section": "styling.CaseSensitivity",
+   "keyword": "must",
+   "text": "When using a presentation attribute to specify a value for the ‘fill’ property, the presentation attribute must be be specified as fill=\"…\" and not fill=\"…\" or Fill=\"…\" .",
+   "sha": "52c3e6ac73e5"
+  },
+  {
+   "id": "styling.CaseSensitivity#3",
+   "section": "styling.CaseSensitivity",
+   "keyword": "must",
+   "text": "Keyword values, such as italic in font-style=\"italic\" , are also case-sensitive and must be specified using the exact case used in the specification which defines the given keyword.",
+   "sha": "ca8352e8af0b"
+  },
+  {
+   "id": "styling.CaseSensitivity#4",
+   "section": "styling.CaseSensitivity",
+   "keyword": "must",
+   "text": "For example, the keyword sRGB must have lowercase \"s\" and uppercase \"RGB\".",
+   "sha": "a332579fd0ab"
+  },
+  {
+   "id": "styling.CaseSensitivity#5",
+   "section": "styling.CaseSensitivity",
+   "keyword": "must",
+   "text": "Property declarations within CSS style sheets or in a ‘style’ attribute must only conform to CSS rules, which are generally more lenient with regard to case sensitivity.",
+   "sha": "916b49ed4824"
+  },
+  {
+   "id": "styling.CaseSensitivity#6",
+   "section": "styling.CaseSensitivity",
+   "keyword": "required",
+   "text": "However, to promote consistency across the different ways for expressing styling properties, it is strongly recommended that authors use the exact property names (usually, lowercase letters and hyphens) as defined in the relevant specification and express all keywords using the same case as is required by presentation attributes and not take advantage of CSS's ability to ignore case.",
+   "sha": "bc978289b7e7"
+  },
+  {
+   "id": "styling.SVGUseOfCSS#1",
+   "section": "styling.SVGUseOfCSS",
+   "keyword": "must",
+   "text": "For implementations that support CSS styling of SVG content, then that styling must be compatible with various other rules in CSS.",
+   "sha": "bc5f4badec17"
+  },
+  {
+   "id": "styling.StyleElement#1",
+   "section": "styling.StyleElement",
+   "keyword": "shall",
+   "text": "If a ‘type’ is not provided, the value of ‘contentStyleType’ on the ‘svg’ element shall be used, which in turn defaults to \"text/css\" [ RFC2046 ].",
+   "sha": "73c09cccf674"
+  },
+  {
+   "id": "styling.StyleElement#2",
+   "section": "styling.StyleElement",
+   "keyword": "must",
+   "text": "If a ‘style’ element falls outside of the outermost svg element and the ‘type’ is not provided, the ‘type’ must default to \"text/css\" [ RFC2046 ].",
+   "sha": "bc42b9eb29d2"
+  },
+  {
+   "id": "styling.ClassAttribute#1",
+   "section": "styling.ClassAttribute",
+   "keyword": "must",
+   "text": "Multiple class names must be separated by white space characters.",
+   "sha": "602675755aef"
+  },
+  {
+   "id": "styling.StyleAttribute#1",
+   "section": "styling.StyleAttribute",
+   "keyword": "must",
+   "text": "Property declarations must follow CSS style rules thus CSS defined properties (e.g.",
+   "sha": "ce71f107775f"
+  },
+  {
+   "id": "styling.StyleAttribute#2",
+   "section": "styling.StyleAttribute",
+   "keyword": "must",
+   "text": "'font-size') when having a <length> value must include a unit (for non-zero values).",
+   "sha": "af605d4278bb"
+  },
+  {
+   "id": "styling.StyleAttribute#3",
+   "section": "styling.StyleAttribute",
+   "keyword": "should",
+   "text": "If the style will be reused for several elements, authors should use the ‘style’ element to regroup that information.",
+   "sha": "717ccb4c45b6"
+  },
+  {
+   "id": "styling.StyleAttribute#4",
+   "section": "styling.StyleAttribute",
+   "keyword": "should",
+   "text": "For optimal flexibility, authors should define styles in external style sheets.",
+   "sha": "ccf7f757df0d"
+  },
+  {
+   "id": "styling.DefaultStyleSheetLanguage#1",
+   "section": "styling.DefaultStyleSheetLanguage",
+   "keyword": "must",
+   "text": "That language must then be used for all instances of style that do not specify their own style sheet language, such as the ‘style’ attributes that are available on many elements.",
+   "sha": "5a9d6dca4381"
+  },
+  {
+   "id": "styling.DefaultStyleSheetLanguage#2",
+   "section": "styling.DefaultStyleSheetLanguage",
+   "keyword": "should not",
+   "text": "The use of contentStyleType is therefore deprecated; new content should not use it.",
+   "sha": "a7c269c37cbe"
+  },
+  {
+   "id": "styling.UAStyleSheet#1",
+   "section": "styling.UAStyleSheet",
+   "keyword": "shall",
+   "text": "The user agent shall maintain a user agent style sheet ([ CSS2 ], section 6.4) for elements in the SVG namespace for visual media ([ CSS2 ], section 7.3.1).",
+   "sha": "bf12a38e0035"
+  },
+  {
+   "id": "styling.UAStyleSheet#2",
+   "section": "styling.UAStyleSheet",
+   "keyword": "required",
+   "text": "The user agent style sheet below is expressed using CSS syntax; however, user agents are required to support the behavior that corresponds to this default style sheet even if CSS style sheets are not supported in the user agent:",
+   "sha": "67dbe89d1e26"
+  },
+  {
+   "id": "styling.AuralStyleSheets#1",
+   "section": "styling.AuralStyleSheets",
+   "keyword": "required",
+   "text": "For user agents that support aural style sheets and also support DOM Level 2 Core [ DOM2 ], the user agent is required to support the DOM interfaces defined in Document Object Model CSS ([ DOM2STYLE ], chapter 2) that correspond to aural properties.",
+   "sha": "dc45efbbb0cb"
+  },
+  {
+   "id": "text.CharactersAndGlyphs#1",
+   "section": "text.CharactersAndGlyphs",
+   "keyword": "required",
+   "text": "(Note that for proper rendering of some languages, ligatures are required for certain character combinations.)",
+   "sha": "ec9726c84c3e"
+  },
+  {
+   "id": "text.CharactersAndGlyphs#2",
+   "section": "text.CharactersAndGlyphs",
+   "keyword": "shall",
+   "text": "Throughout this chapter, the term character shall be equivalent to the definition of a character in XML [ XML10 ].",
+   "sha": "c6c62e149c23"
+  },
+  {
+   "id": "text.FontsTablesBaselines#1",
+   "section": "text.FontsTablesBaselines",
+   "keyword": "required",
+   "text": "In addition to the font characteristics required above, a font may also supply substitution and positioning tables that can be used by a formatter to re-order, combine and position a sequence of glyphs to make one or more composite glyphs.",
+   "sha": "0b9cad8e1315"
+  },
+  {
+   "id": "text.TextElement#1",
+   "section": "text.TextElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "text.TextElement#2",
+   "section": "text.TextElement",
+   "keyword": "shall",
+   "text": "Indicates the type of adjustments which the user agent shall make to make the rendered length of the text match the value specified on the ‘textLength’ attribute.",
+   "sha": "6e99ce182d15"
+  },
+  {
+   "id": "text.TextElement#3",
+   "section": "text.TextElement",
+   "keyword": "required",
+   "text": "The user agent is required to achieve correct start and end positions for the text strings, but the locations of intermediate glyphs are not predictable because user agents might employ advanced algorithms to stretch or compress text strings in order to balance correct start and end positioning with optimal typography.",
+   "sha": "fd9b31ffedc8"
+  },
+  {
+   "id": "text.TSpanElement#1",
+   "section": "text.TSpanElement",
+   "keyword": "must",
+   "text": "If more characters are provided than <number> s, then for each of these extra characters the rotation value specified by the last number must be used.",
+   "sha": "5ad0c12e5e68"
+  },
+  {
+   "id": "text.TSpanElement#2",
+   "section": "text.TSpanElement",
+   "keyword": "must",
+   "text": "If there are more characters than <number> s specified in the ancestor's ‘rotate’ attribute, then for each of these extra characters the rotation value specified by the last number must be used.",
+   "sha": "0534f6d8b7f2"
+  },
+  {
+   "id": "text.TSpanElement#3",
+   "section": "text.TSpanElement",
+   "keyword": "must",
+   "text": "The user agent must assume that the total advance values for the other content within that ancestor is the difference between the advance value on that ancestor and the advance value for this element.",
+   "sha": "d27463b36c76"
+  },
+  {
+   "id": "text.TSpanElement#4",
+   "section": "text.TSpanElement",
+   "keyword": "is an error",
+   "text": "A negative value is an error (see Error processing ).",
+   "sha": "5f23b9a95132"
+  },
+  {
+   "id": "text.TSpanElement#5",
+   "section": "text.TSpanElement",
+   "keyword": "must",
+   "text": "In this case the last value specified in the ‘rotate’ attribute of the ‘tspan’ must be applied to the remaining characters in the string.",
+   "sha": "5ac2ba98694b"
+  },
+  {
+   "id": "text.TRefElement#1",
+   "section": "text.TRefElement",
+   "keyword": "shall",
+   "text": "An IRI reference to an element whose character data content shall be used as character data for this ‘tref’ element.",
+   "sha": "c9cf2eb05cb8"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#1",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "shall",
+   "text": "The current text position is adjusted after each glyph to establish a new current text position at which the next glyph shall be rendered.",
+   "sha": "851fbfba4f50"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#2",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should",
+   "text": "If a glyph does not provide explicit advance values corresponding to the current glyph orientation , then an appropriate approximation should be used.",
+   "sha": "c5115d978674"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#3",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should",
+   "text": "If a glyph does not provide explicit origin points corresponding to the current glyph orientation , then an appropriate approximation should be used, such as the intersection of the left edge of the glyph with the appropriate horizontal baseline for the glyph or intersection of the top edge of the glyph with the appropriate vertical baseline.",
+   "sha": "0846d5d50965"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#4",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should",
+   "text": "If baseline tables are not available, user agents should establish baseline tables that reflect common practice.",
+   "sha": "5fafca2ef29d"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#5",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should not",
+   "text": "As defined in CSS2 , ([ CSS2 ], section 16.4), when the resultant space between two characters is not the same as the default space, user agents should not use ligatures; thus, if there are non-default values for properties ‘kerning’ or ‘letter-spacing’ , the user agent should not use ligatures.",
+   "sha": "3cfff5c21b5c"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#6",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should not",
+   "text": "Ligature formation should not be enabled for the glyphs corresponding to characters within different DOM text nodes; thus, characters separated by markup should not use ligatures.",
+   "sha": "d6bf23d39c73"
+  },
+  {
+   "id": "text.TextLayoutIntroduction#7",
+   "section": "text.TextLayoutIntroduction",
+   "keyword": "should not",
+   "text": "As mentioned above, ligature formation should not be enabled for the glyphs corresponding to characters within different text chunks.",
+   "sha": "50c6c80277b5"
+  },
+  {
+   "id": "text.SettingInlineProgressionDirection#1",
+   "section": "text.SettingInlineProgressionDirection",
+   "keyword": "shall",
+   "text": "The ‘writing-mode’ property specifies whether the initial inline-progression-direction for a ‘text’ element shall be left-to-right, right-to-left, or top-to-bottom.",
+   "sha": "1c641a80756e"
+  },
+  {
+   "id": "text.GlyphOrientation#1",
+   "section": "text.GlyphOrientation",
+   "keyword": "required",
+   "text": "In some cases, it is required to alter the orientation of a sequence of characters relative to the inline-progression-direction.",
+   "sha": "8f1c67a4f7c4"
+  },
+  {
+   "id": "text.GlyphOrientation#2",
+   "section": "text.GlyphOrientation",
+   "keyword": "should",
+   "text": "It should be noted that text set in this \"rotated\" manner may contain ligatures or other glyph combining and reordering common to the language and script.",
+   "sha": "191b805897f6"
+  },
+  {
+   "id": "text.GlyphOrientation#3",
+   "section": "text.GlyphOrientation",
+   "keyword": "should",
+   "text": "The determination of which characters should be auto-rotated may vary across user agents.",
+   "sha": "db21c4df6262"
+  },
+  {
+   "id": "text.GlyphOrientation#4",
+   "section": "text.GlyphOrientation",
+   "keyword": "shall",
+   "text": "The user agent shall round the value of the angle to the closest of the permitted values.",
+   "sha": "e2ddc564dac8"
+  },
+  {
+   "id": "text.RelationshipWithBiDirectionality#1",
+   "section": "text.RelationshipWithBiDirectionality",
+   "keyword": "should",
+   "text": "The user agent determines the set of independent blocks within each of which it should apply the Unicode bidirectional algorithm.",
+   "sha": "ceea49c54576"
+  },
+  {
+   "id": "text.RelationshipWithBiDirectionality#2",
+   "section": "text.RelationshipWithBiDirectionality",
+   "keyword": "must",
+   "text": "For the ‘direction’ property to have any effect on an element that does not by itself establish a new text chunk (such as a ‘tspan’ element without absolute position adjustments due to ‘x’ or ‘y’ attributes), the ‘unicode-bidi’ property's value must be embed or bidi-override .",
+   "sha": "168ce7166e2f"
+  },
+  {
+   "id": "text.BaselineAlignmentProperties#1",
+   "section": "text.BaselineAlignmentProperties",
+   "keyword": "must",
+   "text": "When different scripts are mixed on a line of text, an adjustment must be made to ensure that the glyphs in the different scripts are aligned correctly with one another.",
+   "sha": "fee0d39498ef"
+  },
+  {
+   "id": "text.FontPropertiesUsedBySVG#1",
+   "section": "text.FontPropertiesUsedBySVG",
+   "keyword": "must",
+   "text": "Unless the family name corresponds to a CSS IDENT, it must be quoted.",
+   "sha": "45d039562b68"
+  },
+  {
+   "id": "text.FontPropertiesUsedBySVG#2",
+   "section": "text.FontPropertiesUsedBySVG",
+   "keyword": "required",
+   "text": "Conforming SVG Viewers are not required to support the various system font options (caption, icon, menu, message-box, small-caption and status-bar) and can use a system font or one of the generic fonts instead.",
+   "sha": "51b481a41d69"
+  },
+  {
+   "id": "text.SpacingProperties#1",
+   "section": "text.SpacingProperties",
+   "keyword": "should",
+   "text": "‘kerning’ indicates whether the user agent should adjust inter-glyph spacing based on kerning tables that are included in the relevant font (i.e., enable auto-kerning) or instead disable auto-kerning and instead set inter-character spacing to a specific length (typically, zero).",
+   "sha": "16b91159ac38"
+  },
+  {
+   "id": "text.SpacingProperties#2",
+   "section": "text.SpacingProperties",
+   "keyword": "should",
+   "text": "The value of auto indicates that the user agent should adjust inter-glyph spacing based on kerning tables that are included in the font that will be used (i.e., enable auto-kerning).",
+   "sha": "50c026947aed"
+  },
+  {
+   "id": "text.TextDecorationProperties#1",
+   "section": "text.TextDecorationProperties",
+   "keyword": "required",
+   "text": "Conforming SVG Viewers are not required to support the blink value.",
+   "sha": "ce54914ef0c1"
+  },
+  {
+   "id": "text.TextDecorationProperties#2",
+   "section": "text.TextDecorationProperties",
+   "keyword": "should",
+   "text": "Text decoration drawing order should be as follows:",
+   "sha": "b0af94b28e14"
+  },
+  {
+   "id": "text.TextDecorationProperties#3",
+   "section": "text.TextDecorationProperties",
+   "keyword": "should",
+   "text": "All text decorations except line-through should be drawn before the text is filled and stroked; thus, the text is rendered on top of these decorations.",
+   "sha": "7955d27b3c4e"
+  },
+  {
+   "id": "text.TextDecorationProperties#4",
+   "section": "text.TextDecorationProperties",
+   "keyword": "should",
+   "text": "Line-through should be drawn after the text is filled and stroked; thus, the line-through is rendered on top of the text.",
+   "sha": "c42f39d70917"
+  },
+  {
+   "id": "text.TextPathElement#1",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "Indicates the method by which text should be rendered along the path.",
+   "sha": "00bc3a2b19fa"
+  },
+  {
+   "id": "text.TextPathElement#2",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "A value of align indicates that the glyphs should be rendered using simple 2x3 transformations such that there is no stretching/warping of the glyphs.",
+   "sha": "39f49a02541b"
+  },
+  {
+   "id": "text.TextPathElement#3",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "Indicates how the user agent should determine the spacing between glyphs that are to be rendered along a path.",
+   "sha": "bc7eac20f6b3"
+  },
+  {
+   "id": "text.TextPathElement#4",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "A value of exact indicates that the glyphs should be rendered exactly according to the spacing rules as specified in Text on a path layout rules .",
+   "sha": "a4e19b21b058"
+  },
+  {
+   "id": "text.TextPathElement#5",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "A value of auto indicates that the user agent should use text-on-a-path layout algorithms to adjust the spacing between glyphs in order to achieve visually appealing results.",
+   "sha": "20ce37f2d71f"
+  },
+  {
+   "id": "text.TextPathElement#6",
+   "section": "text.TextPathElement",
+   "keyword": "is in error",
+   "text": "If <iri> is an invalid reference (e.g., no such element exists, or the referenced element is not a ‘path’ ), then the ‘textPath’ element is in error and its entire contents shall not be rendered by the user agent.",
+   "sha": "2f5b489fb48a"
+  },
+  {
+   "id": "text.TextPathElement#7",
+   "section": "text.TextPathElement",
+   "keyword": "should",
+   "text": "should have the same effect as the following:",
+   "sha": "d6b58d4dd06b"
+  },
+  {
+   "id": "text.AlternateGlyphs#1",
+   "section": "text.AlternateGlyphs",
+   "keyword": "required",
+   "text": "There are situations such as ligatures, special-purpose fonts (e.g., a font for music symbols) or alternate glyphs for Asian text strings where it is required that a different set of glyphs is used than the glyph(s) which normally corresponds to the given character data.",
+   "sha": "ab69785df848"
+  },
+  {
+   "id": "text.AltGlyphElement#1",
+   "section": "text.AltGlyphElement",
+   "keyword": "must",
+   "text": "If the font is in one of the formats listed in CSS2 ([ CSS2 ], section 15.3.5), such as TrueDoc™ Portable Font Resource or Embedded OpenType , then the <string> must contain the corresponding font format string, such as truedoc-pfr or embedded-opentype .",
+   "sha": "c8448c0db670"
+  },
+  {
+   "id": "text.AlternateGlyphDefinitions#1",
+   "section": "text.AlternateGlyphDefinitions",
+   "keyword": "must",
+   "text": "If the font is in one of the formats listed in CSS2 ([ CSS2 ], section 15.3.5), such as TrueDoc™ Portable Font Resource or Embedded OpenType , then the <string> must contain the corresponding font format string, such as truedoc-pfr or embedded-opentype .",
+   "sha": "c8448c0db670"
+  },
+  {
+   "id": "text.WhiteSpace#1",
+   "section": "text.WhiteSpace",
+   "keyword": "required",
+   "text": "Note that XML parsers are required to convert the standard representations for a newline indicator (e.g., the literal two-character sequence \"#xD#xA\" or the stand-alone literals #xD or #xA) into the single character #xA before passing character data to the application.",
+   "sha": "28219088a5d3"
+  },
+  {
+   "id": "text.WhiteSpace#2",
+   "section": "text.WhiteSpace",
+   "keyword": "should",
+   "text": "Note that a glyph corresponding to a whitespace character should only be displayed as a visible but blank space, even if the glyph itself happens to be non-blank.",
+   "sha": "687ef6631966"
+  },
+  {
+   "id": "text.TextSelection#1",
+   "section": "text.TextSelection",
+   "keyword": "required",
+   "text": "Conforming SVG viewers on systems which have the capacity for text selection (e.g., systems which are equipped with a pointer device such as a mouse) and which have system clipboards for copy/paste operations are required to support:",
+   "sha": "133286c5775f"
+  },
+  {
+   "id": "text.TextSelection#2",
+   "section": "text.TextSelection",
+   "keyword": "shall",
+   "text": "As the text selection operation proceeds (e.g., the user continues to press the given mouse button), all associated events with other graphics elements are ignored (i.e., the text selection operation is modal) and the SVG user agent shall dynamically indicate which characters are selected by an appropriate highlighting technique, such as redrawing the selected glyphs with inverse colors.",
+   "sha": "88bbc7b98d15"
+  },
+  {
+   "id": "text.TextSelection#3",
+   "section": "text.TextSelection",
+   "keyword": "shall",
+   "text": "All characters within the ‘text’ element whose position within the ‘text’ element is between the start of selection and end of selection shall be highlighted, regardless of position on the canvas and regardless of any graphics elements that might be above the end of selection point.",
+   "sha": "21fbd528a403"
+  },
+  {
+   "id": "text.TextSelection#4",
+   "section": "text.TextSelection",
+   "keyword": "required",
+   "text": "For systems which have system clipboards, the SVG user agent is required to provide a user interface for initiating a copy of the currently selected text to the system clipboard.",
+   "sha": "c9f3b13d7c99"
+  },
+  {
+   "id": "text.TextSelection#5",
+   "section": "text.TextSelection",
+   "keyword": "must",
+   "text": "For bidirectional text, the user agent must support text selection in logical order, which will result in discontinuous highlighting of glyphs due to the bidirectional reordering of characters.",
+   "sha": "a8a9ef07fa60"
+  },
+  {
+   "id": "text.TextSelection#6",
+   "section": "text.TextSelection",
+   "keyword": "required",
+   "text": "In this case, if the user requests that bidirectional text be copied to the clipboard, then the user agent is required to make appropriate adjustments to copy only the visually selected characters to the clipboard.",
+   "sha": "854093b674d3"
+  },
+  {
+   "id": "text.InterfaceSVGTextContentElement#1",
+   "section": "text.InterfaceSVGTextContentElement",
+   "keyword": "must",
+   "text": "The value must be one of the length adjust constants defined on this interface.",
+   "sha": "eee399253fa9"
+  },
+  {
+   "id": "text.InterfaceSVGTextContentElement#2",
+   "section": "text.InterfaceSVGTextContentElement",
+   "keyword": "shall",
+   "text": "For non-rendering environments, the user agent shall make reasonable assumptions about glyph metrics.",
+   "sha": "8a354d6a08a3"
+  },
+  {
+   "id": "text.InterfaceSVGTextContentElement#3",
+   "section": "text.InterfaceSVGTextContentElement",
+   "keyword": "shall",
+   "text": "If multiple consecutive characters are rendered inseparably (e.g., as a single glyph or a sequence of glyphs, or because the range encompasses half of a surrogate pair), and nchars is greater than 0 then the measured range shall be expanded so that each of the inseparable characters are included.",
+   "sha": "b80b27954fd1"
+  },
+  {
+   "id": "text.InterfaceSVGTextContentElement#4",
+   "section": "text.InterfaceSVGTextContentElement",
+   "keyword": "shall",
+   "text": "If multiple glyph(s) are used to render the given character and the glyphs each have different rotations (e.g., due to text-on-a-path), the user agent shall return an average value (e.g., the rotation angle at the midpoint along the path for all glyphs used to render this character).",
+   "sha": "7d72aa185d01"
+  },
+  {
+   "id": "text.InterfaceSVGTextContentElement#5",
+   "section": "text.InterfaceSVGTextContentElement",
+   "keyword": "shall",
+   "text": "If multiple consecutive characters are rendered inseparably (e.g., as a single glyph or a sequence of glyphs), then the user agent shall allocate an equal percentage of the text advance amount to each of the contributing characters in determining which of the characters is chosen.",
+   "sha": "593e223a9b8e"
+  },
+  {
+   "id": "types.BasicDataTypes#1",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "When an <angle> is used in a style sheet or with a property in a ‘style’ attribute, the syntax must match the following pattern:",
+   "sha": "b26b6fc26df0"
+  },
+  {
+   "id": "types.BasicDataTypes#2",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "For properties defined in CSS2 [ CSS2 ], an angle unit identifier must be provided (for non-zero values).",
+   "sha": "aab0ccc73d13"
+  },
+  {
+   "id": "types.BasicDataTypes#3",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "When an <angle> is used in an SVG presentation attribute , the syntax must match the following pattern:",
+   "sha": "cde56b61656c"
+  },
+  {
+   "id": "types.BasicDataTypes#4",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "The unit identifier, if present, must be in lower case; if not present, the angle value is assumed to be in degrees.",
+   "sha": "d3f5c5f54296"
+  },
+  {
+   "id": "types.BasicDataTypes#5",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "When a <length> is used in a style sheet or with a property in a ‘style’ attribute, the syntax must match the following pattern:",
+   "sha": "1fdf3cca26ea"
+  },
+  {
+   "id": "types.BasicDataTypes#6",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "For properties defined in CSS2 [ CSS2 ], a length unit identifier must be provided (for non-zero values).",
+   "sha": "cbff00570012"
+  },
+  {
+   "id": "types.BasicDataTypes#7",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "When a <length> is used in an SVG presentation attribute , the syntax must match the following pattern:",
+   "sha": "5a4104bcf1ce"
+  },
+  {
+   "id": "types.BasicDataTypes#8",
+   "section": "types.BasicDataTypes",
+   "keyword": "must",
+   "text": "The unit identifier, if present, must be in lower case; if not present, the length value represents a distance in the current user coordinate system.",
+   "sha": "1778c59bf936"
+  },
+  {
+   "id": "types.Precision#1",
+   "section": "types.Precision",
+   "keyword": "required",
+   "text": "Conforming High-Quality SVG Viewers are required to use at least double-precision floating point for intermediate calculations on certain numerical operations.",
+   "sha": "0c4a8d46e28c"
+  },
+  {
+   "id": "types.InterfaceSVGStringList#1",
+   "section": "types.InterfaceSVGStringList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "types.InterfaceSVGAnimatedEnumeration#1",
+   "section": "types.InterfaceSVGAnimatedEnumeration",
+   "keyword": "must",
+   "text": "Used for attributes whose value must be a constant from a particular enumeration and which can be animated.",
+   "sha": "f0b1bf7ecd1a"
+  },
+  {
+   "id": "types.InterfaceSVGNumberList#1",
+   "section": "types.InterfaceSVGNumberList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "types.InterfaceSVGLengthList#1",
+   "section": "types.InterfaceSVGLengthList",
+   "keyword": "should",
+   "text": "The item which should become the only member of the list.",
+   "sha": "cb3d826db19f"
+  },
+  {
+   "id": "types.InterfaceSVGColor#1",
+   "section": "types.InterfaceSVGColor",
+   "keyword": "must",
+   "text": "If colorType requires an RGBColor , then rgbColor must be a string that matches <color> ; otherwise, rgbColor . must be null.",
+   "sha": "23fd7a51f1d8"
+  },
+  {
+   "id": "types.InterfaceSVGColor#2",
+   "section": "types.InterfaceSVGColor",
+   "keyword": "must",
+   "text": "If colorType requires an SVGICCColor , then iccColor must be a string that matches <icccolor> ; otherwise, iccColor must be null.",
+   "sha": "3208033a3c9f"
+  },
+  {
+   "id": "types.InterfaceSVGStylable#1",
+   "section": "types.InterfaceSVGStylable",
+   "keyword": "must",
+   "text": "If the user agent does not support styling with CSS , then this attribute must always have the value of null.",
+   "sha": "0bd4d80972e3"
+  },
+  {
+   "id": "types.InterfaceSVGLocatable#1",
+   "section": "types.InterfaceSVGLocatable",
+   "keyword": "must",
+   "text": "Note that getBBox must return the actual bounding box at the time the method was called, even in case the element has not yet been rendered.",
+   "sha": "aabaf87fb53a"
+  },
+  {
+   "id": "types.InterfaceSVGZoomAndPan#1",
+   "section": "types.InterfaceSVGZoomAndPan",
+   "keyword": "must",
+   "text": "The value must be one of the SVG_ZOOMANDPAN_* constants defined on this interface.",
+   "sha": "67c50e5cec0a"
+  }
+ ]
+}

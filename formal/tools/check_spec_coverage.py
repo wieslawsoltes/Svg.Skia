@@ -40,10 +40,16 @@ def main() -> int:
     laws = json.loads((FORMAL / "build" / "laws-manifest.json").read_text())["laws"]
     covered: dict[str, list[str]] = collections.defaultdict(list)
     unknown: dict[str, list[str]] = collections.defaultdict(list)
+    stmt_path = FORMAL / "spec_statements.json"
+    statements = ({st["id"]: st["section"] for st in json.loads(stmt_path.read_text())["statements"]}
+                  if stmt_path.exists() else {})
     for law in laws:
         for r in law.get("specRefs", []):
             if r in ids:
                 covered[r].append(law["theorem"])
+            elif r in statements:
+                # statement-level refs (`<section>#<n>`, see spec_statements.json) credit their section
+                covered[statements[r]].append(law["theorem"])
             else:
                 unknown[r].append(law["theorem"])
     groups: dict[str, list[int]] = collections.defaultdict(lambda: [0, 0])
