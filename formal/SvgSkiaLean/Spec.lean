@@ -7,4 +7,6 @@ import SvgSkiaLean.Spec.Painting
 import SvgSkiaLean.Spec.Paths
 import SvgSkiaLean.Spec.Pservers
 import SvgSkiaLean.Spec.Shapes
+import SvgSkiaLean.Spec.Struct
+import SvgSkiaLean.Spec.Styling
 import SvgSkiaLean.Spec.Types

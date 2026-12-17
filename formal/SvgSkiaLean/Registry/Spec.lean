@@ -34,6 +34,12 @@ import SvgSkiaLean.Spec.Pservers.Spread
 import SvgSkiaLean.Spec.Pservers.Stops
 import SvgSkiaLean.Spec.Shapes.BasicShapes
 import SvgSkiaLean.Spec.Shapes.Rect
+import SvgSkiaLean.Spec.Struct.Conditional
+import SvgSkiaLean.Spec.Struct.Document
+import SvgSkiaLean.Spec.Struct.Grouping
+import SvgSkiaLean.Spec.Struct.Use
+import SvgSkiaLean.Spec.Styling.Cascade
+import SvgSkiaLean.Spec.Styling.PropertyIndex
 import SvgSkiaLean.Spec.Types.Angles
 import SvgSkiaLean.Spec.Types.ColorKeywords
 import SvgSkiaLean.Spec.Types.ColorSyntax
@@ -80,6 +86,12 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Pservers.Stops.laws,
   SvgSkiaLean.Spec.Shapes.BasicShapes.laws,
   SvgSkiaLean.Spec.Shapes.Rect.laws,
+  SvgSkiaLean.Spec.Struct.Conditional.laws,
+  SvgSkiaLean.Spec.Struct.Document.laws,
+  SvgSkiaLean.Spec.Struct.Grouping.laws,
+  SvgSkiaLean.Spec.Struct.Use.laws,
+  SvgSkiaLean.Spec.Styling.Cascade.laws,
+  SvgSkiaLean.Spec.Styling.PropertyIndex.laws,
   SvgSkiaLean.Spec.Types.Angles.laws,
   SvgSkiaLean.Spec.Types.ColorKeywords.laws,
   SvgSkiaLean.Spec.Types.ColorSyntax.laws,
