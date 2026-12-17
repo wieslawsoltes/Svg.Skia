@@ -123,17 +123,32 @@ import SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus
 import SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm
+import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler
+import SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintPhase
+import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRuntime
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDom
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutMethod
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutPlanner
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPlacementKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind
@@ -288,17 +303,32 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintPhase.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRuntime.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDom.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutMethod.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutPlanner.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextPlacementKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind.laws,
