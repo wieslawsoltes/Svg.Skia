@@ -261,6 +261,12 @@
       "file": "src/Svg.Animation/Animation/SvgAnimationClock.cs",
       "pattern": "if \\(time < TimeSpan\\.Zero\\)\\s*\\{\\s*time = TimeSpan\\.Zero;",
       "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock.seek_nonneg"
+    },
+    {
+      "id": "shim.sk_path.poly_points_self_reference",
+      "file": "src/ShimSkiaSharp/SKPath.cs",
+      "pattern": "public IList<SKPoint>\\? Points => _points \\?\\? \\(_inlinePointCount > 0 \\? this : null\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathPolyCommand.inline_poly_tostring_never_terminates"
     }
   ]
 }

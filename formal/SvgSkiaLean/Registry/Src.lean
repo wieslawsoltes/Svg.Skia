@@ -39,6 +39,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathOp
+import SvgSkiaLean.Src.ShimSkiaSharp.SKPathPolyCommand
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPicture
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPictureRecorder
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint
@@ -236,6 +237,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathOp.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.SKPathPolyCommand.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPicture.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPictureRecorder.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPoint.laws,

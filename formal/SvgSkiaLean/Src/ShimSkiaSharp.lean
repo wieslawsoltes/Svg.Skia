@@ -35,6 +35,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathOp
+import SvgSkiaLean.Src.ShimSkiaSharp.SKPathPolyCommand
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPicture
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPictureRecorder
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint
