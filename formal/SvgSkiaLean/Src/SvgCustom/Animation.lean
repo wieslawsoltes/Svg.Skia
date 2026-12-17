@@ -4,5 +4,6 @@ import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart

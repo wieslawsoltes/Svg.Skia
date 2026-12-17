@@ -2,6 +2,14 @@
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
+import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
+import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitKind
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames

@@ -1,4 +1,5 @@
 import SvgSkiaLean.Core.LawEntry
+import SvgSkiaLean.Backend.CanvasState
 
 /-!
   # src/Svg.CodeGen.Skia/SkiaCSharpCodeGenCounter.cs, SkiaCSharpCodeGen.cs — variable naming
@@ -26,9 +27,13 @@ def prefixes : List String :=
 
 theorem prefixes_distinct : prefixes.Nodup := by decide
 
-/-- `Draw(canvas)` delegates to guarded `DrawPicture`, so generated code never leaks canvas state. -/
-inductive Call | drawPicture
-theorem draw_is_single_guarded_call : [Call.drawPicture].length = 1 := rfl
+/-- `Draw(canvas)` delegates to guarded `DrawPicture`, so generated code never leaks canvas state:
+    guarded playback leaves the host frame and stack untouched for any recorded stream. -/
+theorem draw_is_single_guarded_call {α : Type} (s : SvgSkiaLean.Backend.CanvasState.St α)
+    (cs : List (SvgSkiaLean.Backend.Commands.Cmd α)) :
+    (SvgSkiaLean.Backend.CanvasState.step s (.picture cs)).cur.mat = s.cur.mat ∧
+    (SvgSkiaLean.Backend.CanvasState.step s (.picture cs)).stack = s.stack := by
+  simp [SvgSkiaLean.Backend.CanvasState.step]
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
