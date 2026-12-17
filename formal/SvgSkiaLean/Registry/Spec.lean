@@ -5,6 +5,12 @@ import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
 import SvgSkiaLean.Spec.Coords.Viewports
+import SvgSkiaLean.Spec.Paths.Arcs
+import SvgSkiaLean.Spec.Paths.PathData
+import SvgSkiaLean.Spec.Paths.PathLength
+import SvgSkiaLean.Spec.Paths.PathRules
+import SvgSkiaLean.Spec.Shapes.BasicShapes
+import SvgSkiaLean.Spec.Shapes.Rect
 import SvgSkiaLean.Spec.Types.Angles
 import SvgSkiaLean.Spec.Types.ColorKeywords
 import SvgSkiaLean.Spec.Types.ColorSyntax
@@ -22,6 +28,12 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Coords.Transforms.laws,
   SvgSkiaLean.Spec.Coords.ViewBox.laws,
   SvgSkiaLean.Spec.Coords.Viewports.laws,
+  SvgSkiaLean.Spec.Paths.Arcs.laws,
+  SvgSkiaLean.Spec.Paths.PathData.laws,
+  SvgSkiaLean.Spec.Paths.PathLength.laws,
+  SvgSkiaLean.Spec.Paths.PathRules.laws,
+  SvgSkiaLean.Spec.Shapes.BasicShapes.laws,
+  SvgSkiaLean.Spec.Shapes.Rect.laws,
   SvgSkiaLean.Spec.Types.Angles.laws,
   SvgSkiaLean.Spec.Types.ColorKeywords.laws,
   SvgSkiaLean.Spec.Types.ColorSyntax.laws,
