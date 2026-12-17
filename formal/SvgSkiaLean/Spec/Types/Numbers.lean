@@ -44,6 +44,14 @@ theorem div_pos' {a b : Rat} (ha : 0 < a) (hb : 0 < b) : 0 < a / b := by
 theorem mul_le_mul_right' {a b c : Rat} (h : a ≤ b) (hc : 0 ≤ c) : a * c ≤ b * c :=
   Rat.mul_le_mul_of_nonneg_right h hc
 
+/-- Non-deprecated `if_pos` for rewriting. -/
+theorem ite_pos' {α : Type} {c : Prop} [Decidable c] (h : c) {a b : α} :
+    (if c then a else b) = a := by simp [h]
+
+/-- Non-deprecated `if_neg` for rewriting. -/
+theorem ite_neg' {α : Type} {c : Prop} [Decidable c] (h : ¬c) {a b : α} :
+    (if c then a else b) = b := by simp [h]
+
 def isDigit (c : Char) : Bool := '0' ≤ c && c ≤ '9'
 
 /-- Consume a maximal run of ASCII digits; returns the digits and the rest. -/

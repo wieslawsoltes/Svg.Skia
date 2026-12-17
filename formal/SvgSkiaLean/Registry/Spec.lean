@@ -6,6 +6,9 @@ import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
 import SvgSkiaLean.Spec.Coords.Viewports
+import SvgSkiaLean.Spec.Masking.Clipping
+import SvgSkiaLean.Spec.Masking.Compositing
+import SvgSkiaLean.Spec.Masking.Mask
 import SvgSkiaLean.Spec.Painting.Dashes
 import SvgSkiaLean.Spec.Painting.FillRule
 import SvgSkiaLean.Spec.Painting.Markers
@@ -16,6 +19,10 @@ import SvgSkiaLean.Spec.Paths.Arcs
 import SvgSkiaLean.Spec.Paths.PathData
 import SvgSkiaLean.Spec.Paths.PathLength
 import SvgSkiaLean.Spec.Paths.PathRules
+import SvgSkiaLean.Spec.Pservers.Patterns
+import SvgSkiaLean.Spec.Pservers.Radial
+import SvgSkiaLean.Spec.Pservers.Spread
+import SvgSkiaLean.Spec.Pservers.Stops
 import SvgSkiaLean.Spec.Shapes.BasicShapes
 import SvgSkiaLean.Spec.Shapes.Rect
 import SvgSkiaLean.Spec.Types.Angles
@@ -36,6 +43,9 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Coords.Transforms.laws,
   SvgSkiaLean.Spec.Coords.ViewBox.laws,
   SvgSkiaLean.Spec.Coords.Viewports.laws,
+  SvgSkiaLean.Spec.Masking.Clipping.laws,
+  SvgSkiaLean.Spec.Masking.Compositing.laws,
+  SvgSkiaLean.Spec.Masking.Mask.laws,
   SvgSkiaLean.Spec.Painting.Dashes.laws,
   SvgSkiaLean.Spec.Painting.FillRule.laws,
   SvgSkiaLean.Spec.Painting.Markers.laws,
@@ -46,6 +56,10 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Paths.PathData.laws,
   SvgSkiaLean.Spec.Paths.PathLength.laws,
   SvgSkiaLean.Spec.Paths.PathRules.laws,
+  SvgSkiaLean.Spec.Pservers.Patterns.laws,
+  SvgSkiaLean.Spec.Pservers.Radial.laws,
+  SvgSkiaLean.Spec.Pservers.Spread.laws,
+  SvgSkiaLean.Spec.Pservers.Stops.laws,
   SvgSkiaLean.Spec.Shapes.BasicShapes.laws,
   SvgSkiaLean.Spec.Shapes.Rect.laws,
   SvgSkiaLean.Spec.Types.Angles.laws,
