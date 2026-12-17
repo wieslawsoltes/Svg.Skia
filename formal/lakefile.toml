@@ -1,0 +1,16 @@
+name = "svgskialean"
+version = "0.1.0"
+defaultTargets = ["SvgSkiaLean"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+warningAsError = true
+warn.sorry = true
+
+[[lean_lib]]
+name = "SvgSkiaLean"
+
+[[lean_exe]]
+name = "export_conformance"
+root = "ExportConformance"
