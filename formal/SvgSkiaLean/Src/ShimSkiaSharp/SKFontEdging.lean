@@ -15,26 +15,26 @@ inductive SKFontEdging where
   | subpixelAntialias
   deriving DecidableEq, Repr
 
-def SKFontEdging.all : List SKFontEdging := [.alias, .antialias, .subpixelAntialias]
+def SKFontEdging.allMembers : List SKFontEdging := [.alias, .antialias, .subpixelAntialias]
 
-def SKFontEdging.value : SKFontEdging → Int
+def SKFontEdging.discr : SKFontEdging → Int
   | .alias => 0
   | .antialias => 1
   | .subpixelAntialias => 2
 
-def SKFontEdging.name : SKFontEdging → String
+def SKFontEdging.csName : SKFontEdging → String
   | .alias => "Alias"
   | .antialias => "Antialias"
   | .subpixelAntialias => "SubpixelAntialias"
 
-def SKFontEdging.ofRaw (r : Int) : Option SKFontEdging := SKFontEdging.all.find? (fun x => x.value == r)
+def SKFontEdging.fromDiscr (r : Int) : Option SKFontEdging := SKFontEdging.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_font_edging_all_exhaustive : ∀ x : SKFontEdging, x ∈ SKFontEdging.all := by
+theorem s_k_font_edging_all_exhaustive : ∀ x : SKFontEdging, x ∈ SKFontEdging.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_font_edging_values_distinct : (SKFontEdging.all.map SKFontEdging.value).Nodup := by decide
+theorem s_k_font_edging_values_distinct : (SKFontEdging.allMembers.map SKFontEdging.discr).Nodup := by decide
 
-theorem s_k_font_edging_of_raw_value : ∀ x : SKFontEdging, SKFontEdging.ofRaw x.value = some x := by
+theorem s_k_font_edging_of_raw_value : ∀ x : SKFontEdging, SKFontEdging.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKFontEdging` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKFontEdging where
   | subpixelAntialias
   deriving DecidableEq, Repr
 
-def NativeSKFontEdging.name : NativeSKFontEdging → String
+def NativeSKFontEdging.csName : NativeSKFontEdging → String
   | .alias => "Alias"
   | .antialias => "Antialias"
   | .subpixelAntialias => "SubpixelAntialias"
@@ -57,14 +57,14 @@ def toNative : SKFontEdging → NativeSKFontEdging
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKFontEdging :=
-  match SKFontEdging.ofRaw r with
+  match SKFontEdging.fromDiscr r with
   | some x => toNative x
   | none => .antialias
 
 theorem s_k_font_edging_to_native_injective : ∀ x y : SKFontEdging, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_font_edging_to_native_name_preserving : ∀ x : SKFontEdging, (toNative x).name = x.name := by
+theorem s_k_font_edging_to_native_name_preserving : ∀ x : SKFontEdging, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_font_edging_fallback_arm : convertRaw 3 = .antialias := by decide

@@ -16,28 +16,28 @@ inductive SKShaderTileMode where
   | decal
   deriving DecidableEq, Repr
 
-def SKShaderTileMode.all : List SKShaderTileMode := [.clamp, .repeat, .mirror, .decal]
+def SKShaderTileMode.allMembers : List SKShaderTileMode := [.clamp, .repeat, .mirror, .decal]
 
-def SKShaderTileMode.value : SKShaderTileMode → Int
+def SKShaderTileMode.discr : SKShaderTileMode → Int
   | .clamp => 0
   | .repeat => 1
   | .mirror => 2
   | .decal => 3
 
-def SKShaderTileMode.name : SKShaderTileMode → String
+def SKShaderTileMode.csName : SKShaderTileMode → String
   | .clamp => "Clamp"
   | .repeat => "Repeat"
   | .mirror => "Mirror"
   | .decal => "Decal"
 
-def SKShaderTileMode.ofRaw (r : Int) : Option SKShaderTileMode := SKShaderTileMode.all.find? (fun x => x.value == r)
+def SKShaderTileMode.fromDiscr (r : Int) : Option SKShaderTileMode := SKShaderTileMode.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_shader_tile_mode_all_exhaustive : ∀ x : SKShaderTileMode, x ∈ SKShaderTileMode.all := by
+theorem s_k_shader_tile_mode_all_exhaustive : ∀ x : SKShaderTileMode, x ∈ SKShaderTileMode.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_shader_tile_mode_values_distinct : (SKShaderTileMode.all.map SKShaderTileMode.value).Nodup := by decide
+theorem s_k_shader_tile_mode_values_distinct : (SKShaderTileMode.allMembers.map SKShaderTileMode.discr).Nodup := by decide
 
-theorem s_k_shader_tile_mode_of_raw_value : ∀ x : SKShaderTileMode, SKShaderTileMode.ofRaw x.value = some x := by
+theorem s_k_shader_tile_mode_of_raw_value : ∀ x : SKShaderTileMode, SKShaderTileMode.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKShaderTileMode` constructors used by `SkiaModel`. -/
@@ -48,7 +48,7 @@ inductive NativeSKShaderTileMode where
   | decal
   deriving DecidableEq, Repr
 
-def NativeSKShaderTileMode.name : NativeSKShaderTileMode → String
+def NativeSKShaderTileMode.csName : NativeSKShaderTileMode → String
   | .clamp => "Clamp"
   | .repeat => "Repeat"
   | .mirror => "Mirror"
@@ -63,14 +63,14 @@ def toNative : SKShaderTileMode → NativeSKShaderTileMode
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKShaderTileMode :=
-  match SKShaderTileMode.ofRaw r with
+  match SKShaderTileMode.fromDiscr r with
   | some x => toNative x
   | none => .clamp
 
 theorem s_k_shader_tile_mode_to_native_injective : ∀ x y : SKShaderTileMode, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_shader_tile_mode_to_native_name_preserving : ∀ x : SKShaderTileMode, (toNative x).name = x.name := by
+theorem s_k_shader_tile_mode_to_native_name_preserving : ∀ x : SKShaderTileMode, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_shader_tile_mode_fallback_arm : convertRaw 4 = .clamp := by decide

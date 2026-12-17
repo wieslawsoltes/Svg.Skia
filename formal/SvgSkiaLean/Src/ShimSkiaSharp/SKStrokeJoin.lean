@@ -15,26 +15,26 @@ inductive SKStrokeJoin where
   | bevel
   deriving DecidableEq, Repr
 
-def SKStrokeJoin.all : List SKStrokeJoin := [.miter, .round, .bevel]
+def SKStrokeJoin.allMembers : List SKStrokeJoin := [.miter, .round, .bevel]
 
-def SKStrokeJoin.value : SKStrokeJoin → Int
+def SKStrokeJoin.discr : SKStrokeJoin → Int
   | .miter => 0
   | .round => 1
   | .bevel => 2
 
-def SKStrokeJoin.name : SKStrokeJoin → String
+def SKStrokeJoin.csName : SKStrokeJoin → String
   | .miter => "Miter"
   | .round => "Round"
   | .bevel => "Bevel"
 
-def SKStrokeJoin.ofRaw (r : Int) : Option SKStrokeJoin := SKStrokeJoin.all.find? (fun x => x.value == r)
+def SKStrokeJoin.fromDiscr (r : Int) : Option SKStrokeJoin := SKStrokeJoin.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_stroke_join_all_exhaustive : ∀ x : SKStrokeJoin, x ∈ SKStrokeJoin.all := by
+theorem s_k_stroke_join_all_exhaustive : ∀ x : SKStrokeJoin, x ∈ SKStrokeJoin.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_stroke_join_values_distinct : (SKStrokeJoin.all.map SKStrokeJoin.value).Nodup := by decide
+theorem s_k_stroke_join_values_distinct : (SKStrokeJoin.allMembers.map SKStrokeJoin.discr).Nodup := by decide
 
-theorem s_k_stroke_join_of_raw_value : ∀ x : SKStrokeJoin, SKStrokeJoin.ofRaw x.value = some x := by
+theorem s_k_stroke_join_of_raw_value : ∀ x : SKStrokeJoin, SKStrokeJoin.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKStrokeJoin` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKStrokeJoin where
   | bevel
   deriving DecidableEq, Repr
 
-def NativeSKStrokeJoin.name : NativeSKStrokeJoin → String
+def NativeSKStrokeJoin.csName : NativeSKStrokeJoin → String
   | .miter => "Miter"
   | .round => "Round"
   | .bevel => "Bevel"
@@ -57,14 +57,14 @@ def toNative : SKStrokeJoin → NativeSKStrokeJoin
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKStrokeJoin :=
-  match SKStrokeJoin.ofRaw r with
+  match SKStrokeJoin.fromDiscr r with
   | some x => toNative x
   | none => .miter
 
 theorem s_k_stroke_join_to_native_injective : ∀ x y : SKStrokeJoin, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_stroke_join_to_native_name_preserving : ∀ x : SKStrokeJoin, (toNative x).name = x.name := by
+theorem s_k_stroke_join_to_native_name_preserving : ∀ x : SKStrokeJoin, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_stroke_join_fallback_arm : convertRaw 3 = .miter := by decide

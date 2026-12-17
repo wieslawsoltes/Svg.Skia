@@ -41,9 +41,9 @@ inductive SKBlendMode where
   | luminosity
   deriving DecidableEq, Repr
 
-def SKBlendMode.all : List SKBlendMode := [.clear, .src, .dst, .srcOver, .dstOver, .srcIn, .dstIn, .srcOut, .dstOut, .srcATop, .dstATop, .xor, .plus, .modulate, .screen, .overlay, .darken, .lighten, .colorDodge, .colorBurn, .hardLight, .softLight, .difference, .exclusion, .multiply, .hue, .saturation, .color, .luminosity]
+def SKBlendMode.allMembers : List SKBlendMode := [.clear, .src, .dst, .srcOver, .dstOver, .srcIn, .dstIn, .srcOut, .dstOut, .srcATop, .dstATop, .xor, .plus, .modulate, .screen, .overlay, .darken, .lighten, .colorDodge, .colorBurn, .hardLight, .softLight, .difference, .exclusion, .multiply, .hue, .saturation, .color, .luminosity]
 
-def SKBlendMode.value : SKBlendMode → Int
+def SKBlendMode.discr : SKBlendMode → Int
   | .clear => 0
   | .src => 1
   | .dst => 2
@@ -74,7 +74,7 @@ def SKBlendMode.value : SKBlendMode → Int
   | .color => 27
   | .luminosity => 28
 
-def SKBlendMode.name : SKBlendMode → String
+def SKBlendMode.csName : SKBlendMode → String
   | .clear => "Clear"
   | .src => "Src"
   | .dst => "Dst"
@@ -105,14 +105,14 @@ def SKBlendMode.name : SKBlendMode → String
   | .color => "Color"
   | .luminosity => "Luminosity"
 
-def SKBlendMode.ofRaw (r : Int) : Option SKBlendMode := SKBlendMode.all.find? (fun x => x.value == r)
+def SKBlendMode.fromDiscr (r : Int) : Option SKBlendMode := SKBlendMode.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_blend_mode_all_exhaustive : ∀ x : SKBlendMode, x ∈ SKBlendMode.all := by
+theorem s_k_blend_mode_all_exhaustive : ∀ x : SKBlendMode, x ∈ SKBlendMode.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_blend_mode_values_distinct : (SKBlendMode.all.map SKBlendMode.value).Nodup := by decide
+theorem s_k_blend_mode_values_distinct : (SKBlendMode.allMembers.map SKBlendMode.discr).Nodup := by decide
 
-theorem s_k_blend_mode_of_raw_value : ∀ x : SKBlendMode, SKBlendMode.ofRaw x.value = some x := by
+theorem s_k_blend_mode_of_raw_value : ∀ x : SKBlendMode, SKBlendMode.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKBlendMode` constructors used by `SkiaModel`. -/
@@ -148,7 +148,7 @@ inductive NativeSKBlendMode where
   | luminosity
   deriving DecidableEq, Repr
 
-def NativeSKBlendMode.name : NativeSKBlendMode → String
+def NativeSKBlendMode.csName : NativeSKBlendMode → String
   | .clear => "Clear"
   | .src => "Src"
   | .dst => "Dst"
@@ -213,14 +213,14 @@ def toNative : SKBlendMode → NativeSKBlendMode
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKBlendMode :=
-  match SKBlendMode.ofRaw r with
+  match SKBlendMode.fromDiscr r with
   | some x => toNative x
   | none => .clear
 
 theorem s_k_blend_mode_to_native_injective : ∀ x y : SKBlendMode, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_blend_mode_to_native_name_preserving : ∀ x : SKBlendMode, (toNative x).name = x.name := by
+theorem s_k_blend_mode_to_native_name_preserving : ∀ x : SKBlendMode, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_blend_mode_fallback_is_destructive : convertRaw 29 = .clear := by decide

@@ -14,24 +14,24 @@ inductive SKPathFillType where
   | evenOdd
   deriving DecidableEq, Repr
 
-def SKPathFillType.all : List SKPathFillType := [.winding, .evenOdd]
+def SKPathFillType.allMembers : List SKPathFillType := [.winding, .evenOdd]
 
-def SKPathFillType.value : SKPathFillType → Int
+def SKPathFillType.discr : SKPathFillType → Int
   | .winding => 0
   | .evenOdd => 1
 
-def SKPathFillType.name : SKPathFillType → String
+def SKPathFillType.csName : SKPathFillType → String
   | .winding => "Winding"
   | .evenOdd => "EvenOdd"
 
-def SKPathFillType.ofRaw (r : Int) : Option SKPathFillType := SKPathFillType.all.find? (fun x => x.value == r)
+def SKPathFillType.fromDiscr (r : Int) : Option SKPathFillType := SKPathFillType.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_path_fill_type_all_exhaustive : ∀ x : SKPathFillType, x ∈ SKPathFillType.all := by
+theorem s_k_path_fill_type_all_exhaustive : ∀ x : SKPathFillType, x ∈ SKPathFillType.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_path_fill_type_values_distinct : (SKPathFillType.all.map SKPathFillType.value).Nodup := by decide
+theorem s_k_path_fill_type_values_distinct : (SKPathFillType.allMembers.map SKPathFillType.discr).Nodup := by decide
 
-theorem s_k_path_fill_type_of_raw_value : ∀ x : SKPathFillType, SKPathFillType.ofRaw x.value = some x := by
+theorem s_k_path_fill_type_of_raw_value : ∀ x : SKPathFillType, SKPathFillType.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKPathFillType` constructors used by `SkiaModel`. -/
@@ -40,7 +40,7 @@ inductive NativeSKPathFillType where
   | evenOdd
   deriving DecidableEq, Repr
 
-def NativeSKPathFillType.name : NativeSKPathFillType → String
+def NativeSKPathFillType.csName : NativeSKPathFillType → String
   | .winding => "Winding"
   | .evenOdd => "EvenOdd"
 
@@ -51,14 +51,14 @@ def toNative : SKPathFillType → NativeSKPathFillType
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKPathFillType :=
-  match SKPathFillType.ofRaw r with
+  match SKPathFillType.fromDiscr r with
   | some x => toNative x
   | none => .winding
 
 theorem s_k_path_fill_type_to_native_injective : ∀ x y : SKPathFillType, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_path_fill_type_to_native_name_preserving : ∀ x : SKPathFillType, (toNative x).name = x.name := by
+theorem s_k_path_fill_type_to_native_name_preserving : ∀ x : SKPathFillType, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_path_fill_type_fallback_arm : convertRaw 2 = .winding := by decide

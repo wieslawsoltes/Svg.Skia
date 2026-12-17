@@ -23,9 +23,9 @@ inductive SKFontStyleWeight where
   | extraBlack
   deriving DecidableEq, Repr
 
-def SKFontStyleWeight.all : List SKFontStyleWeight := [.invisible, .thin, .extraLight, .light, .normal, .medium, .semiBold, .bold, .extraBold, .black, .extraBlack]
+def SKFontStyleWeight.allMembers : List SKFontStyleWeight := [.invisible, .thin, .extraLight, .light, .normal, .medium, .semiBold, .bold, .extraBold, .black, .extraBlack]
 
-def SKFontStyleWeight.value : SKFontStyleWeight → Int
+def SKFontStyleWeight.discr : SKFontStyleWeight → Int
   | .invisible => 0
   | .thin => 100
   | .extraLight => 200
@@ -38,7 +38,7 @@ def SKFontStyleWeight.value : SKFontStyleWeight → Int
   | .black => 900
   | .extraBlack => 1000
 
-def SKFontStyleWeight.name : SKFontStyleWeight → String
+def SKFontStyleWeight.csName : SKFontStyleWeight → String
   | .invisible => "Invisible"
   | .thin => "Thin"
   | .extraLight => "ExtraLight"
@@ -51,14 +51,14 @@ def SKFontStyleWeight.name : SKFontStyleWeight → String
   | .black => "Black"
   | .extraBlack => "ExtraBlack"
 
-def SKFontStyleWeight.ofRaw (r : Int) : Option SKFontStyleWeight := SKFontStyleWeight.all.find? (fun x => x.value == r)
+def SKFontStyleWeight.fromDiscr (r : Int) : Option SKFontStyleWeight := SKFontStyleWeight.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_font_style_weight_all_exhaustive : ∀ x : SKFontStyleWeight, x ∈ SKFontStyleWeight.all := by
+theorem s_k_font_style_weight_all_exhaustive : ∀ x : SKFontStyleWeight, x ∈ SKFontStyleWeight.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_font_style_weight_values_distinct : (SKFontStyleWeight.all.map SKFontStyleWeight.value).Nodup := by decide
+theorem s_k_font_style_weight_values_distinct : (SKFontStyleWeight.allMembers.map SKFontStyleWeight.discr).Nodup := by decide
 
-theorem s_k_font_style_weight_of_raw_value : ∀ x : SKFontStyleWeight, SKFontStyleWeight.ofRaw x.value = some x := by
+theorem s_k_font_style_weight_of_raw_value : ∀ x : SKFontStyleWeight, SKFontStyleWeight.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKFontStyleWeight` constructors used by `SkiaModel`. -/
@@ -76,7 +76,7 @@ inductive NativeSKFontStyleWeight where
   | extraBlack
   deriving DecidableEq, Repr
 
-def NativeSKFontStyleWeight.name : NativeSKFontStyleWeight → String
+def NativeSKFontStyleWeight.csName : NativeSKFontStyleWeight → String
   | .invisible => "Invisible"
   | .thin => "Thin"
   | .extraLight => "ExtraLight"
@@ -105,14 +105,14 @@ def toNative : SKFontStyleWeight → NativeSKFontStyleWeight
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKFontStyleWeight :=
-  match SKFontStyleWeight.ofRaw r with
+  match SKFontStyleWeight.fromDiscr r with
   | some x => toNative x
   | none => .invisible
 
 theorem s_k_font_style_weight_to_native_injective : ∀ x y : SKFontStyleWeight, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_font_style_weight_to_native_name_preserving : ∀ x : SKFontStyleWeight, (toNative x).name = x.name := by
+theorem s_k_font_style_weight_to_native_name_preserving : ∀ x : SKFontStyleWeight, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_font_style_weight_fallback_arm : convertRaw 1001 = .invisible := by decide

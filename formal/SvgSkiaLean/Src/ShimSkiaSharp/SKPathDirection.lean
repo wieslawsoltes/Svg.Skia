@@ -14,24 +14,24 @@ inductive SKPathDirection where
   | counterClockwise
   deriving DecidableEq, Repr
 
-def SKPathDirection.all : List SKPathDirection := [.clockwise, .counterClockwise]
+def SKPathDirection.allMembers : List SKPathDirection := [.clockwise, .counterClockwise]
 
-def SKPathDirection.value : SKPathDirection → Int
+def SKPathDirection.discr : SKPathDirection → Int
   | .clockwise => 0
   | .counterClockwise => 1
 
-def SKPathDirection.name : SKPathDirection → String
+def SKPathDirection.csName : SKPathDirection → String
   | .clockwise => "Clockwise"
   | .counterClockwise => "CounterClockwise"
 
-def SKPathDirection.ofRaw (r : Int) : Option SKPathDirection := SKPathDirection.all.find? (fun x => x.value == r)
+def SKPathDirection.fromDiscr (r : Int) : Option SKPathDirection := SKPathDirection.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_path_direction_all_exhaustive : ∀ x : SKPathDirection, x ∈ SKPathDirection.all := by
+theorem s_k_path_direction_all_exhaustive : ∀ x : SKPathDirection, x ∈ SKPathDirection.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_path_direction_values_distinct : (SKPathDirection.all.map SKPathDirection.value).Nodup := by decide
+theorem s_k_path_direction_values_distinct : (SKPathDirection.allMembers.map SKPathDirection.discr).Nodup := by decide
 
-theorem s_k_path_direction_of_raw_value : ∀ x : SKPathDirection, SKPathDirection.ofRaw x.value = some x := by
+theorem s_k_path_direction_of_raw_value : ∀ x : SKPathDirection, SKPathDirection.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKPathDirection` constructors used by `SkiaModel`. -/
@@ -40,7 +40,7 @@ inductive NativeSKPathDirection where
   | counterClockwise
   deriving DecidableEq, Repr
 
-def NativeSKPathDirection.name : NativeSKPathDirection → String
+def NativeSKPathDirection.csName : NativeSKPathDirection → String
   | .clockwise => "Clockwise"
   | .counterClockwise => "CounterClockwise"
 
@@ -51,14 +51,14 @@ def toNative : SKPathDirection → NativeSKPathDirection
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKPathDirection :=
-  match SKPathDirection.ofRaw r with
+  match SKPathDirection.fromDiscr r with
   | some x => toNative x
   | none => .clockwise
 
 theorem s_k_path_direction_to_native_injective : ∀ x y : SKPathDirection, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_path_direction_to_native_name_preserving : ∀ x : SKPathDirection, (toNative x).name = x.name := by
+theorem s_k_path_direction_to_native_name_preserving : ∀ x : SKPathDirection, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_path_direction_fallback_arm : convertRaw 2 = .clockwise := by decide

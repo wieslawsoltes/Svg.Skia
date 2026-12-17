@@ -15,26 +15,26 @@ inductive SKTextAlign where
   | right
   deriving DecidableEq, Repr
 
-def SKTextAlign.all : List SKTextAlign := [.left, .center, .right]
+def SKTextAlign.allMembers : List SKTextAlign := [.left, .center, .right]
 
-def SKTextAlign.value : SKTextAlign → Int
+def SKTextAlign.discr : SKTextAlign → Int
   | .left => 0
   | .center => 1
   | .right => 2
 
-def SKTextAlign.name : SKTextAlign → String
+def SKTextAlign.csName : SKTextAlign → String
   | .left => "Left"
   | .center => "Center"
   | .right => "Right"
 
-def SKTextAlign.ofRaw (r : Int) : Option SKTextAlign := SKTextAlign.all.find? (fun x => x.value == r)
+def SKTextAlign.fromDiscr (r : Int) : Option SKTextAlign := SKTextAlign.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_text_align_all_exhaustive : ∀ x : SKTextAlign, x ∈ SKTextAlign.all := by
+theorem s_k_text_align_all_exhaustive : ∀ x : SKTextAlign, x ∈ SKTextAlign.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_text_align_values_distinct : (SKTextAlign.all.map SKTextAlign.value).Nodup := by decide
+theorem s_k_text_align_values_distinct : (SKTextAlign.allMembers.map SKTextAlign.discr).Nodup := by decide
 
-theorem s_k_text_align_of_raw_value : ∀ x : SKTextAlign, SKTextAlign.ofRaw x.value = some x := by
+theorem s_k_text_align_of_raw_value : ∀ x : SKTextAlign, SKTextAlign.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKTextAlign` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKTextAlign where
   | right
   deriving DecidableEq, Repr
 
-def NativeSKTextAlign.name : NativeSKTextAlign → String
+def NativeSKTextAlign.csName : NativeSKTextAlign → String
   | .left => "Left"
   | .center => "Center"
   | .right => "Right"
@@ -57,14 +57,14 @@ def toNative : SKTextAlign → NativeSKTextAlign
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKTextAlign :=
-  match SKTextAlign.ofRaw r with
+  match SKTextAlign.fromDiscr r with
   | some x => toNative x
   | none => .left
 
 theorem s_k_text_align_to_native_injective : ∀ x y : SKTextAlign, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_text_align_to_native_name_preserving : ∀ x : SKTextAlign, (toNative x).name = x.name := by
+theorem s_k_text_align_to_native_name_preserving : ∀ x : SKTextAlign, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_text_align_fallback_arm : convertRaw 3 = .left := by decide

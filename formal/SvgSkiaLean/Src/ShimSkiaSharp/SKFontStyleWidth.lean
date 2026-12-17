@@ -21,9 +21,9 @@ inductive SKFontStyleWidth where
   | ultraExpanded
   deriving DecidableEq, Repr
 
-def SKFontStyleWidth.all : List SKFontStyleWidth := [.ultraCondensed, .extraCondensed, .condensed, .semiCondensed, .normal, .semiExpanded, .expanded, .extraExpanded, .ultraExpanded]
+def SKFontStyleWidth.allMembers : List SKFontStyleWidth := [.ultraCondensed, .extraCondensed, .condensed, .semiCondensed, .normal, .semiExpanded, .expanded, .extraExpanded, .ultraExpanded]
 
-def SKFontStyleWidth.value : SKFontStyleWidth → Int
+def SKFontStyleWidth.discr : SKFontStyleWidth → Int
   | .ultraCondensed => 1
   | .extraCondensed => 2
   | .condensed => 3
@@ -34,7 +34,7 @@ def SKFontStyleWidth.value : SKFontStyleWidth → Int
   | .extraExpanded => 8
   | .ultraExpanded => 9
 
-def SKFontStyleWidth.name : SKFontStyleWidth → String
+def SKFontStyleWidth.csName : SKFontStyleWidth → String
   | .ultraCondensed => "UltraCondensed"
   | .extraCondensed => "ExtraCondensed"
   | .condensed => "Condensed"
@@ -45,14 +45,14 @@ def SKFontStyleWidth.name : SKFontStyleWidth → String
   | .extraExpanded => "ExtraExpanded"
   | .ultraExpanded => "UltraExpanded"
 
-def SKFontStyleWidth.ofRaw (r : Int) : Option SKFontStyleWidth := SKFontStyleWidth.all.find? (fun x => x.value == r)
+def SKFontStyleWidth.fromDiscr (r : Int) : Option SKFontStyleWidth := SKFontStyleWidth.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_font_style_width_all_exhaustive : ∀ x : SKFontStyleWidth, x ∈ SKFontStyleWidth.all := by
+theorem s_k_font_style_width_all_exhaustive : ∀ x : SKFontStyleWidth, x ∈ SKFontStyleWidth.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_font_style_width_values_distinct : (SKFontStyleWidth.all.map SKFontStyleWidth.value).Nodup := by decide
+theorem s_k_font_style_width_values_distinct : (SKFontStyleWidth.allMembers.map SKFontStyleWidth.discr).Nodup := by decide
 
-theorem s_k_font_style_width_of_raw_value : ∀ x : SKFontStyleWidth, SKFontStyleWidth.ofRaw x.value = some x := by
+theorem s_k_font_style_width_of_raw_value : ∀ x : SKFontStyleWidth, SKFontStyleWidth.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKFontStyleWidth` constructors used by `SkiaModel`. -/
@@ -68,7 +68,7 @@ inductive NativeSKFontStyleWidth where
   | ultraExpanded
   deriving DecidableEq, Repr
 
-def NativeSKFontStyleWidth.name : NativeSKFontStyleWidth → String
+def NativeSKFontStyleWidth.csName : NativeSKFontStyleWidth → String
   | .ultraCondensed => "UltraCondensed"
   | .extraCondensed => "ExtraCondensed"
   | .condensed => "Condensed"
@@ -93,14 +93,14 @@ def toNative : SKFontStyleWidth → NativeSKFontStyleWidth
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKFontStyleWidth :=
-  match SKFontStyleWidth.ofRaw r with
+  match SKFontStyleWidth.fromDiscr r with
   | some x => toNative x
   | none => .ultraCondensed
 
 theorem s_k_font_style_width_to_native_injective : ∀ x y : SKFontStyleWidth, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_font_style_width_to_native_name_preserving : ∀ x : SKFontStyleWidth, (toNative x).name = x.name := by
+theorem s_k_font_style_width_to_native_name_preserving : ∀ x : SKFontStyleWidth, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_font_style_width_fallback_arm : convertRaw 10 = .ultraCondensed := by decide

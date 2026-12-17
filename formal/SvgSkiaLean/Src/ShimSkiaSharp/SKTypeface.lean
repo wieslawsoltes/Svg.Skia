@@ -11,11 +11,11 @@ open SvgSkiaLean.Src.ShimSkiaSharp.SKFontStyleWeight
 
 /-- CSS numeric weights map onto `SKFontStyleWeight` discriminants 0..1000 in steps of 100. -/
 theorem weight_values_are_css_hundreds :
-    SKFontStyleWeight.all.map SKFontStyleWeight.value = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] := by
+    SKFontStyleWeight.allMembers.map SKFontStyleWeight.discr = [0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000] := by
   decide
 
 theorem normal_bold_css (w : SKFontStyleWeight) :
-    (w = .normal → w.value = 400) ∧ (w = .bold → w.value = 700) := by
+    (w = .normal → w.discr = 400) ∧ (w = .bold → w.discr = 700) := by
   constructor <;> intro h <;> subst h <;> rfl
 
 open SvgSkiaLean.Core.LawEntry in

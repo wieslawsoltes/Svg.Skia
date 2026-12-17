@@ -15,26 +15,26 @@ inductive SKPaintStyle where
   | strokeAndFill
   deriving DecidableEq, Repr
 
-def SKPaintStyle.all : List SKPaintStyle := [.fill, .stroke, .strokeAndFill]
+def SKPaintStyle.allMembers : List SKPaintStyle := [.fill, .stroke, .strokeAndFill]
 
-def SKPaintStyle.value : SKPaintStyle → Int
+def SKPaintStyle.discr : SKPaintStyle → Int
   | .fill => 0
   | .stroke => 1
   | .strokeAndFill => 2
 
-def SKPaintStyle.name : SKPaintStyle → String
+def SKPaintStyle.csName : SKPaintStyle → String
   | .fill => "Fill"
   | .stroke => "Stroke"
   | .strokeAndFill => "StrokeAndFill"
 
-def SKPaintStyle.ofRaw (r : Int) : Option SKPaintStyle := SKPaintStyle.all.find? (fun x => x.value == r)
+def SKPaintStyle.fromDiscr (r : Int) : Option SKPaintStyle := SKPaintStyle.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_paint_style_all_exhaustive : ∀ x : SKPaintStyle, x ∈ SKPaintStyle.all := by
+theorem s_k_paint_style_all_exhaustive : ∀ x : SKPaintStyle, x ∈ SKPaintStyle.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_paint_style_values_distinct : (SKPaintStyle.all.map SKPaintStyle.value).Nodup := by decide
+theorem s_k_paint_style_values_distinct : (SKPaintStyle.allMembers.map SKPaintStyle.discr).Nodup := by decide
 
-theorem s_k_paint_style_of_raw_value : ∀ x : SKPaintStyle, SKPaintStyle.ofRaw x.value = some x := by
+theorem s_k_paint_style_of_raw_value : ∀ x : SKPaintStyle, SKPaintStyle.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKPaintStyle` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKPaintStyle where
   | strokeAndFill
   deriving DecidableEq, Repr
 
-def NativeSKPaintStyle.name : NativeSKPaintStyle → String
+def NativeSKPaintStyle.csName : NativeSKPaintStyle → String
   | .fill => "Fill"
   | .stroke => "Stroke"
   | .strokeAndFill => "StrokeAndFill"
@@ -57,14 +57,14 @@ def toNative : SKPaintStyle → NativeSKPaintStyle
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKPaintStyle :=
-  match SKPaintStyle.ofRaw r with
+  match SKPaintStyle.fromDiscr r with
   | some x => toNative x
   | none => .fill
 
 theorem s_k_paint_style_to_native_injective : ∀ x y : SKPaintStyle, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_paint_style_to_native_name_preserving : ∀ x : SKPaintStyle, (toNative x).name = x.name := by
+theorem s_k_paint_style_to_native_name_preserving : ∀ x : SKPaintStyle, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_paint_style_fallback_arm : convertRaw 3 = .fill := by decide

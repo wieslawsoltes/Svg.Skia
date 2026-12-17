@@ -14,24 +14,24 @@ inductive SKFilterMode where
   | linear
   deriving DecidableEq, Repr
 
-def SKFilterMode.all : List SKFilterMode := [.nearest, .linear]
+def SKFilterMode.allMembers : List SKFilterMode := [.nearest, .linear]
 
-def SKFilterMode.value : SKFilterMode → Int
+def SKFilterMode.discr : SKFilterMode → Int
   | .nearest => 0
   | .linear => 1
 
-def SKFilterMode.name : SKFilterMode → String
+def SKFilterMode.csName : SKFilterMode → String
   | .nearest => "Nearest"
   | .linear => "Linear"
 
-def SKFilterMode.ofRaw (r : Int) : Option SKFilterMode := SKFilterMode.all.find? (fun x => x.value == r)
+def SKFilterMode.fromDiscr (r : Int) : Option SKFilterMode := SKFilterMode.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_filter_mode_all_exhaustive : ∀ x : SKFilterMode, x ∈ SKFilterMode.all := by
+theorem s_k_filter_mode_all_exhaustive : ∀ x : SKFilterMode, x ∈ SKFilterMode.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_filter_mode_values_distinct : (SKFilterMode.all.map SKFilterMode.value).Nodup := by decide
+theorem s_k_filter_mode_values_distinct : (SKFilterMode.allMembers.map SKFilterMode.discr).Nodup := by decide
 
-theorem s_k_filter_mode_of_raw_value : ∀ x : SKFilterMode, SKFilterMode.ofRaw x.value = some x := by
+theorem s_k_filter_mode_of_raw_value : ∀ x : SKFilterMode, SKFilterMode.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 open SvgSkiaLean.Core.LawEntry in

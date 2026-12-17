@@ -14,24 +14,24 @@ inductive SKColorSpace where
   | srgbLinear
   deriving DecidableEq, Repr
 
-def SKColorSpace.all : List SKColorSpace := [.srgb, .srgbLinear]
+def SKColorSpace.allMembers : List SKColorSpace := [.srgb, .srgbLinear]
 
-def SKColorSpace.value : SKColorSpace → Int
+def SKColorSpace.discr : SKColorSpace → Int
   | .srgb => 0
   | .srgbLinear => 1
 
-def SKColorSpace.name : SKColorSpace → String
+def SKColorSpace.csName : SKColorSpace → String
   | .srgb => "Srgb"
   | .srgbLinear => "SrgbLinear"
 
-def SKColorSpace.ofRaw (r : Int) : Option SKColorSpace := SKColorSpace.all.find? (fun x => x.value == r)
+def SKColorSpace.fromDiscr (r : Int) : Option SKColorSpace := SKColorSpace.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_color_space_all_exhaustive : ∀ x : SKColorSpace, x ∈ SKColorSpace.all := by
+theorem s_k_color_space_all_exhaustive : ∀ x : SKColorSpace, x ∈ SKColorSpace.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_color_space_values_distinct : (SKColorSpace.all.map SKColorSpace.value).Nodup := by decide
+theorem s_k_color_space_values_distinct : (SKColorSpace.allMembers.map SKColorSpace.discr).Nodup := by decide
 
-theorem s_k_color_space_of_raw_value : ∀ x : SKColorSpace, SKColorSpace.ofRaw x.value = some x := by
+theorem s_k_color_space_of_raw_value : ∀ x : SKColorSpace, SKColorSpace.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 open SvgSkiaLean.Core.LawEntry in

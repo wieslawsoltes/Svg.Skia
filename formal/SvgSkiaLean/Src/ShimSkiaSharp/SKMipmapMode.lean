@@ -15,26 +15,26 @@ inductive SKMipmapMode where
   | linear
   deriving DecidableEq, Repr
 
-def SKMipmapMode.all : List SKMipmapMode := [.«none», .nearest, .linear]
+def SKMipmapMode.allMembers : List SKMipmapMode := [.«none», .nearest, .linear]
 
-def SKMipmapMode.value : SKMipmapMode → Int
+def SKMipmapMode.discr : SKMipmapMode → Int
   | .«none» => 0
   | .nearest => 1
   | .linear => 2
 
-def SKMipmapMode.name : SKMipmapMode → String
+def SKMipmapMode.csName : SKMipmapMode → String
   | .«none» => "None"
   | .nearest => "Nearest"
   | .linear => "Linear"
 
-def SKMipmapMode.ofRaw (r : Int) : Option SKMipmapMode := SKMipmapMode.all.find? (fun x => x.value == r)
+def SKMipmapMode.fromDiscr (r : Int) : Option SKMipmapMode := SKMipmapMode.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_mipmap_mode_all_exhaustive : ∀ x : SKMipmapMode, x ∈ SKMipmapMode.all := by
+theorem s_k_mipmap_mode_all_exhaustive : ∀ x : SKMipmapMode, x ∈ SKMipmapMode.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_mipmap_mode_values_distinct : (SKMipmapMode.all.map SKMipmapMode.value).Nodup := by decide
+theorem s_k_mipmap_mode_values_distinct : (SKMipmapMode.allMembers.map SKMipmapMode.discr).Nodup := by decide
 
-theorem s_k_mipmap_mode_of_raw_value : ∀ x : SKMipmapMode, SKMipmapMode.ofRaw x.value = some x := by
+theorem s_k_mipmap_mode_of_raw_value : ∀ x : SKMipmapMode, SKMipmapMode.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 open SvgSkiaLean.Core.LawEntry in

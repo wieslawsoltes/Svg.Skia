@@ -14,24 +14,24 @@ inductive SKClipOperation where
   | intersect
   deriving DecidableEq, Repr
 
-def SKClipOperation.all : List SKClipOperation := [.difference, .intersect]
+def SKClipOperation.allMembers : List SKClipOperation := [.difference, .intersect]
 
-def SKClipOperation.value : SKClipOperation → Int
+def SKClipOperation.discr : SKClipOperation → Int
   | .difference => 0
   | .intersect => 1
 
-def SKClipOperation.name : SKClipOperation → String
+def SKClipOperation.csName : SKClipOperation → String
   | .difference => "Difference"
   | .intersect => "Intersect"
 
-def SKClipOperation.ofRaw (r : Int) : Option SKClipOperation := SKClipOperation.all.find? (fun x => x.value == r)
+def SKClipOperation.fromDiscr (r : Int) : Option SKClipOperation := SKClipOperation.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_clip_operation_all_exhaustive : ∀ x : SKClipOperation, x ∈ SKClipOperation.all := by
+theorem s_k_clip_operation_all_exhaustive : ∀ x : SKClipOperation, x ∈ SKClipOperation.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_clip_operation_values_distinct : (SKClipOperation.all.map SKClipOperation.value).Nodup := by decide
+theorem s_k_clip_operation_values_distinct : (SKClipOperation.allMembers.map SKClipOperation.discr).Nodup := by decide
 
-theorem s_k_clip_operation_of_raw_value : ∀ x : SKClipOperation, SKClipOperation.ofRaw x.value = some x := by
+theorem s_k_clip_operation_of_raw_value : ∀ x : SKClipOperation, SKClipOperation.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKClipOperation` constructors used by `SkiaModel`. -/
@@ -40,7 +40,7 @@ inductive NativeSKClipOperation where
   | intersect
   deriving DecidableEq, Repr
 
-def NativeSKClipOperation.name : NativeSKClipOperation → String
+def NativeSKClipOperation.csName : NativeSKClipOperation → String
   | .difference => "Difference"
   | .intersect => "Intersect"
 
@@ -51,14 +51,14 @@ def toNative : SKClipOperation → NativeSKClipOperation
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKClipOperation :=
-  match SKClipOperation.ofRaw r with
+  match SKClipOperation.fromDiscr r with
   | some x => toNative x
   | none => .difference
 
 theorem s_k_clip_operation_to_native_injective : ∀ x y : SKClipOperation, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_clip_operation_to_native_name_preserving : ∀ x : SKClipOperation, (toNative x).name = x.name := by
+theorem s_k_clip_operation_to_native_name_preserving : ∀ x : SKClipOperation, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_clip_operation_fallback_arm : convertRaw 2 = .difference := by decide

@@ -14,24 +14,24 @@ inductive SKPathArcSize where
   | large
   deriving DecidableEq, Repr
 
-def SKPathArcSize.all : List SKPathArcSize := [.small, .large]
+def SKPathArcSize.allMembers : List SKPathArcSize := [.small, .large]
 
-def SKPathArcSize.value : SKPathArcSize → Int
+def SKPathArcSize.discr : SKPathArcSize → Int
   | .small => 0
   | .large => 1
 
-def SKPathArcSize.name : SKPathArcSize → String
+def SKPathArcSize.csName : SKPathArcSize → String
   | .small => "Small"
   | .large => "Large"
 
-def SKPathArcSize.ofRaw (r : Int) : Option SKPathArcSize := SKPathArcSize.all.find? (fun x => x.value == r)
+def SKPathArcSize.fromDiscr (r : Int) : Option SKPathArcSize := SKPathArcSize.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_path_arc_size_all_exhaustive : ∀ x : SKPathArcSize, x ∈ SKPathArcSize.all := by
+theorem s_k_path_arc_size_all_exhaustive : ∀ x : SKPathArcSize, x ∈ SKPathArcSize.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_path_arc_size_values_distinct : (SKPathArcSize.all.map SKPathArcSize.value).Nodup := by decide
+theorem s_k_path_arc_size_values_distinct : (SKPathArcSize.allMembers.map SKPathArcSize.discr).Nodup := by decide
 
-theorem s_k_path_arc_size_of_raw_value : ∀ x : SKPathArcSize, SKPathArcSize.ofRaw x.value = some x := by
+theorem s_k_path_arc_size_of_raw_value : ∀ x : SKPathArcSize, SKPathArcSize.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKPathArcSize` constructors used by `SkiaModel`. -/
@@ -40,7 +40,7 @@ inductive NativeSKPathArcSize where
   | large
   deriving DecidableEq, Repr
 
-def NativeSKPathArcSize.name : NativeSKPathArcSize → String
+def NativeSKPathArcSize.csName : NativeSKPathArcSize → String
   | .small => "Small"
   | .large => "Large"
 
@@ -51,14 +51,14 @@ def toNative : SKPathArcSize → NativeSKPathArcSize
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKPathArcSize :=
-  match SKPathArcSize.ofRaw r with
+  match SKPathArcSize.fromDiscr r with
   | some x => toNative x
   | none => .small
 
 theorem s_k_path_arc_size_to_native_injective : ∀ x y : SKPathArcSize, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_path_arc_size_to_native_name_preserving : ∀ x : SKPathArcSize, (toNative x).name = x.name := by
+theorem s_k_path_arc_size_to_native_name_preserving : ∀ x : SKPathArcSize, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_path_arc_size_fallback_arm : convertRaw 2 = .small := by decide

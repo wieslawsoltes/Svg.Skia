@@ -16,28 +16,28 @@ inductive SKColorChannel where
   | a
   deriving DecidableEq, Repr
 
-def SKColorChannel.all : List SKColorChannel := [.r, .g, .b, .a]
+def SKColorChannel.allMembers : List SKColorChannel := [.r, .g, .b, .a]
 
-def SKColorChannel.value : SKColorChannel → Int
+def SKColorChannel.discr : SKColorChannel → Int
   | .r => 0
   | .g => 1
   | .b => 2
   | .a => 3
 
-def SKColorChannel.name : SKColorChannel → String
+def SKColorChannel.csName : SKColorChannel → String
   | .r => "R"
   | .g => "G"
   | .b => "B"
   | .a => "A"
 
-def SKColorChannel.ofRaw (r : Int) : Option SKColorChannel := SKColorChannel.all.find? (fun x => x.value == r)
+def SKColorChannel.fromDiscr (r : Int) : Option SKColorChannel := SKColorChannel.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_color_channel_all_exhaustive : ∀ x : SKColorChannel, x ∈ SKColorChannel.all := by
+theorem s_k_color_channel_all_exhaustive : ∀ x : SKColorChannel, x ∈ SKColorChannel.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_color_channel_values_distinct : (SKColorChannel.all.map SKColorChannel.value).Nodup := by decide
+theorem s_k_color_channel_values_distinct : (SKColorChannel.allMembers.map SKColorChannel.discr).Nodup := by decide
 
-theorem s_k_color_channel_of_raw_value : ∀ x : SKColorChannel, SKColorChannel.ofRaw x.value = some x := by
+theorem s_k_color_channel_of_raw_value : ∀ x : SKColorChannel, SKColorChannel.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKColorChannel` constructors used by `SkiaModel`. -/
@@ -48,7 +48,7 @@ inductive NativeSKColorChannel where
   | a
   deriving DecidableEq, Repr
 
-def NativeSKColorChannel.name : NativeSKColorChannel → String
+def NativeSKColorChannel.csName : NativeSKColorChannel → String
   | .r => "R"
   | .g => "G"
   | .b => "B"
@@ -63,14 +63,14 @@ def toNative : SKColorChannel → NativeSKColorChannel
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKColorChannel :=
-  match SKColorChannel.ofRaw r with
+  match SKColorChannel.fromDiscr r with
   | some x => toNative x
   | none => .r
 
 theorem s_k_color_channel_to_native_injective : ∀ x y : SKColorChannel, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_color_channel_to_native_name_preserving : ∀ x : SKColorChannel, (toNative x).name = x.name := by
+theorem s_k_color_channel_to_native_name_preserving : ∀ x : SKColorChannel, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_color_channel_fallback_arm : convertRaw 4 = .r := by decide

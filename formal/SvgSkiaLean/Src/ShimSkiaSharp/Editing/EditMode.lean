@@ -14,30 +14,30 @@ inductive EditMode where
   | cloneOnWrite
   deriving DecidableEq, Repr
 
-def EditMode.all : List EditMode := [.inPlace, .cloneOnWrite]
+def EditMode.allMembers : List EditMode := [.inPlace, .cloneOnWrite]
 
-def EditMode.value : EditMode → Int
+def EditMode.discr : EditMode → Int
   | .inPlace => 0
   | .cloneOnWrite => 1
 
-def EditMode.name : EditMode → String
+def EditMode.csName : EditMode → String
   | .inPlace => "InPlace"
   | .cloneOnWrite => "CloneOnWrite"
 
-def EditMode.ofRaw (r : Int) : Option EditMode := EditMode.all.find? (fun x => x.value == r)
+def EditMode.fromDiscr (r : Int) : Option EditMode := EditMode.allMembers.find? (fun x => x.discr == r)
 
-theorem edit_mode_all_exhaustive : ∀ x : EditMode, x ∈ EditMode.all := by
+theorem edit_mode_all_exhaustive : ∀ x : EditMode, x ∈ EditMode.allMembers := by
   intro x; cases x <;> decide
 
-theorem edit_mode_values_distinct : (EditMode.all.map EditMode.value).Nodup := by decide
+theorem edit_mode_values_distinct : (EditMode.allMembers.map EditMode.discr).Nodup := by decide
 
-theorem edit_mode_of_raw_value : ∀ x : EditMode, EditMode.ofRaw x.value = some x := by
+theorem edit_mode_of_raw_value : ∀ x : EditMode, EditMode.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``edit_mode_all_exhaustive, .impl, "ShimSkiaSharp/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode constructor list is exhaustive."⟩,
-  ⟨``edit_mode_values_distinct, .impl, "ShimSkiaSharp/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode discriminants are pairwise distinct."⟩,
-  ⟨``edit_mode_of_raw_value, .impl, "ShimSkiaSharp/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode raw values round-trip."⟩ ]
+  ⟨``edit_mode_all_exhaustive, .impl, "ShimSkiaSharp/Editing/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode constructor list is exhaustive."⟩,
+  ⟨``edit_mode_values_distinct, .impl, "ShimSkiaSharp/Editing/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode discriminants are pairwise distinct."⟩,
+  ⟨``edit_mode_of_raw_value, .impl, "ShimSkiaSharp/Editing/EditMode", "src/ShimSkiaSharp/Editing/EditMode.cs", "L5-L9", [], "EditMode raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.Editing.EditMode

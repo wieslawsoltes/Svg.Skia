@@ -15,26 +15,26 @@ inductive SKStrokeCap where
   | square
   deriving DecidableEq, Repr
 
-def SKStrokeCap.all : List SKStrokeCap := [.butt, .round, .square]
+def SKStrokeCap.allMembers : List SKStrokeCap := [.butt, .round, .square]
 
-def SKStrokeCap.value : SKStrokeCap → Int
+def SKStrokeCap.discr : SKStrokeCap → Int
   | .butt => 0
   | .round => 1
   | .square => 2
 
-def SKStrokeCap.name : SKStrokeCap → String
+def SKStrokeCap.csName : SKStrokeCap → String
   | .butt => "Butt"
   | .round => "Round"
   | .square => "Square"
 
-def SKStrokeCap.ofRaw (r : Int) : Option SKStrokeCap := SKStrokeCap.all.find? (fun x => x.value == r)
+def SKStrokeCap.fromDiscr (r : Int) : Option SKStrokeCap := SKStrokeCap.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_stroke_cap_all_exhaustive : ∀ x : SKStrokeCap, x ∈ SKStrokeCap.all := by
+theorem s_k_stroke_cap_all_exhaustive : ∀ x : SKStrokeCap, x ∈ SKStrokeCap.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_stroke_cap_values_distinct : (SKStrokeCap.all.map SKStrokeCap.value).Nodup := by decide
+theorem s_k_stroke_cap_values_distinct : (SKStrokeCap.allMembers.map SKStrokeCap.discr).Nodup := by decide
 
-theorem s_k_stroke_cap_of_raw_value : ∀ x : SKStrokeCap, SKStrokeCap.ofRaw x.value = some x := by
+theorem s_k_stroke_cap_of_raw_value : ∀ x : SKStrokeCap, SKStrokeCap.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKStrokeCap` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKStrokeCap where
   | square
   deriving DecidableEq, Repr
 
-def NativeSKStrokeCap.name : NativeSKStrokeCap → String
+def NativeSKStrokeCap.csName : NativeSKStrokeCap → String
   | .butt => "Butt"
   | .round => "Round"
   | .square => "Square"
@@ -57,14 +57,14 @@ def toNative : SKStrokeCap → NativeSKStrokeCap
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKStrokeCap :=
-  match SKStrokeCap.ofRaw r with
+  match SKStrokeCap.fromDiscr r with
   | some x => toNative x
   | none => .butt
 
 theorem s_k_stroke_cap_to_native_injective : ∀ x y : SKStrokeCap, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_stroke_cap_to_native_name_preserving : ∀ x : SKStrokeCap, (toNative x).name = x.name := by
+theorem s_k_stroke_cap_to_native_name_preserving : ∀ x : SKStrokeCap, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_stroke_cap_fallback_arm : convertRaw 3 = .butt := by decide

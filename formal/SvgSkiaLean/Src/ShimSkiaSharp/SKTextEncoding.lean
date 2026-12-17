@@ -16,28 +16,28 @@ inductive SKTextEncoding where
   | glyphId
   deriving DecidableEq, Repr
 
-def SKTextEncoding.all : List SKTextEncoding := [.utf8, .utf16, .utf32, .glyphId]
+def SKTextEncoding.allMembers : List SKTextEncoding := [.utf8, .utf16, .utf32, .glyphId]
 
-def SKTextEncoding.value : SKTextEncoding → Int
+def SKTextEncoding.discr : SKTextEncoding → Int
   | .utf8 => 0
   | .utf16 => 1
   | .utf32 => 2
   | .glyphId => 3
 
-def SKTextEncoding.name : SKTextEncoding → String
+def SKTextEncoding.csName : SKTextEncoding → String
   | .utf8 => "Utf8"
   | .utf16 => "Utf16"
   | .utf32 => "Utf32"
   | .glyphId => "GlyphId"
 
-def SKTextEncoding.ofRaw (r : Int) : Option SKTextEncoding := SKTextEncoding.all.find? (fun x => x.value == r)
+def SKTextEncoding.fromDiscr (r : Int) : Option SKTextEncoding := SKTextEncoding.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_text_encoding_all_exhaustive : ∀ x : SKTextEncoding, x ∈ SKTextEncoding.all := by
+theorem s_k_text_encoding_all_exhaustive : ∀ x : SKTextEncoding, x ∈ SKTextEncoding.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_text_encoding_values_distinct : (SKTextEncoding.all.map SKTextEncoding.value).Nodup := by decide
+theorem s_k_text_encoding_values_distinct : (SKTextEncoding.allMembers.map SKTextEncoding.discr).Nodup := by decide
 
-theorem s_k_text_encoding_of_raw_value : ∀ x : SKTextEncoding, SKTextEncoding.ofRaw x.value = some x := by
+theorem s_k_text_encoding_of_raw_value : ∀ x : SKTextEncoding, SKTextEncoding.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKTextEncoding` constructors used by `SkiaModel`. -/
@@ -48,7 +48,7 @@ inductive NativeSKTextEncoding where
   | glyphId
   deriving DecidableEq, Repr
 
-def NativeSKTextEncoding.name : NativeSKTextEncoding → String
+def NativeSKTextEncoding.csName : NativeSKTextEncoding → String
   | .utf8 => "Utf8"
   | .utf16 => "Utf16"
   | .utf32 => "Utf32"
@@ -63,14 +63,14 @@ def toNative : SKTextEncoding → NativeSKTextEncoding
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKTextEncoding :=
-  match SKTextEncoding.ofRaw r with
+  match SKTextEncoding.fromDiscr r with
   | some x => toNative x
   | none => .utf8
 
 theorem s_k_text_encoding_to_native_injective : ∀ x y : SKTextEncoding, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_text_encoding_to_native_name_preserving : ∀ x : SKTextEncoding, (toNative x).name = x.name := by
+theorem s_k_text_encoding_to_native_name_preserving : ∀ x : SKTextEncoding, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_text_encoding_fallback_arm : convertRaw 4 = .utf8 := by decide

@@ -17,30 +17,30 @@ inductive SKPathOp where
   | reverseDifference
   deriving DecidableEq, Repr
 
-def SKPathOp.all : List SKPathOp := [.difference, .intersect, .union, .xor, .reverseDifference]
+def SKPathOp.allMembers : List SKPathOp := [.difference, .intersect, .union, .xor, .reverseDifference]
 
-def SKPathOp.value : SKPathOp → Int
+def SKPathOp.discr : SKPathOp → Int
   | .difference => 0
   | .intersect => 1
   | .union => 2
   | .xor => 3
   | .reverseDifference => 4
 
-def SKPathOp.name : SKPathOp → String
+def SKPathOp.csName : SKPathOp → String
   | .difference => "Difference"
   | .intersect => "Intersect"
   | .union => "Union"
   | .xor => "Xor"
   | .reverseDifference => "ReverseDifference"
 
-def SKPathOp.ofRaw (r : Int) : Option SKPathOp := SKPathOp.all.find? (fun x => x.value == r)
+def SKPathOp.fromDiscr (r : Int) : Option SKPathOp := SKPathOp.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_path_op_all_exhaustive : ∀ x : SKPathOp, x ∈ SKPathOp.all := by
+theorem s_k_path_op_all_exhaustive : ∀ x : SKPathOp, x ∈ SKPathOp.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_path_op_values_distinct : (SKPathOp.all.map SKPathOp.value).Nodup := by decide
+theorem s_k_path_op_values_distinct : (SKPathOp.allMembers.map SKPathOp.discr).Nodup := by decide
 
-theorem s_k_path_op_of_raw_value : ∀ x : SKPathOp, SKPathOp.ofRaw x.value = some x := by
+theorem s_k_path_op_of_raw_value : ∀ x : SKPathOp, SKPathOp.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 open SvgSkiaLean.Core.LawEntry in

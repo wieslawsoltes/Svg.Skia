@@ -16,28 +16,28 @@ inductive SKFilterQuality where
   | high
   deriving DecidableEq, Repr
 
-def SKFilterQuality.all : List SKFilterQuality := [.«none», .low, .medium, .high]
+def SKFilterQuality.allMembers : List SKFilterQuality := [.«none», .low, .medium, .high]
 
-def SKFilterQuality.value : SKFilterQuality → Int
+def SKFilterQuality.discr : SKFilterQuality → Int
   | .«none» => 0
   | .low => 1
   | .medium => 2
   | .high => 3
 
-def SKFilterQuality.name : SKFilterQuality → String
+def SKFilterQuality.csName : SKFilterQuality → String
   | .«none» => "None"
   | .low => "Low"
   | .medium => "Medium"
   | .high => "High"
 
-def SKFilterQuality.ofRaw (r : Int) : Option SKFilterQuality := SKFilterQuality.all.find? (fun x => x.value == r)
+def SKFilterQuality.fromDiscr (r : Int) : Option SKFilterQuality := SKFilterQuality.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_filter_quality_all_exhaustive : ∀ x : SKFilterQuality, x ∈ SKFilterQuality.all := by
+theorem s_k_filter_quality_all_exhaustive : ∀ x : SKFilterQuality, x ∈ SKFilterQuality.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_filter_quality_values_distinct : (SKFilterQuality.all.map SKFilterQuality.value).Nodup := by decide
+theorem s_k_filter_quality_values_distinct : (SKFilterQuality.allMembers.map SKFilterQuality.discr).Nodup := by decide
 
-theorem s_k_filter_quality_of_raw_value : ∀ x : SKFilterQuality, SKFilterQuality.ofRaw x.value = some x := by
+theorem s_k_filter_quality_of_raw_value : ∀ x : SKFilterQuality, SKFilterQuality.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKSamplingOptions` constructors used by `SkiaModel`. -/
@@ -45,7 +45,7 @@ inductive NativeSKFilterQuality where
   | «default»
   deriving DecidableEq, Repr
 
-def NativeSKFilterQuality.name : NativeSKFilterQuality → String
+def NativeSKFilterQuality.csName : NativeSKFilterQuality → String
   | .«default» => "Default"
 
 /-- `SkiaModel.ToSKSamplingOptions` switch arms (missing arms fall back). -/
@@ -57,7 +57,7 @@ def toNative : SKFilterQuality → NativeSKFilterQuality
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKFilterQuality :=
-  match SKFilterQuality.ofRaw r with
+  match SKFilterQuality.fromDiscr r with
   | some x => toNative x
   | none => .«default»
 

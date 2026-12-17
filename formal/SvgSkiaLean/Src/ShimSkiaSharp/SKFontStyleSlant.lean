@@ -15,26 +15,26 @@ inductive SKFontStyleSlant where
   | oblique
   deriving DecidableEq, Repr
 
-def SKFontStyleSlant.all : List SKFontStyleSlant := [.upright, .italic, .oblique]
+def SKFontStyleSlant.allMembers : List SKFontStyleSlant := [.upright, .italic, .oblique]
 
-def SKFontStyleSlant.value : SKFontStyleSlant → Int
+def SKFontStyleSlant.discr : SKFontStyleSlant → Int
   | .upright => 0
   | .italic => 1
   | .oblique => 2
 
-def SKFontStyleSlant.name : SKFontStyleSlant → String
+def SKFontStyleSlant.csName : SKFontStyleSlant → String
   | .upright => "Upright"
   | .italic => "Italic"
   | .oblique => "Oblique"
 
-def SKFontStyleSlant.ofRaw (r : Int) : Option SKFontStyleSlant := SKFontStyleSlant.all.find? (fun x => x.value == r)
+def SKFontStyleSlant.fromDiscr (r : Int) : Option SKFontStyleSlant := SKFontStyleSlant.allMembers.find? (fun x => x.discr == r)
 
-theorem s_k_font_style_slant_all_exhaustive : ∀ x : SKFontStyleSlant, x ∈ SKFontStyleSlant.all := by
+theorem s_k_font_style_slant_all_exhaustive : ∀ x : SKFontStyleSlant, x ∈ SKFontStyleSlant.allMembers := by
   intro x; cases x <;> decide
 
-theorem s_k_font_style_slant_values_distinct : (SKFontStyleSlant.all.map SKFontStyleSlant.value).Nodup := by decide
+theorem s_k_font_style_slant_values_distinct : (SKFontStyleSlant.allMembers.map SKFontStyleSlant.discr).Nodup := by decide
 
-theorem s_k_font_style_slant_of_raw_value : ∀ x : SKFontStyleSlant, SKFontStyleSlant.ofRaw x.value = some x := by
+theorem s_k_font_style_slant_of_raw_value : ∀ x : SKFontStyleSlant, SKFontStyleSlant.fromDiscr x.discr = some x := by
   intro x; cases x <;> decide
 
 /-- `SkiaSharp.SKFontStyleSlant` constructors used by `SkiaModel`. -/
@@ -44,7 +44,7 @@ inductive NativeSKFontStyleSlant where
   | oblique
   deriving DecidableEq, Repr
 
-def NativeSKFontStyleSlant.name : NativeSKFontStyleSlant → String
+def NativeSKFontStyleSlant.csName : NativeSKFontStyleSlant → String
   | .upright => "Upright"
   | .italic => "Italic"
   | .oblique => "Oblique"
@@ -57,14 +57,14 @@ def toNative : SKFontStyleSlant → NativeSKFontStyleSlant
 
 /-- Raw conversion including the `_ =>` fallback arm. -/
 def convertRaw (r : Int) : NativeSKFontStyleSlant :=
-  match SKFontStyleSlant.ofRaw r with
+  match SKFontStyleSlant.fromDiscr r with
   | some x => toNative x
   | none => .upright
 
 theorem s_k_font_style_slant_to_native_injective : ∀ x y : SKFontStyleSlant, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
 
-theorem s_k_font_style_slant_to_native_name_preserving : ∀ x : SKFontStyleSlant, (toNative x).name = x.name := by
+theorem s_k_font_style_slant_to_native_name_preserving : ∀ x : SKFontStyleSlant, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
 theorem s_k_font_style_slant_fallback_arm : convertRaw 3 = .upright := by decide
