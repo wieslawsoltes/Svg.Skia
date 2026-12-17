@@ -141,7 +141,7 @@ def laws : List LawEntry :=
     ⟨``precedence_examples, .spec, s, "spec:styling.html#UsingPresentationAttributes", "-",
       ["styling.UsingPresentationAttributes", "styling.StyleAttribute", "attribute.style",
        "styling.AlternativesForStyling", "styling.StylingWithXSL", "styling.UAStyleSheet",
-       "styling.ReferencingExternalStyleSheets"],
+       "styling.ReferencingExternalStyleSheets", "concepts.Stylable"],
       "Presentation attributes < author CSS < style attribute; UA < presentation."⟩,
     ⟨``computed_value_rules, .spec, s, "spec:styling.html#Inheritance", "-",
       ["styling.Inheritance", "styling.Scope"],

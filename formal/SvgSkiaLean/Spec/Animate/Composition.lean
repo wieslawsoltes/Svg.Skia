@@ -130,7 +130,8 @@ def laws : List LawEntry :=
   let s := "Spec/Animate"
   [ ⟨``sandwich_rules, .spec, s, "spec:animate.html#AdditionAttributes", "-",
       ["animate.AdditionAttributes", "attribute.additive", "animate.AnimationElements",
-       "animate.AnimationElementsIntro", "animate.Introduction", "animate.Chapter"],
+       "animate.AnimationElementsIntro", "animate.Introduction", "animate.Chapter",
+       "concepts.Animation"],
       "additive=sum adds to the underlying value, replace overrides it (sandwich model)."⟩,
     ⟨``accumulate_rules, .spec, s, "spec:animate.html#AdditionAttributes", "-",
       ["animate.AdditionAttributes", "attribute.accumulate"],

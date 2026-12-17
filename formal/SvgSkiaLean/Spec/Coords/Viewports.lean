@@ -100,7 +100,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Coords"
   [ ⟨``negotiated_size_rules, .spec, s, "spec:coords.html#ViewportSpace", "-",
-      ["coords.ViewportSpace", "coords.Introduction", "coords.Chapter"],
+      ["coords.ViewportSpace", "coords.Introduction", "coords.Chapter", "concepts.UsageOptions"],
       "Outermost svg width/height set the viewport unless CSS positioning overrides them."⟩,
     ⟨``initial_coordinate_system, .spec, s, "spec:coords.html#InitialCoordinateSystem", "-",
       ["coords.InitialCoordinateSystem", "coords.ViewportSpace"],

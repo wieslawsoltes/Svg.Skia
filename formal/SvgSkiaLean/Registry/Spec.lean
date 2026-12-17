@@ -5,12 +5,15 @@ import SvgSkiaLean.Spec.Animate.Composition
 import SvgSkiaLean.Spec.Animate.Dom
 import SvgSkiaLean.Spec.Animate.Interpolation
 import SvgSkiaLean.Spec.Animate.Timing
+import SvgSkiaLean.Spec.Backward.Compatibility
 import SvgSkiaLean.Spec.Color.ColorProfiles
+import SvgSkiaLean.Spec.Concepts.KeyConcepts
 import SvgSkiaLean.Spec.Coords.BoundingBox
 import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
 import SvgSkiaLean.Spec.Coords.Viewports
+import SvgSkiaLean.Spec.Extend.ForeignObject
 import SvgSkiaLean.Spec.Filters.Blend
 import SvgSkiaLean.Spec.Filters.Blur
 import SvgSkiaLean.Spec.Filters.ColorMatrix
@@ -22,9 +25,16 @@ import SvgSkiaLean.Spec.Filters.Region
 import SvgSkiaLean.Spec.Filters.Turbulence
 import SvgSkiaLean.Spec.Fonts.FontFace
 import SvgSkiaLean.Spec.Fonts.SvgFonts
+import SvgSkiaLean.Spec.Interact.Cursors
+import SvgSkiaLean.Spec.Interact.PointerEvents
+import SvgSkiaLean.Spec.Intro.Definitions
+import SvgSkiaLean.Spec.Intro.Identifiers
+import SvgSkiaLean.Spec.Linking.IriReferences
+import SvgSkiaLean.Spec.Linking.Links
 import SvgSkiaLean.Spec.Masking.Clipping
 import SvgSkiaLean.Spec.Masking.Compositing
 import SvgSkiaLean.Spec.Masking.Mask
+import SvgSkiaLean.Spec.Metadata.MetadataElement
 import SvgSkiaLean.Spec.Painting.Dashes
 import SvgSkiaLean.Spec.Painting.FillRule
 import SvgSkiaLean.Spec.Painting.Markers
@@ -39,6 +49,8 @@ import SvgSkiaLean.Spec.Pservers.Patterns
 import SvgSkiaLean.Spec.Pservers.Radial
 import SvgSkiaLean.Spec.Pservers.Spread
 import SvgSkiaLean.Spec.Pservers.Stops
+import SvgSkiaLean.Spec.Render.PaintersModel
+import SvgSkiaLean.Spec.Script.Scripting
 import SvgSkiaLean.Spec.Shapes.BasicShapes
 import SvgSkiaLean.Spec.Shapes.Rect
 import SvgSkiaLean.Spec.Struct.Conditional
@@ -69,12 +81,15 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Animate.Dom.laws,
   SvgSkiaLean.Spec.Animate.Interpolation.laws,
   SvgSkiaLean.Spec.Animate.Timing.laws,
+  SvgSkiaLean.Spec.Backward.Compatibility.laws,
   SvgSkiaLean.Spec.Color.ColorProfiles.laws,
+  SvgSkiaLean.Spec.Concepts.KeyConcepts.laws,
   SvgSkiaLean.Spec.Coords.BoundingBox.laws,
   SvgSkiaLean.Spec.Coords.PreserveAspectRatio.laws,
   SvgSkiaLean.Spec.Coords.Transforms.laws,
   SvgSkiaLean.Spec.Coords.ViewBox.laws,
   SvgSkiaLean.Spec.Coords.Viewports.laws,
+  SvgSkiaLean.Spec.Extend.ForeignObject.laws,
   SvgSkiaLean.Spec.Filters.Blend.laws,
   SvgSkiaLean.Spec.Filters.Blur.laws,
   SvgSkiaLean.Spec.Filters.ColorMatrix.laws,
@@ -86,9 +101,16 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Filters.Turbulence.laws,
   SvgSkiaLean.Spec.Fonts.FontFace.laws,
   SvgSkiaLean.Spec.Fonts.SvgFonts.laws,
+  SvgSkiaLean.Spec.Interact.Cursors.laws,
+  SvgSkiaLean.Spec.Interact.PointerEvents.laws,
+  SvgSkiaLean.Spec.Intro.Definitions.laws,
+  SvgSkiaLean.Spec.Intro.Identifiers.laws,
+  SvgSkiaLean.Spec.Linking.IriReferences.laws,
+  SvgSkiaLean.Spec.Linking.Links.laws,
   SvgSkiaLean.Spec.Masking.Clipping.laws,
   SvgSkiaLean.Spec.Masking.Compositing.laws,
   SvgSkiaLean.Spec.Masking.Mask.laws,
+  SvgSkiaLean.Spec.Metadata.MetadataElement.laws,
   SvgSkiaLean.Spec.Painting.Dashes.laws,
   SvgSkiaLean.Spec.Painting.FillRule.laws,
   SvgSkiaLean.Spec.Painting.Markers.laws,
@@ -103,6 +125,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Pservers.Radial.laws,
   SvgSkiaLean.Spec.Pservers.Spread.laws,
   SvgSkiaLean.Spec.Pservers.Stops.laws,
+  SvgSkiaLean.Spec.Render.PaintersModel.laws,
+  SvgSkiaLean.Spec.Script.Scripting.laws,
   SvgSkiaLean.Spec.Shapes.BasicShapes.laws,
   SvgSkiaLean.Spec.Shapes.Rect.laws,
   SvgSkiaLean.Spec.Struct.Conditional.laws,
