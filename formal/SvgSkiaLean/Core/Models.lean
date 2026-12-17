@@ -4,3 +4,4 @@ import SvgSkiaLean.Core.Models.Color
 import SvgSkiaLean.Core.Models.FloatModel
 import SvgSkiaLean.Core.Models.Geometry
 import SvgSkiaLean.Core.Models.Rat
+import SvgSkiaLean.Core.Models.Versioned
