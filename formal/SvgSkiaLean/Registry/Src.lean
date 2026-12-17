@@ -87,16 +87,25 @@ import SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpace
 import SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpaceTrim
 import SvgSkiaLean.Src.SvgCustom.Transforms.SvgTransformBox
 import SvgSkiaLean.Src.SvgModel.DrawAttributes
+import SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions
+import SvgSkiaLean.Src.SvgModel.GradientMesh
 import SvgSkiaLean.Src.SvgModel.MaskType
 import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
+import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
+import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
+import SvgSkiaLean.Src.SvgModel.Services.SvgService
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
+import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
+import SvgSkiaLean.Src.SvgModel.SvgFilterResult
+import SvgSkiaLean.Src.SvgModel.SvgParameters
+import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
 import SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType
 import SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode
 import SvgSkiaLean.Src.SvgSceneGraph.BidiClass
@@ -228,16 +237,25 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpaceTrim.laws,
   SvgSkiaLean.Src.SvgCustom.Transforms.SvgTransformBox.laws,
   SvgSkiaLean.Src.SvgModel.DrawAttributes.laws,
+  SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions.laws,
+  SvgSkiaLean.Src.SvgModel.GradientMesh.laws,
   SvgSkiaLean.Src.SvgModel.MaskType.laws,
   SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.laws,
   SvgSkiaLean.Src.SvgModel.Services.MaskingService.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts.laws,
+  SvgSkiaLean.Src.SvgModel.Services.PathingService.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgService.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
+  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws,
+  SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
+  SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
+  SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws,
   SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType.laws,
   SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode.laws,
   SvgSkiaLean.Src.SvgSceneGraph.BidiClass.laws,
