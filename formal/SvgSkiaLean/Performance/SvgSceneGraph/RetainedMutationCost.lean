@@ -17,7 +17,7 @@ inductive Tree where
 def Tree.size : Tree → Nat
   | .node cs => 1 + (cs.attach.map fun ⟨c, _⟩ => c.size).sum
 
-theorem le_sum_of_mem' {l : List Nat} {x : Nat} (h : x ∈ l) : x ≤ l.sum := by
+theorem le_sum_of_mem_nat {l : List Nat} {x : Nat} (h : x ∈ l) : x ≤ l.sum := by
   induction l with
   | nil => simp at h
   | cons y ys ih =>
@@ -30,7 +30,7 @@ theorem le_sum_of_mem' {l : List Nat} {x : Nat} (h : x ∈ l) : x ≤ l.sum := b
 theorem child_smaller (cs : List Tree) (c : Tree) (h : c ∈ cs) : c.size < (Tree.node cs).size := by
   simp only [Tree.size]
   have hm : c.size ∈ cs.attach.map (fun x => x.val.size) := List.mem_map.mpr ⟨⟨c, h⟩, List.mem_attach _ _, rfl⟩
-  have := le_sum_of_mem' hm
+  have := le_sum_of_mem_nat hm
   omega
 
 /-- Flat document: `m` equal roots of size `r`; a single mutation recompiles `r` of `1 + m·r` nodes. -/
