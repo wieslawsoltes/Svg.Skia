@@ -58,9 +58,13 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKTypeface
 import SvgSkiaLean.Src.SvgAnimation.Animation.ClockTimeUnit
 import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType
+import SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType
@@ -219,9 +223,13 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.ClockTimeUnit.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType.laws,
+  SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType.laws,
