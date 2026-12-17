@@ -141,10 +141,19 @@ import SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult
 import SvgSkiaLean.Src.SvgSkia.Interaction.SvgMouseButton
 import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType
 import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase
+import SvgSkiaLean.Src.SvgSkia.SKPictureExtensions
+import SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers
+import SvgSkiaLean.Src.SvgSkia.SKSvgHitTest
 import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton
+import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
+import SvgSkiaLean.Src.SvgSkia.SKSvgSettings
+import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
+import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
+import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
 import SvgSkiaLean.Src.SvgSkia.SourceFormat
 import SvgSkiaLean.Src.SvgSkia.SvgTextSelectionDirection
 import SvgSkiaLean.Src.SvgSkia.TypefaceProviders.ProviderKind
+import SvgSkiaLean.Src.SvgSkia.TypefaceProviders.Providers
 
 namespace SvgSkiaLean.Registry.Src
 open SvgSkiaLean.Core.LawEntry
@@ -291,10 +300,19 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.Interaction.SvgMouseButton.laws,
   SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType.laws,
   SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase.laws,
+  SvgSkiaLean.Src.SvgSkia.SKPictureExtensions.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgHitTest.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgSettings.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime.laws,
+  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader.laws,
+  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.laws,
   SvgSkiaLean.Src.SvgSkia.SourceFormat.laws,
   SvgSkiaLean.Src.SvgSkia.SvgTextSelectionDirection.laws,
-  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.ProviderKind.laws
+  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.ProviderKind.laws,
+  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.Providers.laws
 ]
 
 end SvgSkiaLean.Registry.Src

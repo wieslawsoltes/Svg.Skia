@@ -2,4 +2,5 @@
 import SvgSkiaLean.Core
 import SvgSkiaLean.Backend
 import SvgSkiaLean.Src
+import SvgSkiaLean.Performance
 import SvgSkiaLean.Registry
