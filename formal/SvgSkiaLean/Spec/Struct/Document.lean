@@ -57,7 +57,14 @@ theorem zoom_pan_rules (s1 s2 tx ty : Rat) :
 def applyUserZoom (magnify : Bool) (cur : Rat × Rat × Rat) (s : Rat) : Rat × Rat × Rat :=
   if magnify then (cur.1 * s, cur.2.1 * s, cur.2.2 * s) else cur
 
-theorem zoom_disabled (cur : Rat × Rat × Rat) (s : Rat) : applyUserZoom false cur s = cur := rfl
+/-- With `zoomAndPan="magnify"` successive user zooms compose multiplicatively; with
+    `disable` every user zoom is a no-op. -/
+theorem zoom_disabled (cur : Rat × Rat × Rat) (s t : Rat) :
+    applyUserZoom false cur s = cur ∧
+    applyUserZoom true (applyUserZoom true cur s) t = applyUserZoom true cur (s * t) := by
+  refine ⟨rfl, ?_⟩
+  obtain ⟨a, b, c⟩ := cur
+  simp only [applyUserZoom, ite_true, Prod.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> grind
 
 /-- Rendering gate for `externalResourcesRequired`. -/
 def mayRender (required : Bool) (resourcesAvailable : Bool) : Bool := !required || resourcesAvailable

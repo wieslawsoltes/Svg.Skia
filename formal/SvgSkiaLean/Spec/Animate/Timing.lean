@@ -113,8 +113,27 @@ def afterEnd {α : Type} (f : Fill) (base frozen : α) : α :=
   | .freeze => frozen
   | .remove => base
 
-theorem fill_rules {α : Type} (b fz : α) : afterEnd .freeze b fz = fz ∧ afterEnd .remove b fz = b :=
-  ⟨rfl, rfl⟩
+/-- Presentation value over document time for an animation beginning at `b` with active
+    duration `ad` and animation function `f` of the active time. -/
+def presentation (fill : Fill) (base : Rat) (f : Rat → Rat) (b ad t : Rat) : Rat :=
+  if t < b then base else if t < b + ad then f (t - b) else afterEnd fill base (f ad)
+
+/-- Before `begin` the base value shows; during the active duration the animation; afterwards
+    `freeze` holds the end value and `remove` restores the base. -/
+theorem fill_rules (base b ad t : Rat) (f : Rat → Rat) (had : 0 ≤ ad) :
+    (t < b → presentation .freeze base f b ad t = base) ∧
+    (b ≤ t → t < b + ad → presentation .remove base f b ad t = f (t - b)) ∧
+    (b + ad ≤ t → presentation .freeze base f b ad t = f ad) ∧
+    (b + ad ≤ t → presentation .remove base f b ad t = base) := by
+  refine ⟨fun h => by simp [presentation, h], fun h1 h2 => ?_, fun h => ?_, fun h => ?_⟩
+  · have : ¬ t < b := by grind
+    simp [presentation, this, h2]
+  · have h1 : ¬ t < b := by grind
+    have h2 : ¬ t < b + ad := by grind
+    simp [presentation, h1, h2, afterEnd]
+  · have h1 : ¬ t < b := by grind
+    have h2 : ¬ t < b + ad := by grind
+    simp [presentation, h1, h2, afterEnd]
 
 inductive Restart | always | whenNotActive | never
   deriving Repr, DecidableEq

@@ -24,6 +24,7 @@ import SvgSkiaLean.Spec.Filters.Lighting
 import SvgSkiaLean.Spec.Filters.Region
 import SvgSkiaLean.Spec.Filters.Turbulence
 import SvgSkiaLean.Spec.Fonts.FontFace
+import SvgSkiaLean.Spec.Fonts.FontMetrics
 import SvgSkiaLean.Spec.Fonts.SvgFonts
 import SvgSkiaLean.Spec.Interact.Cursors
 import SvgSkiaLean.Spec.Interact.PointerEvents
@@ -100,6 +101,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Filters.Region.laws,
   SvgSkiaLean.Spec.Filters.Turbulence.laws,
   SvgSkiaLean.Spec.Fonts.FontFace.laws,
+  SvgSkiaLean.Spec.Fonts.FontMetrics.laws,
   SvgSkiaLean.Spec.Fonts.SvgFonts.laws,
   SvgSkiaLean.Spec.Interact.Cursors.laws,
   SvgSkiaLean.Spec.Interact.PointerEvents.laws,

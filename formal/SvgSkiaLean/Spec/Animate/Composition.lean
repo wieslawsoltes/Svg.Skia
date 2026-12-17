@@ -49,7 +49,11 @@ theorem accumulate_rules (i : Nat) (l v : Rat) :
 /-- `set`: the `to` value for the whole active duration, never additive. -/
 def setValue {α : Type} (to : α) (_t : Rat) : α := to
 
-theorem set_constant {α : Type} (v : α) (t u : Rat) : setValue v t = setValue v u := rfl
+/-- A `set` layer (non-additive) hides every lower-priority layer and the base value, at every
+    time of its active duration. -/
+theorem set_overrides (b v t u : Rat) (ls : List Layer) :
+    sandwich b (ls ++ [⟨false, setValue v t⟩]) = v ∧ setValue v t = setValue v u := by
+  simp [sandwich, setValue, List.foldl_append]
 
 /-- `animateColor`: per-channel linear interpolation between byte colors (as rationals). -/
 def lerp (a b t : Rat) : Rat := a + (b - a) * t
@@ -136,9 +140,9 @@ def laws : List LawEntry :=
     ⟨``accumulate_rules, .spec, s, "spec:animate.html#AdditionAttributes", "-",
       ["animate.AdditionAttributes", "attribute.accumulate"],
       "accumulate=sum adds the final value once per completed iteration."⟩,
-    ⟨``set_constant, .spec, s, "spec:animate.html#SetElement", "-",
+    ⟨``set_overrides, .spec, s, "spec:animate.html#SetElement", "-",
       ["animate.SetElement", "element.set", "animate.InterfaceSVGSetElement", "attribute.to"],
-      "set holds its to value for the whole active duration."⟩,
+      "set holds its to value and overrides all lower-priority layers."⟩,
     ⟨``animate_color_endpoints, .spec, s, "spec:animate.html#AnimateColorElement", "-",
       ["animate.AnimateColorElement", "element.animateColor", "animate.InterfaceSVGAnimateColorElement",
        "animate.AnimateElement", "element.animate", "animate.InterfaceSVGAnimateElement"],
