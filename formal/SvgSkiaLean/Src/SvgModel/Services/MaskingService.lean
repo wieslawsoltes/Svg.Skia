@@ -62,13 +62,13 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/MaskingService"
   let f := "src/Svg.Model/Services/MaskingService.cs"
-  [ ⟨``clip_rect_separator_dependent, .impl, s, f, "L428-L483", ["masking.ClipProperty", "property.clip"],
+  [ ⟨``clip_rect_separator_dependent, .impl, s, f, "L428-L483", ["property.clip", "property.clip"],
       "DEFECT: clip rect(...) meaning depends on comma vs whitespace separators."⟩,
-    ⟨``clip_rect_nonneg, .impl, s, f, "L428-L483", ["masking.ClipProperty"],
+    ⟨``clip_rect_nonneg, .impl, s, f, "L428-L483", ["property.clip"],
       "Resolved clip rectangles never have negative extents."⟩,
     ⟨``follow_no_duplicates, .impl, s, f, "L49-L70", ["masking.EstablishingANewClippingPath", "linking.IRIReference"],
       "Clip-path reference walks with a visited set never revisit an element (cycle safe)."⟩,
-    ⟨``self_reference_stops, .impl, s, f, "L49-L70", ["masking.ClipPathElement"],
+    ⟨``self_reference_stops, .impl, s, f, "L49-L70", ["masking.EstablishingANewClippingPath"],
       "A self-referencing clip path terminates after one visit."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.MaskingService

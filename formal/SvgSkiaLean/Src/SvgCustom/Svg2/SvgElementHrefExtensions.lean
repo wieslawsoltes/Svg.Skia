@@ -19,9 +19,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgElementHrefExtensions"
   [
-    ⟨``svg2_href_wins, .impl, s, "src/Svg.Custom/Svg2/SvgElementHrefExtensions.cs", "L40-L105", ["linking.XLinkHrefAttribute", "attribute.xlink:href"],
+    ⟨``svg2_href_wins, .impl, s, "src/Svg.Custom/Svg2/SvgElementHrefExtensions.cs", "L40-L105", ["linking.xlinkRefAttrs", "attribute.xlink:href"],
       "SVG 2 mode: href takes precedence over xlink:href."⟩,
-    ⟨``legacy_xlink_wins, .impl, s, "src/Svg.Custom/Svg2/SvgElementHrefExtensions.cs", "L76-L97", ["linking.XLinkHrefAttribute"],
+    ⟨``legacy_xlink_wins, .impl, s, "src/Svg.Custom/Svg2/SvgElementHrefExtensions.cs", "L76-L97", ["linking.xlinkRefAttrs"],
       "Legacy mode: xlink:href takes precedence."⟩,
     ⟨``single_attribute_used, .impl, s, "src/Svg.Custom/Svg2/SvgElementHrefExtensions.cs", "L40-L105", ["linking.IRIReference"],
       "A lone href or xlink:href is always used."⟩ ]

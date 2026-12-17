@@ -33,7 +33,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/ICanvasCommandVisitor"
   [
-    ⟨``visitor_exhaustive, .impl, s, "src/ShimSkiaSharp/ICanvasCommandVisitor.cs", "L5-L22", ["render.RenderingModel"],
+    ⟨``visitor_exhaustive, .impl, s, "src/ShimSkiaSharp/ICanvasCommandVisitor.cs", "L5-L22", ["render.RenderingOrder"],
       "Visitor covers every CanvasCommand type."⟩,
     ⟨``visitor_dispatch_injective, .impl, s, "src/ShimSkiaSharp/Editing/CanvasCommandVisitorExtensions.cs", "L9-L66", [],
       "Accept dispatches each command type to a distinct Visit overload."⟩,

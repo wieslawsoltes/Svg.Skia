@@ -25,7 +25,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneRuntime"
   [
-    ⟨``first_some_head, .impl, s, "src/Svg.SceneGraph/SvgSceneRuntime.cs", "L102-L141", ["coords.InitialCoordinateSystem", "struct.SVGElementWidthAttribute"],
+    ⟨``first_some_head, .impl, s, "src/Svg.SceneGraph/SvgSceneRuntime.cs", "L102-L141", ["coords.InitialCoordinateSystem", "struct.SVGElement"],
       "Explicit document size wins for the initial viewport."⟩,
     ⟨``first_some_skip, .impl, s, "src/Svg.SceneGraph/SvgSceneRuntime.cs", "L102-L141", ["coords.InitialCoordinateSystem"],
       "Missing sources fall through the viewport fallback chain."⟩,

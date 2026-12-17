@@ -41,11 +41,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextBaselineResolver"
   [
-    ⟨``alphabetic_zero, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["text.DominantBaselineProperty", "property.dominant-baseline"],
+    ⟨``alphabetic_zero, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["property.dominant-baseline", "property.dominant-baseline"],
       "Alphabetic baseline is the zero reference."⟩,
     ⟨``baseline_within_em_box, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["text.BaselineAlignmentProperties", "property.alignment-baseline"],
       "All baseline offsets lie within the font's em box."⟩,
-    ⟨``hanging_between, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["text.DominantBaselineProperty"],
+    ⟨``hanging_between, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["property.dominant-baseline"],
       "Hanging baseline lies between alphabetic and ascent."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver

@@ -62,7 +62,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.CodeGen.Skia/SkiaCSharpModelExtensions"
   let f := "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs"
-  [ ⟨``escape_string_injection, .impl, s, f, "L51-L54", ["text.TextElement", "script.Introduction"],
+  [ ⟨``escape_string_injection, .impl, s, f, "L51-L54", ["text.TextElement", "script.Chapter"],
       "SECURITY DEFECT: EspaceString does not escape backslashes; SVG text can inject C# code."⟩,
     ⟨``escape_fixed_contains_payload, .impl, s, f, "L51-L54", [],
       "Escaping backslashes before quotes keeps arbitrary text inside the literal."⟩,

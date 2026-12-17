@@ -33,7 +33,7 @@ def laws : List LawEntry :=
       "Bounds-based subtree pruning never drops a real hit."⟩,
     ⟨``clip_restricts_hits, .impl, s, "src/Svg.SceneGraph/SvgSceneHitTestService.cs", "L144-L175", ["masking.ClippingPaths"],
       "Clipped-out points are never hit."⟩,
-    ⟨``display_none_never_hit, .impl, s, "src/Svg.SceneGraph/SvgSceneHitTestService.cs", "L144-L148", ["painting.DisplayProperty", "property.display"],
+    ⟨``display_none_never_hit, .impl, s, "src/Svg.SceneGraph/SvgSceneHitTestService.cs", "L144-L148", ["property.display", "property.display"],
       "display:none subtrees are never hit."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService

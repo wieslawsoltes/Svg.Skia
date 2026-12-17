@@ -34,11 +34,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterResult"
   [
-    ⟨``unknown_name_falls_back, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterResult.cs", "L1-L20", ["filters.FilterPrimitiveInAttribute", "attribute.in", "attribute.in2"],
+    ⟨``unknown_name_falls_back, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterResult.cs", "L1-L20", ["filters.CommonAttributes", "attribute.in", "attribute.in2"],
       "Unknown `in` references fall back to the previous result."⟩,
-    ⟨``latest_named_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterPrimitiveContext.cs", "L1-L32", ["filters.FilterPrimitiveResultAttribute"],
+    ⟨``latest_named_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterPrimitiveContext.cs", "L1-L32", ["filters.CommonAttributes"],
       "The latest result with a given name wins."⟩,
-    ⟨``background_input_not_named, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterSource.cs", "L1-L128", ["filters.BackgroundImage", "attribute.enable-background"],
+    ⟨``background_input_not_named, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterSource.cs", "L1-L128", ["filters.AccessingBackgroundImage", "property.enable-background"],
       "BackgroundImage is a dedicated input, resolved from the background source."⟩,
     ⟨``standard_inputs_distinct, .impl, s, "src/Svg.SceneGraph/ISvgSceneFilterSource.cs", "L1-L11", ["filters.FilterElement", "element.filter"],
       "Filter sources expose standard inputs."⟩ ]

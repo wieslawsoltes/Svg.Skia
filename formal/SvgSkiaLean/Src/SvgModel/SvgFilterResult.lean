@@ -26,9 +26,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgFilterResult"
   [
-    ⟨``latest_result_wins, .impl, s, "src/Svg.Model/SvgFilterResult.cs", "L8-L22", ["filters.FilterPrimitiveResultAttribute", "attribute.result"],
+    ⟨``latest_result_wins, .impl, s, "src/Svg.Model/SvgFilterResult.cs", "L8-L22", ["filters.CommonAttributes", "attribute.result"],
       "The most recent primitive with a given result name wins."⟩,
-    ⟨``other_keys_unaffected, .impl, s, "src/Svg.Model/SvgFilterPrimitiveContext.cs", "L8-L34", ["filters.FilterPrimitiveInAttribute", "attribute.in"],
+    ⟨``other_keys_unaffected, .impl, s, "src/Svg.Model/SvgFilterPrimitiveContext.cs", "L8-L34", ["filters.CommonAttributes", "attribute.in"],
       "Adding a result does not change lookups of other names."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.SvgFilterResult

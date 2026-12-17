@@ -45,7 +45,7 @@ def laws : List LawEntry :=
       "The first typeface provider that resolves a family wins."⟩,
     ⟨``chain_skips_misses, .impl, s, "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs", "L44-L68", [],
       "Providers that miss defer to the next provider."⟩,
-    ⟨``silent_default_fallback_rejected, .impl, s, "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs", "L20-L50", ["property.font-family", "text.FontFamilyProperty"],
+    ⟨``silent_default_fallback_rejected, .impl, s, "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs", "L20-L50", ["property.font-family", "property.font-family"],
       "Platform silent fallback for unknown families is rejected so CSS fallback continues."⟩,
     ⟨``exact_family_accepted, .impl, s, "src/Svg.Skia/TypefaceProviders/FontManagerTypefaceProvider.cs", "L59-L96", [],
       "Exact family matches are always accepted."⟩,

@@ -38,7 +38,7 @@ def laws : List LawEntry :=
       "Cached child index texts never contain the separator."⟩,
     ⟨``cached_index_texts_distinct, .impl, s, "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs", "L146-L162", [],
       "Cached child index texts are pairwise distinct."⟩,
-    ⟨``key_depth, .impl, s, "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs", "L138-L144", ["struct.Introduction"],
+    ⟨``key_depth, .impl, s, "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs", "L138-L144", ["struct.Chapter"],
       "Address-key separator count equals nesting depth."⟩,
     ⟨``sibling_keys_distinct, .impl, s, "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs", "L79-L144", [],
       "Sibling elements receive distinct address keys."⟩ ]

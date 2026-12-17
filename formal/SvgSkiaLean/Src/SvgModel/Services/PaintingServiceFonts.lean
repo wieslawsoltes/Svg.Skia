@@ -52,13 +52,13 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PaintingService/Fonts"
   let f := "src/Svg.Model/Services/PaintingService.cs"
-  [ ⟨``bolder_matches_css, .impl, s, f, "L790-L813", ["text.FontWeightProperty", "property.font-weight"],
+  [ ⟨``bolder_matches_css, .impl, s, f, "L790-L813", ["property.font-weight", "property.font-weight"],
       "bolder resolves exactly per the CSS relative-weight table."⟩,
-    ⟨``lighter_matches_css, .impl, s, f, "L814-L831", ["text.FontWeightProperty"],
+    ⟨``lighter_matches_css, .impl, s, f, "L814-L831", ["property.font-weight"],
       "lighter resolves exactly per the CSS relative-weight table."⟩,
     ⟨``bolder_monotone_not_lighter, .impl, s, f, "L790-L813", [], "bolder never decreases weight."⟩,
     ⟨``lighter_never_heavier, .impl, s, f, "L814-L831", [], "lighter never increases weight."⟩,
-    ⟨``text_anchor_rtl_mirror, .impl, s, f, "L1000-L1008", ["text.TextAnchorProperty", "property.text-anchor"],
+    ⟨``text_anchor_rtl_mirror, .impl, s, f, "L1000-L1008", ["property.text-anchor", "property.text-anchor"],
       "text-anchor start/end mirror under right-to-left direction."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts

@@ -39,13 +39,13 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SKSvgSceneGraph"
   [
-    ⟨``ensure_idempotent, .impl, s, "src/Svg.Skia/SKSvg.SceneGraph.cs", "L25-L72", ["struct.Introduction"],
+    ⟨``ensure_idempotent, .impl, s, "src/Svg.Skia/SKSvg.SceneGraph.cs", "L25-L72", ["struct.Chapter"],
       "Retained scene graph is built once and reused."⟩,
     ⟨``offset_rect_preserves_size, .impl, s, "src/Svg.Skia/SKSvg.NativeComposition.cs", "L438-L446", [],
       "Native layer offsets preserve layer size."⟩,
     ⟨``offset_rect_compose, .impl, s, "src/Svg.Skia/SKSvg.NativeComposition.cs", "L438-L446", [],
       "Native layer offsets compose additively."⟩,
-    ⟨``clamp_opacity_unit, .impl, s, "src/Svg.Skia/SKSvg.NativeComposition.cs", "L526-L541", ["masking.OpacityProperty"],
+    ⟨``clamp_opacity_unit, .impl, s, "src/Svg.Skia/SKSvg.NativeComposition.cs", "L526-L541", ["masking.ObjectAndGroupOpacityProperties"],
       "Native composition opacity lies in [0,1]."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph

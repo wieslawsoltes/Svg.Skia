@@ -45,7 +45,7 @@ def laws : List LawEntry :=
   [
     ⟨``inflate_contains, .impl, s, "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs", "L65-L89", ["painting.StrokeProperties"],
       "Stroke inflation encloses the geometry bounds."⟩,
-    ⟨``half_width_inflation_misses_miter, .impl, s, "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs", "L65-L89", ["painting.StrokeMiterlimitProperty", "property.stroke-miterlimit", "property.stroke-linejoin"],
+    ⟨``half_width_inflation_misses_miter, .impl, s, "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs", "L65-L89", ["property.stroke-miterlimit", "property.stroke-miterlimit", "property.stroke-linejoin"],
       "DEFECT: paint bounds inflated by w/2 miss miter-join tips (under-approximation)."⟩,
     ⟨``union_non_empty_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs", "L91-L101", [],
       "UnionNonEmpty treats empty rects as identity."⟩,

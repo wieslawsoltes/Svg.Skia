@@ -22,7 +22,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKTypeface"
   [
-    ⟨``weight_values_are_css_hundreds, .impl, s, "src/ShimSkiaSharp/SKTypeface.cs", "L9-L31", ["fonts.FontFaceElementFontWeightAttribute", "property.font-weight"],
+    ⟨``weight_values_are_css_hundreds, .impl, s, "src/ShimSkiaSharp/SKTypeface.cs", "L9-L31", ["fonts.FontFaceElement", "property.font-weight"],
       "Typeface weights use the CSS 100..900 scale (plus 0/1000)."⟩,
     ⟨``normal_bold_css, .impl, s, "src/ShimSkiaSharp/SKTypeface.cs", "L9-L31", ["property.font-weight"],
       "normal=400 and bold=700 as in CSS."⟩ ]

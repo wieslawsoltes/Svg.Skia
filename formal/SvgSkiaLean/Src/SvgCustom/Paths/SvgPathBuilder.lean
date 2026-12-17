@@ -31,7 +31,7 @@ def laws : List LawEntry :=
       "Extra coordinate pairs after moveto are implicit lineto commands."⟩,
     ⟨``move_to_count, .impl, s, "src/Svg.Custom/Paths/SvgPathBuilder.cs", "L30-L120", ["paths.PathDataBNF"],
       "Implicit command expansion yields one command per coordinate pair."⟩,
-    ⟨``g7_exact_integers, .impl, s, "src/Svg.Custom/Paths/SvgPathBuilder.cs", "L12-L21", ["types.DataTypeNumber"],
+    ⟨``g7_exact_integers, .impl, s, "src/Svg.Custom/Paths/SvgPathBuilder.cs", "L12-L21", ["types.BasicDataTypes"],
       "G7 serialization is exact for integers below 10^7."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilder

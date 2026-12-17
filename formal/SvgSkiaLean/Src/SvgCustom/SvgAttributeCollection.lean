@@ -25,7 +25,7 @@ def laws : List LawEntry :=
   [
     ⟨``own_value_wins, .impl, s, "src/Svg.Custom/SvgAttributeCollection.cs", "L29-L99", ["styling.Inheritance"],
       "An element's own attribute value wins."⟩,
-    ⟨``inherited_from_parent, .impl, s, "src/Svg.Custom/SvgAttributeCollection.cs", "L46-L99", ["styling.Inheritance", "propidx.Chapter"],
+    ⟨``inherited_from_parent, .impl, s, "src/Svg.Custom/SvgAttributeCollection.cs", "L46-L99", ["styling.Inheritance", "styling.Chapter"],
       "Inherited properties take the parent's computed value."⟩,
     ⟨``not_inherited_default, .impl, s, "src/Svg.Custom/SvgAttributeCollection.cs", "L46-L99", ["styling.Inheritance"],
       "Non-inherited properties fall back to the initial value."⟩,

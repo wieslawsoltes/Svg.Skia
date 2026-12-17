@@ -54,15 +54,15 @@ def laws : List LawEntry :=
   let f := "src/Svg.Model/Services/SvgService.cs"
   [ ⟨``conditional_is_conjunction, .impl, s, f, "L597-L603", ["struct.ConditionalProcessing", "struct.ConditionalProcessingOverview"],
       "Conditional processing is the conjunction of the three test attributes."⟩,
-    ⟨``absent_attribute_passes, .impl, s, f, "L480-L486", ["struct.RequiredFeaturesAttribute", "attribute.requiredFeatures"],
+    ⟨``absent_attribute_passes, .impl, s, f, "L480-L486", ["struct.ConditionalProcessingRequiredFeaturesAttribute", "attribute.requiredFeatures"],
       "An absent test attribute evaluates to true."⟩,
-    ⟨``empty_attribute_fails, .impl, s, f, "L480-L496", ["struct.RequiredExtensionsAttribute", "attribute.requiredExtensions"],
+    ⟨``empty_attribute_fails, .impl, s, f, "L480-L496", ["struct.ConditionalProcessingRequiredExtensionsAttribute", "attribute.requiredExtensions"],
       "An empty test attribute evaluates to false."⟩,
-    ⟨``no_extensions_registered_fails, .impl, s, f, "L509-L538", ["struct.RequiredExtensionsAttribute"],
+    ⟨``no_extensions_registered_fails, .impl, s, f, "L509-L538", ["struct.ConditionalProcessingRequiredExtensionsAttribute"],
       "With no supported extensions any requiredExtensions list fails."⟩,
-    ⟨``language_exact, .impl, s, f, "L613-L630", ["struct.SystemLanguageAttribute", "attribute.systemLanguage"],
+    ⟨``language_exact, .impl, s, f, "L613-L630", ["struct.ConditionalProcessingSystemLanguageAttribute", "attribute.systemLanguage"],
       "A language tag matches itself."⟩,
-    ⟨``language_prefix_rule, .impl, s, f, "L613-L630", ["struct.SystemLanguageAttribute"],
+    ⟨``language_prefix_rule, .impl, s, f, "L613-L630", ["struct.ConditionalProcessingSystemLanguageAttribute"],
       "A requested language matches system tags it prefixes up to a hyphen only."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgService

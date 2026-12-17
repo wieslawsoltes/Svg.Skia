@@ -46,7 +46,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKColor"
   let f := "src/ShimSkiaSharp/SKColor.cs"
-  [ ⟨``to_color_f_in_unit, .impl, s, f, "L26-L33", ["color.ColorProperty", "types.DataTypeColor"],
+  [ ⟨``to_color_f_in_unit, .impl, s, f, "L26-L33", ["color.ColorProperty", "types.BasicDataTypes"],
       "SKColor -> SKColorF conversion yields channels in [0,1]."⟩,
     ⟨``equals_iff_components, .impl, s, f, "L35-L41", [], "Equals is component-wise byte equality."⟩,
     ⟨``to_color_f_injective, .impl, s, f, "L26-L33", [], "SKColor -> SKColorF is injective."⟩,

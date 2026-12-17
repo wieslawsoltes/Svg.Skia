@@ -29,7 +29,7 @@ theorem ink_extent_ge_line (m : M) (h : m.WellFormed) : m.descent - m.ascent ≤
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-    ⟨``line_height_nonneg, .impl, "ShimSkiaSharp/SKFontMetrics", "src/ShimSkiaSharp/SKFontMetrics.cs", "L5-L24", ["text.FontSizeProperty"],
+    ⟨``line_height_nonneg, .impl, "ShimSkiaSharp/SKFontMetrics", "src/ShimSkiaSharp/SKFontMetrics.cs", "L5-L24", ["property.font-size"],
       "Line height from well-formed metrics is non-negative."⟩,
     ⟨``ink_extent_ge_line, .impl, "ShimSkiaSharp/SKFontMetrics", "src/ShimSkiaSharp/SKFontMetrics.cs", "L5-L24", [],
       "Top/Bottom ink extent encloses Ascent/Descent."⟩ ]

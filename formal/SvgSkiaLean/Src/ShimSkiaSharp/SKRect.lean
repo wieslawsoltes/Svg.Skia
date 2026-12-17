@@ -36,11 +36,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKRect"
   [
-    ⟨``contains_impl_eq_spec, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L43-L47", ["coords.ObjectBoundingBox"],
+    ⟨``contains_impl_eq_spec, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L43-L47", ["coords.ObjectBoundingBoxUnits"],
       "Contains(point) via Left+Width equals closed containment."⟩,
     ⟨``contains_rect_iff_subset, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L49-L52", [],
       "Contains(rect) is inclusion for sorted rectangles."⟩,
-    ⟨``union_least, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L54-L61", ["coords.ObjectBoundingBox"],
+    ⟨``union_least, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L54-L61", ["coords.ObjectBoundingBoxUnits"],
       "Union is the least enclosing rectangle."⟩,
     ⟨``create_width_height, .impl, s, "src/ShimSkiaSharp/SKRect.cs", "L33-L41", [],
       "Create(x,y,w,h) has width w and height h."⟩ ]

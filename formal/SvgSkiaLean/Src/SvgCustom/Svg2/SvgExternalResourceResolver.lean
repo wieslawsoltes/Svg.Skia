@@ -46,7 +46,7 @@ def laws : List LawEntry :=
   [
     ⟨``policy_monotone, .impl, s, "src/Svg.Custom/Svg2/SvgExternalResourceResolver.cs", "L103-L137", ["linking.IRIandURI", "struct.ImageElement"],
       "External resource policies form a monotone chain."⟩,
-    ⟨``secure_mode_no_network, .impl, s, "src/Svg.Custom/Svg2/SvgExternalResourceResolver.cs", "L25-L40", ["linking.Introduction"],
+    ⟨``secure_mode_no_network, .impl, s, "src/Svg.Custom/Svg2/SvgExternalResourceResolver.cs", "L25-L40", ["linking.Links"],
       "Secure processing modes only allow data: and same-document resources."⟩,
     ⟨``same_document_always_allowed, .impl, s, "src/Svg.Custom/Svg2/SvgDocument.Svg2.cs", "L1-L16", ["linking.IRIReference"],
       "Same-document references are always allowed."⟩,

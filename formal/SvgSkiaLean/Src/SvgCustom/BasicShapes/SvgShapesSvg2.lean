@@ -30,7 +30,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgShapesSvg2"
   [
-    ⟨``marker_shorthand_sets_all, .impl, s, "src/Svg.Custom/Basic Shapes/SvgMarkerElement.Marker.cs", "L1-L22", ["painting.MarkerProperty", "property.marker"],
+    ⟨``marker_shorthand_sets_all, .impl, s, "src/Svg.Custom/Basic Shapes/SvgMarkerElement.Marker.cs", "L1-L22", ["painting.MarkerProperties", "property.marker"],
       "marker shorthand sets start/mid/end markers."⟩,
     ⟨``path_length_default_unspecified, .impl, s, "src/Svg.Custom/Basic Shapes/SvgPathBasedElement.Svg2.cs", "L1-L52", ["attribute.pathLength"],
       "pathLength defaults to unspecified."⟩,

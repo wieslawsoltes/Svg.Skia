@@ -97,9 +97,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/Commands"
   let f := "src/ShimSkiaSharp/SKCanvas.cs"
-  [ ⟨``balanced_append, .backend, s, f, "L9-L116", ["render.RenderingModel"],
+  [ ⟨``balanced_append, .backend, s, f, "L9-L116", ["render.RenderingOrder"],
       "Concatenation of well-bracketed command streams is well-bracketed."⟩,
-    ⟨``balanced_net_zero, .backend, s, f, "L9-L116", ["render.RenderingModel"],
+    ⟨``balanced_net_zero, .backend, s, f, "L9-L116", ["render.RenderingOrder"],
       "Well-bracketed streams have zero net save depth."⟩ ]
 
 end SvgSkiaLean.Backend.Commands

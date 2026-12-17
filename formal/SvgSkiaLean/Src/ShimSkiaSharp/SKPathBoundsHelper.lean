@@ -147,16 +147,16 @@ def laws : List LawEntry :=
       "Quad() equals the power form with denom = p0 - 2p1 + p2."⟩,
     ⟨``quad_vertex_form, .impl, s, f, "L48-L75", ["paths.PathDataQuadraticBezierCommands"],
       "The derivative root t* = (p0-p1)/denom is the vertex of the quadratic."⟩,
-    ⟨``add_quad_bounds_sound_convex, .impl, s, f, "L48-L75", ["paths.PathDataQuadraticBezierCommands", "coords.ObjectBoundingBox"],
+    ⟨``add_quad_bounds_sound_convex, .impl, s, f, "L48-L75", ["paths.PathDataQuadraticBezierCommands", "coords.ObjectBoundingBoxUnits"],
       "AddQuadBounds candidates (endpoints + vertex) enclose the whole quadratic curve."⟩,
     ⟨``quad_le_max_endpoints_of_convex, .impl, s, f, "L48-L75", [], "Convex quadratics stay below the chord."⟩,
     ⟨``cubic_derivative_coefficients, .impl, s, f, "L77-L122", ["paths.PathDataCubicBezierCommands"],
       "SolveCubicDerivative coefficients are exactly B'(t)/3."⟩,
     ⟨``arc_bounds_quarter_candidates_miss_rotated_extrema, .impl, s, f, "L139-L237", ["paths.PathDataEllipticalArcCommands"],
       "DEFECT: quarter-angle candidates under-approximate bounds of rotated elliptical arcs."⟩,
-    ⟨``arc_bounds_negative_radius_counterexample, .impl, s, f, "L139-L147", ["paths.ArcOutOfRangeParameters"],
+    ⟨``arc_bounds_negative_radius_counterexample, .impl, s, f, "L139-L147", ["implnote.ArcOutOfRangeParameters"],
       "DEFECT: negative arc radii are bounded as a straight line instead of |r|."⟩,
-    ⟨``arc_line_guard_agrees_for_nonneg, .impl, s, f, "L139-L147", ["paths.ArcOutOfRangeParameters"],
+    ⟨``arc_line_guard_agrees_for_nonneg, .impl, s, f, "L139-L147", ["implnote.ArcOutOfRangeParameters"],
       "For non-negative radii the zero-radius line guard matches the spec."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper

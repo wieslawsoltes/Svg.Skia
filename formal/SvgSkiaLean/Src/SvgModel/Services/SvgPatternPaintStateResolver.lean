@@ -41,13 +41,13 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgPatternPaintStateResolver"
   let f := "src/Svg.Model/Services/SvgPatternPaintStateResolver.cs"
-  [ ⟨``tile_origin_placement, .impl, s, f, "L160-L168", ["pservers.PatternElement", "element.pattern", "attribute.patternTransform"],
+  [ ⟨``tile_origin_placement, .impl, s, f, "L160-L168", ["pservers.Patterns", "element.pattern", "attribute.patternTransform"],
       "Pattern tile origin is placed at patternTransform(x, y)."⟩,
-    ⟨``singular_pattern_transform_skipped, .impl, s, f, "L160-L166", ["pservers.PatternElementPatternTransformAttribute"],
+    ⟨``singular_pattern_transform_skipped, .impl, s, f, "L160-L166", ["pservers.Patterns"],
       "Singular patternTransform disables the pattern."⟩,
-    ⟨``bbox_content_scale, .impl, s, f, "L181-L184", ["pservers.PatternElementPatternContentUnitsAttribute", "attribute.patternContentUnits", "attribute.patternUnits"],
+    ⟨``bbox_content_scale, .impl, s, f, "L181-L184", ["pservers.Patterns", "attribute.patternContentUnits", "attribute.patternUnits"],
       "objectBoundingBox content units scale content by the bbox size."⟩,
-    ⟨``default_overflow_clips, .impl, s, f, "L150-L152", ["masking.OverflowProperty", "property.overflow"],
+    ⟨``default_overflow_clips, .impl, s, f, "L150-L152", ["masking.OverflowAndClipProperties", "property.overflow"],
       "Default overflow clips pattern tiles."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver

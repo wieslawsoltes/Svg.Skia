@@ -69,7 +69,7 @@ def laws : List LawEntry :=
       "S/T control-point reflection equals 2*current - previous control."⟩,
     ⟨``to_absolute_relative_shift, .impl, s, f, "L230-L251", ["paths.PathDataGeneralInformation", "attribute.d"],
       "Relative coordinates compose additively with the current point."⟩,
-    ⟨``clip_rect_explicit_zero_radius_mismatch, .impl, s, f, "L561-L634", ["shapes.RectElement", "masking.ClipPathElement"],
+    ⟨``clip_rect_explicit_zero_radius_mismatch, .impl, s, f, "L561-L634", ["shapes.RectElement", "masking.EstablishingANewClippingPath"],
       "DEFECT: rect rx=0 ry=5 renders square but clips rounded (explicit 0 treated as unset)."⟩,
     ⟨``clip_rect_positive_radii_agree, .impl, s, f, "L561-L634", ["shapes.RectElement"],
       "Clip-path and rendered rects agree for positive radii."⟩ ]

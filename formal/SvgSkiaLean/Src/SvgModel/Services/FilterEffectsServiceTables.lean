@@ -42,9 +42,9 @@ def laws : List LawEntry :=
   let s := "Svg.Model/FilterEffectsService/Tables"
   let f := "src/Svg.Model/Services/FilterEffectsService.cs"
   [ ⟨``identity_table_is_identity, .impl, s, f, "L17-L35", ["filters.feComponentTransferElement"], "Identity transfer table maps every byte to itself."⟩,
-    ⟨``srgb_to_linear_monotone, .impl, s, f, "L42-L60", ["painting.ColorInterpolationFiltersProperty", "property.color-interpolation-filters"], "sRGB->linear table is monotone."⟩,
-    ⟨``linear_to_srgb_monotone, .impl, s, f, "L67-L85", ["painting.ColorInterpolationFiltersProperty"], "linear->sRGB table is monotone."⟩,
-    ⟨``tables_fix_endpoints, .impl, s, f, "L42-L85", ["painting.ColorInterpolationProperty", "property.color-interpolation"], "Both tables fix black and white."⟩,
+    ⟨``srgb_to_linear_monotone, .impl, s, f, "L42-L60", ["property.color-interpolation-filters"], "sRGB->linear table is monotone."⟩,
+    ⟨``linear_to_srgb_monotone, .impl, s, f, "L67-L85", ["property.color-interpolation-filters"], "linear->sRGB table is monotone."⟩,
+    ⟨``tables_fix_endpoints, .impl, s, f, "L42-L85", ["painting.ColorInterpolationProperties", "property.color-interpolation"], "Both tables fix black and white."⟩,
     ⟨``round_trip_error_bound, .impl, s, f, "L42-L85", ["filters.FilterPrimitivesOverview"], "Worst-case sRGB->linear->sRGB 8-bit round-trip error is 6."⟩,
     ⟨``dark_codes_collapse, .impl, s, f, "L42-L60", [], "PRECISION: 7 dark sRGB codes collapse to linear 0 in 8-bit tables."⟩ ]
 

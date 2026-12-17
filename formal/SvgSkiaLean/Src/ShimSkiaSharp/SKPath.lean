@@ -127,9 +127,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKPath"
   let f := "src/ShimSkiaSharp/SKPath.cs"
-  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBox", "types.BasicDataTypes"],
+  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBoxUnits", "types.BasicDataTypes"],
       "Sentinel bounds fold equals the specified bounding box when a point contributes."⟩,
-    ⟨``fold_contains_all, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBox"],
+    ⟨``fold_contains_all, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBoxUnits"],
       "Computed path bounds contain every contributing point."⟩,
     ⟨``no_point_path_returns_inverted_sentinel, .impl, s, f, "L481-L500", [],
       "DEFECT: paths with no contributing points return the inverted MaxValue/MinValue sentinel."⟩,

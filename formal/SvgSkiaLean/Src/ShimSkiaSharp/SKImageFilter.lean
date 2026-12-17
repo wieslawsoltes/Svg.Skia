@@ -37,7 +37,7 @@ def laws : List LawEntry :=
   [
     ⟨``chain_size, .perf, s, "src/ShimSkiaSharp/SKImageFilter.cs", "L7-L160", ["filters.FilterPrimitiveSubRegion"],
       "A filter chain of n primitives has n+1 nodes (linear cost)."⟩,
-    ⟨``shared_input_evaluated_twice, .perf, s, "src/ShimSkiaSharp/SKImageFilter.cs", "L7-L160", ["filters.FilterElementResultAttribute"],
+    ⟨``shared_input_evaluated_twice, .perf, s, "src/ShimSkiaSharp/SKImageFilter.cs", "L7-L160", ["filters.CommonAttributes"],
       "Sharing one result in two inputs doubles tree-evaluation cost without memoisation."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKImageFilter

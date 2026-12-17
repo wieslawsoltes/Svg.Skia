@@ -107,11 +107,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/GeometryHitTestService"
   let f := "src/Svg.Model/Services/GeometryHitTestService.cs"
-  [ ⟨``edge_winding_abs_eq_crossing, .impl, s, f, "L365-L409", ["painting.FillRuleProperty", "property.fill-rule"],
+  [ ⟨``edge_winding_abs_eq_crossing, .impl, s, f, "L365-L409", ["property.fill-rule", "property.fill-rule"],
       "Per edge, |winding contribution| equals the even-odd crossing contribution."⟩,
-    ⟨``winding_crossing_same_parity, .impl, s, f, "L330-L404", ["painting.FillRuleProperty", "property.clip-rule"],
+    ⟨``winding_crossing_same_parity, .impl, s, f, "L330-L404", ["property.fill-rule", "property.clip-rule"],
       "Winding number and crossing count always have equal parity."⟩,
-    ⟨``even_odd_inside_implies_nonzero_inside, .impl, s, f, "L330-L363", ["painting.FillRuleProperty", "interact.PointerEventsProperty"],
+    ⟨``even_odd_inside_implies_nonzero_inside, .impl, s, f, "L330-L363", ["property.fill-rule", "interact.PointerEventsProperty"],
       "Hit testing: every evenodd-inside point is nonzero-inside."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService

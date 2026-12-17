@@ -58,17 +58,17 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationControllerInterpolation"
   [
-    ⟨``spline_endpoints, .impl, s, "src/Svg.Animation/Animation/SvgAnimationSpline.cs", "L5-L20", ["animate.KeySplinesAttribute", "attribute.keySplines"],
+    ⟨``spline_endpoints, .impl, s, "src/Svg.Animation/Animation/SvgAnimationSpline.cs", "L5-L20", ["animate.ValueAttributes", "attribute.keySplines"],
       "keySplines Bezier component maps 0->0 and 1->1."⟩,
-    ⟨``bisection_width, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L4079-L4130", ["animate.CalcModeAttribute", "attribute.calcMode"],
+    ⟨``bisection_width, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L4079-L4130", ["animate.ValueAttributes", "attribute.calcMode"],
       "Bisection bracket halves each iteration."⟩,
-    ⟨``twelve_iterations_precision, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L4105-L4127", ["animate.KeySplinesAttribute"],
+    ⟨``twelve_iterations_precision, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L4105-L4127", ["animate.ValueAttributes"],
       "12 bisection iterations locate t within 1/4096."⟩,
     ⟨``lerp_endpoints, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L3320-L3333", ["animate.AnimateTransformElement", "element.animateTransform"],
       "Transform interpolation reaches both endpoints."⟩,
     ⟨``scale_single_value_uniform, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L3346-L3369", ["coords.TransformAttribute"],
       "scale(sx) interpolates as uniform scale."⟩,
-    ⟨``discrete_index_in_range, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L3262-L3290", ["animate.KeyPointsAttribute", "attribute.keyPoints"],
+    ⟨``discrete_index_in_range, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L3262-L3290", ["animate.AnimateMotionElement", "attribute.keyPoints"],
       "Discrete keyPoints index is always in range."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation

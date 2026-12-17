@@ -40,15 +40,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgPaintServers"
   [
-    ⟨``missing_reference_uses_fallback, .impl, s, "src/Svg.Custom/Painting/SvgPaintServerFactory.cs", "L1-L120", ["painting.SpecifyingPaint", "attribute.fill", "attribute.stroke"],
+    ⟨``missing_reference_uses_fallback, .impl, s, "src/Svg.Custom/Painting/SvgPaintServerFactory.cs", "L1-L120", ["painting.SpecifyingPaint", "attribute.fill", "property.stroke"],
       "Unresolvable url() paint uses its fallback color."⟩,
     ⟨``missing_reference_without_fallback, .impl, s, "src/Svg.Custom/Painting/SvgDeferredPaintServer.cs", "L1-L235", ["painting.SpecifyingPaint"],
       "Unresolvable url() without fallback paints none."⟩,
     ⟨``current_color_resolves, .impl, s, "src/Svg.Custom/Painting/SvgSystemColorProvider.cs", "L1-L142", ["color.ColorProperty", "property.color"],
       "currentColor resolves to the color property."⟩,
-    ⟨``own_attribute_wins, .impl, s, "src/Svg.Custom/Painting/SvgGradientServer.cs", "L1-L129", ["pservers.LinearGradientElementHrefAttribute", "attribute.xlink:href"],
+    ⟨``own_attribute_wins, .impl, s, "src/Svg.Custom/Painting/SvgGradientServer.cs", "L1-L129", ["pservers.LinearGradients", "attribute.xlink:href"],
       "A server's own attribute wins over href-inherited ones."⟩,
-    ⟨``missing_attribute_inherited, .impl, s, "src/Svg.Custom/Painting/SvgPatternServer.cs", "L1-L144", ["pservers.PatternElementHrefAttribute"],
+    ⟨``missing_attribute_inherited, .impl, s, "src/Svg.Custom/Painting/SvgPatternServer.cs", "L1-L144", ["pservers.Patterns"],
       "Unspecified pattern/gradient attributes inherit through href."⟩,
     ⟨``serialization_alpha_once, .impl, s, "src/Svg.Custom/Painting/SvgElement.PaintSerialization.cs", "L1-L39", [],
       "Serialization applies color alpha once."⟩ ]

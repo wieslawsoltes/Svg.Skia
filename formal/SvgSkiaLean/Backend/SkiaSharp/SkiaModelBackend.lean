@@ -155,9 +155,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/SkiaSharp"
   let f := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``draw_cmd_eq_step, .backend, s, f, "L2513-L2783", ["render.RenderingModel"],
+  [ ⟨``draw_cmd_eq_step, .backend, s, f, "L2513-L2783", ["render.RenderingOrder"],
       "SkiaModel.Draw translation of every shim command implements the reference step."⟩,
-    ⟨``draw_list_eq_run, .backend, s, f, "L2815-L2830", ["render.RenderingModel"],
+    ⟨``draw_list_eq_run, .backend, s, f, "L2815-L2830", ["render.RenderingOrder"],
       "DrawPictureCommandsCore implements the reference run."⟩,
     ⟨``non_scaling_rewrite_sound, .backend, s, f, "L2832-L2860", ["painting.StrokeProperties"],
       "Non-scaling-stroke rewrite (pre-transform, ResetMatrix) preserves device geometry and state."⟩,
@@ -167,7 +167,7 @@ def laws : List LawEntry :=
       "Recorded TotalMatrix is ignored by native replay (only DeltaMatrix is concatenated)."⟩,
     ⟨``picture_cache_decision_irrelevant, .backend, s, f, "L2615-L2632", [],
       "Guarded picture rendering does not depend on the cache decision."⟩,
-    ⟨``skia_backend_refines_reference, .backend, s, f, "L2513-L2830", ["render.RenderingModel"],
+    ⟨``skia_backend_refines_reference, .backend, s, f, "L2513-L2830", ["render.RenderingOrder"],
       "The SkiaSharp backend is lawful and emits the reference draw events."⟩ ]
 
 end SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend

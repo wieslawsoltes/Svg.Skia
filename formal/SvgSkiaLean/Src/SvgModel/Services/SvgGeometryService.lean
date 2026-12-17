@@ -102,9 +102,9 @@ def laws : List LawEntry :=
       "Corner radii are clamped to half the width/height."⟩,
     ⟨``round_rect_perimeter_zero_radii, .impl, s, f, "L625-L648", ["paths.DistanceAlongAPath"],
       "Round-rect perimeter degenerates to the rectangle perimeter for zero radii."⟩,
-    ⟨``to_actual_linear, .impl, s, f, "L501-L509", ["paths.PathLengthAttribute", "attribute.pathLength"],
+    ⟨``to_actual_linear, .impl, s, f, "L501-L509", ["paths.DistanceAlongAPath", "attribute.pathLength"],
       "pathLength normalisation is linear in distances."⟩,
-    ⟨``to_actual_full_length, .impl, s, f, "L501-L509", ["paths.PathLengthAttribute"],
+    ⟨``to_actual_full_length, .impl, s, f, "L501-L509", ["paths.DistanceAlongAPath"],
       "pathLength maps the author length onto the computed length."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService

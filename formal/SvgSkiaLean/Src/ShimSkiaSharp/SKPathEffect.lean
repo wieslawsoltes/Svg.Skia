@@ -26,11 +26,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKPathEffect"
   [
-    ⟨``svg_dash_to_skia_even, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["painting.StrokeDasharrayProperty", "property.stroke-dasharray"],
+    ⟨``svg_dash_to_skia_even, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["property.stroke-dasharray", "property.stroke-dasharray"],
       "Odd SVG dash arrays are repeated to an even Skia interval list."⟩,
-    ⟨``svg_dash_period, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["painting.StrokeDasharrayProperty"],
+    ⟨``svg_dash_period, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["property.stroke-dasharray"],
       "Repeating an odd dash array doubles the period."⟩,
-    ⟨``dash_phase_periodic, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["painting.StrokeDashoffsetProperty", "property.stroke-dashoffset"],
+    ⟨``dash_phase_periodic, .impl, s, "src/ShimSkiaSharp/SKPathEffect.cs", "L9-L40", ["property.stroke-dashoffset", "property.stroke-dashoffset"],
       "Dash phase is periodic in the pattern length."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect

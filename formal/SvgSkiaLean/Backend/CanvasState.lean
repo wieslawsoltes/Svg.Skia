@@ -172,11 +172,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/CanvasState"
   let f := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``balanced_run_frame_local, .backend, s, f, "L2531-L2570", ["render.RenderingModel"],
+  [ ⟨``balanced_run_frame_local, .backend, s, f, "L2531-L2570", ["render.RenderingOrder"],
       "Well-bracketed streams are context independent: they only read the current frame."⟩,
-    ⟨``balanced_preserves_stack, .backend, s, f, "L2531-L2570", ["render.RenderingModel"],
+    ⟨``balanced_preserves_stack, .backend, s, f, "L2531-L2570", ["render.RenderingOrder"],
       "Well-bracketed streams preserve the save stack."⟩,
-    ⟨``save_restore_neutral, .backend, s, f, "L2542-L2553", ["render.RenderingModel"],
+    ⟨``save_restore_neutral, .backend, s, f, "L2542-L2553", ["render.RenderingOrder"],
       "save; body; restore restores matrix, clip and alpha."⟩,
     ⟨``inline_eq_guarded_of_balanced, .backend, s, f, "L2615-L2632", ["struct.UseElement"],
       "Inline and guarded picture replay coincide for well-bracketed, state-neutral pictures."⟩,

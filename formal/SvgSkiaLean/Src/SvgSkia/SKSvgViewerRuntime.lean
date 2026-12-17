@@ -45,7 +45,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SKSvgViewerRuntime"
   [
-    ⟨``viewer_invertible, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L325-L340", ["interact.ZoomAndPanAttribute", "attribute.zoomAndPan"],
+    ⟨``viewer_invertible, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L325-L340", ["interact.EnableZoomAndPanControls", "attribute.zoomAndPan"],
       "Viewer transforms with valid (positive) scale are invertible."⟩,
     ⟨``viewer_round_trip, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L281-L289", ["struct.InterfaceSVGSVGElement"],
       "Viewer -> picture point mapping round-trips."⟩,
@@ -55,7 +55,7 @@ def laws : List LawEntry :=
       "Successive PanBy calls compose additively."⟩,
     ⟨``reset_is_identity, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L276-L279", [],
       "ResetViewerTransform yields the identity."⟩,
-    ⟨``disabled_only_identity, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L305-L353", ["interact.ZoomAndPanAttribute"],
+    ⟨``disabled_only_identity, .impl, s, "src/Svg.Skia/SKSvg.ViewerRuntime.cs", "L305-L353", ["interact.EnableZoomAndPanControls"],
       "zoomAndPan=disable only accepts the identity transform."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime

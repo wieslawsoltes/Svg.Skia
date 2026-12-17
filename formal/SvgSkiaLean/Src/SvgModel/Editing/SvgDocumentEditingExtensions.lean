@@ -30,7 +30,7 @@ def laws : List LawEntry :=
   [
     ⟨``stack_walk_single_leaf, .impl, s, "src/Svg.Model/Editing/SvgDocumentEditingExtensions.cs", "L9-L33", [],
       "Traversal of a single element yields it once."⟩,
-    ⟨``stack_walk_document_order, .impl, s, "src/Svg.Model/Editing/SvgDocumentEditingExtensions.cs", "L9-L33", ["struct.Introduction"],
+    ⟨``stack_walk_document_order, .impl, s, "src/Svg.Model/Editing/SvgDocumentEditingExtensions.cs", "L9-L33", ["struct.Chapter"],
       "Explicit-stack traversal visits elements in document order."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions

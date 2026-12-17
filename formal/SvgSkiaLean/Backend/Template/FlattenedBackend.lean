@@ -134,11 +134,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/Template"
   let f := "src/ShimSkiaSharp/ICanvasCommandVisitor.cs"
-  [ ⟨``fexec_rel, .backend, s, f, "L1-L22", ["render.RenderingModel"],
+  [ ⟨``fexec_rel, .backend, s, f, "L1-L22", ["render.RenderingOrder"],
       "Parallel-stack backends simulate the reference frame semantics command by command."⟩,
-    ⟨``flist_rel, .backend, s, f, "L1-L22", ["render.RenderingModel"],
+    ⟨``flist_rel, .backend, s, f, "L1-L22", ["render.RenderingOrder"],
       "Parallel-stack simulation over whole streams."⟩,
-    ⟨``flattened_backend_refines_reference, .backend, s, f, "L1-L22", ["render.RenderingModel"],
+    ⟨``flattened_backend_refines_reference, .backend, s, f, "L1-L22", ["render.RenderingOrder"],
       "Template new-backend is lawful: identical events to the reference and to SkiaSharp."⟩ ]
 
 end SvgSkiaLean.Backend.Template.FlattenedBackend

@@ -119,9 +119,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKCanvas"
   let f := "src/ShimSkiaSharp/SKCanvas.cs"
-  [ ⟨``recorder_matches_replay, .impl, s, f, "L289-L346", ["render.RenderingModel", "coords.NestedTransformations"],
+  [ ⟨``recorder_matches_replay, .impl, s, f, "L289-L346", ["render.RenderingOrder", "coords.NestedTransformations"],
       "Recorded TotalMatrix/stack/_saveCount agree with reference replay for every call sequence."⟩,
-    ⟨``inv_step, .impl, s, f, "L289-L346", ["render.RenderingModel"],
+    ⟨``inv_step, .impl, s, f, "L289-L346", ["render.RenderingOrder"],
       "Single-call preservation of the recorder/replay simulation invariant."⟩,
     ⟨``record_cmds_prefix, .impl, s, f, "L333-L346", [], "Recording only appends commands."⟩,
     ⟨``set_matrix_total_is_replayed_total, .impl, s, f, "L289-L293", ["coords.EstablishingANewUserSpace"],

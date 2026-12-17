@@ -27,7 +27,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/ClipPath"
   [
-    ⟨``empty_clip_excludes, .impl, s, "src/ShimSkiaSharp/ClipPath.cs", "L9-L44", ["masking.ClipPathElement", "element.clipPath"],
+    ⟨``empty_clip_excludes, .impl, s, "src/ShimSkiaSharp/ClipPath.cs", "L9-L44", ["masking.EstablishingANewClippingPath", "element.clipPath"],
       "An empty clipPath clips away everything."⟩,
     ⟨``nested_clip_shrinks, .impl, s, "src/ShimSkiaSharp/PathClip.cs", "L9-L37", ["masking.EstablishingANewClippingPath", "property.clip-path"],
       "clip-path on a clipPath intersects (only shrinks) the clip region."⟩ ]

@@ -61,7 +61,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKColorF"
   let f := "src/ShimSkiaSharp/SKColorF.cs"
-  [ ⟨``trunc_vs_round_counterexample, .impl, s, f, "L26-L33", ["color.Introduction"],
+  [ ⟨``trunc_vs_round_counterexample, .impl, s, f, "L26-L33", ["color.ColorIntroduction"],
       "DEFECT: SKColorF -> SKColor truncates (0.5 -> 127) instead of rounding (128)."⟩,
     ⟨``trunc_in_byte_range, .impl, s, f, "L26-L33", [], "In-range channels convert within [0,255]."⟩,
     ⟨``trunc_error_bounds, .impl, s, f, "L26-L33", [], "Truncation error lies in [0,1)."⟩,

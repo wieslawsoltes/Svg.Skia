@@ -28,11 +28,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgStopInheritanceResolver"
   [
-    ⟨``unspecified_uses_initial, .impl, s, "src/Svg.Custom/Painting/SvgStopInheritanceResolver.cs", "L24-L36", ["pservers.StopColorProperty", "property.stop-color"],
+    ⟨``unspecified_uses_initial, .impl, s, "src/Svg.Custom/Painting/SvgStopInheritanceResolver.cs", "L24-L36", ["property.stop-color", "property.stop-color"],
       "stop-color is not inherited unless specified as inherit."⟩,
     ⟨``explicit_inherit_uses_parent, .impl, s, "src/Svg.Custom/Painting/SvgStopInheritanceResolver.cs", "L38-L60", ["property.stop-opacity", "styling.Inheritance"],
       "stop-color: inherit takes the parent's value."⟩,
-    ⟨``offset_clamped, .impl, s, "src/Svg.Custom/Painting/SvgGradientStop.cs", "L26-L40", ["pservers.StopElementOffsetAttribute", "attribute.offset"],
+    ⟨``offset_clamped, .impl, s, "src/Svg.Custom/Painting/SvgGradientStop.cs", "L26-L40", ["pservers.GradientStops", "attribute.offset"],
       "Gradient stop offsets are clamped to [0,1]."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolver

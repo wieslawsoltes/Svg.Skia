@@ -41,15 +41,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgAnimationElement"
   [
-    ⟨``key_times_split, .impl, s, "src/Svg.Custom/Animation/SvgSemicolonNumberCollectionConverter.cs", "L1-L70", ["animate.KeyTimesAttribute", "attribute.keyTimes"],
+    ⟨``key_times_split, .impl, s, "src/Svg.Custom/Animation/SvgSemicolonNumberCollectionConverter.cs", "L1-L70", ["animate.ValueAttributes", "attribute.keyTimes"],
       "keyTimes/keySplines lists split on semicolons."⟩,
-    ⟨``animation_fill_is_timing, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.Serialization.cs", "L1-L48", ["animate.FillAttribute"],
+    ⟨``animation_fill_is_timing, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.Serialization.cs", "L1-L48", ["animate.TimingAttributes"],
       "SMIL fill is serialized as a timing attribute, not paint."⟩,
     ⟨``deep_copy_preserves, .impl, s, "src/Svg.Custom/Animation/SvgDocument.Animation.cs", "L1-L93", [],
       "Document deep copies preserve document-level settings."⟩,
-    ⟨``inactive_shows_base, .impl, s, "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs", "L1-L221", ["animate.AnimationSandwichModel"],
+    ⟨``inactive_shows_base, .impl, s, "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs", "L1-L221", ["animate.AdditionAttributes"],
       "Inactive animations show the base value."⟩,
-    ⟨``active_shows_animated, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L1-L417", ["animate.AnimationSandwichModel", "element.animate", "element.set"],
+    ⟨``active_shows_animated, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L1-L417", ["animate.AdditionAttributes", "element.animate", "element.set"],
       "Active animations override the base value."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement

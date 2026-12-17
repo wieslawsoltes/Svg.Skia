@@ -72,7 +72,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService/Units"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``absolute_unit_relations, .impl, s, f, "L12-L76", ["coords.Units", "types.DataTypeLength", "types.InterfaceSVGLength"],
+  [ ⟨``absolute_unit_relations, .impl, s, f, "L12-L76", ["coords.Units", "types.BasicDataTypes", "types.InterfaceSVGLength"],
       "Absolute units satisfy 1in = 2.54cm = 25.4mm = 72pt = 6pc."⟩,
     ⟨``to_device_linear, .impl, s, f, "L12-L76", ["coords.Units"], "Unit conversion is linear."⟩,
     ⟨``ex_is_half_em, .impl, s, f, "L24-L46", ["coords.Units", "property.font-size"], "ex is approximated as 0.5em."⟩,
