@@ -85,10 +85,10 @@ def laws : List LawEntry :=
        "linking.Chapter", "types.BasicDataTypes"],
       "FuncIRI url(...) and local fragments (#id, #xpointer(id('id')))."⟩,
     ⟨``processing_rules, .spec, s, "spec:linking.html#processingIRI", "-",
-      ["linking.processingIRI", "attribute.xlink:href", "types.InterfaceSVGURIReference"],
+      ["linking.processingIRI#1", "linking.processingIRI#2", "linking.processingIRI", "attribute.xlink:href", "types.InterfaceSVGURIReference"],
       "Missing, inappropriate or circular references are invalid."⟩,
     ⟨``xml_base_resolution, .spec, s, "spec:linking.html#xlinkRefAttrs", "-",
-      ["linking.xlinkRefAttrs", "attribute.xml:base"],
+      ["linking.xlinkRefAttrs#2", "linking.xlinkRefAttrs", "attribute.xml:base"],
       "Relative IRIs resolve against xml:base."⟩ ]
 
 end SvgSkiaLean.Spec.Linking.IriReferences

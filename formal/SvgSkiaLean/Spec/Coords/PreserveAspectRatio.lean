@@ -150,13 +150,13 @@ def laws : List LawEntry :=
   let s := "Spec/Coords"
   let a := "spec:coords.html#PreserveAspectRatioAttribute"
   [ ⟨``parse_par_examples, .spec, s, a, "-",
-      ["coords.PreserveAspectRatioAttribute", "attribute.preserveAspectRatio"],
+      ["coords.PreserveAspectRatioAttribute#4", "coords.PreserveAspectRatioAttribute#5", "coords.PreserveAspectRatioAttribute", "attribute.preserveAspectRatio"],
       "preserveAspectRatio grammar: [defer] <align> [meet|slice], default xMidYMid meet."⟩,
     ⟨``align_keywords_table, .spec, s, a, "-",
       ["coords.PreserveAspectRatioAttribute", "coords.InterfaceSVGPreserveAspectRatio"],
       "Ten distinct align values with SVG_PRESERVEASPECTRATIO codes 1..10; meet=1, slice=2."⟩,
     ⟨``defer_semantics, .spec, s, a, "-",
-      ["coords.PreserveAspectRatioAttribute", "element.image"],
+      ["coords.PreserveAspectRatioAttribute#2", "coords.PreserveAspectRatioAttribute#3", "coords.PreserveAspectRatioAttribute", "element.image"],
       "defer is honoured only on image and only if the referenced content has a value."⟩,
     ⟨``par_ignored_without_viewbox, .spec, s, a, "-",
       ["coords.PreserveAspectRatioAttribute", "coords.ViewBoxAttribute"],

@@ -128,15 +128,15 @@ def laws : List LawEntry :=
   let e := "spec:painting.html#MarkerElement"
   let alg := "spec:painting.html#MarkerAlgorithm"
   [ ⟨``placement_rules, .spec, s, m, "-",
-      ["painting.MarkerProperties", "property.marker-start", "property.marker-mid",
+      ["painting.MarkerProperties#1", "painting.MarkersIntroduction#1", "painting.MarkerProperties", "property.marker-start", "property.marker-mid",
        "property.marker-end", "painting.Markers"],
       "marker-start at the first vertex, marker-end at the last, marker-mid in between."⟩,
     ⟨``marker_counts, .spec, s, m, "-", ["painting.MarkerProperties", "painting.Markers"],
       "Marker instance counts per vertex count."⟩,
-    ⟨``marker_shorthand_sets_all, .spec, s, m, "-", ["painting.MarkerProperties", "property.marker"],
+    ⟨``marker_shorthand_sets_all, .spec, s, m, "-", ["painting.MarkerProperties#5", "painting.MarkerProperties", "property.marker"],
       "The marker shorthand sets start, mid and end markers."⟩,
     ⟨``auto_direction_bisects, .spec, s, e, "-",
-      ["painting.MarkerElement", "attribute.orient", "painting.MarkerAlgorithm"],
+      ["painting.MarkerElement#2", "painting.MarkerElement", "attribute.orient", "painting.MarkerAlgorithm"],
       "orient=auto bisects incoming and outgoing tangents."⟩,
     ⟨``auto_direction_smooth, .spec, s, e, "-", ["attribute.orient"],
       "At a smooth vertex orient=auto follows the tangent."⟩,

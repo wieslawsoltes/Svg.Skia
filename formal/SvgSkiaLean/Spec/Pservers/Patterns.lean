@@ -81,8 +81,20 @@ theorem pattern_transform_order (u t : Mat) (p : Point) :
     (patternSpace u t).map p = u.map (t.map p) ∧ patternSpace u Mat.id = u :=
   ⟨map_concat u t p, concat_id_right u⟩
 
+/-- `pattern` `width`/`height`: negative is an error, zero disables the pattern. -/
+def patternSizeStatus (w h : Rat) : Option Bool :=
+  if w < 0 ∨ h < 0 then none else some (decide (0 < w ∧ 0 < h))
+
+theorem pattern_size_status (w h : Rat) :
+    (patternSizeStatus w h = none ↔ (w < 0 ∨ h < 0)) ∧ patternSizeStatus 0 1 = some false := by
+  refine ⟨?_, by decide⟩
+  unfold patternSizeStatus; split <;> simp_all
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
+  ⟨``pattern_size_status, .spec, "Spec/Pservers", "spec:pservers.html#Patterns", "-",
+      ["pservers.Patterns#2", "element.pattern"],
+      "pattern width/height: negative is an error, zero disables the pattern."⟩ ::
   let s := "Spec/Pservers"
   let a := "spec:pservers.html#Patterns"
   let ids := ["pservers.Patterns", "element.pattern", "pservers.InterfaceSVGPatternElement"]

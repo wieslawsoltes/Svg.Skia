@@ -135,9 +135,9 @@ def laws : List LawEntry :=
   let s := "Spec/Painting"
   let a := "spec:painting.html#StrokeProperties"
   [ ⟨``stroke_width_status_spec, .spec, s, a, "-",
-      ["painting.StrokeProperties", "property.stroke-width"],
+      ["painting.StrokeProperties#6", "painting.StrokeProperties", "property.stroke-width"],
       "stroke-width: negative is an error, zero paints no stroke."⟩,
-    ⟨``cap_rules, .spec, s, a, "-", ["painting.StrokeProperties", "property.stroke-linecap"],
+    ⟨``cap_rules, .spec, s, a, "-", ["painting.StrokeProperties#5", "painting.StrokeProperties", "property.stroke-linecap"],
       "butt ends at the endpoint, round/square extend w/2; zero-length subpaths need round/square."⟩,
     ⟨``outline_centered, .spec, s, a, "-", ["painting.StrokeProperties", "property.stroke"],
       "The stroke outline extends w/2 on each side of the path."⟩,

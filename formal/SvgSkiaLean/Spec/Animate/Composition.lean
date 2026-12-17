@@ -162,7 +162,7 @@ def laws : List LawEntry :=
       ["element.mpath", "animate.InterfaceSVGMPathElement", "attribute.path"],
       "Motion path precedence: mpath > path > values > from/to."⟩,
     ⟨``animation_targets, .spec, s, "spec:animate.html#TargetAttributes", "-",
-      ["animate.TargetAttributes", "attribute.attributeName", "attribute.attributeType",
+      ["animate.TargetAttributes#2", "animate.TargetAttributes#3", "animate.TargetAttributes#4", "animate.TargetAttributes", "attribute.attributeName", "attribute.attributeType",
        "animate.AnimationAttributesAndProperties", "animate.Inheritance"],
       "attributeType=auto prefers CSS properties; non-animatable properties are rejected."⟩,
     ⟨``target_rules, .spec, s, "spec:animate.html#TargetElement", "-",

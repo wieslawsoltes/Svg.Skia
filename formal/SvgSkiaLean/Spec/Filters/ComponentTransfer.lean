@@ -116,7 +116,7 @@ def laws : List LawEntry :=
     "element.feFuncR", "element.feFuncG", "element.feFuncB", "element.feFuncA",
     "attribute.tableValues", "attribute.type"]
   [ ⟨``defaults_identity, .spec, s, a, "-",
-      ids ++ ["attribute.slope", "attribute.intercept", "attribute.amplitude",
+      ids ++ ["filters.feComponentTransferElement#1", "attribute.slope", "attribute.intercept", "attribute.amplitude",
         "attribute.exponent", "attribute.offset"],
       "Empty tables, linear(1,0) and gamma(1,1,0) are identity transfer functions."⟩,
     ⟨``two_entry_table, .spec, s, a, "-", ids,

@@ -71,7 +71,7 @@ def laws : List LawEntry :=
   [ ⟨``start_offset_rules, .spec, s, a, "-", ids ++ ["attribute.startOffset"],
       "startOffset percentages are relative to the path length."⟩,
     ⟨``midpoint_formula, .spec, s, "spec:text.html#TextpathLayoutRules", "-",
-      ["text.TextpathLayoutRules", "text.TextOnAPath", "text.TextOnAPathIntroduction"],
+      ["text.TextPathElement#4", "text.TextpathLayoutRules", "text.TextOnAPath", "text.TextOnAPathIntroduction"],
       "Glyph midpoints on the path are offset + preceding advances + half the advance."⟩,
     ⟨``off_path_glyphs, .spec, s, "spec:text.html#TextpathLayoutRules", "-",
       ["text.TextpathLayoutRules"], "Glyphs whose midpoint is off the path are not rendered."⟩,

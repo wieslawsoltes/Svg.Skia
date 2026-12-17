@@ -90,7 +90,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Render"
   [ ⟨``painters_order, .spec, s, "spec:render.html#PaintersModel", "-",
-      ["render.PaintersModel", "render.RenderingOrder", "render.Introduction", "render.Chapter"],
+      ["render.Introduction#1", "render.PaintersModel", "render.RenderingOrder", "render.Introduction", "render.Chapter"],
       "Elements are painted in document order, later ones on top."⟩,
     ⟨``paint_all_append, .spec, s, "spec:render.html#RenderingOrder", "-", ["render.RenderingOrder"],
       "Painting a concatenation equals painting the parts in sequence."⟩,

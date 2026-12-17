@@ -51,6 +51,13 @@ theorem hidden_keeps_geometry (anc : List NodeStyle) (hanc : anc.all (fun n => !
     isPainted (⟨false, some .hidden⟩ :: anc) = false := by
   simp [isPainted, inRenderTree, computedVisibility, hanc]
 
+/-- Any `display` value other than `none` (on the element and its ancestors) keeps the element
+    in the rendering tree. -/
+theorem display_other_rendered (anc : List NodeStyle) (v : Option Visibility)
+    (hanc : anc.all (fun n => !n.displayNone) = true) :
+    inRenderTree (⟨false, v⟩ :: anc) = true := by
+  simp [inRenderTree, hanc]
+
 /-- `(property, values, initial)` — all five hint properties are inherited. -/
 def hintProperties : List (String × List String × String) :=
   [("color-interpolation", ["auto", "sRGB", "linearRGB"], "sRGB"),
@@ -72,7 +79,7 @@ def laws : List LawEntry :=
   let v := "spec:painting.html#VisibilityControl"
   let r := "spec:painting.html#RenderingProperties"
   [ ⟨``display_none_subtree, .spec, s, v, "-",
-      ["painting.VisibilityControl", "property.display"],
+      ["painting.VisibilityControl#1", "painting.VisibilityControl", "property.display"],
       "display:none removes the element and its whole subtree; children cannot override."⟩,
     ⟨``visibility_override, .spec, s, v, "-",
       ["painting.VisibilityControl", "property.visibility"],
@@ -80,6 +87,8 @@ def laws : List LawEntry :=
     ⟨``hidden_keeps_geometry, .spec, s, v, "-",
       ["painting.VisibilityControl", "property.visibility", "property.display"],
       "visibility:hidden elements are not painted but remain in the render tree."⟩,
+    ⟨``display_other_rendered, .spec, s, v, "-", ["painting.VisibilityControl#2", "property.display"],
+      "Any display value other than none keeps the element in the rendering tree."⟩,
     ⟨``hint_properties_wellformed, .spec, s, r, "-",
       ["painting.RenderingProperties", "painting.ColorInterpolationProperties",
        "painting.ColorRenderingProperty", "painting.ShapeRenderingProperty",

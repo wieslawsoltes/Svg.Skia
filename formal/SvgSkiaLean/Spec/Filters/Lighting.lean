@@ -136,7 +136,7 @@ def laws : List LawEntry :=
        "filters.InterfaceSVGFEPointLightElement"],
       "Point/spot light vectors point from the surface to the light."⟩,
     ⟨``sobel_normals, .spec, s, d, "-",
-      ["filters.feDiffuseLightingElement", "attribute.surfaceScale", "attribute.kernelUnitLength"],
+      ["filters.feDiffuseLightingElement#3", "filters.feSpecularLightingElement#1", "filters.feDiffuseLightingElement", "attribute.surfaceScale", "attribute.kernelUnitLength"],
       "Sobel normals: flat surfaces face the viewer; ramps agree between interior and corner kernels."⟩,
     ⟨``diffuse_flat_distant, .spec, s, d, "-",
       ["filters.feDiffuseLightingElement", "element.feDiffuseLighting", "attribute.diffuseConstant",

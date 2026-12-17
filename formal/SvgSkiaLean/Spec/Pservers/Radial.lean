@@ -111,7 +111,7 @@ def laws : List LawEntry :=
       "The 0% stop maps to the centre/focus and the 100% stop to the circle."⟩,
     ⟨``radial_defaults_spec, .spec, s, a, "-", ids ++ ["attribute.r"],
       "cx=cy=r=50% by default; fx/fy default to cx/cy."⟩,
-    ⟨``radius_status_spec, .spec, s, a, "-", ["pservers.RadialGradients", "attribute.r"],
+    ⟨``radius_status_spec, .spec, s, a, "-", ["pservers.RadialGradients#1", "pservers.RadialGradients", "attribute.r"],
       "Negative r is an error; r=0 paints the last stop color."⟩,
     ⟨``template_inheritance, .spec, s, "spec:pservers.html#LinearGradients", "-",
       ["pservers.LinearGradients", "pservers.RadialGradients", "pservers.Patterns",

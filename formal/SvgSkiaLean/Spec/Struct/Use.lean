@@ -97,7 +97,7 @@ def laws : List LawEntry :=
     ⟨``instance_visibility, .spec, s, a, "-",
       ids ++ ["struct.InterfaceSVGElementInstance", "struct.InterfaceSVGElementInstanceList"],
       "Instances inherit from the use, not the original parents; visible content shows in hidden use."⟩,
-    ⟨``circular_references, .spec, s, a, "-", ids ++ ["attribute.xlink:href"],
+    ⟨``circular_references, .spec, s, a, "-", ids ++ ["struct.UseElement#1", "attribute.xlink:href"],
       "Circular use references are errors."⟩ ]
 
 end SvgSkiaLean.Spec.Struct.Use

@@ -101,7 +101,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Fonts"
   [ ⟨``first_match_wins, .spec, s, "spec:fonts.html#GlyphSelectionRules", "-",
-      ["fonts.GlyphSelectionRules", "fonts.GlyphElement", "element.glyph", "attribute.unicode",
+      ["fonts.SVGFontsOverview#1", "fonts.GlyphSelectionRules", "fonts.GlyphElement", "element.glyph", "attribute.unicode",
        "fonts.InterfaceSVGGlyphElement", "fonts.SVGFontsOverview", "fonts.Introduction", "fonts.Chapter"],
       "The first glyph whose unicode matches is used; ligatures must come first."⟩,
     ⟨``glyph_filters, .spec, s, "spec:fonts.html#GlyphElement", "-",

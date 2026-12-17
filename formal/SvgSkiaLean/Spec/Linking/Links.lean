@@ -83,7 +83,7 @@ def laws : List LawEntry :=
        "attribute.xlink:actuate", "linking.InterfaceSVGAElement"],
       "a: target overrides xlink:show (default replace); actuate onRequest for a, onLoad else."⟩,
     ⟨``xlink_type_rules, .spec, s, "spec:linking.html#xlinkRefAttrs", "-",
-      ["linking.xlinkRefAttrs", "attribute.xlink:type", "attribute.xlink:role",
+      ["linking.xlinkRefAttrs#4", "linking.xlinkRefAttrs", "attribute.xlink:type", "attribute.xlink:role",
        "attribute.xlink:arcrole", "attribute.xlink:title"],
       "xlink:type is always simple; role/arcrole/title are documentation only."⟩,
     ⟨``initial_view_rules, .spec, s, "spec:linking.html#SVGFragmentIdentifiers", "-",

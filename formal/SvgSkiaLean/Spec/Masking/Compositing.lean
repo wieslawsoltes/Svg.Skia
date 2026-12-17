@@ -70,7 +70,7 @@ def laws : List LawEntry :=
   let s := "Spec/Masking"
   let a := "spec:masking.html#SimpleAlphaBlending"
   let o := "spec:masking.html#ObjectAndGroupOpacityProperties"
-  [ ⟨``alpha_formula, .spec, s, a, "-", ["masking.SimpleAlphaBlending", "masking.Introduction"],
+  [ ⟨``alpha_formula, .spec, s, a, "-", ["conform.ConformingSVGViewers#9", "masking.SimpleAlphaBlending", "masking.Introduction"],
       "Ca' = 1 - (1-Ea)(1-Ca) = Ea + (1-Ea)Ca."⟩,
     ⟨``src_over_assoc, .spec, s, a, "-", ["masking.SimpleAlphaBlending"],
       "Premultiplied source-over is associative."⟩,

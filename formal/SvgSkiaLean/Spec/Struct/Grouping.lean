@@ -69,10 +69,10 @@ def laws : List LawEntry :=
        "struct.InterfaceSVGGElement"],
       "g renders its children in document order."⟩,
     ⟨``image_status, .spec, s, "spec:struct.html#ImageElement", "-",
-      ["struct.ImageElement", "element.image", "attribute.width", "attribute.height"],
+      ["struct.ImageElement#3", "struct.ImageElement", "element.image", "attribute.width", "attribute.height"],
       "image width/height: negative is an error, zero disables rendering."⟩,
     ⟨``image_default_fits, .spec, s, "spec:struct.html#ImageElement", "-",
-      ["struct.ImageElement", "element.image", "struct.InterfaceSVGImageElement",
+      ["coords.PreserveAspectRatioAttribute#1", "struct.ImageElement", "element.image", "struct.InterfaceSVGImageElement",
        "attribute.preserveAspectRatio"],
       "A raster image with default preserveAspectRatio lies inside the image rectangle."⟩ ]
 

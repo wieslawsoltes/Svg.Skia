@@ -107,7 +107,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
   [ ⟨``svg_defaults, .spec, s, "spec:struct.html#SVGElement", "-",
-      ["struct.SVGElement", "element.svg", "attribute.version", "attribute.baseProfile",
+      ["coords.IntrinsicSizing#1", "coords.IntrinsicSizing#2", "struct.SVGElement", "element.svg", "attribute.version", "attribute.baseProfile",
        "attribute.contentScriptType", "attribute.contentStyleType", "attribute.zoomAndPan",
        "struct.NewDocument", "struct.NewDocumentOverview", "struct.Chapter"],
       "svg attribute defaults (version 1.1, ecmascript, text/css, magnify, 100%)."⟩,

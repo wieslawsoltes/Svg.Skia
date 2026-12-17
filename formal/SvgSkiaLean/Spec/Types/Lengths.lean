@@ -172,11 +172,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Types"
   [ ⟨``absolute_unit_relations, .spec, s, "spec:coords.html#Units", "-",
-      ["coords.Units", "types.BasicDataTypes"],
+      ["coords.InitialCoordinateSystem#2", "coords.InitialCoordinateSystem#1", "coords.Units", "types.BasicDataTypes"],
       "Absolute units are exact multiples: 1in=2.54cm=25.4mm=72pt=6pc; px is the user unit."⟩,
     ⟨``units_at_90dpi, .spec, s, "spec:coords.html#Units", "-", ["coords.Units"],
       "At 90 dpi 1pt=1.25px, 1pc=15px, 1in=90px; printed mm/cm values are 7-digit roundings."⟩,
-    ⟨``units_example_at_96dpi, .spec, s, "spec:coords.html#Units", "-", ["coords.Units"],
+    ⟨``units_example_at_96dpi, .spec, s, "spec:coords.html#Units", "-", ["coords.InitialCoordinateSystem#1", "coords.Units"],
       "The Units example equates 4in with 384 user units, i.e. it assumes 96 dpi."⟩,
     ⟨``relative_units_example, .spec, s, "spec:coords.html#Units", "-",
       ["coords.Units", "property.font-size"],

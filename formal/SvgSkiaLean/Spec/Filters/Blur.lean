@@ -133,7 +133,7 @@ def laws : List LawEntry :=
     ⟨``std_deviation_status, .spec, s, g, "-", gids,
       "stdDeviation negative is an error, zero passes the input through."⟩,
     ⟨``fe_tile_periodic, .spec, s, "spec:filters.html#feTileElement", "-",
-      ["filters.feTileElement", "element.feTile", "filters.InterfaceSVGFETileElement"],
+      ["filters.feTileElement#1", "filters.feTileElement", "element.feTile", "filters.InterfaceSVGFETileElement"],
       "feTile repeats the input subregion with its width/height period."⟩,
     ⟨``fe_image_centered, .spec, s, "spec:filters.html#feImageElement", "-",
       ["filters.feImageElement", "element.feImage", "filters.InterfaceSVGFEImageElement",

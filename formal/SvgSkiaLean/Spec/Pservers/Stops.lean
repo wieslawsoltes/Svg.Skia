@@ -133,7 +133,7 @@ def laws : List LawEntry :=
   [ ⟨``adjusted_offsets_valid, .spec, s, a, "-", ids,
       "Stop offsets are clamped to [0,1] and raised to the largest previous offset."⟩,
     ⟨``adjust_example, .spec, s, a, "-", ids, "Offset adjustment example."⟩,
-    ⟨``stop_count_rules, .spec, s, a, "-", ids ++ ["property.stop-color"],
+    ⟨``stop_count_rules, .spec, s, a, "-", ids ++ ["pservers.GradientStops#1", "property.stop-color"],
       "No stops paints none; one stop paints a solid color."⟩,
     ⟨``color_at_stops, .spec, s, a, "-", ids ++ ["property.stop-color", "property.stop-opacity"],
       "Stop colors are reached exactly at their offsets and padded beyond the ends."⟩,

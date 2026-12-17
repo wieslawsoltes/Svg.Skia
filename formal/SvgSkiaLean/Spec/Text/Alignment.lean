@@ -107,7 +107,7 @@ def laws : List LawEntry :=
       ["property.text-anchor", "text.RelationshipWithBiDirectionality", "property.unicode-bidi"],
       "text-anchor middle does not depend on direction."⟩,
     ⟨``writing_mode_rules, .spec, s, "spec:text.html#SettingInlineProgressionDirection", "-",
-      ["text.SettingInlineProgressionDirection", "property.writing-mode"],
+      ["text.SettingInlineProgressionDirection#1", "text.SettingInlineProgressionDirection", "property.writing-mode"],
       "writing-mode selects horizontal/vertical and the inline progression direction."⟩,
     ⟨``orientation_rules, .spec, s, "spec:text.html#GlyphOrientation", "-",
       ["text.GlyphOrientation", "property.glyph-orientation-horizontal",

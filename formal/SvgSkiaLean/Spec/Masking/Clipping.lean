@@ -112,7 +112,7 @@ def laws : List LawEntry :=
       ["masking.ClippingPathsIntro", "masking.ClippingPaths"],
       "Clipping is binary and nested clips intersect."⟩,
     ⟨``overflow_defaults, .spec, s, o, "-",
-      ["masking.OverflowAndClipProperties", "masking.InitialClippingPath", "property.overflow"],
+      ["masking.InitialClippingPath#1", "styling.UAStyleSheet#1", "styling.UAStyleSheet#2", "masking.OverflowAndClipProperties", "masking.InitialClippingPath", "property.overflow"],
       "UA style sheet makes viewports, pattern and marker clip; standalone roots always clip."⟩,
     ⟨``clip_rect_rules, .spec, s, "spec:masking.html#AutoClipAtViewportNotViewBox", "-",
       ["masking.AutoClipAtViewportNotViewBox", "masking.OverflowAndClipProperties", "property.clip"],

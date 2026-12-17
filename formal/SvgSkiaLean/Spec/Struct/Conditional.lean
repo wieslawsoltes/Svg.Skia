@@ -26,6 +26,20 @@ theorem all_supported_rules (sup : String → Bool) (x : String) (xs : List Stri
     allSupported sup (some (x :: xs)) = (sup x && xs.all sup) := by
   simp [allSupported]
 
+/-- `requiredExtensions` value: IRI references separated by white space. -/
+def wsTokens : List Char → List Char → List (List Char)
+  | [], acc => if acc.isEmpty then [] else [acc.reverse]
+  | c :: cs, acc =>
+    if c == ' ' || c == '\t' || c == '\n' || c == '\r' then
+      (if acc.isEmpty then wsTokens cs [] else acc.reverse :: wsTokens cs [])
+    else wsTokens cs (c :: acc)
+
+theorem required_extensions_list :
+    wsTokens "http://a/x  http://b/y\thttp://c".toList [] =
+      ["http://a/x".toList, "http://b/y".toList, "http://c".toList] ∧
+    allSupported (fun x => x == "http://a/x") (some ["http://a/x", "http://b/y"]) = false := by
+  decide
+
 /-- BCP 47 prefix rule. -/
 def langMatches (user tag : String) : Bool :=
   user == tag || (user.toList ++ ['-']).isPrefixOf tag.toList
@@ -93,8 +107,12 @@ theorem has_extension_consistent (ext : String → Bool) (uri : String) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
-  [ ⟨``all_supported_rules, .spec, s, "spec:struct.html#ConditionalProcessingRequiredFeaturesAttribute",
-      "-", ["struct.ConditionalProcessingRequiredFeaturesAttribute",
+  [ ⟨``required_extensions_list, .spec, s,
+      "spec:struct.html#ConditionalProcessingRequiredExtensionsAttribute", "-",
+      ["struct.ConditionalProcessingRequiredExtensionsAttribute#2", "attribute.requiredExtensions"],
+      "requiredExtensions is a white-space separated IRI list; all must be supported."⟩,
+    ⟨``all_supported_rules, .spec, s, "spec:struct.html#ConditionalProcessingRequiredFeaturesAttribute",
+      "-", ["struct.ConditionalProcessingRequiredExtensionsAttribute#1", "struct.ConditionalProcessingRequiredFeaturesAttribute",
         "struct.ConditionalProcessingRequiredExtensionsAttribute", "attribute.requiredFeatures",
         "attribute.requiredExtensions", "struct.ConditionalProcessingOverview",
         "struct.ConditionalProcessing"],

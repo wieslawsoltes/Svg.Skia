@@ -14,15 +14,15 @@
 | Backend-agnostic rendering contract | ✅ done | `RenderBackend`/`LawfulRenderBackend`, reference semantics, lawful SkiaSharp backend, template backend for future renderers |
 | Implementation proofs (7 units) | ✅ done | **209/209** production files (ShimSkiaSharp 55, Svg.Model 20, Svg.SceneGraph 39, Svg.Custom 58, Svg.Animation 10, Svg.Skia 24, Svg.CodeGen.Skia 3) |
 | Implementation proof depth | ✅ done | 180 files carry hand-written or table-derived functional laws; the other 29 are declaration-only enum files (no control flow), checked by the depth gate in `check_codebase_coverage.py` |
-| Per-statement W3C review | 🔄 in progress | 467 normative sentences (must/shall/should/required/is an error) extracted to `spec_statements.json`; every one needs a disposition in `spec_statement_dispositions.json` (proved / out of scope / unsupported + issue), checked by `check_spec_statements.py` |
+| Per-statement W3C review | ✅ done | **467/467** normative sentences (must/shall/should/required/is an error) from `spec_statements.json` dispositioned in `spec_statement_dispositions.json`: **208 proved** by a named law citing the statement, **182 out of scope** (DOM API, scripting, viewer UI, network, authoring, DTD, editorial, each with a reason), **77 unsupported**, each linked to an issue under epic #642; checked by `check_spec_statements.py` |
 | Performance & memory proofs | ✅ done | 20 `.perf` + 16 `.memory` laws |
 | Tooling / gates / CI | ✅ done | `verify.py`, 4 generators with drift checks, 7 gates, `.github/workflows/lean-formal-verification.yml` |
 | Conformance vectors + C# replay | ✅ done | 132 vectors in 8 families replayed by `LeanConformanceTests` (all pass) |
 | W3C + resvg corpus validation | ✅ done | 2103/2103 in-scope tests map to proved groups; invariant run over 2240 files (below) |
-| GitHub epics & issues | ✅ filed | 6 epics, 30 issues (see "Issues") |
+| GitHub epics & issues | ✅ filed | 7 epics, 52 issues (see "Issues") |
 
-**Totals:** 1228 kernel-audited laws (5914 theorems, 13071 declarations swept), 0 `sorry`, only
-`propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 352 proof
+**Totals:** 1460 kernel-audited laws (6877 theorems, 15568 declarations swept), 0 `sorry`, only
+`propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 422 proof
 files, all ≤ 300 lines (generated tables ≤ 600); 42 source contracts.
 
 ## Layout recap
@@ -87,6 +87,18 @@ re-run here.
 | F30 [#605](https://github.com/wieslawsoltes/Svg.Skia/issues/605) | Svg.Skia/AnimationLayers | depth sort recomputes O(depth) walks per comparison | `SKSvgAnimationLayers.depth_comparator_cost` | perf |
 | F31 [#620](https://github.com/wieslawsoltes/Svg.Skia/issues/620) | Svg.SceneGraph/SvgSceneRenderer | `RestoreNode` pops the mask layer under a weaker condition than the save uses; balance relies on an unstated `MaskNode → MaskPaint` invariant | `SvgSceneRendererBracketing.mask_condition_mismatch_unbalances` | hardening |
 
+### Statement-level findings (reproduced at runtime, all under epic #642)
+
+| Issue | Statement(s) | Runtime evidence |
+|---|---|---|
+| [#635](https://github.com/wieslawsoltes/Svg.Skia/issues/635) | `implnote.PathElementImplementationNotes#2/#7` | `d='M10 10 L20 20 X L90 90'` still draws to (90,90) |
+| [#633](https://github.com/wieslawsoltes/Svg.Skia/issues/633) | `text.TextDecorationProperties#2/#3` | underline `DrawPath` recorded after `DrawText` |
+| [#639](https://github.com/wieslawsoltes/Svg.Skia/issues/639) | `types.BasicDataTypes#1/#3/#4` | `orient='22.5'` → 225 under de-DE; `orient='45deg'` → 0 |
+| [#631](https://github.com/wieslawsoltes/Svg.Skia/issues/631) | `painting.StrokeProperties#7/#8` | `stroke-miterlimit='0.5'` recorded as-is |
+| [#629](https://github.com/wieslawsoltes/Svg.Skia/issues/629) | `filters.feConvolveMatrixElement#6/#7` | out-of-range `targetX` still renders the element |
+| [#625](https://github.com/wieslawsoltes/Svg.Skia/issues/625), [#626](https://github.com/wieslawsoltes/Svg.Skia/issues/626) | `color.*`, `struct.ExternalResourcesRequired#3–8` | `#ColorProfile` / `#ExternalResourcesRequired` report as supported but are not implemented |
+| [#641](https://github.com/wieslawsoltes/Svg.Skia/issues/641) | (RFC 2397, not an SVG statement) | percent-encoded SVG data URL renders the placeholder instead of the image |
+
 Spec-text findings and 30 implementation questions from the spec formalisation: `formal/SPEC_NOTES.md`.
 
 ## Issues
@@ -98,12 +110,15 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 | [#615 SVG/CSS specification conformance](https://github.com/wieslawsoltes/Svg.Skia/issues/615) | [#593](https://github.com/wieslawsoltes/Svg.Skia/issues/593), [#594](https://github.com/wieslawsoltes/Svg.Skia/issues/594), [#595](https://github.com/wieslawsoltes/Svg.Skia/issues/595), [#596](https://github.com/wieslawsoltes/Svg.Skia/issues/596), [#597](https://github.com/wieslawsoltes/Svg.Skia/issues/597), [#598](https://github.com/wieslawsoltes/Svg.Skia/issues/598), [#599](https://github.com/wieslawsoltes/Svg.Skia/issues/599), [#600](https://github.com/wieslawsoltes/Svg.Skia/issues/600) |
 | [#616 Performance](https://github.com/wieslawsoltes/Svg.Skia/issues/616) | [#601](https://github.com/wieslawsoltes/Svg.Skia/issues/601), [#602](https://github.com/wieslawsoltes/Svg.Skia/issues/602), [#603](https://github.com/wieslawsoltes/Svg.Skia/issues/603), [#604](https://github.com/wieslawsoltes/Svg.Skia/issues/604), [#605](https://github.com/wieslawsoltes/Svg.Skia/issues/605) |
 | [#617 Memory and security hardening](https://github.com/wieslawsoltes/Svg.Skia/issues/617) | [#606](https://github.com/wieslawsoltes/Svg.Skia/issues/606), [#607](https://github.com/wieslawsoltes/Svg.Skia/issues/607), [#608](https://github.com/wieslawsoltes/Svg.Skia/issues/608), [#609](https://github.com/wieslawsoltes/Svg.Skia/issues/609) |
+| [#642 SVG 1.1 normative statements not yet met](https://github.com/wieslawsoltes/Svg.Skia/issues/642) | [#621](https://github.com/wieslawsoltes/Svg.Skia/issues/621), [#622](https://github.com/wieslawsoltes/Svg.Skia/issues/622), [#623](https://github.com/wieslawsoltes/Svg.Skia/issues/623), [#624](https://github.com/wieslawsoltes/Svg.Skia/issues/624), [#625](https://github.com/wieslawsoltes/Svg.Skia/issues/625), [#626](https://github.com/wieslawsoltes/Svg.Skia/issues/626), [#627](https://github.com/wieslawsoltes/Svg.Skia/issues/627), [#628](https://github.com/wieslawsoltes/Svg.Skia/issues/628), [#629](https://github.com/wieslawsoltes/Svg.Skia/issues/629), [#630](https://github.com/wieslawsoltes/Svg.Skia/issues/630), [#631](https://github.com/wieslawsoltes/Svg.Skia/issues/631), [#632](https://github.com/wieslawsoltes/Svg.Skia/issues/632), [#633](https://github.com/wieslawsoltes/Svg.Skia/issues/633), [#634](https://github.com/wieslawsoltes/Svg.Skia/issues/634), [#635](https://github.com/wieslawsoltes/Svg.Skia/issues/635), [#636](https://github.com/wieslawsoltes/Svg.Skia/issues/636), [#637](https://github.com/wieslawsoltes/Svg.Skia/issues/637), [#638](https://github.com/wieslawsoltes/Svg.Skia/issues/638), [#639](https://github.com/wieslawsoltes/Svg.Skia/issues/639), [#640](https://github.com/wieslawsoltes/Svg.Skia/issues/640), [#641](https://github.com/wieslawsoltes/Svg.Skia/issues/641) |
 | [#618 Formal verification follow-ups](https://github.com/wieslawsoltes/Svg.Skia/issues/618) | [#610](https://github.com/wieslawsoltes/Svg.Skia/issues/610), [#611](https://github.com/wieslawsoltes/Svg.Skia/issues/611), [#612](https://github.com/wieslawsoltes/Svg.Skia/issues/612) |
 
 ## Known limitations of this suite
 
 - Models are exact-rational; IEEE behaviour is covered by the explicit `FloatModel`, contracts and runtime replay, not proved for every float path.
 - Every file with control flow now has at least one functional law, but one law does not prove a whole file: large files (text layout, scene compiler) are covered by models of selected functions, not by end-to-end refinement proofs. #612 tracks widening them.
+- "Proved" in the statement review means a named law formalises the sentence's requirement. For about a dozen text, filter and masking statements the law is at spec level and Svg.Skia's own behaviour is not independently checked. A few laws are thin: raster format sniffing, float32 coordinate spacing, and rendering hints modelled as constants. The dispositions file notes each of these.
+- Some statements are classed out of scope or editorial although they are really permissions or umbrella clauses (e.g. conform.ConformingSVGInterpreters#2/#4). The classification is reviewable line by line in `spec_statement_dispositions.json`.
 - A few spec claims are proved on worked examples only (xml:space collapsing, class-list split, clock parsing, integer polygon winding) — see `SPEC_NOTES.md`.
 
 ## Log
@@ -115,4 +130,4 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 - Spec subagent delivered 72 modules / 455 laws covering every chapter; merged → 870/870.
 - Conformance replay (132 vectors) and corpus invariant run (2240 files) pass; 30 findings, 18 reproduced at runtime.
 - Added functional laws for 27 behaviour files previously anchored only by generated enum proofs (paint-order parsing, animation backend resolution, clock values, bidi depth, `var()` depth bound, typeface cache bounds, renderer save/restore balance, CSS filter regions, charnum clamping, hash keys, …) and a depth gate that rejects enum-only anchoring of files with control flow. Renderer bracketing model surfaced F31 (#620).
-- Extracted 467 normative SVG 1.1 statements; per-statement dispositions in progress.
+- Extracted 467 normative SVG 1.1 statements and dispositioned all of them (208 proved, 182 out of scope, 77 unsupported). The subagent wrote 40+ new spec modules citing statement ids. I reproduced 7 code-vs-spec bugs at runtime and filed 21 issues under epic #642.

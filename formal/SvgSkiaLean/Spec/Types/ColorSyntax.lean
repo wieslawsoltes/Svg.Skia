@@ -140,7 +140,7 @@ def laws : List LawEntry :=
   let a := "spec:types.html#BasicDataTypes"
   [ ⟨``short_hex_replicates, .spec, s, a, "-", ["types.BasicDataTypes"],
       "#rgb expands to #rrggbb by replicating digits, for every digit triple."⟩,
-    ⟨``hex_channels_are_bytes, .spec, s, a, "-", ["types.BasicDataTypes"],
+    ⟨``hex_channels_are_bytes, .spec, s, a, "-", ["color.ColorIntroduction#1", "types.BasicDataTypes"],
       "Hex colors always produce byte channels."⟩,
     ⟨``hex_examples, .spec, s, a, "-", ["types.BasicDataTypes"],
       "#fb0 = #ffbb00; #FFF is white; malformed hex is rejected."⟩,
@@ -152,7 +152,7 @@ def laws : List LawEntry :=
       "100% maps to 255, 0% to 0, all percentages into [0,255]."⟩,
     ⟨``rgb_pct_channel_mono, .spec, s, a, "-", ["types.BasicDataTypes"],
       "Percentage channels are monotone."⟩,
-    ⟨``white_three_ways, .spec, s, a, "-", ["types.BasicDataTypes", "color.ColorProperty"],
+    ⟨``white_three_ways, .spec, s, a, "-", ["color.ColorIntroduction#1", "types.BasicDataTypes", "color.ColorProperty"],
       "rgb(255,255,255) = rgb(100%,100%,100%) = #FFF."⟩,
     ⟨``rgb_start_case_insensitive, .spec, s, a, "-", ["types.BasicDataTypes"],
       "The rgb( start function is case-insensitive."⟩,

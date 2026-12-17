@@ -2,4 +2,6 @@
 import SvgSkiaLean.Spec.Struct.Conditional
 import SvgSkiaLean.Spec.Struct.Document
 import SvgSkiaLean.Spec.Struct.Grouping
+import SvgSkiaLean.Spec.Struct.ImageElement
 import SvgSkiaLean.Spec.Struct.Use
+import SvgSkiaLean.Spec.Struct.UseElement

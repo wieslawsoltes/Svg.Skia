@@ -35,7 +35,7 @@ def laws : List LawEntry :=
   let f := "spec:conform.html"
   [ ⟨``standalone_extends_fragment, .spec, s, f, "-", ["conform.ConformingSVGStandAloneFiles", "conform.ConformingSVGDocuments", "conform.Chapter"],
       "Conforming stand-alone files are conforming fragments."⟩,
-    ⟨``viewer_extends_interpreter, .spec, s, f, "-", ["conform.ConformingSVGViewers", "conform.ConformingSVGInterpreters"],
+    ⟨``viewer_extends_interpreter, .spec, s, f, "-", ["conform.ConformingSVGViewers#1", "conform.ConformingSVGViewers", "conform.ConformingSVGInterpreters"],
       "Conforming viewers satisfy all interpreter requirements."⟩,
     ⟨``interpreter_supports_dom_subtree, .spec, s, f, "-", ["conform.ConformingSVGDOMSubtree", "conform.Introduction"],
       "Interpreters support conforming DOM subtrees."⟩,

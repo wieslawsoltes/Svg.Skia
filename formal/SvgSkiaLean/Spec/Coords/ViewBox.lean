@@ -191,7 +191,7 @@ def laws : List LawEntry :=
   let p := "spec:coords.html#PreserveAspectRatioAttribute"
   let ids := ["coords.ViewBoxAttribute", "coords.PreserveAspectRatioAttribute",
     "attribute.viewBox", "attribute.preserveAspectRatio"]
-  [ ⟨``view_box_status_ok_iff, .spec, s, v, "-", ["coords.ViewBoxAttribute", "attribute.viewBox"],
+  [ ⟨``view_box_status_ok_iff, .spec, s, v, "-", ["coords.ViewBoxAttribute#2", "coords.ViewBoxAttribute", "attribute.viewBox"],
       "viewBox renders iff width>0 and height>0 (negative: error, zero: disabled)."⟩,
     ⟨``map_xy_formula, .spec, s, p, "-", ids,
       "Closed form of the aligned viewBox transform: start(align) + (p - min) * s."⟩,
@@ -199,7 +199,7 @@ def laws : List LawEntry :=
       "All nine aligned values force uniform scaling (sx = sy, no skew)."⟩,
     ⟨``none_maps_corners, .spec, s, p, "-", ids,
       "align=none maps the viewBox corners exactly onto the viewport corners."⟩,
-    ⟨``viewbox_example_scale, .spec, s, v, "-", ["coords.ViewBoxAttribute"],
+    ⟨``viewbox_example_scale, .spec, s, v, "-", ["coords.ViewBoxAttribute#3", "coords.ViewBoxAttribute#1", "coords.ViewBoxAttribute"],
       "viewBox 0 0 1500 1000 in a 300x200 viewport is scale(0.2)."⟩,
     ⟨``align_anchor_x, .spec, s, p, "-", ids,
       "xMin/xMid/xMax pin min-x / midpoint / min-x+width to the viewport's."⟩,

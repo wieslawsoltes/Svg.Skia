@@ -116,7 +116,7 @@ def laws : List LawEntry :=
     ⟨``clamp_independent, .spec, s, a, "-", ids,
       "rx/ry clamping is per axis after the auto rule."⟩,
     ⟨``rect_renders_spec, .spec, s, a, "-",
-      ["shapes.RectElement", "element.rect", "attribute.width", "attribute.height"],
+      ["shapes.RectElement#1", "shapes.RectElement", "element.rect", "attribute.width", "attribute.height"],
       "Negative rect width/height is an error; zero disables rendering."⟩,
     ⟨``rect_path_on_boundary, .spec, s, a, "-",
       ["shapes.RectElement", "element.rect", "attribute.x", "attribute.y", "shapes.Introduction"],

@@ -152,7 +152,7 @@ def laws : List LawEntry :=
     ⟨``reflect_symmetry, .spec, s, a, "-", ids,
       "reflect mirrors start-to-end / end-to-start around 1 and 0."⟩,
     ⟨``linear_t_spec, .spec, s, a, "-",
-      ["pservers.LinearGradients", "attribute.x1", "attribute.y1", "attribute.x2", "attribute.y2",
+      ["pservers.GradientsIntroduction#1", "pservers.LinearGradients", "attribute.x1", "attribute.y1", "attribute.x2", "attribute.y2",
        "pservers.Gradients", "pservers.GradientsIntroduction"],
       "The gradient vector maps (x1,y1) to 0% and (x2,y2) to 100%; normals are iso-lines."⟩,
     ⟨``spread_codes, .spec, s, "spec:pservers.html#InterfaceSVGGradientElement", "-",

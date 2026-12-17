@@ -118,7 +118,7 @@ def laws : List LawEntry :=
   let s := "Spec/Painting"
   let a := "spec:painting.html#SpecifyingPaint"
   [ ⟨``iri_fallback_rules, .spec, s, a, "-",
-      ["painting.SpecifyingPaint", "types.BasicDataTypes", "property.fill", "property.stroke"],
+      ["painting.SpecifyingPaint#1", "painting.SpecifyingPaint", "types.BasicDataTypes", "property.fill", "property.stroke"],
       "Invalid paint IRI uses the fallback; without fallback the document is in error."⟩,
     ⟨``current_color_and_inherit, .spec, s, a, "-",
       ["painting.SpecifyingPaint", "property.color", "painting.FillProperties",
@@ -128,7 +128,7 @@ def laws : List LawEntry :=
       ["painting.InterfaceSVGPaint", "painting.DOMInterfaces"],
       "SVG_PAINTTYPE_* codes for every paint form."⟩,
     ⟨``opacity_value_spec, .spec, s, "spec:painting.html#FillProperties", "-",
-      ["painting.FillProperties", "property.fill-opacity", "property.stroke-opacity"],
+      ["implnote.RangeClamping#2", "painting.FillProperties", "property.fill-opacity", "property.stroke-opacity"],
       "Opacity values are clamped to [0,1] and identity within range."⟩,
     ⟨``fill_inherited_to_leaves, .spec, s, "spec:painting.html#InheritanceOfPaintingProperties",
       "-", ["painting.InheritanceOfPaintingProperties", "painting.Introduction", "painting.Chapter"],

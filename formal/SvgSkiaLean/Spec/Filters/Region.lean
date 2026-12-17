@@ -148,7 +148,7 @@ def laws : List LawEntry :=
       ["filters.FilterPrimitiveSubRegion"],
       "The default union subregion contains every referenced subregion."⟩,
     ⟨``background_needs_new, .spec, s, "spec:filters.html#AccessingBackgroundImage", "-",
-      ["filters.AccessingBackgroundImage", "property.enable-background"],
+      ["filters.AccessingBackgroundImage#1", "filters.AccessingBackgroundImage", "property.enable-background"],
       "BackgroundImage is only available below enable-background:new."⟩ ]
 
 end SvgSkiaLean.Spec.Filters.Region

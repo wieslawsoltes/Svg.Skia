@@ -100,7 +100,7 @@ def laws : List LawEntry :=
       ["text.WhiteSpace", "attribute.xml:space"],
       "xml:space=preserve keeps every character position."⟩,
     ⟨``tref_char_data, .spec, s, "spec:text.html#TRefElement", "-",
-      ["text.TRefElement", "element.tref", "text.InterfaceSVGTRefElement"],
+      ["text.TRefElement#1", "text.TRefElement", "element.tref", "text.InterfaceSVGTRefElement"],
       "tref renders the concatenated character data of the referenced element."⟩,
     ⟨``alt_glyph_rules, .spec, s, "spec:text.html#AlternateGlyphDefinitions", "-",
       ["text.AlternateGlyphDefinitions", "text.AlternateGlyphs", "text.AltGlyphElement",
@@ -113,7 +113,7 @@ def laws : List LawEntry :=
       ["text.InterfaceSVGTextContentElement", "text.TextSelection", "text.DOMInterfaces"],
       "getSubStringLength is additive and sums to getComputedTextLength."⟩,
     ⟨``ligature_example, .spec, s, "spec:text.html#CharactersAndGlyphs", "-",
-      ["text.CharactersAndGlyphs", "text.TextRenderingOrder"],
+      ["text.CharactersAndGlyphs#1", "text.CharactersAndGlyphs", "text.TextRenderingOrder"],
       "Characters map to glyph clusters in logical order (ligatures cover several characters)."⟩ ]
 
 end SvgSkiaLean.Spec.Text.Content
