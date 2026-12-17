@@ -61,6 +61,8 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive
@@ -220,6 +222,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType.laws,
+  SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter.laws,
+  SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive.laws,
