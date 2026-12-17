@@ -3,6 +3,7 @@ import SvgSkiaLean.Src.SvgCustom.Painting.SvgContextPaintKind
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgIsolation
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrder
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServers
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolver
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgVectorEffect
