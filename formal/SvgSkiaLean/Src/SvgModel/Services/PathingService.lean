@@ -8,9 +8,8 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
   * `ToAbsolute` resolves relative coordinates against the current point.
   * `ToPath(SvgRectangle)` (used by clip paths in `MaskingService` and `SvgSceneClipCompiler`)
     reads radii through `SvgRectangle.CornerRadiusX/Y`, whose getters treat an explicit `0` as
-    "unset" and substitute the other radius. Rendering goes through
-    `SvgGeometryService.CreateRectanglePath`, which distinguishes `auto` from `0`.
-    DEFECT: `<rect rx="0" ry="5">` renders with square corners but clips with rounded ones.
+    "unset" and substitute the other radius; the rendering flow reads the same getters.
+    DEFECT: `<rect rx="0" ry="5">` is rounded `(5, 5)` instead of having square corners.
 -/
 
 namespace SvgSkiaLean.Src.SvgModel.Services.PathingService
@@ -41,16 +40,28 @@ def clipPathRadii (rx ry : Rat) : Rat × Rat :=
   let (a, b) := getterRadii rx ry
   if a = 0 ∨ b = 0 then (0, 0) else (a, b)
 
-/-- DEFECT: explicit `rx="0" ry="5"` — rendered rect has square corners, the clip-path rect is
-    rounded `(5, 5)`. -/
-theorem clip_rect_explicit_zero_radius_mismatch :
-    implRadii (some 0) (some 5) = (0, 0) ∧ clipPathRadii 0 5 = (5, 5) := by
-  refine ⟨by simp [implRadii], ?_⟩
-  simp only [clipPathRadii, getterRadii]
-  have h1 : (0 : Rat) = 0 ∧ (5 : Rat) > 0 := ⟨rfl, by grind⟩
-  have h2 : ¬ ((5 : Rat) = 0 ∧ (0 : Rat) > 0) := by grind
-  simp only [h1, h2, and_self, ite_true, ite_false]
-  simp
+/-- DEFECT: explicit `rx="0" ry="5"` must give square corners (SVG 1.1 §9.2 / SVG 2: a zero radius
+    disables rounding), but the `CornerRadiusX/Y` getters substitute the other radius before both
+    the clip-path flow and the rendering flow (`SvgGeometryService` reads the same getters), so the
+    rectangle is drawn and clipped with `(5, 5)` rounding. Confirmed at runtime
+    (`AddRoundRectPathCommand(5, 5)` for both). -/
+theorem explicit_zero_radius_rounded :
+    specRadii (some 0) (some 5) = (0, 0) ∧ clipPathRadii 0 5 = (5, 5) ∧
+    implRadii (some (getterRadii 0 5).1) (some (getterRadii 0 5).2) = (5, 5) := by
+  refine ⟨?_, ?_, ?_⟩
+  · have h5 : ¬ (5 : Rat) < 0 := by grind
+    have h0 : ¬ (0 : Rat) < 0 := by grind
+    simp [specRadii, h5, h0]
+  · simp only [clipPathRadii, getterRadii]
+    have h1 : (0 : Rat) = 0 ∧ (5 : Rat) > 0 := ⟨rfl, by grind⟩
+    have h2 : ¬ ((5 : Rat) = 0 ∧ (0 : Rat) > 0) := by grind
+    simp only [h1, h2, and_self, ite_true, ite_false]
+    simp
+  · simp only [getterRadii]
+    have h1 : (0 : Rat) = 0 ∧ (5 : Rat) > 0 := ⟨rfl, by grind⟩
+    have h2 : ¬ ((5 : Rat) = 0 ∧ (0 : Rat) > 0) := by grind
+    simp only [h1, h2, and_self, ite_true, ite_false]
+    simp only [implRadii]; (repeat' split) <;> simp_all <;> grind
 
 /-- For two positive radii the clip path and the rendered rectangle agree (before clamping). -/
 theorem clip_rect_positive_radii_agree {x y : Rat} (hx : 0 < x) (hy : 0 < y) :
@@ -69,8 +80,8 @@ def laws : List LawEntry :=
       "S/T control-point reflection equals 2*current - previous control."⟩,
     ⟨``to_absolute_relative_shift, .impl, s, f, "L230-L251", ["paths.PathDataGeneralInformation", "attribute.d"],
       "Relative coordinates compose additively with the current point."⟩,
-    ⟨``clip_rect_explicit_zero_radius_mismatch, .impl, s, f, "L561-L634", ["shapes.RectElement", "masking.EstablishingANewClippingPath"],
-      "DEFECT: rect rx=0 ry=5 renders square but clips rounded (explicit 0 treated as unset)."⟩,
+    ⟨``explicit_zero_radius_rounded, .impl, s, f, "L561-L634", ["shapes.RectElement", "masking.EstablishingANewClippingPath"],
+      "DEFECT: rect rx=0 ry=5 is drawn and clipped rounded (explicit 0 treated as unset)."⟩,
     ⟨``clip_rect_positive_radii_agree, .impl, s, f, "L561-L634", ["shapes.RectElement"],
       "Clip-path and rendered rects agree for positive radii."⟩ ]
 

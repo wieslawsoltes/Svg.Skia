@@ -82,7 +82,7 @@ theorem edge_winding_abs_eq_crossing (a b p : Point) :
 def windingSum (es : List (Point × Point)) (p : Point) : Int := (es.map fun e => winding e.1 e.2 p).sum
 def crossingSum (es : List (Point × Point)) (p : Point) : Int := (es.map fun e => crossing e.1 e.2 p).sum
 
-private theorem int_mod_two_natAbs (x : Int) : x % 2 = (x.natAbs : Int) % 2 := by omega
+private theorem int_mod_two_nat_abs (x : Int) : x % 2 = (x.natAbs : Int) % 2 := by omega
 
 /-- Winding number and crossing count have the same parity. -/
 theorem winding_crossing_same_parity (es : List (Point × Point)) (p : Point) :
@@ -92,8 +92,8 @@ theorem winding_crossing_same_parity (es : List (Point × Point)) (p : Point) :
   | cons e es ih =>
       simp only [windingSum, crossingSum, List.map_cons, List.sum_cons] at ih ⊢
       have h := edge_winding_abs_eq_crossing e.1 e.2 p
-      have h1 := int_mod_two_natAbs (winding e.1 e.2 p)
-      have h2 := int_mod_two_natAbs (crossing e.1 e.2 p)
+      have h1 := int_mod_two_nat_abs (winding e.1 e.2 p)
+      have h2 := int_mod_two_nat_abs (crossing e.1 e.2 p)
       rw [h] at h1
       omega
 

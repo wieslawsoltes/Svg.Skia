@@ -49,9 +49,8 @@ theorem trunc_error_bounds (v : Rat) :
   unfold truncByte
   exact ⟨Rat.floor_le _, by have := Rat.lt_floor_add_one (v * 255); grind⟩
 
-/-- Exact round trip for byte-valued channels: `c / 255 * 255 = c`, so truncation returns `c`
-    *in exact arithmetic*; float rounding of `c * (1/255f) * 255f` can still drop to `c - 1`
-    (checked by the C# conformance replay). -/
+/-- Exact round trip for byte-valued channels: `c / 255 * 255 = c`, so truncation returns `c`.
+    (Verified at runtime for all 256 bytes: the float path `c * (1/255f) * 255f` also round-trips.) -/
 theorem exact_round_trip (c : Fin 256) : truncByte (unit8 c) = c.val := by
   unfold truncByte unit8
   rw [Rat.div_mul_cancel (by decide)]

@@ -1,0 +1,266 @@
+{
+  "suite": "SvgSkiaLean",
+  "description": "Source contracts anchoring Lean models to the exact C# tokens they formalise. A failing contract means the code changed: update the proof (or fix landed for a DEFECT law) and the contract together.",
+  "contracts": [
+    {
+      "id": "shim.sk_matrix.concat_drops_perspective",
+      "file": "src/ShimSkiaSharp/SKMatrix.cs",
+      "pattern": "Persp0 = 0,\\s*Persp1 = 0,\\s*Persp2 = 1\\s*\\};\\s*\\}\\s*public SKMatrix\\(",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.concat_monoid"
+    },
+    {
+      "id": "shim.sk_matrix.equals_six_fields",
+      "file": "src/ShimSkiaSharp/SKMatrix.cs",
+      "pattern": "return ScaleX == other\\.ScaleX &&\\s*SkewY == other\\.SkewY &&\\s*SkewX == other\\.SkewX &&\\s*ScaleY == other\\.ScaleY &&\\s*TransX == other\\.TransX &&\\s*TransY == other\\.TransY;",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.equals_ignores_perspective"
+    },
+    {
+      "id": "shim.sk_matrix.additive_hash",
+      "file": "src/ShimSkiaSharp/SKMatrix.cs",
+      "pattern": "return ScaleX\\.GetHashCode\\(\\) \\+ SkewY\\.GetHashCode\\(\\) \\+",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.hash_rotation_pair_collides"
+    },
+    {
+      "id": "shim.sk_matrix.invert_det_zero",
+      "file": "src/ShimSkiaSharp/SKMatrix.cs",
+      "pattern": "var det = ScaleX \\* ScaleY - SkewX \\* SkewY;\\s*if \\(det == 0\\)",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.try_invert_correct"
+    },
+    {
+      "id": "shim.sk_canvas.set_matrix_preconcat",
+      "file": "src/ShimSkiaSharp/SKCanvas.cs",
+      "pattern": "TotalMatrix = TotalMatrix\\.PreConcat\\(deltaMatrix\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas.recorder_matches_replay"
+    },
+    {
+      "id": "shim.sk_picture_recorder.no_auto_restore",
+      "file": "src/ShimSkiaSharp/SKPictureRecorder.cs",
+      "pattern": "var picture = new SKPicture\\(CullRect, RecordingCanvas\\?\\.Commands\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas.end_recording_keeps_open_saves"
+    },
+    {
+      "id": "shim.sk_path.inverted_sentinel",
+      "file": "src/ShimSkiaSharp/SKPath.cs",
+      "pattern": "new SKRect\\(float\\.MaxValue, float\\.MaxValue, float\\.MinValue, float\\.MinValue\\)",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPath.no_point_path_returns_inverted_sentinel"
+    },
+    {
+      "id": "shim.sk_path_bounds.quarter_candidates",
+      "file": "src/ShimSkiaSharp/SKPathBoundsHelper.cs",
+      "pattern": "var candidates = new float\\[\\] \\{ 0f, \\(float\\)Math\\.PI / 2f, \\(float\\)Math\\.PI, 3f \\* \\(float\\)Math\\.PI / 2f \\};",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.arc_bounds_quarter_candidates_miss_rotated_extrema"
+    },
+    {
+      "id": "shim.sk_path_bounds.radius_guard_before_abs",
+      "file": "src/ShimSkiaSharp/SKPathBoundsHelper.cs",
+      "pattern": "if \\(rx <= 0f \\|\\| ry <= 0f\\)\\s*\\{\\s*return;\\s*\\}",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.arc_bounds_negative_radius_counterexample"
+    },
+    {
+      "id": "shim.sk_path_bounds.quad_extremum",
+      "file": "src/ShimSkiaSharp/SKPathBoundsHelper.cs",
+      "pattern": "var t = \\(p0\\.X - p1\\.X\\) / denomX;",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.add_quad_bounds_sound_convex"
+    },
+    {
+      "id": "shim.sk_color_f.truncating_cast",
+      "file": "src/ShimSkiaSharp/SKColorF.cs",
+      "pattern": "\\(byte\\)\\(color\\.Red \\* 255\\.0f\\)",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKColorF.trunc_vs_round_counterexample"
+    },
+    {
+      "id": "shim.editing.arc_scale_rewrite",
+      "file": "src/ShimSkiaSharp/Editing/SKPathEditingExtensions.cs",
+      "pattern": "var rx = arcTo\\.Rx \\* absScaleX;\\s*var ry = arcTo\\.Ry \\* absScaleY;",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions.rotated_arc_nonuniform_scale_counterexample"
+    },
+    {
+      "id": "shim.editing.replace_no_visited",
+      "file": "src/ShimSkiaSharp/Editing/SKPictureEditingExtensions.cs",
+      "pattern": "count \\+= ReplaceCommandsRecursive\\(nestedPicture, replace\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions.replace_commands_double_applies_shared"
+    },
+    {
+      "id": "skia.skia_model.blend_fallback_clear",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "SKBlendMode\\.Luminosity => SkiaSharp\\.SKBlendMode\\.Luminosity,\\s*_ => SkiaSharp\\.SKBlendMode\\.(\\w+)",
+      "expected": "Clear",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode.s_k_blend_mode_fallback_is_destructive"
+    },
+    {
+      "id": "skia.skia_model.set_matrix_concat_delta",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "var matrix = ToSKMatrix\\(setMatrixCanvasCommand\\.DeltaMatrix\\);\\s*skCanvas\\.Concat\\(ref matrix\\);",
+      "law": "SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend.draw_cmd_eq_step"
+    },
+    {
+      "id": "skia.skia_model.unguarded_picture_replay",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "for \\(var i = 0; i < commands\\.Count; i\\+\\+\\)\\s*\\{\\s*Draw\\(commands\\[i\\], skCanvas, wireframe, state\\);",
+      "law": "SvgSkiaLean.Backend.CanvasState.inline_unbalanced_corrupts_host"
+    },
+    {
+      "id": "skia.skia_model.non_scaling_stroke",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "transformedPath\\.Transform\\(currentMatrix\\);\\s*skCanvas\\.Save\\(\\);\\s*skCanvas\\.ResetMatrix\\(\\);",
+      "law": "SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend.non_scaling_rewrite_sound"
+    },
+    {
+      "id": "skia.caching.image_revision_hashes_bytes",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "AddBytes\\(ref hash, image\\.Data\\);",
+      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.repeated_lookup_cost"
+    },
+    {
+      "id": "skia.caching.revision_combiner",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "_hash = unchecked\\(\\(_hash \\* (\\d+)\\) \\^ ",
+      "expected": "397",
+      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.revision_collision_constructible"
+    },
+    {
+      "id": "skia.caching.shaped_text_limit",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "ShapedTextLayoutCacheLimit = (\\d+);",
+      "expected": "1024",
+      "law": "SvgSkiaLean.Performance.SvgSkia.BoundedCaches.configured_limits"
+    },
+    {
+      "id": "skia.caching.small_poly_limit",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "NativePathValueCacheLimit = (\\d+);",
+      "expected": "128",
+      "law": "SvgSkiaLean.Performance.SvgSkia.BoundedCaches.insert_ge_bounded"
+    },
+    {
+      "id": "skia.text_shaping.advance_limit",
+      "file": "src/Svg.Skia/SkiaModel.TextShaping.cs",
+      "pattern": "TextAdvanceCacheLimit = (\\d+);",
+      "expected": "4096",
+      "law": "SvgSkiaLean.Performance.SvgSkia.BoundedCaches.insert_gt_bounded"
+    },
+    {
+      "id": "skia.picture_ext.raster_budget",
+      "file": "src/Svg.Skia/SKPictureExtensions.cs",
+      "pattern": "MaxDownsampleRasterPixels = (16L \\* 1024L \\* 1024L);",
+      "expected": "16L * 1024L * 1024L",
+      "law": "SvgSkiaLean.Src.SvgSkia.SKPictureExtensions.raster_budget_bytes"
+    },
+    {
+      "id": "skia.document_fonts.woff_signature",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
+      "pattern": "WoffSignature = (0x[0-9A-F]+);",
+      "expected": "0x774F4646",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.woff_signature_ascii"
+    },
+    {
+      "id": "skia.document_fonts.uncapped_original_length",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
+      "pattern": "compressedLength > originalLength \\|\\|",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.woff_table_amplification_unbounded"
+    },
+    {
+      "id": "codegen.escape_quotes_only",
+      "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs",
+      "pattern": "return text\\?\\.Replace\\(\\\"\\\\\\\"\\\", \\\"\\\\\\\\\\\\\\\"\\\"\\);",
+      "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.escape_string_injection"
+    },
+    {
+      "id": "model.transforms.cm_in_inch",
+      "file": "src/Svg.Model/Services/TransformsService.cs",
+      "pattern": "const float cmInInch = ([0-9.]+)f;",
+      "expected": "2.54",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.absolute_unit_relations"
+    },
+    {
+      "id": "model.transforms.em_fallback_9pt",
+      "file": "src/Svg.Model/Services/TransformsService.cs",
+      "pattern": "points = value \\* (\\d+);",
+      "expected": "9",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.em_fallback_at_96ppi"
+    },
+    {
+      "id": "model.transforms.transform_list_preconcat",
+      "file": "src/Svg.Model/Services/TransformsService.cs",
+      "pattern": "skMatrixTotal = skMatrixTotal\\.PreConcat\\(skMatrix\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.transform_list_semantics"
+    },
+    {
+      "id": "model.painting.combine_with_opacity",
+      "file": "src/Svg.Model/Services/PaintingService.cs",
+      "pattern": "return \\(byte\\)Math\\.Round\\(opacity \\* \\(alpha / 255\\.0\\) \\* 255\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.combine_with_opacity_exact"
+    },
+    {
+      "id": "model.geometry.negative_radius_abs",
+      "file": "src/Svg.Model/Services/SvgGeometryService.cs",
+      "pattern": "if \\(deviceRx < 0f\\)\\s*\\{\\s*deviceRx = Math\\.Abs\\(deviceRx\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.negative_radius_counterexample"
+    },
+    {
+      "id": "model.masking.legacy_comma_clip",
+      "file": "src/Svg.Model/Services/MaskingService.cs",
+      "pattern": "return CreateLegacyOffsetClipRect\\(parts, skRectBounds\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.MaskingService.clip_rect_separator_dependent"
+    },
+    {
+      "id": "model.hit_test.is_left",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.cs",
+      "pattern": "return \\(\\(b\\.X - a\\.X\\) \\* \\(point\\.Y - a\\.Y\\)\\) - \\(\\(point\\.X - a\\.X\\) \\* \\(b\\.Y - a\\.Y\\)\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.edge_winding_abs_eq_crossing"
+    },
+    {
+      "id": "scene.bounds.half_width_inflation",
+      "file": "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs",
+      "pattern": "var inflation = node\\.StrokeWidth / 2f;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.half_width_inflation_misses_miter"
+    },
+    {
+      "id": "custom.css.specificity_packing",
+      "file": "src/Svg.Custom/Compatibility/ExCssQuery.cs",
+      "pattern": "specificity \\|= \\(1 << (\\d+)\\) \\* selector\\.Specificity\\.Ids;",
+      "expected": "12",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery.specificity_class_overflow_equals_id"
+    },
+    {
+      "id": "custom.css.nth_child_range",
+      "file": "src/Svg.Custom/Compatibility/ExSvgElementOps.cs",
+      "pattern": "Enumerable\\.Range\\(0, n\\.Parent\\.Children\\.Count / step\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.nth_child_misses_tail"
+    },
+    {
+      "id": "custom.css.important_offset",
+      "file": "src/Svg.Custom/Compatibility/SvgCssDeclarationPriority.cs",
+      "pattern": "ImportantSpecificityOffset = 1 << (\\d+);",
+      "expected": "24",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority.important_dominates"
+    },
+    {
+      "id": "custom.limits.reference_budget",
+      "file": "src/Svg.Custom/Compatibility/SvgProcessingLimits.cs",
+      "pattern": "MaximumReferenceResolutions = ([0-9_]+);",
+      "expected": "500_000",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits.budget_never_exceeded"
+    },
+    {
+      "id": "custom.limits.element_depth",
+      "file": "src/Svg.Custom/Compatibility/SvgProcessingLimits.cs",
+      "pattern": "MaximumElementDepth = (\\d+);",
+      "expected": "256",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits.dfs_stack_bounded"
+    },
+    {
+      "id": "custom.svg2.default_policy_enabled",
+      "file": "src/Svg.Custom/Svg2/SvgDocumentLoadOptions.cs",
+      "pattern": "ExternalResources = SvgExternalResourcePolicy\\.(\\w+);",
+      "expected": "Enabled",
+      "law": "SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver.default_options_allow_everything"
+    },
+    {
+      "id": "animation.clock.seek_clamps",
+      "file": "src/Svg.Animation/Animation/SvgAnimationClock.cs",
+      "pattern": "if \\(time < TimeSpan\\.Zero\\)\\s*\\{\\s*time = TimeSpan\\.Zero;",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock.seek_nonneg"
+    }
+  ]
+}

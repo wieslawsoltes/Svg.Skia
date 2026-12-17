@@ -1,0 +1,79 @@
+name: Lean Formal Verification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [master]
+    paths:
+      - 'formal/**'
+      - 'src/ShimSkiaSharp/**'
+      - 'src/Svg.Model/**'
+      - 'src/Svg.SceneGraph/**'
+      - 'src/Svg.Custom/**'
+      - 'src/Svg.Animation/**'
+      - 'src/Svg.Skia/**'
+      - 'src/Svg.CodeGen.Skia/**'
+      - 'tests/Svg.Skia.UnitTests/Formal/**'
+      - '.github/workflows/lean-formal-verification.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'formal/**'
+      - 'src/**'
+      - '.github/workflows/lean-formal-verification.yml'
+
+concurrency:
+  group: lean-formal-verification-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  lean-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - name: Build SvgSkiaLean, replay kernel (leanchecker), and audit axioms
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build-args: '--wfail'
+          use-github-cache: ${{ github.event_name != 'pull_request' }}
+          use-mathlib-cache: 'false'
+          leanchecker: true
+          leanchecker-args: '--fresh SvgSkiaLean'
+          axiom-audit: true
+          axiom-audit-root: 'SvgSkiaLean'
+          axiom-audit-allow: 'propext,Classical.choice,Quot.sound'
+      - name: Audit, conformance zero-drift, contracts, coverage (codebase/spec/corpus), naming, change gate
+        env:
+          GH_BASE_REF: ${{ github.base_ref }}
+          GH_EVENT_NAME: ${{ github.event_name }}
+          GH_EVENT_BEFORE: ${{ github.event.before }}
+        run: |
+          BASE_ARGS=()
+          if [ -n "$GH_BASE_REF" ]; then
+            git fetch --no-tags origin "$GH_BASE_REF"
+            BASE_ARGS=(--base-ref "origin/$GH_BASE_REF")
+          elif [ "$GH_EVENT_NAME" = "push" ] && [ -n "$GH_EVENT_BEFORE" ] && [ "$GH_EVENT_BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            BASE_ARGS=(--base-ref "$GH_EVENT_BEFORE")
+          fi
+          python3 formal/tools/verify.py --all "${BASE_ARGS[@]}"
+          if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+            {
+              echo "## SvgSkiaLean"
+              python3 formal/tools/check_codebase_coverage.py --summary
+              python3 formal/tools/check_spec_coverage.py | tail -n 1
+              python3 formal/tools/check_corpus_coverage.py | tail -n 4
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: C# <-> Lean conformance replay
+        run: dotnet test tests/Svg.Skia.UnitTests/Svg.Skia.UnitTests.csproj -c Release -f net10.0 --filter "FullyQualifiedName~LeanConformance"

@@ -40,7 +40,7 @@ theorem quad_vertex_form (a b c t : Rat) (hD : a - 2 * b + c ≠ 0) :
   simp only [ts, quad, Rat.div_def]
   grind
 
-theorem sq_nonneg' (x : Rat) : 0 ≤ x * x := by
+theorem sq_nonneg_rat (x : Rat) : 0 ≤ x * x := by
   by_cases h : 0 ≤ x
   · exact Rat.mul_nonneg h h
   · have := Rat.mul_nonneg (show 0 ≤ -x by grind) (show 0 ≤ -x by grind); grind
@@ -61,7 +61,7 @@ theorem quad_le_max_endpoints_of_convex {a b c t : Rat} (hD : 0 ≤ a - 2 * b + 
 theorem quad_ge_vertex_of_convex {a b c t : Rat} (hD : 0 < a - 2 * b + c) :
     quad a b c ((a - b) / (a - 2 * b + c)) ≤ quad a b c t := by
   rw [quad_vertex_form a b c t (by grind)]
-  have := Rat.mul_nonneg (Rat.le_of_lt hD) (sq_nonneg' (t - (a - b) / (a - 2 * b + c)))
+  have := Rat.mul_nonneg (Rat.le_of_lt hD) (sq_nonneg_rat (t - (a - b) / (a - 2 * b + c)))
   grind
 
 /-- `AddQuadBounds` (1-D, convex orientation): every curve point lies in
