@@ -20,6 +20,8 @@ import SvgSkiaLean.Spec.Filters.Convolve
 import SvgSkiaLean.Spec.Filters.Lighting
 import SvgSkiaLean.Spec.Filters.Region
 import SvgSkiaLean.Spec.Filters.Turbulence
+import SvgSkiaLean.Spec.Fonts.FontFace
+import SvgSkiaLean.Spec.Fonts.SvgFonts
 import SvgSkiaLean.Spec.Masking.Clipping
 import SvgSkiaLean.Spec.Masking.Compositing
 import SvgSkiaLean.Spec.Masking.Mask
@@ -82,6 +84,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Filters.Lighting.laws,
   SvgSkiaLean.Spec.Filters.Region.laws,
   SvgSkiaLean.Spec.Filters.Turbulence.laws,
+  SvgSkiaLean.Spec.Fonts.FontFace.laws,
+  SvgSkiaLean.Spec.Fonts.SvgFonts.laws,
   SvgSkiaLean.Spec.Masking.Clipping.laws,
   SvgSkiaLean.Spec.Masking.Compositing.laws,
   SvgSkiaLean.Spec.Masking.Mask.laws,

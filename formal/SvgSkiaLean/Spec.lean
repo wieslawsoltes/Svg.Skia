@@ -3,6 +3,7 @@ import SvgSkiaLean.Spec.Animate
 import SvgSkiaLean.Spec.Color
 import SvgSkiaLean.Spec.Coords
 import SvgSkiaLean.Spec.Filters
+import SvgSkiaLean.Spec.Fonts
 import SvgSkiaLean.Spec.Masking
 import SvgSkiaLean.Spec.Painting
 import SvgSkiaLean.Spec.Paths
