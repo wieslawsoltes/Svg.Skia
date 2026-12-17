@@ -40,6 +40,11 @@ import SvgSkiaLean.Spec.Struct.Grouping
 import SvgSkiaLean.Spec.Struct.Use
 import SvgSkiaLean.Spec.Styling.Cascade
 import SvgSkiaLean.Spec.Styling.PropertyIndex
+import SvgSkiaLean.Spec.Text.Alignment
+import SvgSkiaLean.Spec.Text.Content
+import SvgSkiaLean.Spec.Text.FontProperties
+import SvgSkiaLean.Spec.Text.Positioning
+import SvgSkiaLean.Spec.Text.TextPath
 import SvgSkiaLean.Spec.Types.Angles
 import SvgSkiaLean.Spec.Types.ColorKeywords
 import SvgSkiaLean.Spec.Types.ColorSyntax
@@ -92,6 +97,11 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Struct.Use.laws,
   SvgSkiaLean.Spec.Styling.Cascade.laws,
   SvgSkiaLean.Spec.Styling.PropertyIndex.laws,
+  SvgSkiaLean.Spec.Text.Alignment.laws,
+  SvgSkiaLean.Spec.Text.Content.laws,
+  SvgSkiaLean.Spec.Text.FontProperties.laws,
+  SvgSkiaLean.Spec.Text.Positioning.laws,
+  SvgSkiaLean.Spec.Text.TextPath.laws,
   SvgSkiaLean.Spec.Types.Angles.laws,
   SvgSkiaLean.Spec.Types.ColorKeywords.laws,
   SvgSkiaLean.Spec.Types.ColorSyntax.laws,

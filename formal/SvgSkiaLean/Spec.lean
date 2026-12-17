@@ -9,4 +9,5 @@ import SvgSkiaLean.Spec.Pservers
 import SvgSkiaLean.Spec.Shapes
 import SvgSkiaLean.Spec.Struct
 import SvgSkiaLean.Spec.Styling
+import SvgSkiaLean.Spec.Text
 import SvgSkiaLean.Spec.Types
