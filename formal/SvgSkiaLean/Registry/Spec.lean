@@ -6,6 +6,15 @@ import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
 import SvgSkiaLean.Spec.Coords.Viewports
+import SvgSkiaLean.Spec.Filters.Blend
+import SvgSkiaLean.Spec.Filters.Blur
+import SvgSkiaLean.Spec.Filters.ColorMatrix
+import SvgSkiaLean.Spec.Filters.ColorSpaces
+import SvgSkiaLean.Spec.Filters.ComponentTransfer
+import SvgSkiaLean.Spec.Filters.Convolve
+import SvgSkiaLean.Spec.Filters.Lighting
+import SvgSkiaLean.Spec.Filters.Region
+import SvgSkiaLean.Spec.Filters.Turbulence
 import SvgSkiaLean.Spec.Masking.Clipping
 import SvgSkiaLean.Spec.Masking.Compositing
 import SvgSkiaLean.Spec.Masking.Mask
@@ -43,6 +52,15 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Coords.Transforms.laws,
   SvgSkiaLean.Spec.Coords.ViewBox.laws,
   SvgSkiaLean.Spec.Coords.Viewports.laws,
+  SvgSkiaLean.Spec.Filters.Blend.laws,
+  SvgSkiaLean.Spec.Filters.Blur.laws,
+  SvgSkiaLean.Spec.Filters.ColorMatrix.laws,
+  SvgSkiaLean.Spec.Filters.ColorSpaces.laws,
+  SvgSkiaLean.Spec.Filters.ComponentTransfer.laws,
+  SvgSkiaLean.Spec.Filters.Convolve.laws,
+  SvgSkiaLean.Spec.Filters.Lighting.laws,
+  SvgSkiaLean.Spec.Filters.Region.laws,
+  SvgSkiaLean.Spec.Filters.Turbulence.laws,
   SvgSkiaLean.Spec.Masking.Clipping.laws,
   SvgSkiaLean.Spec.Masking.Compositing.laws,
   SvgSkiaLean.Spec.Masking.Mask.laws,
