@@ -156,6 +156,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFallbackCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFilteredTextPath
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedCollection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedTextLength
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFontSizeGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerGeometrySignature
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineAdvance
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -411,6 +411,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFilteredTextPath.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedCollection.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedTextLength.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFontSizeGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerGeometrySignature.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineAdvance.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02
