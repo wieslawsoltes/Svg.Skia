@@ -42,6 +42,7 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
+import SvgSkiaLean.Src.SvgModel.Services.TransformsPrecision
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits

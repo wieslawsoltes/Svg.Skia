@@ -50,4 +50,37 @@ public class SpecBatch10Tests
         Assert.Equal(new SKColor(0x20, 0x40, 0x60), bitmap.GetPixel(10, 10));
         Assert.Equal(new SKColor(0x0a, 0x05, 0x03), bitmap.GetPixel(50, 50));
     }
+
+    private static (int MinX, int MinY, int MaxX, int MaxY) Bounds(SKBitmap bitmap, System.Func<SKColor, bool> match)
+    {
+        int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+        for (var y = 0; y < bitmap.Height; y++)
+        {
+            for (var x = 0; x < bitmap.Width; x++)
+            {
+                var c = bitmap.GetPixel(x, y);
+                if (c.Alpha > 128 && match(c))
+                {
+                    minX = System.Math.Min(minX, x);
+                    minY = System.Math.Min(minY, y);
+                    maxX = System.Math.Max(maxX, x);
+                    maxY = System.Math.Max(maxY, y);
+                }
+            }
+        }
+
+        return (minX, minY, maxX, maxY);
+    }
+
+    // types.Precision#1, conform.ConformingSVGViewers#15 (#640): Chrome, like Svg.Skia, composes
+    // transforms in single precision (Skia matrices). Large translations that cancel out and
+    // scales of 1e-6 * 1e6 still land within one device pixel of the exact result, with the
+    // same pixel bounds as Chrome (green 11,10-40,40; blue 50,50-89,89).
+    [Fact]
+    public void LargeCoordinateTransforms_StayWithinOneDevicePixel()
+    {
+        using var bitmap = Render("""<g transform="translate(-1000000 -1000000)"><rect x="1000010.5" y="1000010.25" width="30.3" height="30.7" fill="#00ff00"/></g><g transform="translate(1000000 0) scale(0.000001)"><g transform="scale(1000000) translate(-999950 0)"><rect x="0" y="50" width="40" height="40" fill="#0000ff"/></g></g>""");
+        Assert.Equal((11, 10, 40, 40), Bounds(bitmap, c => c.Green > 200));
+        Assert.Equal((50, 50, 89, 89), Bounds(bitmap, c => c.Blue > 200));
+    }
 }
