@@ -108,7 +108,7 @@ theorem later_segment (p : Rat) (s s' : Seg) (rest : List Seg) (h : s.t1 < p) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationController"
-  [ ⟨``offset_begin_instance, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L412-L416",
+  [ ⟨``offset_begin_instance, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L414-L418",
       ["animate.TimingAttributes#1", "attribute.begin"],
       "An offset begin value is a begin instance at that time."⟩,
     ⟨``event_resolves_instance, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part01.cs", "L168-L185",
@@ -116,7 +116,7 @@ def laws : List LawEntry :=
       "A dispatched event an animation listens to resolves the instance time t + offset."⟩,
     ⟨``unlistened_event_ignored, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part01.cs", "L168-L185", ["interact.event-processing", "interact.event-processing#2"],
       "Events that no begin/end value listens to are ignored."⟩,
-    ⟨``at_key_time_end, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L268-L298",
+    ⟨``at_key_time_end, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L269-L299",
       ["animate.AnimateMotionElement#1", "attribute.keyPoints"],
       "At a keyTimes entry the element is at the corresponding keyPoints fraction."⟩,
     ⟨``at_key_time_start, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L403-L450", ["animate.AnimateMotionElement#1"],

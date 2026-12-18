@@ -195,8 +195,15 @@ public sealed partial class SvgAnimationController : IDisposable
 
         private List<string>? _resolvedAnimationValues;
         private bool _resolvedAnimationValuesInitialized;
+        private bool? _authoredValuesLegal;
         private MotionSource _resolvedMotionSource;
         private bool _resolvedMotionSourceInitialized;
+
+        public bool GetAuthoredValuesLegal(Func<bool> legalityFactory)
+        {
+            _authoredValuesLegal ??= legalityFactory();
+            return _authoredValuesLegal.Value;
+        }
 
         public List<string> GetResolvedAnimationValues(Func<List<string>> valueFactory)
         {

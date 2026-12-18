@@ -3170,145 +3170,145 @@
       ]
     },
     "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs": {
-      "sha256": "031c9c612d2774f24acc22171a02ff7cf20337bcc7655997139c89de3c1771b5",
-      "lines": 595,
+      "sha256": "c6b1595190f30acf778c41917b6110499cf297e40a8bb20f181b43104debb3d9",
+      "lines": 597,
       "methods": [
         {
           "name": "SvgAnimationController.TryResolveAnimatedAttributeValue",
           "start": 16,
-          "end": 96,
-          "decisions": 23
+          "end": 97,
+          "decisions": 24
         },
         {
           "name": "SvgAnimationController.ApplyAnimation",
-          "start": 98,
-          "end": 124,
+          "start": 99,
+          "end": 125,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.ApplySet",
-          "start": 126,
-          "end": 139,
-          "decisions": 2
+          "start": 127,
+          "end": 141,
+          "decisions": 3
         },
         {
           "name": "SvgAnimationController.ApplyAnimateValue",
-          "start": 141,
-          "end": 165,
+          "start": 143,
+          "end": 167,
           "decisions": 5
         },
         {
           "name": "SvgAnimationController.ApplyAnimateTransform",
-          "start": 167,
-          "end": 189,
+          "start": 169,
+          "end": 191,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ApplyAnimateMotion",
-          "start": 191,
-          "end": 213,
+          "start": 193,
+          "end": 215,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.TryGetSetSample",
-          "start": 215,
-          "end": 223,
+          "start": 217,
+          "end": 225,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.AnimationInterval.AnimationInterval.ctor",
-          "start": 227,
-          "end": 231,
+          "start": 229,
+          "end": 233,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.AnimationInterval.IsActive",
-          "start": 237,
-          "end": 237,
+          "start": 239,
+          "end": 239,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.ResolvedAnimationInterval.ResolvedAnimationInterval.ctor",
-          "start": 242,
-          "end": 247,
+          "start": 244,
+          "end": 249,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.ResolvedAnimationInterval.IsActive",
-          "start": 255,
-          "end": 255,
+          "start": 257,
+          "end": 257,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.IsTimeInActiveInterval",
-          "start": 258,
-          "end": 268,
+          "start": 260,
+          "end": 270,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.TryGetAnimationSample",
-          "start": 270,
-          "end": 297,
+          "start": 272,
+          "end": 299,
           "decisions": 5
         },
         {
           "name": "SvgAnimationController.TryGetSimpleDuration",
-          "start": 304,
-          "end": 305,
+          "start": 306,
+          "end": 307,
           "decisions": 1
         },
         {
           "name": "SvgAnimationController.ParseRepeatCount",
-          "start": 307,
-          "end": 330,
+          "start": 309,
+          "end": 332,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.CreateSampleAtElapsed",
-          "start": 332,
-          "end": 360,
+          "start": 334,
+          "end": 362,
           "decisions": 5
         },
         {
           "name": "SvgAnimationController.TryResolveCurrentInterval",
-          "start": 362,
-          "end": 385,
+          "start": 364,
+          "end": 387,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveTimingInstancesDetailed",
-          "start": 387,
-          "end": 456,
+          "start": 389,
+          "end": 458,
           "decisions": 10
         },
         {
           "name": "SvgAnimationController.ResolveAnimationEventInstances",
-          "start": 458,
-          "end": 500,
+          "start": 460,
+          "end": 502,
           "decisions": 9
         },
         {
           "name": "SvgAnimationController.AddRepeatEventInstances",
-          "start": 502,
-          "end": 525,
+          "start": 504,
+          "end": 527,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.ResolveRepeatEventLimit",
-          "start": 527,
-          "end": 548,
+          "start": 529,
+          "end": 550,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.AddRepeatEventInstance",
-          "start": 550,
-          "end": 574,
+          "start": 552,
+          "end": 576,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.ResolveAnimationIntervals",
-          "start": 576,
-          "end": 593,
+          "start": 578,
+          "end": 595,
           "decisions": 3
         }
       ]
@@ -3428,8 +3428,8 @@
       ]
     },
     "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs": {
-      "sha256": "4060a5444fba8d27386502b0a2a492d0a4c869231a1badefbec4823ebcb933f1",
-      "lines": 590,
+      "sha256": "1e7f4cf7989c79bd26381cbeb1672a7c6516ff781481ed60a04a6f8faed1d067",
+      "lines": 612,
       "methods": [
         {
           "name": "SvgAnimationController.ComputeConstrainedTotalDuration",
@@ -3452,127 +3452,127 @@
         {
           "name": "SvgAnimationController.TryResolveAnimatedValue",
           "start": 77,
-          "end": 134,
-          "decisions": 7
+          "end": 135,
+          "decisions": 8
         },
         {
           "name": "SvgAnimationController.IsToOnlyAnimation",
-          "start": 136,
-          "end": 142,
+          "start": 137,
+          "end": 143,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveNonInterpolableFallbackValue",
-          "start": 144,
-          "end": 147,
+          "start": 145,
+          "end": 148,
           "decisions": 1
         },
         {
           "name": "SvgAnimationController.TryResolveTransformValue",
-          "start": 149,
-          "end": 200,
+          "start": 150,
+          "end": 201,
           "decisions": 8
         },
         {
           "name": "SvgAnimationController.TryResolveMotionValue",
-          "start": 202,
-          "end": 245,
+          "start": 203,
+          "end": 246,
           "decisions": 8
         },
         {
           "name": "SvgAnimationController.ResolveMotionSource",
-          "start": 247,
-          "end": 269,
+          "start": 248,
+          "end": 270,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveMotionProgress",
-          "start": 271,
-          "end": 301,
+          "start": 272,
+          "end": 302,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.TryResolveMotionPoint",
-          "start": 303,
-          "end": 314,
+          "start": 304,
+          "end": 315,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.TryResolveMotionPointOnPath",
-          "start": 316,
-          "end": 341,
+          "start": 317,
+          "end": 342,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.TryResolveMotionPointFromValues",
-          "start": 343,
-          "end": 386,
+          "start": 344,
+          "end": 387,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.TryResolveMotionAccumulationOffset",
-          "start": 388,
-          "end": 400,
+          "start": 389,
+          "end": 401,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.ResolveDiscreteMotionPoint",
-          "start": 402,
-          "end": 406,
+          "start": 403,
+          "end": 407,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.ResolveDiscreteMotionIndex",
-          "start": 408,
-          "end": 436,
+          "start": 409,
+          "end": 437,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.ResolveMotionTangent",
-          "start": 438,
-          "end": 455,
+          "start": 439,
+          "end": 456,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveMotionCoordinatePoints",
-          "start": 457,
-          "end": 496,
-          "decisions": 8
+          "start": 458,
+          "end": 518,
+          "decisions": 9
         },
         {
           "name": "SvgAnimationController.TryParseMotionCoordinatePair",
-          "start": 498,
-          "end": 501,
+          "start": 520,
+          "end": 523,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.CreateMotionPathData",
-          "start": 503,
-          "end": 515,
+          "start": 525,
+          "end": 537,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.ParseMotionDiscreteProgress",
-          "start": 517,
-          "end": 545,
+          "start": 539,
+          "end": 567,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.TryResolveMotionRotation",
-          "start": 547,
-          "end": 550,
+          "start": 569,
+          "end": 572,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.TryCreateTransformString",
-          "start": 552,
-          "end": 573,
+          "start": 574,
+          "end": 595,
           "decisions": 10
         },
         {
           "name": "SvgAnimationController.InterpolateTransformNumbers",
-          "start": 575,
-          "end": 588,
+          "start": 597,
+          "end": 610,
           "decisions": 3
         }
       ]
@@ -4165,9 +4165,57 @@
         }
       ]
     },
+    "src/Svg.Animation/Animation/SvgAnimationController.Part10.cs": {
+      "sha256": "701ffe0baf94c5749a211612ec38262db458d0ca15048a5d5b1fa205cacad55e",
+      "lines": 186,
+      "methods": [
+        {
+          "name": "SvgAnimationController.AreAuthoredValuesLegal",
+          "start": 28,
+          "end": 31,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationController.ComputeAuthoredValuesLegal",
+          "start": 33,
+          "end": 48,
+          "decisions": 4
+        },
+        {
+          "name": "SvgAnimationController.AuthoredValues",
+          "start": 50,
+          "end": 76,
+          "decisions": 5
+        },
+        {
+          "name": "SvgAnimationController.AreLegalAnimationValues",
+          "start": 78,
+          "end": 89,
+          "decisions": 2
+        },
+        {
+          "name": "SvgAnimationController.IsLegalAnimationValue",
+          "start": 96,
+          "end": 154,
+          "decisions": 17
+        },
+        {
+          "name": "SvgAnimationController.IsLegalPaintValue",
+          "start": 160,
+          "end": 171,
+          "decisions": 3
+        },
+        {
+          "name": "SvgAnimationController.IsEnumName",
+          "start": 173,
+          "end": 184,
+          "decisions": 2
+        }
+      ]
+    },
     "src/Svg.Animation/Animation/SvgAnimationController.cs": {
-      "sha256": "8ff83e04b765eaf5e1201e11d826f330fb9080c5ec2031de2eee7bf5a137699d",
-      "lines": 551,
+      "sha256": "f43c1335ee2522a0f5bcc0a39fb7dc4f411c723f6e8a8e7b1408c12df93d6cf9",
+      "lines": 558,
       "methods": [
         {
           "name": "SvgAnimationFrameChangedEventArgs.SvgAnimationFrameChangedEventArgs.ctor",
@@ -4224,27 +4272,27 @@
           "decisions": 3
         },
         {
+          "name": "SvgAnimationController.AnimationBinding.GetAuthoredValuesLegal",
+          "start": 202,
+          "end": 206,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimationController.AnimationBinding.GetResolvedAnimationValues",
-          "start": 201,
-          "end": 210,
+          "start": 208,
+          "end": 217,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.AnimationBinding.GetResolvedMotionSource",
-          "start": 212,
-          "end": 221,
+          "start": 219,
+          "end": 228,
           "decisions": 1
         },
         {
           "name": "SvgAnimationController.AnimationSample.AnimationSample.ctor",
-          "start": 240,
-          "end": 244,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationController.PathDataToken.PathDataToken.ctor",
-          "start": 253,
-          "end": 258,
+          "start": 247,
+          "end": 251,
           "decisions": 0
         },
         {
@@ -4254,99 +4302,105 @@
           "decisions": 0
         },
         {
+          "name": "SvgAnimationController.PathDataToken.PathDataToken.ctor",
+          "start": 267,
+          "end": 272,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimationController.SvgAnimationController.ctor",
-          "start": 294,
-          "end": 310,
+          "start": 301,
+          "end": 317,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.RefreshBindings",
-          "start": 313,
-          "end": 327,
+          "start": 320,
+          "end": 334,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.HasAnimations.get",
-          "start": 335,
-          "end": 335,
+          "start": 342,
+          "end": 342,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.TryGetAnimatedTopLevelChildIndexes",
-          "start": 339,
-          "end": 349,
+          "start": 346,
+          "end": 356,
           "decisions": 1
         },
         {
           "name": "SvgAnimationController.HasDocumentRootAnimationTargets",
-          "start": 351,
-          "end": 362,
+          "start": 358,
+          "end": 369,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.GetAnimatedTargetAddressKeys",
-          "start": 364,
-          "end": 386,
+          "start": 371,
+          "end": 393,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.BeginElement",
-          "start": 388,
-          "end": 393,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationController.EndElement",
           "start": 395,
           "end": 400,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationController.TryGetStartTime",
+          "name": "SvgAnimationController.EndElement",
           "start": 402,
-          "end": 405,
+          "end": 407,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationController.TryGetStartTime",
+          "start": 409,
+          "end": 412,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.TryGetBaseAttributeValue",
-          "start": 407,
-          "end": 423,
+          "start": 414,
+          "end": 430,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.TryGetBindingByAttributeName",
-          "start": 425,
-          "end": 443,
+          "start": 432,
+          "end": 450,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.TryGetStartTime",
-          "start": 445,
-          "end": 480,
+          "start": 452,
+          "end": 487,
           "decisions": 5
         },
         {
           "name": "SvgAnimationController.GetTimelineCallbacks",
-          "start": 482,
-          "end": 514,
+          "start": 489,
+          "end": 521,
           "decisions": 5
         },
         {
           "name": "SvgAnimationController.CreateAnimatedDocument",
-          "start": 516,
-          "end": 519,
+          "start": 523,
+          "end": 526,
           "decisions": 0
         },
         {
           "name": "SvgAnimationController.CreateAnimatedDocument",
-          "start": 521,
-          "end": 531,
+          "start": 528,
+          "end": 538,
           "decisions": 1
         },
         {
           "name": "SvgAnimationController.CreateAnimatedDocument",
-          "start": 533,
-          "end": 549,
+          "start": 540,
+          "end": 556,
           "decisions": 2
         }
       ]

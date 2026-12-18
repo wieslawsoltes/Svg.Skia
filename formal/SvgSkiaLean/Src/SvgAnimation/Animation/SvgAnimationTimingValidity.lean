@@ -59,15 +59,15 @@ theorem finite_repeat_count_positive (i : Bool) (p : Option Rat) (n : Rat)
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationController"
-  [ ⟨``invalid_duration_is_absent, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L298-L305", ["animate.TimingAttributes#2", "attribute.dur"],
+  [ ⟨``invalid_duration_is_absent, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L300-L307", ["animate.TimingAttributes#2", "attribute.dur"],
       "dur <= 0 is an error and is ignored: timing behaves exactly as with dur absent."⟩,
-    ⟨``valid_duration_kept, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L298-L305", ["animate.TimingAttributes"],
+    ⟨``valid_duration_kept, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L300-L307", ["animate.TimingAttributes"],
       "A positive dur is the simple duration."⟩,
-    ⟨``simple_duration_positive, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L298-L305", ["animate.TimingAttributes#2"],
+    ⟨``simple_duration_positive, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L300-L307", ["animate.TimingAttributes#2"],
       "Every simple duration used for timing is positive."⟩,
-    ⟨``invalid_repeat_count_default, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L307-L332", ["animate.TimingAttributes#3", "attribute.repeatCount"],
+    ⟨``invalid_repeat_count_default, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L309-L334", ["animate.TimingAttributes#3", "attribute.repeatCount"],
       "repeatCount <= 0 is ignored: the default single repetition applies."⟩,
-    ⟨``finite_repeat_count_positive, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L307-L332", ["animate.TimingAttributes#3"],
+    ⟨``finite_repeat_count_positive, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L309-L334", ["animate.TimingAttributes#3"],
       "Finite repeat counts are always positive."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity

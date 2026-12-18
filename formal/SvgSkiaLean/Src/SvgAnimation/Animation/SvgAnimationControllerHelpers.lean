@@ -108,9 +108,9 @@ def laws : List LawEntry :=
       [], "IsPaintServerType is false for a missing type."⟩,
     ⟨``descriptor_found, .impl, "Svg.Animation/SvgAnimationController", "src/Svg.Animation/Animation/SvgAnimationController.Part09.cs", "L120-L125",
       ["animate.TargetAttributes"], "GetAttributePropertyDescriptor returns the registered descriptor of the attribute."⟩,
-    ⟨``memo_once, .impl, "Svg.Animation/SvgAnimationController", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L201-L210",
+    ⟨``memo_once, .impl, "Svg.Animation/SvgAnimationController", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L208-L217",
       [], "GetResolvedAnimationValues runs its factory at most once and caches the result."⟩,
-    ⟨``memo_cached_read, .perf, "Svg.Animation/SvgAnimationController", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L212-L221",
+    ⟨``memo_cached_read, .perf, "Svg.Animation/SvgAnimationController", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L219-L228",
       [], "GetResolvedMotionSource resolves the motion source once per binding."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers

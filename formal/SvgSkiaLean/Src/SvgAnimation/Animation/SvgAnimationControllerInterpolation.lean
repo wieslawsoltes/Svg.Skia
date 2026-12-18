@@ -64,11 +64,11 @@ def laws : List LawEntry :=
       "Bisection bracket halves each iteration."⟩,
     ⟨``twelve_iterations_precision, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part07.cs", "L252-L274", ["animate.ValueAttributes"],
       "12 bisection iterations locate t within 1/4096."⟩,
-    ⟨``lerp_endpoints, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L572-L585", ["animate.AnimateTransformElement", "element.animateTransform"],
+    ⟨``lerp_endpoints, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L594-L607", ["animate.AnimateTransformElement", "element.animateTransform"],
       "Transform interpolation reaches both endpoints."⟩,
     ⟨``scale_single_value_uniform, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L24-L47", ["coords.TransformAttribute"],
       "scale(sx) interpolates as uniform scale."⟩,
-    ⟨``discrete_index_in_range, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L514-L542", ["animate.AnimateMotionElement", "attribute.keyPoints"],
+    ⟨``discrete_index_in_range, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L536-L564", ["animate.AnimateMotionElement", "attribute.keyPoints"],
       "Discrete keyPoints index is always in range."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation

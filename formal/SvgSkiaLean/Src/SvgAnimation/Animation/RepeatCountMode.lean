@@ -39,8 +39,8 @@ theorem repeat_count_mode_of_raw_value : ∀ x : RepeatCountMode, RepeatCountMod
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``repeat_count_mode_all_exhaustive, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L224-L229", [], "RepeatCountMode constructor list is exhaustive."⟩,
-  ⟨``repeat_count_mode_values_distinct, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L224-L229", [], "RepeatCountMode discriminants are pairwise distinct."⟩,
-  ⟨``repeat_count_mode_of_raw_value, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L224-L229", [], "RepeatCountMode raw values round-trip."⟩ ]
+  ⟨``repeat_count_mode_all_exhaustive, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatCountMode constructor list is exhaustive."⟩,
+  ⟨``repeat_count_mode_values_distinct, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatCountMode discriminants are pairwise distinct."⟩,
+  ⟨``repeat_count_mode_of_raw_value, .impl, "SvgAnimation/Animation/RepeatCountMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatCountMode raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode

@@ -27,7 +27,8 @@ public sealed partial class SvgAnimationController
         {
             case SvgSet svgSet:
                 if (!TryGetSetSample(controller, binding, svgSet, time) ||
-                    !SvgAnimationParser.TryGetTrimmedString(svgSet.To, out var setValue))
+                    !SvgAnimationParser.TryGetTrimmedString(svgSet.To, out var setValue) ||
+                    !AreAuthoredValuesLegal(binding, svgSet))
                 {
                     return false;
                 }
@@ -130,7 +131,8 @@ public sealed partial class SvgAnimationController
             return;
         }
 
-        if (!SvgAnimationParser.TryGetTrimmedString(animation.To, out var setValue))
+        if (!SvgAnimationParser.TryGetTrimmedString(animation.To, out var setValue) ||
+            !AreAuthoredValuesLegal(binding, animation))
         {
             return;
         }

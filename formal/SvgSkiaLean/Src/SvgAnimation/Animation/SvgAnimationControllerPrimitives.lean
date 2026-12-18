@@ -151,7 +151,7 @@ def laws : List LawEntry :=
       "Clamp01 is idempotent."⟩,
     ⟨``disposed_throws, .impl, s, f, "L224-L230", [],
       "A disposed controller rejects operations."⟩,
-    ⟨``current_interval_cases, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L362-L385", ["animate.TimingAttributes#3"],
+    ⟨``current_interval_cases, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L364-L387", ["animate.TimingAttributes#3"],
       "The current interval is active, frozen (fill=freeze) or absent."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPrimitives

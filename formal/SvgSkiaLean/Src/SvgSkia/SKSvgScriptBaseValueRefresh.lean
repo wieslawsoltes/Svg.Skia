@@ -84,10 +84,10 @@ def laws : List LawEntry :=
     ⟨``unmutated_handler_no_refresh, .perf, s, f, "L304-L307", [],
       "Handlers that mutate nothing skip the binding rebuild."⟩,
     ⟨``refresh_keeps_timing, .impl, "Svg.Animation/SvgAnimationController",
-      "src/Svg.Animation/Animation/SvgAnimationController.cs", "L312-L327", r,
+      "src/Svg.Animation/Animation/SvgAnimationController.cs", "L319-L334", r,
       "RefreshBindings keeps the clock and recorded timing instances."⟩,
     ⟨``refresh_unchanged_dom_is_identity, .impl, "Svg.Animation/SvgAnimationController",
-      "src/Svg.Animation/Animation/SvgAnimationController.cs", "L312-L327", r,
+      "src/Svg.Animation/Animation/SvgAnimationController.cs", "L319-L334", r,
       "Refreshing against an unchanged document leaves the base values as they were."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh

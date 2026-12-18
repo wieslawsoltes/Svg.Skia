@@ -39,8 +39,8 @@ theorem repeat_duration_mode_of_raw_value : ∀ x : RepeatDurationMode, RepeatDu
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``repeat_duration_mode_all_exhaustive, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatDurationMode constructor list is exhaustive."⟩,
-  ⟨``repeat_duration_mode_values_distinct, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatDurationMode discriminants are pairwise distinct."⟩,
-  ⟨``repeat_duration_mode_of_raw_value, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L231-L236", [], "RepeatDurationMode raw values round-trip."⟩ ]
+  ⟨``repeat_duration_mode_all_exhaustive, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L238-L243", [], "RepeatDurationMode constructor list is exhaustive."⟩,
+  ⟨``repeat_duration_mode_values_distinct, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L238-L243", [], "RepeatDurationMode discriminants are pairwise distinct."⟩,
+  ⟨``repeat_duration_mode_of_raw_value, .impl, "SvgAnimation/Animation/RepeatDurationMode", "src/Svg.Animation/Animation/SvgAnimationController.cs", "L238-L243", [], "RepeatDurationMode raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode

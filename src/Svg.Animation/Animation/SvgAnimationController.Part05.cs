@@ -90,7 +90,8 @@ public sealed partial class SvgAnimationController
             return false;
         }
 
-        if (!SvgAnimationValueValidation.AreKeyTimesAndSplinesValid(animation.CalcMode, values.Count, animation.KeyTimes, animation.KeySplines))
+        if (!SvgAnimationValueValidation.AreKeyTimesAndSplinesValid(animation.CalcMode, values.Count, animation.KeyTimes, animation.KeySplines) ||
+            !AreAuthoredValuesLegal(binding, animation))
         {
             return false;
         }
@@ -456,21 +457,34 @@ public sealed partial class SvgAnimationController
 
     private static List<SKPoint> ResolveMotionCoordinatePoints(AnimationBinding binding, SvgAnimateMotion animation)
     {
+        // SVG 1.1 19.2.12 (animate.AnimateMotionElement#4): values is a list of x, y pairs. As in
+        // Chrome, one malformed pair (or a malformed from/to/by) disables the whole animation.
         var values = SvgAnimationParser.SplitSemicolonList(animation.Values);
         if (values.Count > 0)
         {
-            return values
-                .Select(value => TryParseMotionCoordinatePair(value, binding.SourceTarget, out var point) ? point : (SKPoint?)null)
-                .Where(static point => point.HasValue)
-                .Select(static point => point!.Value)
-                .ToList();
+            var valuePoints = new List<SKPoint>(values.Count);
+            foreach (var value in values)
+            {
+                if (!TryParseMotionCoordinatePair(value, binding.SourceTarget, out var valuePoint))
+                {
+                    return new List<SKPoint>();
+                }
+
+                valuePoints.Add(valuePoint);
+            }
+
+            return valuePoints;
         }
 
         var points = new List<SKPoint>();
 
-        if (SvgAnimationParser.TryGetTrimmedString(animation.From, out var fromValue) &&
-            TryParseMotionCoordinatePair(fromValue, binding.SourceTarget, out var fromPoint))
+        if (SvgAnimationParser.TryGetTrimmedString(animation.From, out var fromValue))
         {
+            if (!TryParseMotionCoordinatePair(fromValue, binding.SourceTarget, out var fromPoint))
+            {
+                return new List<SKPoint>();
+            }
+
             points.Add(fromPoint);
         }
         else
@@ -478,16 +492,24 @@ public sealed partial class SvgAnimationController
             points.Add(new SKPoint(0f, 0f));
         }
 
-        if (SvgAnimationParser.TryGetTrimmedString(animation.To, out var toValue) &&
-            TryParseMotionCoordinatePair(toValue, binding.SourceTarget, out var toPoint))
+        if (SvgAnimationParser.TryGetTrimmedString(animation.To, out var toValue))
         {
+            if (!TryParseMotionCoordinatePair(toValue, binding.SourceTarget, out var toPoint))
+            {
+                return new List<SKPoint>();
+            }
+
             points.Add(toPoint);
             return points;
         }
 
-        if (SvgAnimationParser.TryGetTrimmedString(animation.By, out var byValue) &&
-            TryParseMotionCoordinatePair(byValue, binding.SourceTarget, out var byPoint))
+        if (SvgAnimationParser.TryGetTrimmedString(animation.By, out var byValue))
         {
+            if (!TryParseMotionCoordinatePair(byValue, binding.SourceTarget, out var byPoint))
+            {
+                return new List<SKPoint>();
+            }
+
             var startPoint = points[0];
             points.Add(new SKPoint(startPoint.X + byPoint.X, startPoint.Y + byPoint.Y));
         }

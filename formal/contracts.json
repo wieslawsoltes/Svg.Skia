@@ -2471,6 +2471,41 @@
       "pattern": "internal static bool TryParseAngle\\(string text, out float degrees\\)\\s*\\{\\s*return TryParseAngle\\(text, ignoreUnitCase: (false), out degrees\\);",
       "expected": "false",
       "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse.upper_case_unit_not_recognised"
+    },
+    {
+      "id": "animation.values.illegal_disables_animate",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs",
+      "pattern": "AreKeyTimesAndSplinesValid\\(animation\\.CalcMode, values\\.Count, animation\\.KeyTimes, animation\\.KeySplines\\) \\|\\|\\s*!(AreAuthoredValuesLegal)\\(binding, animation\\)",
+      "expected": "AreAuthoredValuesLegal",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.any_illegal_disables"
+    },
+    {
+      "id": "animation.values.illegal_disables_set",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs",
+      "pattern": "TryGetTrimmedString\\(animation\\.To, out var setValue\\) \\|\\|\\s*!(AreAuthoredValuesLegal)\\(binding, animation\\)",
+      "expected": "AreAuthoredValuesLegal",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.set_illegal_to_disabled"
+    },
+    {
+      "id": "animation.values.number_rejects_percentage",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part10.cs",
+      "pattern": "if \\(type == typeof\\(float\\) \\|\\| type == typeof\\(double\\)\\)\\s*\\{\\s*(?://[^\\n]*\\s*)*return SvgAnimationParser\\.(TryParseInvariantFloat)\\(trimmed, out _\\);",
+      "expected": "TryParseInvariantFloat",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.number_rejects_percentage"
+    },
+    {
+      "id": "animation.values.path_starts_with_moveto",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part10.cs",
+      "pattern": "tokens\\[0\\]\\.Command is '(M)' or 'm'",
+      "expected": "M",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.path_needs_moveto"
+    },
+    {
+      "id": "animation.motion.malformed_pair_disables",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs",
+      "pattern": "if \\(!TryParseMotionCoordinatePair\\(value, binding\\.SourceTarget, out var valuePoint\\)\\)\\s*\\{\\s*return new (List)<SKPoint>\\(\\);",
+      "expected": "List",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.malformed_pair_no_points"
     }
   ]
 }

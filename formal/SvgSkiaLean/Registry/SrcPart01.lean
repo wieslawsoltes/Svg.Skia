@@ -88,6 +88,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType
 import SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
 import SvgSkiaLean.Src.SvgModel.SvgFilterResult
 import SvgSkiaLean.Src.SvgModel.SvgParameters
 import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
-import SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -343,6 +343,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws,
   SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
   SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
-  SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType.laws
+  SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01
