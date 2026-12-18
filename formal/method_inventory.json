@@ -21163,8 +21163,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part07.cs": {
-      "sha256": "43c5dceae56816b8892511bfe63f58faed3b035c3ade16dfae6e87148c4e9c2a",
-      "lines": 340,
+      "sha256": "bba8be8d082038a92ec009762f2ac93da6996d84553eaf918683ca51454d477f",
+      "lines": 380,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.AppendTextClipPathNodes",
@@ -21177,42 +21177,48 @@
           "start": 292,
           "end": 338,
           "decisions": 3
+        },
+        {
+          "name": "SvgSceneTextCompiler.AdvanceInvisibleTextRun",
+          "start": 344,
+          "end": 378,
+          "decisions": 10
         }
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs": {
-      "sha256": "a051dd109dfd284a7d864e1cfd8892dd7cea95bb6e660477108d8448d1e0408c",
-      "lines": 598,
+      "sha256": "229681f6671d6d6e08032f2c3d5d44df4a43890297c4f4db99f195f178c385fa",
+      "lines": 618,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.DrawTextNodes",
           "start": 21,
-          "end": 402,
+          "end": 422,
           "decisions": 90
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawWrappedInlineSizeTextLengthLayout",
-          "start": 404,
-          "end": 494,
+          "start": 424,
+          "end": 514,
           "decisions": 13
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawFlattenedTextLengthLayout",
-          "start": 496,
-          "end": 573,
+          "start": 516,
+          "end": 593,
           "decisions": 11
         },
         {
           "name": "SvgSceneTextCompiler.HasRenderableTextContentBefore",
-          "start": 575,
-          "end": 596,
+          "start": 595,
+          "end": 616,
           "decisions": 5
         }
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs": {
-      "sha256": "8934289b1c160b0be989ebb61a63e07d8578d31bf321e4bfac2e4c35995243b3",
-      "lines": 588,
+      "sha256": "5167fbdbe0a8934dceec22d1f92e681318a177cca9b18d7eac68f7891fb580b7",
+      "lines": 597,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.HasRenderableTextContentAfter",
@@ -21247,103 +21253,103 @@
         {
           "name": "SvgSceneTextCompiler.DrawTextString",
           "start": 93,
-          "end": 146,
-          "decisions": 7
+          "end": 155,
+          "decisions": 8
         },
         {
           "name": "SvgSceneTextCompiler.AppendTextStringPath",
-          "start": 148,
-          "end": 159,
+          "start": 157,
+          "end": 168,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.AppendTextStringPathAlignedLeft",
-          "start": 161,
-          "end": 173,
+          "start": 170,
+          "end": 182,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.AppendTextRunsPath",
-          "start": 175,
-          "end": 299,
+          "start": 184,
+          "end": 308,
           "decisions": 20
         },
         {
           "name": "SvgSceneTextCompiler.AppendPositionedTextStringPath",
-          "start": 301,
-          "end": 338,
+          "start": 310,
+          "end": 347,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.DrawTextRuns",
-          "start": 340,
-          "end": 500,
+          "start": 349,
+          "end": 509,
           "decisions": 28
         },
         {
           "name": "SvgSceneTextCompiler.IsRightToLeft",
-          "start": 502,
-          "end": 505,
+          "start": 511,
+          "end": 514,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.IsVerticalWritingMode",
-          "start": 507,
-          "end": 510,
+          "start": 516,
+          "end": 519,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.GetInlineAdvanceDirection",
-          "start": 512,
-          "end": 515,
+          "start": 521,
+          "end": 524,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.GetLogicalStartTextAlign",
-          "start": 517,
-          "end": 522,
+          "start": 526,
+          "end": 531,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.UsesVerticalRightToLeftInlineDirection",
-          "start": 524,
-          "end": 535,
+          "start": 533,
+          "end": 544,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.UsesCssVerticalWritingMode",
-          "start": 537,
-          "end": 543,
+          "start": 546,
+          "end": 552,
           "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.GetDefaultDominantBaseline",
-          "start": 545,
-          "end": 548,
+          "start": 554,
+          "end": 557,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.ApplyInlineAdvance",
-          "start": 550,
-          "end": 560,
+          "start": 559,
+          "end": 569,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.MoveToAfterPositionedRun",
-          "start": 562,
-          "end": 567,
+          "start": 571,
+          "end": 576,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.GetBaselineShiftVector",
-          "start": 569,
-          "end": 575,
+          "start": 578,
+          "end": 584,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.GetCodepointRotationDegrees",
-          "start": 577,
-          "end": 586,
+          "start": 586,
+          "end": 595,
           "decisions": 1
         }
       ]
@@ -25123,8 +25129,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part40.cs": {
-      "sha256": "8e1b55653862f729ea73f98fbc462bc67789e08b0ef2f836245fa0511cd5fad2",
-      "lines": 576,
+      "sha256": "6082c5317eb7b6f975dbfcfad79aeef02af765934da92822a0e83ecd488f509e",
+      "lines": 585,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.MeasureNaturalTextAdvanceHorizontalUncached",
@@ -25165,43 +25171,43 @@
         {
           "name": "SvgSceneTextCompiler.DrawTextStringAlignedLeft",
           "start": 139,
-          "end": 191,
-          "decisions": 7
+          "end": 200,
+          "decisions": 8
         },
         {
           "name": "SvgSceneTextCompiler.DrawTextRunsAlignedLeft",
-          "start": 193,
-          "end": 323,
+          "start": 202,
+          "end": 332,
           "decisions": 22
         },
         {
           "name": "SvgSceneTextCompiler.MeasureTextStringBoundsAlignedLeft",
-          "start": 325,
-          "end": 374,
+          "start": 334,
+          "end": 383,
           "decisions": 9
         },
         {
           "name": "SvgSceneTextCompiler.TryMeasureFallbackTextBounds",
-          "start": 376,
-          "end": 486,
+          "start": 385,
+          "end": 495,
           "decisions": 14
         },
         {
           "name": "SvgSceneTextCompiler.ExpandTextBoundsWithAdvanceBox",
-          "start": 488,
-          "end": 505,
+          "start": 497,
+          "end": 514,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.GetTextAdvanceBox",
-          "start": 507,
-          "end": 527,
+          "start": 516,
+          "end": 536,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.PrepareText",
-          "start": 529,
-          "end": 574,
+          "start": 538,
+          "end": 583,
           "decisions": 9
         }
       ]
