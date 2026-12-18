@@ -50,7 +50,48 @@ public static partial class SkiaCSharpModelExtensions
 
     private static string? EspaceString(string? text)
     {
-        return text?.Replace("\"", "\\\"");
+        return text is null ? null : EscapeCSharpStringLiteral(text);
+    }
+
+    /// <summary>
+    /// Escapes text for a regular C# string literal: backslashes, quotes and every character that
+    /// may not appear in a regular literal (controls and line terminators) are written as escapes,
+    /// so the emitted literal always ends at the closing quote the generator writes.
+    /// </summary>
+    internal static string EscapeCSharpStringLiteral(string text)
+    {
+        StringBuilder? sb = null;
+        for (var i = 0; i < text.Length; i++)
+        {
+            var ch = text[i];
+            string? escape = ch switch
+            {
+                '\\' => "\\\\",
+                '"' => "\\\"",
+                '\0' => "\\0",
+                '\a' => "\\a",
+                '\b' => "\\b",
+                '\f' => "\\f",
+                '\n' => "\\n",
+                '\r' => "\\r",
+                '\t' => "\\t",
+                '\v' => "\\v",
+                _ when ch < ' ' || ch == '\u007F' || ch == '\u0085' || ch == '\u2028' || ch == '\u2029'
+                    => "\\u" + ((int)ch).ToString("X4", s_ci),
+                _ => null
+            };
+
+            if (escape is null)
+            {
+                sb?.Append(ch);
+                continue;
+            }
+
+            sb ??= new StringBuilder(text.Length + 8).Append(text, 0, i);
+            sb.Append(escape);
+        }
+
+        return sb?.ToString() ?? text;
     }
 
     public static StringBuilder ToByteArray(this byte[] array)

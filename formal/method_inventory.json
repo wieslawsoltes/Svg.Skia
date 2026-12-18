@@ -5062,8 +5062,8 @@
       ]
     },
     "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs": {
-      "sha256": "f84f22dc51359f054c6d32a1b44c6a8f82a869f14c9513d5a93ab7501c5d00b7",
-      "lines": 453,
+      "sha256": "5daf8a5690090f63dc7655593f1f10070e28f3cd1db517c593f2706acbfab384",
+      "lines": 494,
       "methods": [
         {
           "name": "SkiaCSharpModelExtensions.ToBoolString",
@@ -5093,180 +5093,186 @@
           "name": "SkiaCSharpModelExtensions.EspaceString",
           "start": 51,
           "end": 54,
-          "decisions": 0
+          "decisions": 1
+        },
+        {
+          "name": "SkiaCSharpModelExtensions.EscapeCSharpStringLiteral",
+          "start": 61,
+          "end": 95,
+          "decisions": 19
         },
         {
           "name": "SkiaCSharpModelExtensions.ToByteArray",
-          "start": 56,
-          "end": 70,
+          "start": 97,
+          "end": 111,
           "decisions": 1
         },
         {
           "name": "SkiaCSharpModelExtensions.ToFloatArray",
-          "start": 72,
-          "end": 84,
+          "start": 113,
+          "end": 125,
           "decisions": 1
         },
         {
           "name": "SkiaCSharpModelExtensions.ToStringArray",
-          "start": 86,
-          "end": 98,
+          "start": 127,
+          "end": 139,
           "decisions": 1
         },
         {
           "name": "SkiaCSharpModelExtensions.ToGradientColorPositions",
-          "start": 100,
-          "end": 108,
+          "start": 141,
+          "end": 149,
           "decisions": 4
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPoint",
-          "start": 110,
-          "end": 113,
+          "start": 151,
+          "end": 154,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPoint3",
-          "start": 115,
-          "end": 118,
+          "start": 156,
+          "end": 159,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPoints",
-          "start": 120,
-          "end": 137,
+          "start": 161,
+          "end": 178,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPointI",
-          "start": 139,
-          "end": 142,
+          "start": 180,
+          "end": 183,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKSize",
-          "start": 144,
-          "end": 147,
+          "start": 185,
+          "end": 188,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKSizeI",
-          "start": 149,
-          "end": 152,
+          "start": 190,
+          "end": 193,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKRect",
-          "start": 154,
-          "end": 157,
+          "start": 195,
+          "end": 198,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKMatrix",
-          "start": 159,
-          "end": 162,
+          "start": 200,
+          "end": 203,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKImage",
-          "start": 164,
-          "end": 176,
+          "start": 205,
+          "end": 217,
           "decisions": 1
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPaintStyle",
-          "start": 178,
-          "end": 190,
+          "start": 219,
+          "end": 231,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKStrokeCap",
-          "start": 192,
-          "end": 204,
+          "start": 233,
+          "end": 245,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKStrokeJoin",
-          "start": 206,
-          "end": 218,
+          "start": 247,
+          "end": 259,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKTextAlign",
-          "start": 220,
-          "end": 232,
+          "start": 261,
+          "end": 273,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKTextEncoding",
-          "start": 234,
-          "end": 248,
+          "start": 275,
+          "end": 289,
           "decisions": 4
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKFontEdging",
-          "start": 250,
-          "end": 262,
+          "start": 291,
+          "end": 303,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKFontStyleWeight",
-          "start": 264,
-          "end": 292,
+          "start": 305,
+          "end": 333,
           "decisions": 11
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKFontStyleWidth",
-          "start": 294,
-          "end": 318,
+          "start": 335,
+          "end": 359,
           "decisions": 9
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKFontStyleSlant",
-          "start": 320,
-          "end": 332,
+          "start": 361,
+          "end": 373,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKTypeface",
-          "start": 334,
-          "end": 382,
+          "start": 375,
+          "end": 423,
           "decisions": 4
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColor",
-          "start": 384,
-          "end": 387,
+          "start": 425,
+          "end": 428,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColor",
-          "start": 389,
-          "end": 392,
+          "start": 430,
+          "end": 433,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColors",
-          "start": 394,
-          "end": 411,
+          "start": 435,
+          "end": 452,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColorF",
-          "start": 413,
-          "end": 416,
+          "start": 454,
+          "end": 457,
           "decisions": 0
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColors",
-          "start": 418,
-          "end": 435,
+          "start": 459,
+          "end": 476,
           "decisions": 3
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKShaderTileMode",
-          "start": 437,
-          "end": 451,
+          "start": 478,
+          "end": 492,
           "decisions": 4
         }
       ]
@@ -11059,8 +11065,8 @@
       ]
     },
     "src/Svg.Custom/Svg2/SvgDocumentLoadOptions.cs": {
-      "sha256": "d1dfb66ae502478ad7fad34ac36beff36dee098be1393ad5f5d6efc45b4dc59f",
-      "lines": 55,
+      "sha256": "9660089c30d7754977fe2f63eb43ea0875391b145317d3689f3f3817c178bdd5",
+      "lines": 77,
       "methods": [
         {
           "name": "SvgDocumentLoadOptions.SvgDocumentLoadOptions.ctor",
@@ -11069,9 +11075,15 @@
           "decisions": 0
         },
         {
+          "name": "SvgDocumentLoadOptions.ForUntrustedContent",
+          "start": 52,
+          "end": 59,
+          "decisions": 0
+        },
+        {
           "name": "SvgDocumentLoadOptions.Clone",
-          "start": 43,
-          "end": 52,
+          "start": 65,
+          "end": 74,
           "decisions": 0
         }
       ]
@@ -11148,8 +11160,8 @@
       "methods": []
     },
     "src/Svg.Custom/Svg2/SvgExternalResourceResolver.cs": {
-      "sha256": "8a194cb37a422809e94befbb2d014d7c3ba1c9ca508953e38d0c70565d80079d",
-      "lines": 384,
+      "sha256": "c6e5ecbbbca009849e650633966b73d7ce37ab064a981164ad2160754f714a84",
+      "lines": 406,
       "methods": [
         {
           "name": "SvgExternalResourceResolver.GetEffectiveExternalResourcePolicy",
@@ -11194,81 +11206,93 @@
           "decisions": 6
         },
         {
+          "name": "SvgExternalResourceResolver.IsRemoteToLocalFileAccess",
+          "start": 167,
+          "end": 176,
+          "decisions": 6
+        },
+        {
+          "name": "SvgExternalResourceResolver.GetPolicyBaseUri",
+          "start": 178,
+          "end": 182,
+          "decisions": 1
+        },
+        {
           "name": "SvgExternalResourceResolver.UnwrapUrlReference",
-          "start": 162,
-          "end": 183,
+          "start": 184,
+          "end": 205,
           "decisions": 8
         },
         {
           "name": "SvgExternalResourceResolver.ResolveRelativeUri",
-          "start": 185,
-          "end": 202,
+          "start": 207,
+          "end": 224,
           "decisions": 2
         },
         {
           "name": "SvgExternalResourceResolver.TryGetBaseUri",
-          "start": 204,
-          "end": 246,
+          "start": 226,
+          "end": 268,
           "decisions": 9
         },
         {
           "name": "SvgExternalResourceResolver.TryGetXmlBase",
-          "start": 248,
-          "end": 265,
+          "start": 270,
+          "end": 287,
           "decisions": 4
         },
         {
           "name": "SvgExternalResourceResolver.IsDataUri",
-          "start": 267,
-          "end": 271,
+          "start": 289,
+          "end": 293,
           "decisions": 1
         },
         {
           "name": "SvgExternalResourceResolver.IsSameDocumentResource",
-          "start": 273,
-          "end": 288,
+          "start": 295,
+          "end": 310,
           "decisions": 4
         },
         {
           "name": "SvgExternalResourceResolver.IsSameOriginResource",
-          "start": 290,
-          "end": 299,
+          "start": 312,
+          "end": 321,
           "decisions": 2
         },
         {
           "name": "SvgExternalResourceResolver.IsSameOriginResource",
-          "start": 301,
-          "end": 316,
+          "start": 323,
+          "end": 338,
           "decisions": 7
         },
         {
           "name": "SvgExternalResourceResolver.HaveSameDocumentUri",
-          "start": 318,
-          "end": 327,
+          "start": 340,
+          "end": 349,
           "decisions": 0
         },
         {
           "name": "SvgExternalResourceResolver.GetDocumentUri",
-          "start": 329,
-          "end": 342,
+          "start": 351,
+          "end": 364,
           "decisions": 2
         },
         {
           "name": "SvgExternalResourceResolver.IsFileResourceUnderBaseDirectory",
-          "start": 344,
-          "end": 363,
+          "start": 366,
+          "end": 385,
           "decisions": 4
         },
         {
           "name": "SvgExternalResourceResolver.EnsureTrailingDirectorySeparator",
-          "start": 365,
-          "end": 374,
+          "start": 387,
+          "end": 396,
           "decisions": 2
         },
         {
           "name": "SvgExternalResourceResolver.GetPathComparison",
-          "start": 376,
-          "end": 381,
+          "start": 398,
+          "end": 403,
           "decisions": 1
         }
       ]
@@ -29994,121 +30018,121 @@
       "methods": []
     },
     "src/Svg.Skia/SKPictureExtensions.cs": {
-      "sha256": "a1fb418760b030c5016f4db88903e9895255812a80aa0053efaa476e618e852a",
-      "lines": 323,
+      "sha256": "cceb45036838172496dd765036f9e5d81f421429714a2ca995fae437d5187e1b",
+      "lines": 332,
       "methods": [
         {
           "name": "SKPictureExtensions.Draw",
-          "start": 12,
-          "end": 25,
+          "start": 19,
+          "end": 32,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.CanDrawPicture",
-          "start": 27,
-          "end": 30,
+          "start": 34,
+          "end": 37,
           "decisions": 0
         },
         {
           "name": "SKPictureExtensions.CanDrawPictureCullRect",
-          "start": 32,
-          "end": 37,
+          "start": 39,
+          "end": 44,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.DrawPictureIfVisible",
-          "start": 39,
-          "end": 45,
+          "start": 46,
+          "end": 52,
           "decisions": 1
         },
         {
           "name": "SKPictureExtensions.ToBitmap",
-          "start": 47,
-          "end": 81,
+          "start": 54,
+          "end": 88,
           "decisions": 4
         },
         {
           "name": "SKPictureExtensions.ToImage",
-          "start": 83,
-          "end": 127,
+          "start": 90,
+          "end": 134,
           "decisions": 6
         },
         {
           "name": "SKPictureExtensions.Encode",
-          "start": 129,
-          "end": 138,
+          "start": 136,
+          "end": 145,
           "decisions": 1
         },
         {
           "name": "SKPictureExtensions.ToSvg",
-          "start": 140,
-          "end": 152,
+          "start": 147,
+          "end": 159,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ToSvg",
-          "start": 154,
-          "end": 165,
+          "start": 161,
+          "end": 172,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ToPdf",
-          "start": 167,
-          "end": 181,
+          "start": 174,
+          "end": 188,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ToPdf",
-          "start": 183,
-          "end": 196,
+          "start": 190,
+          "end": 203,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ToXps",
-          "start": 198,
-          "end": 212,
+          "start": 205,
+          "end": 219,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ToXps",
-          "start": 214,
-          "end": 227,
+          "start": 221,
+          "end": 234,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.TryCreateImageInfo",
-          "start": 229,
-          "end": 241,
-          "decisions": 2
+          "start": 236,
+          "end": 250,
+          "decisions": 5
         },
         {
           "name": "SKPictureExtensions.GetRasterRenderScales",
-          "start": 243,
-          "end": 279,
+          "start": 252,
+          "end": 288,
           "decisions": 7
         },
         {
           "name": "SKPictureExtensions.GetRasterRenderScale",
-          "start": 281,
-          "end": 290,
+          "start": 290,
+          "end": 299,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.FitsRasterBudget",
-          "start": 292,
-          "end": 302,
+          "start": 301,
+          "end": 311,
           "decisions": 2
         },
         {
           "name": "SKPictureExtensions.ShouldDownsample",
-          "start": 304,
-          "end": 307,
+          "start": 313,
+          "end": 316,
           "decisions": 1
         },
         {
           "name": "SKPictureExtensions.Downsample",
-          "start": 309,
-          "end": 321,
+          "start": 318,
+          "end": 330,
           "decisions": 0
         }
       ]
@@ -33738,259 +33762,259 @@
       ]
     },
     "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": {
-      "sha256": "c7928a7b8e64c17554fb58077604706d7ed02bd7242d9b52d67787509772bd54",
-      "lines": 974,
+      "sha256": "ff0402dfd0bf12e0e996eb3ab87c23035bb38700e6e5708b7040aa18a5719385",
+      "lines": 1007,
       "methods": [
         {
           "name": "SkiaSvgAssetLoader.CssFontFace.CssFontFace.ctor",
-          "start": 24,
-          "end": 38,
+          "start": 30,
+          "end": 44,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.WoffTable.WoffTable.ctor",
-          "start": 55,
-          "end": 67,
+          "start": 61,
+          "end": 73,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.ClearDocumentFonts",
-          "start": 88,
-          "end": 97,
+          "start": 94,
+          "end": 103,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.PushDocumentFonts",
-          "start": 99,
-          "end": 124,
+          "start": 105,
+          "end": 130,
           "decisions": 4
         },
         {
           "name": "SkiaSvgAssetLoader.EmptyDocumentFontScope.EmptyDocumentFontScope.ctor",
-          "start": 130,
-          "end": 132,
+          "start": 136,
+          "end": 138,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.EmptyDocumentFontScope.Dispose",
-          "start": 134,
-          "end": 136,
+          "start": 140,
+          "end": 142,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.DocumentFontScope.DocumentFontScope.ctor",
-          "start": 146,
-          "end": 154,
+          "start": 152,
+          "end": 160,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.DocumentFontScope.Dispose",
-          "start": 156,
-          "end": 171,
+          "start": 162,
+          "end": 177,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.DisposeDocumentProviders",
-          "start": 174,
-          "end": 188,
+          "start": 180,
+          "end": 194,
           "decisions": 3
         },
         {
           "name": "SkiaSvgAssetLoader.CreateDocumentFontProvider",
-          "start": 190,
-          "end": 218,
+          "start": 196,
+          "end": 224,
           "decisions": 5
         },
         {
           "name": "SkiaSvgAssetLoader.AddCssFontFaces",
-          "start": 220,
-          "end": 231,
+          "start": 226,
+          "end": 237,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.AddCssFontFaces",
-          "start": 233,
-          "end": 244,
+          "start": 239,
+          "end": 250,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.AddCssFontFace",
-          "start": 246,
-          "end": 265,
+          "start": 252,
+          "end": 271,
           "decisions": 3
         },
         {
           "name": "SkiaSvgAssetLoader.ResolveCssResourceUri",
-          "start": 267,
-          "end": 283,
+          "start": 273,
+          "end": 289,
           "decisions": 4
         },
         {
           "name": "SkiaSvgAssetLoader.ParseCssFontFaces",
-          "start": 285,
-          "end": 331,
+          "start": 291,
+          "end": 337,
           "decisions": 12
         },
         {
           "name": "SkiaSvgAssetLoader.ParseCssFontFaceSources",
-          "start": 333,
-          "end": 358,
+          "start": 339,
+          "end": 364,
           "decisions": 4
         },
         {
           "name": "SkiaSvgAssetLoader.SplitCssCommaList",
-          "start": 360,
-          "end": 423,
+          "start": 366,
+          "end": 429,
           "decisions": 13
         },
         {
           "name": "SkiaSvgAssetLoader.ParseCssDeclarations",
-          "start": 425,
-          "end": 503,
+          "start": 431,
+          "end": 509,
           "decisions": 18
         },
         {
           "name": "SkiaSvgAssetLoader.TryCreateTypeface",
-          "start": 505,
-          "end": 544,
+          "start": 511,
+          "end": 550,
           "decisions": 6
         },
         {
           "name": "SkiaSvgAssetLoader.TryReadTypefaceBytes",
-          "start": 546,
-          "end": 558,
+          "start": 552,
+          "end": 564,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.IsWoffFont",
-          "start": 560,
-          "end": 576,
+          "start": 566,
+          "end": 582,
           "decisions": 6
         },
         {
           "name": "SkiaSvgAssetLoader.TryConvertWoffToSfnt",
-          "start": 578,
-          "end": 658,
-          "decisions": 14
+          "start": 584,
+          "end": 674,
+          "decisions": 16
         },
         {
           "name": "SkiaSvgAssetLoader.TryReadWoffTableData",
-          "start": 660,
-          "end": 691,
-          "decisions": 3
+          "start": 676,
+          "end": 724,
+          "decisions": 6
         },
         {
           "name": "SkiaSvgAssetLoader.OpenFontResourceStream",
-          "start": 693,
-          "end": 730,
+          "start": 726,
+          "end": 763,
           "decisions": 6
         },
         {
           "name": "SkiaSvgAssetLoader.OpenDataUriStream",
-          "start": 732,
-          "end": 746,
+          "start": 765,
+          "end": 779,
           "decisions": 3
         },
         {
           "name": "SkiaSvgAssetLoader.PercentDecodeDataUriPayload",
-          "start": 748,
-          "end": 770,
+          "start": 781,
+          "end": 803,
           "decisions": 4
         },
         {
           "name": "SkiaSvgAssetLoader.WriteDataUriTextBytes",
-          "start": 772,
-          "end": 781,
+          "start": 805,
+          "end": 814,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.TryReadHexByte",
-          "start": 783,
-          "end": 795,
+          "start": 816,
+          "end": 828,
           "decisions": 2
         },
         {
           "name": "SkiaSvgAssetLoader.ReadHexValue",
-          "start": 797,
-          "end": 815,
+          "start": 830,
+          "end": 848,
           "decisions": 3
         },
         {
           "name": "SkiaSvgAssetLoader.TryResolveW3CPackagedFontResource",
-          "start": 817,
-          "end": 842,
+          "start": 850,
+          "end": 875,
           "decisions": 5
         },
         {
           "name": "SkiaSvgAssetLoader.CanReadRange",
-          "start": 844,
-          "end": 850,
+          "start": 877,
+          "end": 883,
           "decisions": 3
         },
         {
           "name": "SkiaSvgAssetLoader.Align4",
-          "start": 852,
-          "end": 855,
+          "start": 885,
+          "end": 888,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.CheckedUInt32ToInt",
-          "start": 857,
-          "end": 860,
+          "start": 890,
+          "end": 893,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.GetEntrySelector",
-          "start": 862,
-          "end": 873,
+          "start": 895,
+          "end": 906,
           "decisions": 1
         },
         {
           "name": "SkiaSvgAssetLoader.ReadUInt16BigEndian",
-          "start": 875,
-          "end": 878,
+          "start": 908,
+          "end": 911,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.ReadUInt32BigEndian",
-          "start": 880,
-          "end": 886,
+          "start": 913,
+          "end": 919,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.WriteUInt16BigEndian",
-          "start": 888,
-          "end": 892,
+          "start": 921,
+          "end": 925,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.WriteUInt32BigEndian",
-          "start": 894,
-          "end": 900,
+          "start": 927,
+          "end": 933,
           "decisions": 0
         },
         {
           "name": "SkiaSvgAssetLoader.IsSupportedFontFormat",
-          "start": 902,
-          "end": 925,
+          "start": 935,
+          "end": 958,
           "decisions": 10
         },
         {
           "name": "SkiaSvgAssetLoader.ParseFontWeight",
-          "start": 927,
-          "end": 945,
+          "start": 960,
+          "end": 978,
           "decisions": 4
         },
         {
           "name": "SkiaSvgAssetLoader.ParseFontWidth",
-          "start": 947,
-          "end": 961,
+          "start": 980,
+          "end": 994,
           "decisions": 9
         },
         {
           "name": "SkiaSvgAssetLoader.ParseFontSlant",
-          "start": 963,
-          "end": 971,
+          "start": 996,
+          "end": 1004,
           "decisions": 3
         }
       ]

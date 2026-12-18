@@ -65,9 +65,9 @@ def laws : List LawEntry :=
   let file := "src/Svg.Custom/Svg2/SvgExternalResourceResolver.cs"
   [ ⟨``document_base_default, .impl, s, file, "L45-L61", ["linking.xlinkRefAttrs#2"],
       "Relative references resolve against the document URI without xml:base."⟩,
-    ⟨``innermost_absolute_base_wins, .impl, s, file, "L204-L245", ["linking.xlinkRefAttrs#2"],
+    ⟨``innermost_absolute_base_wins, .impl, s, file, "L226-L267", ["linking.xlinkRefAttrs#2"],
       "The innermost absolute xml:base sets the base for relative references."⟩,
-    ⟨``relative_bases_compose, .impl, s, file, "L204-L245", ["linking.xlinkRefAttrs#2"],
+    ⟨``relative_bases_compose, .impl, s, file, "L226-L267", ["linking.xlinkRefAttrs#2"],
       "Relative xml:base values are resolved against the enclosing base (XML Base)."⟩,
     ⟨``absolute_reference_unchanged, .impl, s, file, "L45-L50", ["linking.xlinkRefAttrs"],
       "Absolute IRI references are used unchanged."⟩ ]

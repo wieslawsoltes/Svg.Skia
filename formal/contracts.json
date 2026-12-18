@@ -154,16 +154,16 @@
       "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.woff_signature_ascii"
     },
     {
-      "id": "skia.document_fonts.uncapped_original_length",
+      "id": "skia.document_fonts.capped_sfnt_length",
       "file": "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
-      "pattern": "compressedLength > originalLength \\|\\|",
-      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.woff_table_amplification_unbounded"
+      "pattern": "if \\(outputLength > MaxWoffSfntLength\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.checked_size_bound"
     },
     {
-      "id": "codegen.escape_quotes_only",
+      "id": "codegen.escape_literal",
       "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs",
-      "pattern": "return text\\?\\.Replace\\(\\\"\\\\\\\"\\\", \\\"\\\\\\\\\\\\\\\"\\\"\\);",
-      "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.escape_string_injection"
+      "pattern": "internal static string EscapeCSharpStringLiteral\\(string text\\)",
+      "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.literal_end_escape"
     },
     {
       "id": "model.transforms.cm_in_inch",
@@ -253,7 +253,7 @@
       "file": "src/Svg.Custom/Svg2/SvgDocumentLoadOptions.cs",
       "pattern": "ExternalResources = SvgExternalResourcePolicy\\.(\\w+);",
       "expected": "Enabled",
-      "law": "SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver.default_options_allow_everything"
+      "law": "SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver.default_options_allowed_everything"
     },
     {
       "id": "animation.clock.seek_clamps",

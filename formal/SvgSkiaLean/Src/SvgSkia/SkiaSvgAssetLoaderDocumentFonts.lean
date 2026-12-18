@@ -34,37 +34,86 @@ theorem entry_selector_examples :
 def tableAccepted (fileLen offset compLen origLen : Nat) : Bool :=
   decide (compLen ≤ origLen) && decide (offset + compLen ≤ fileLen) && decide (origLen < 2 ^ 31)
 
-/-- MEMORY DEFECT (decompression amplification): a 64-byte WOFF containing one 6-byte compressed
-    table may declare `originalLength = 2³¹ − 1`; it passes validation and the decoder allocates a
-    2 GiB `MemoryStream` capacity / `byte[]` — ≈ 3.5·10⁸× amplification, no cap. -/
-theorem woff_table_amplification_unbounded :
+/-- Before the fix (#607) this check was the only one: a 64-byte WOFF with one 6-byte compressed
+    table could declare `originalLength = 2³¹ − 1` and the decoder allocated 2 GiB up front. -/
+theorem woff_unchecked_amplification :
     tableAccepted 64 44 6 (2 ^ 31 - 1) = true ∧ (2 ^ 31 - 1) / 6 > 350000000 := by decide
 
-/-- `Align4` in 32-bit two's complement overflows for large running totals:
-    `(v + 3) & ~3` with `v = 2³¹ − 2` wraps negative (`new byte[negative]` throws). -/
-def wrap32 (v : Int) : Int := (v + 2 ^ 31) % 2 ^ 32 - 2 ^ 31
+/-- `Align4` on `long` values (no wrap-around). -/
+def align4 (v : Nat) : Nat := (v + 3) / 4 * 4
 
-theorem align4_int_overflow : wrap32 ((2 ^ 31 - 2) + 3) < 0 := by decide
+theorem align4_exact (v : Nat) : align4 v % 4 = 0 ∧ v ≤ align4 v ∧ align4 v < v + 4 := by
+  unfold align4; omega
 
-/-- Exact Align4 (no overflow) rounds up to a multiple of 4 by at most 3. -/
-theorem align4_exact (v : Nat) : (v + 3) / 4 * 4 % 4 = 0 ∧ v ≤ (v + 3) / 4 * 4 ∧ (v + 3) / 4 * 4 < v + 4 := by
-  omega
+/-- `MaxWoffSfntLength` (64 MiB). -/
+def maxSfnt : Nat := 64 * 1024 * 1024
+
+/-- Fixed (#607, was MEMORY DEFECT): the decoded size is accumulated table by table, before any table
+    is inflated, and rejected as soon as it exceeds the cap. -/
+def checkedSize (cap : Nat) : Nat → List Nat → Option Nat
+  | acc, [] => some acc
+  | acc, o :: os => let a := align4 (acc + o); if a > cap then none else checkedSize cap a os
+
+/-- Every accepted font decodes to at most the cap, and no table is longer than the decoded size. -/
+theorem checked_size_bound (cap acc : Nat) (os : List Nat) (r : Nat) (hacc : acc ≤ cap)
+    (h : checkedSize cap acc os = some r) : r ≤ cap ∧ acc ≤ r ∧ ∀ o ∈ os, o ≤ r := by
+  induction os generalizing acc with
+  | nil => simp [checkedSize] at h; subst h; simp [hacc]
+  | cons o os ih =>
+    simp only [checkedSize] at h
+    split at h
+    · simp at h
+    · rename_i hle
+      have ha := (align4_exact (acc + o)).2.1
+      obtain ⟨h1, h2, h3⟩ := ih _ (by omega) h
+      refine ⟨h1, by omega, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · omega
+      · exact h3 x hx
+
+/-- The 64-byte font that used to allocate 2 GiB is now rejected. -/
+theorem woff_bomb_rejected : checkedSize maxSfnt (align4 28) [2 ^ 31 - 1] = none := by
+  decide +kernel
+
+/-- With the cap below `2³¹`, every size handed to `new byte[(int)…]` fits a 32-bit int. -/
+theorem checked_size_fits_int (acc : Nat) (os : List Nat) (r : Nat) (hacc : acc ≤ maxSfnt)
+    (h : checkedSize maxSfnt acc os = some r) : r < 2 ^ 31 := by
+  have := (checked_size_bound maxSfnt acc os r hacc h).1
+  unfold maxSfnt at this; omega
+
+/-- Inflation reads exactly the declared length: shorter or longer streams are rejected. -/
+def inflateAccepted (declared produced : Nat) : Bool := produced == declared
+
+theorem checked_size_bound_impl (cap acc : Nat) (os : List Nat) (r : Nat) (hacc : acc ≤ cap)
+    (h : checkedSize cap acc os = some r) : r ≤ cap := (checked_size_bound cap acc os r hacc h).1
+
+theorem inflate_exact (d p : Nat) : inflateAccepted d p = true ↔ p = d := by
+  simp [inflateAccepted]
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaSvgAssetLoaderDocumentFonts"
   [
-    ⟨``big_endian_round_trip, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L878-L905", ["fonts.FontFaceElement", "element.font-face"],
+    ⟨``big_endian_round_trip, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L911-L938", ["fonts.FontFaceElement", "element.font-face"],
       "Big-endian 32-bit read/write round-trip."⟩,
     ⟨``woff_signature_ascii, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L20-L20", ["fonts.FontFaceSrcElement"],
       "WOFF signature constant is ASCII wOFF."⟩,
-    ⟨``entry_selector_examples, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L862-L873", [],
+    ⟨``entry_selector_examples, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L895-L906", [],
       "GetEntrySelector computes floor(log2 numTables)."⟩,
-    ⟨``woff_table_amplification_unbounded, .memory, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L578-L660", ["fonts.FontFaceElement"],
-      "MEMORY DEFECT: WOFF originalLength is uncapped (2 GiB allocation from a 64-byte font)."⟩,
-    ⟨``align4_int_overflow, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L622-L630", [],
-      "DEFECT: Align4/outputLength accumulate in int and can overflow."⟩,
-    ⟨``align4_exact, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L622-L630", [],
+    ⟨``woff_unchecked_amplification, .memory, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L584-L674", ["fonts.FontFaceElement"],
+      "Witness: the per-table checks alone allowed a 2 GiB allocation from a 64-byte font."⟩,
+    ⟨``checked_size_bound, .memory, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L584-L674", ["fonts.FontFaceElement"],
+      "Fixed (#607): decoded WOFF fonts never exceed MaxWoffSfntLength (64 MiB)."⟩,
+    ⟨``checked_size_bound_impl, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L584-L674", [],
+      "The size cap is checked before any table is inflated."⟩,
+    ⟨``woff_bomb_rejected, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L584-L674", [],
+      "The former 2 GiB bomb is rejected."⟩,
+    ⟨``checked_size_fits_int, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L885-L888", [],
+      "Fixed (#607): Align4 accumulates in long and every accepted size fits an int."⟩,
+    ⟨``inflate_exact, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L676-L724", [],
+      "Inflation accepts exactly the declared table length."⟩,
+    ⟨``align4_exact, .impl, s, "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs", "L885-L888", [],
       "Align4 rounds up to the next multiple of 4."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts

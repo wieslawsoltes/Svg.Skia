@@ -125,24 +125,24 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SKPictureExtensions"
   let f := "src/Svg.Skia/SKPictureExtensions.cs"
-  [ ⟨``draw_balanced, .backend, s, f, "L12-L25", [], "Draw balances every save with a restore."⟩,
-    ⟨``draw_picture_once, .backend, s, f, "L12-L25", [], "Draw renders the picture exactly once."⟩,
-    ⟨``draw_starts_with_clear, .backend, s, f, "L12-L25", [], "Draw clears the canvas first."⟩,
-    ⟨``bitmap_needs_target, .backend, s, f, "L47-L81", [], "Bitmaps are produced only for sized targets."⟩,
-    ⟨``image_oversampled_needs_render, .backend, s, f, "L83-L127", [], "The oversampled path needs a sized render target."⟩,
-    ⟨``encode_iff, .backend, s, f, "L129-L138", [], "Encoding succeeds exactly with encoded data."⟩,
-    ⟨``svg_path_export_sized, .backend, s, f, "L140-L152", [], "SVG export needs a positive size."⟩,
-    ⟨``svg_stream_export_sized, .backend, s, f, "L154-L165", [], "SVG stream export needs a positive size."⟩,
-    ⟨``pdf_path_export_sized, .backend, s, f, "L167-L181", [], "PDF export needs a positive size."⟩,
-    ⟨``pdf_stream_export_sized, .backend, s, f, "L183-L196", [], "PDF stream export needs a positive size."⟩,
-    ⟨``xps_path_export_sized, .backend, s, f, "L198-L212", [], "XPS export needs a positive size."⟩,
-    ⟨``xps_stream_export_sized, .backend, s, f, "L214-L227", [], "XPS stream export needs a positive size."⟩,
-    ⟨``image_info_sized, .backend, s, f, "L229-L241", [], "Image infos need a positive scaled size."⟩,
-    ⟨``raster_scales_bounds, .backend, s, f, "L243-L279", [], "Raster scales lie between the target scale and max(scale, 1)."⟩,
-    ⟨``raster_scales_too_big, .backend, s, f, "L243-L279", [], "Targets at the budget render at their own scale."⟩,
-    ⟨``render_scale_ge, .backend, s, f, "L281-L290", [], "Render scales never fall below the target."⟩,
-    ⟨``render_scale_le_one, .backend, s, f, "L281-L290", [], "Down-scales never render above 1."⟩,
-    ⟨``render_scale_upscale, .backend, s, f, "L281-L290", [], "Up-scales are kept."⟩,
-    ⟨``fits_iff, .backend, s, f, "L292-L302", [], "A raster fits exactly when non-empty and at most 16 Mpx."⟩ ]
+  [ ⟨``draw_balanced, .backend, s, f, "L19-L32", [], "Draw balances every save with a restore."⟩,
+    ⟨``draw_picture_once, .backend, s, f, "L19-L32", [], "Draw renders the picture exactly once."⟩,
+    ⟨``draw_starts_with_clear, .backend, s, f, "L19-L32", [], "Draw clears the canvas first."⟩,
+    ⟨``bitmap_needs_target, .backend, s, f, "L54-L88", [], "Bitmaps are produced only for sized targets."⟩,
+    ⟨``image_oversampled_needs_render, .backend, s, f, "L90-L134", [], "The oversampled path needs a sized render target."⟩,
+    ⟨``encode_iff, .backend, s, f, "L136-L145", [], "Encoding succeeds exactly with encoded data."⟩,
+    ⟨``svg_path_export_sized, .backend, s, f, "L147-L159", [], "SVG export needs a positive size."⟩,
+    ⟨``svg_stream_export_sized, .backend, s, f, "L161-L172", [], "SVG stream export needs a positive size."⟩,
+    ⟨``pdf_path_export_sized, .backend, s, f, "L174-L188", [], "PDF export needs a positive size."⟩,
+    ⟨``pdf_stream_export_sized, .backend, s, f, "L190-L203", [], "PDF stream export needs a positive size."⟩,
+    ⟨``xps_path_export_sized, .backend, s, f, "L205-L219", [], "XPS export needs a positive size."⟩,
+    ⟨``xps_stream_export_sized, .backend, s, f, "L221-L234", [], "XPS stream export needs a positive size."⟩,
+    ⟨``image_info_sized, .backend, s, f, "L236-L250", [], "Image infos need a positive scaled size."⟩,
+    ⟨``raster_scales_bounds, .backend, s, f, "L252-L288", [], "Raster scales lie between the target scale and max(scale, 1)."⟩,
+    ⟨``raster_scales_too_big, .backend, s, f, "L252-L288", [], "Targets at the budget render at their own scale."⟩,
+    ⟨``render_scale_ge, .backend, s, f, "L290-L299", [], "Render scales never fall below the target."⟩,
+    ⟨``render_scale_le_one, .backend, s, f, "L290-L299", [], "Down-scales never render above 1."⟩,
+    ⟨``render_scale_upscale, .backend, s, f, "L290-L299", [], "Up-scales are kept."⟩,
+    ⟨``fits_iff, .backend, s, f, "L301-L311", [], "A raster fits exactly when non-empty and at most 16 Mpx."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKPictureExtensionsGeneral

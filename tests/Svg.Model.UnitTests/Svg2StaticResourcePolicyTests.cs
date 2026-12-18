@@ -55,6 +55,42 @@ public class Svg2StaticResourcePolicyTests
     }
 
     [Fact]
+    public void AllowsExternalResource_EnabledPolicyNeverLetsRemoteDocumentsReadLocalFiles()
+    {
+        var document = SvgService.FromSvg(MinimalSvg)!;
+        document.BaseUri = new Uri("https://example.test/assets/source.svg");
+
+        Assert.False(SvgService.AllowsExternalResource(document, new Uri("file:///etc/passwd")));
+        Assert.True(SvgService.AllowsExternalResource(document, new Uri("https://example.test/assets/image.png")));
+        Assert.True(SvgService.AllowsExternalResource(document, new Uri("data:image/png;base64,AQIDBA==", UriKind.Absolute)));
+    }
+
+    [Fact]
+    public void AllowsExternalResource_EnabledPolicyKeepsLocalFilesForLocalDocuments()
+    {
+        var document = SvgService.FromSvg(MinimalSvg)!;
+        document.BaseUri = new Uri("file:///tmp/svg/source.svg");
+
+        Assert.True(SvgService.AllowsExternalResource(document, new Uri("file:///tmp/images/image.png")));
+    }
+
+    [Fact]
+    public void ForUntrustedContent_AllowsOnlySameDocumentAndDataResources()
+    {
+        var options = SvgDocumentLoadOptions.ForUntrustedContent();
+        Assert.Equal(SvgProcessingMode.SecureStatic, options.ProcessingMode);
+        Assert.Equal(SvgExternalResourcePolicy.SameDocumentAndDataOnly, options.ExternalResources);
+
+        var document = SvgService.FromSvg(MinimalSvg, new SvgParameters(null, null, null, options))!;
+        document.BaseUri = new Uri("https://example.test/assets/source.svg");
+
+        Assert.True(SvgService.AllowsExternalResource(document, new Uri("#shape", UriKind.RelativeOrAbsolute)));
+        Assert.True(SvgService.AllowsExternalResource(document, new Uri("data:image/png;base64,AQIDBA==", UriKind.Absolute)));
+        Assert.False(SvgService.AllowsExternalResource(document, new Uri("https://internal.test/secret.png")));
+        Assert.False(SvgService.AllowsExternalResource(document, new Uri("file:///etc/passwd")));
+    }
+
+    [Fact]
     public void AllowsExternalResource_SecureStaticCapsEnabledPolicyToSameDocumentAndDataOnly()
     {
         var document = SvgService.FromSvg(

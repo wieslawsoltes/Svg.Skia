@@ -108,23 +108,23 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaSvgAssetLoader"
   let f := "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs"
-  [ ⟨``unsupported_format_skipped, .impl, s, f, "L246-L265", [], "Unsupported formats are skipped."⟩,
-    ⟨``empty_font_rejected, .impl, s, f, "L546-L558", [], "Empty font data is rejected."⟩,
-    ⟨``signature_wins, .impl, s, f, "L560-L576", [], "The WOFF signature identifies WOFF data."⟩,
-    ⟨``stored_table_copied, .impl, s, f, "L660-L691", [], "Stored WOFF tables are copied."⟩,
-    ⟨``truncated_zlib_rejected, .memory, s, f, "L660-L691", [], "Truncated zlib tables are rejected."⟩,
-    ⟨``short_inflation_rejected, .impl, s, f, "L660-L691", [], "Tables must inflate to their original length."⟩,
-    ⟨``data_uri_first, .impl, s, f, "L693-L730", [], "data: fonts are read inline."⟩,
-    ⟨``missing_file_packaged_fallback, .impl, s, f, "L693-L730", [], "Missing files fall back to the packaged suite font."⟩,
-    ⟨``no_comma_no_stream, .impl, s, f, "L732-L746", [], "data: URIs need a comma."⟩,
-    ⟨``empty_payload_no_stream, .impl, s, f, "L732-L746", [], "data: URIs need a payload."⟩,
-    ⟨``percent_escape_decoded, .impl, s, f, "L748-L770", [], "Percent escapes are decoded."⟩,
-    ⟨``invalid_escape_literal, .impl, s, f, "L748-L770", [], "Invalid escapes stay literal."⟩,
-    ⟨``empty_segment_nothing, .impl, s, f, "L772-L781", [], "Empty text segments write nothing."⟩,
-    ⟨``hex_case_insensitive, .impl, s, f, "L783-L795", [], "Hex digits are case-insensitive."⟩,
-    ⟨``non_hex_rejected, .impl, s, f, "L797-L815", [], "Non-hex digits are rejected."⟩,
-    ⟨``packaged_path_shape, .impl, s, f, "L817-L842", [], "Packaged fonts live in the suite resources folder."⟩,
-    ⟨``readable_range_inside, .memory, s, f, "L844-L850", [], "Readable ranges stay inside the buffer."⟩,
-    ⟨``huge_uint_rejected, .memory, s, f, "L857-L860", [], "Oversized offsets are rejected."⟩ ]
+  [ ⟨``unsupported_format_skipped, .impl, s, f, "L252-L271", [], "Unsupported formats are skipped."⟩,
+    ⟨``empty_font_rejected, .impl, s, f, "L552-L564", [], "Empty font data is rejected."⟩,
+    ⟨``signature_wins, .impl, s, f, "L566-L582", [], "The WOFF signature identifies WOFF data."⟩,
+    ⟨``stored_table_copied, .impl, s, f, "L676-L724", [], "Stored WOFF tables are copied."⟩,
+    ⟨``truncated_zlib_rejected, .memory, s, f, "L676-L724", [], "Truncated zlib tables are rejected."⟩,
+    ⟨``short_inflation_rejected, .impl, s, f, "L676-L724", [], "Tables must inflate to their original length."⟩,
+    ⟨``data_uri_first, .impl, s, f, "L726-L763", [], "data: fonts are read inline."⟩,
+    ⟨``missing_file_packaged_fallback, .impl, s, f, "L726-L763", [], "Missing files fall back to the packaged suite font."⟩,
+    ⟨``no_comma_no_stream, .impl, s, f, "L765-L779", [], "data: URIs need a comma."⟩,
+    ⟨``empty_payload_no_stream, .impl, s, f, "L765-L779", [], "data: URIs need a payload."⟩,
+    ⟨``percent_escape_decoded, .impl, s, f, "L781-L803", [], "Percent escapes are decoded."⟩,
+    ⟨``invalid_escape_literal, .impl, s, f, "L781-L803", [], "Invalid escapes stay literal."⟩,
+    ⟨``empty_segment_nothing, .impl, s, f, "L805-L814", [], "Empty text segments write nothing."⟩,
+    ⟨``hex_case_insensitive, .impl, s, f, "L816-L828", [], "Hex digits are case-insensitive."⟩,
+    ⟨``non_hex_rejected, .impl, s, f, "L830-L848", [], "Non-hex digits are rejected."⟩,
+    ⟨``packaged_path_shape, .impl, s, f, "L850-L875", [], "Packaged fonts live in the suite resources folder."⟩,
+    ⟨``readable_range_inside, .memory, s, f, "L877-L883", [], "Readable ranges stay inside the buffer."⟩,
+    ⟨``huge_uint_rejected, .memory, s, f, "L890-L893", [], "Oversized offsets are rejected."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontLoading
