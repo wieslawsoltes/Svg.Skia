@@ -203,17 +203,17 @@ theorem flood_fields {R : Type} (rgb : Nat × Nat × Nat) (a : Nat) (c : Nat →
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``obb_number_is_fraction, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L480-L494", ["attribute.primitiveUnits"],
+  [ ⟨``obb_number_is_fraction, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L475-L489", ["attribute.primitiveUnits"],
       "In objectBoundingBox units a number is a fraction of the bounding-box width."⟩,
-    ⟨``number_percentage_falls_back, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L512-L513", ["attribute.dx"],
+    ⟨``number_percentage_falls_back, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L507-L508", ["attribute.dx"],
       "A percentage where a number is expected falls back to the default."⟩,
-    ⟨``vertical_same_rule, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L515-L516", ["attribute.dy"],
+    ⟨``vertical_same_rule, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L510-L511", ["attribute.dy"],
       "CalculateVerticalNumber applies the same rule on the vertical axis."⟩,
-    ⟨``obb_vertical_fraction, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L496-L510", ["attribute.primitiveUnits"],
+    ⟨``obb_vertical_fraction, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L491-L505", ["attribute.primitiveUnits"],
       "CalculateVertical scales plain numbers by the bounding-box height in OBB units."⟩,
     ⟨``point3_corners, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L389-L398", ["filters.fePointLightElement", "attribute.primitiveUnits"],
       "Light positions in OBB units map 0 and 1 to the bounding-box edges."⟩,
-    ⟨``blend_mode_injective, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L518-L540", ["filters.feBlendElement", "attribute.mode"],
+    ⟨``blend_mode_injective, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L513-L535", ["filters.feBlendElement", "attribute.mode"],
       "Every feBlend mode maps to its own Skia blend mode."⟩,
     ⟨``arithmetic_matches_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L265-L289", ["filters.feCompositeElement", "attribute.k1"],
       "The arithmetic operator computes k1*i1*i2 + k2*i1 + k3*i2 + k4 with i1 = in and i2 = in2."⟩,

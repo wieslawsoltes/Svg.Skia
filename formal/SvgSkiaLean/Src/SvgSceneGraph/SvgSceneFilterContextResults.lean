@@ -141,20 +141,19 @@ theorem clip_filter_input_shape (input : Option Res) (sc : Bool) :
     clipFilterInput input sc = input.map (fun i => if sc then .crop (some (.src i.filter)) else .src i.filter) := by
   cases input <;> cases sc <;> rfl
 
-/-- `ApplyDisplacementMapInterpolationAndClip`: a linear-gamma PNG `feImage` map is not re-linearised. -/
-def displacementInput (input : Option Res) (dst : CS) (shouldClip : Bool) (linearPng : Nat → Bool) : Option F :=
-  match input with
-  | some i => if dst = .linear && i.cs = .srgb && linearPng i.filter then clipFilterInput input shouldClip
-    else applyCIClip input dst shouldClip false
-  | none => applyCIClip input dst shouldClip false
+/-- `ApplyDisplacementMapInterpolationAndClip`: the map (`in2`) is interpreted in the
+primitive's `color-interpolation-filters` space. Images reach the filter graph already decoded
+through their PNG gAMA/iCCP transfer curve into sRGB (as in Chrome), so there is no special case:
+every map goes through the regular conversion and clip. -/
+def displacementInput (input : Option Res) (dst : CS) (shouldClip : Bool) : Option F :=
+  applyCIClip input dst shouldClip false
 
-theorem linear_png_map_not_reconverted (k : String) (f : Nat) (sc : Bool) (lp : Nat → Bool) (h : lp f = true) :
-    displacementInput (some ⟨k, f, .srgb⟩) .linear sc lp = clipFilterInput (some ⟨k, f, .srgb⟩) sc := by
-  simp [displacementInput, h]
+theorem ordinary_map_converted (input : Option Res) (dst : CS) (sc : Bool) :
+    displacementInput input dst sc = applyCIClip input dst sc false := rfl
 
-theorem ordinary_map_converted (i : Res) (dst : CS) (sc : Bool) (lp : Nat → Bool) (h : lp i.filter = false) :
-    displacementInput (some i) dst sc lp = applyCIClip (some i) dst sc false := by
-  simp [displacementInput, h]
+/-- An sRGB map (e.g. a decoded gamma-1.0 PNG) is linearised under linearRGB, never bypassed. -/
+theorem srgb_map_linearised (k : String) (f : Nat) (sc : Bool) :
+    displacementInput (some ⟨k, f, .srgb⟩) .linear sc = applyCIClip (some ⟨k, f, .srgb⟩) .linear sc false := rfl
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
@@ -175,12 +174,12 @@ def laws : List LawEntry :=
       "An input already in the target colour space and region is passed through unchanged."⟩,
     ⟨``space_mismatch_converted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L386-L411", ["property.color-interpolation-filters"],
       "Inputs are converted between sRGB and linearRGB to match color-interpolation-filters."⟩,
-    ⟨``clip_filter_input_shape, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L429-L440", ["filters.FilterPrimitiveSubRegion"],
+    ⟨``clip_filter_input_shape, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L424-L435", ["filters.FilterPrimitiveSubRegion"],
       "ClipFilterInput crops or passes the input through and never converts its colour space."⟩,
-    ⟨``linear_png_map_not_reconverted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L427",
+    ⟨``srgb_map_linearised, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L422",
       ["filters.feDisplacementMapElement", "property.color-interpolation-filters"],
-      "A linear-gamma PNG displacement map is clipped but not re-linearised."⟩,
-    ⟨``ordinary_map_converted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L427", ["filters.feDisplacementMapElement"],
-      "Other displacement maps go through the regular colour-space conversion and clip."⟩ ]
+      "An sRGB displacement map (including a colour-managed gamma-tagged PNG) is converted to linearRGB."⟩,
+    ⟨``ordinary_map_converted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L422", ["filters.feDisplacementMapElement"],
+      "Every displacement map goes through the regular colour-space conversion and clip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults

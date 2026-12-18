@@ -415,14 +415,9 @@ internal sealed partial class SvgSceneFilterContext
         SvgColourInterpolation dst,
         SKRect clip)
     {
-        if (input is { } &&
-            dst == SvgColourInterpolation.LinearRGB &&
-            input.ColorSpace == SvgColourInterpolation.SRGB &&
-            _linearPngGammaImageFilters?.Contains(input.Filter) == true)
-        {
-            return ClipFilterInput(input, clip);
-        }
-
+        // SVG 1.1 15.15: the map (in2) is interpreted in color-interpolation-filters space.
+        // Images reach the filter graph already decoded through their PNG gAMA/iCCP transfer
+        // curve into sRGB (as in Chrome), so the map is converted like any other sRGB input.
         return ApplyColourInterpolationAndClip(input, dst, clip);
     }
 

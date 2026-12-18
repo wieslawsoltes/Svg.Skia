@@ -81,7 +81,7 @@ def laws : List LawEntry :=
       ["linking.processingIRI#13", "struct.ImageElement"],
       "image may reference raster images, SVG documents and data: resources."⟩,
     ⟨``fe_image_references_any_resource, .impl, "Svg.SceneGraph/SvgSceneFilterContext",
-      "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L81-L105",
+      "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L79-L103",
       ["linking.processingIRI#10", "filters.feImageElement"],
       "feImage may reference local elements, raster images and SVG documents."⟩ ]
 

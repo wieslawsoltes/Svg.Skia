@@ -138,17 +138,17 @@ theorem local_key_injective (d d' f f' h h' : List Char) (hd : '|' ∉ d) (hd' :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``add_key_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L260-L268", [], "AddReference records a key only when it was not already active."⟩,
-    ⟨``push_invariant, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L238-L269", ["filters.feImageElement"],
+  [ ⟨``add_key_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L253-L261", [], "AddReference records a key only when it was not already active."⟩,
+    ⟨``push_invariant, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L231-L262", ["filters.feImageElement"],
       "Pushing feImage document references only records keys that were not active before."⟩,
-    ⟨``push_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L288-L299", ["filters.feImageElement"],
+    ⟨``push_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L281-L292", ["filters.feImageElement"],
       "Disposing a document-reference scope restores the previous active set."⟩,
-    ⟨``doc_key_selects, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L271-L277", [], "Document keys use the absolute URI when there is one."⟩,
-    ⟨``nested_push_not_entered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L403-L410", ["filters.feImageElement"],
+    ⟨``doc_key_selects, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L264-L270", [], "Document keys use the absolute URI when there is one."⟩,
+    ⟨``nested_push_not_entered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L350-L357", ["filters.feImageElement"],
       "A nested push of an active local reference does not enter."⟩,
-    ⟨``entered_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L431-L437", [],
+    ⟨``entered_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L378-L384", [],
       "An entered local scope removes its key on dispose."⟩,
-    ⟨``local_key_injective, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L412-L417", [],
+    ⟨``local_key_injective, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L359-L364", [],
       "Local feImage keys separate documents, owning filters and hrefs."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes

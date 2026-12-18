@@ -6,8 +6,9 @@ import SvgSkiaLean.Core.LawEntry
   `CreateImage` (SVG 1.1 §15.16: an image that cannot be loaded, a recursive document reference or an
   empty image yields transparent black over the subregion), `TryCreateLocalFragmentImage`
   (`#id` references render the element, guarded against re-entry), `GetCachedFeImageResource`,
-  `CreateFeImageResourceCacheKey`, `ContainsFeImageDocumentReference`, `HasLinearPngGamma`
-  (a PNG whose first `gAMA` chunk is `100000`, i.e. gamma 1.0).
+  `CreateFeImageResourceCacheKey`, `ContainsFeImageDocumentReference`.
+  PNG transfer curves (gAMA/iCCP) are applied by the backend when it decodes the image, so the
+  filter graph needs no gamma special case.
 -/
 
 namespace SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage
@@ -108,66 +109,24 @@ theorem contains_ref_iff (doc : String) (i : Option String) (refs : Option (List
     containsRef doc i refs = true ↔ i = some doc ∨ ∃ rs, refs = some rs ∧ doc ∈ rs := by
   cases refs <;> simp [containsRef]
 
-/-! ## `HasLinearPngGamma` -/
-
-def be32 (d : List Nat) (o : Nat) : Nat :=
-  d.getD o 0 * 16777216 + d.getD (o + 1) 0 * 65536 + d.getD (o + 2) 0 * 256 + d.getD (o + 3) 0
-
-def isGama (d : List Nat) (o : Nat) : Bool :=
-  d.getD o 0 == 103 && d.getD (o + 1) 0 == 65 && d.getD (o + 2) 0 == 77 && d.getD (o + 3) 0 == 65
-
-/-- The chunk walk (fuel = data length; a length with the top bit set is negative in C#). -/
-def scanChunks (d : List Nat) : Nat → Nat → Bool
-  | 0, _ => false
-  | fuel + 1, off =>
-    if off + 12 ≤ d.length then
-      let len := be32 d off
-      if 2147483648 ≤ len ∨ off + 12 + len > d.length then false
-      else if isGama d (off + 4) then len == 4 && be32 d (off + 8) == 100000
-      else scanChunks d fuel (off + 12 + len)
-    else false
-
-def hasLinearPngGamma (d : List Nat) : Bool :=
-  decide (33 ≤ d.length) && d.getD 0 0 == 0x89 && d.getD 1 0 == 80 && d.getD 2 0 == 78 && d.getD 3 0 == 71 &&
-    scanChunks d d.length 8
-
-theorem linear_gamma_requires_png (d : List Nat) (h : hasLinearPngGamma d = true) :
-    33 ≤ d.length ∧ d.getD 0 0 = 0x89 ∧ d.getD 1 0 = 80 ∧ d.getD 2 0 = 78 ∧ d.getD 3 0 = 71 := by
-  simp only [hasLinearPngGamma, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
-  exact ⟨h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2⟩
-
-def sig : List Nat := [0x89, 80, 78, 71, 13, 10, 26, 10]
-def ihdr : List Nat := [0, 0, 0, 13, 73, 72, 68, 82] ++ List.replicate 13 0 ++ [0, 0, 0, 0]
-def gama (g : Nat) : List Nat := [0, 0, 0, 4, 103, 65, 77, 65, g / 16777216 % 256, g / 65536 % 256, g / 256 % 256, g % 256, 0, 0, 0, 0]
-
-theorem gamma_vectors :
-    hasLinearPngGamma (sig ++ ihdr ++ gama 100000) = true ∧
-    hasLinearPngGamma (sig ++ ihdr ++ gama 45455) = false ∧
-    hasLinearPngGamma ([0x47] ++ (sig ++ ihdr ++ gama 100000).tail) = false := by
-  decide +kernel
-
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``image_total, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement", "attribute.xlink:href"],
+  [ ⟨``image_total, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L174", ["filters.feImageElement", "attribute.xlink:href"],
       "feImage yields a filter for every non-blank href; failures render transparent black."⟩,
-    ⟨``recursive_document_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement"],
+    ⟨``recursive_document_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L174", ["filters.feImageElement"],
       "A recursive feImage document reference renders transparent black."⟩,
-    ⟨``missing_or_empty_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement"],
+    ⟨``missing_or_empty_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L174", ["filters.feImageElement"],
       "Unloadable and empty images render transparent black."⟩,
-    ⟨``local_fragment_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L348-L401", ["filters.feImageElement"],
+    ⟨``local_fragment_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L295-L348", ["filters.feImageElement"],
       "Local #fragment references are handled locally and a re-entered reference renders nothing."⟩,
-    ⟨``cache_hit_returns_stored, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L183-L195", [],
+    ⟨``cache_hit_returns_stored, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L176-L188", [],
       "A cached feImage resource is returned without reloading."⟩,
-    ⟨``cache_miss_stores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L183-L195", [],
+    ⟨``cache_miss_stores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L176-L188", [],
       "A loaded feImage resource is stored under its key."⟩,
-    ⟨``resource_key_separates_fragments, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L197-L206", [],
+    ⟨``resource_key_separates_fragments, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L190-L199", [],
       "Different fragments of one document get different cache keys."⟩,
-    ⟨``contains_ref_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L208-L231", ["filters.feImageElement"],
-      "A document is a recursive reference iff it is the initial reference or an active reference."⟩,
-    ⟨``linear_gamma_requires_png, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L302-L338", [],
-      "HasLinearPngGamma only accepts data with a PNG signature."⟩,
-    ⟨``gamma_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L302-L338", [],
-      "gAMA 100000 is linear, 45455 is not, a broken signature is rejected."⟩ ]
+    ⟨``contains_ref_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L201-L224", ["filters.feImageElement"],
+      "A document is a recursive reference iff it is the initial reference or an active reference."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage

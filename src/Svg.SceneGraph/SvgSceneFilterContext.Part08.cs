@@ -74,10 +74,8 @@ internal sealed partial class SvgSceneFilterContext
         FilterEffects.SvgImage svgImage,
         ISvgAssetLoader assetLoader,
         SKRect skFilterPrimitiveRegion,
-        out bool hasLinearPngGamma,
         SKRect? cropRect = default)
     {
-        hasLinearPngGamma = false;
         var href = SvgService.GetEffectiveHrefString(svgImage, svgImage.Href);
         if (string.IsNullOrWhiteSpace(href))
         {
@@ -114,11 +112,6 @@ internal sealed partial class SvgSceneFilterContext
             if (srcRect.IsEmpty)
             {
                 return GetTransparentBlackImage(skFilterPrimitiveRegion);
-            }
-
-            if (HasLinearPngGamma(skImage))
-            {
-                hasLinearPngGamma = true;
             }
         }
 
@@ -297,52 +290,6 @@ internal sealed partial class SvgSceneFilterContext
                 s_activeFeImageDocumentReferences?.Remove(_added[i]);
             }
         }
-    }
-
-    private static bool HasLinearPngGamma(SKImage image)
-    {
-        var data = image.Data;
-        if (data is null ||
-            data.Length < 33 ||
-            data[0] != 0x89 ||
-            data[1] != (byte)'P' ||
-            data[2] != (byte)'N' ||
-            data[3] != (byte)'G')
-        {
-            return false;
-        }
-
-        var offset = 8;
-        while (offset + 12 <= data.Length)
-        {
-            var length = ReadBigEndianInt32(data, offset);
-            if (length < 0 || offset + 12 + length > data.Length)
-            {
-                return false;
-            }
-
-            var typeOffset = offset + 4;
-            if (data[typeOffset] == (byte)'g' &&
-                data[typeOffset + 1] == (byte)'A' &&
-                data[typeOffset + 2] == (byte)'M' &&
-                data[typeOffset + 3] == (byte)'A')
-            {
-                return length == 4 &&
-                       ReadBigEndianInt32(data, offset + 8) == 100000;
-            }
-
-            offset += 12 + length;
-        }
-
-        return false;
-    }
-
-    private static int ReadBigEndianInt32(byte[] data, int offset)
-    {
-        return (data[offset] << 24) |
-               (data[offset + 1] << 16) |
-               (data[offset + 2] << 8) |
-               data[offset + 3];
     }
 
     private bool TryCreateLocalFragmentImage(FilterEffects.SvgImage svgImage, string href, Uri imageUri, ISvgAssetLoader assetLoader, SKRect skFilterPrimitiveRegion, out SKImageFilter? imageFilter)

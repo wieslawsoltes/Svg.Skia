@@ -237,17 +237,11 @@ internal sealed partial class SvgSceneFilterContext
                         svgImage,
                         _assetLoader,
                         skFilterPrimitiveRegion,
-                        out var hasLinearPngGamma,
                         skCropRect);
                     _lastResult = GetFilterResult(svgFilterPrimitive, skImageFilter, SvgColourInterpolation.SRGB);
                     if (skImageFilter is { })
                     {
                         _regions[skImageFilter] = skFilterPrimitiveRegion;
-                        if (hasLinearPngGamma)
-                        {
-                            _linearPngGammaImageFilters ??= new HashSet<SKImageFilter>(ImageFilterReferenceComparer.Instance);
-                            _linearPngGammaImageFilters.Add(skImageFilter);
-                        }
                     }
 
                     break;

@@ -116,21 +116,21 @@ theorem drop_shadow_unresolved_transparent (cif : CS) (in2 : Option Res) (b m : 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``blank_in2_reuses_in1, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["filters.feBlendElement", "filters.feCompositeElement", "attribute.in2"],
+  [ ⟨``blank_in2_reuses_in1, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["filters.feBlendElement", "filters.feCompositeElement", "attribute.in2"],
       "feBlend and feComposite reuse the in input when in2 is blank and unresolved."⟩,
-    ⟨``in2_not_replaced, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["filters.feDisplacementMapElement", "attribute.in2"],
+    ⟨``in2_not_replaced, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["filters.feDisplacementMapElement", "attribute.in2"],
       "feDisplacementMap has no in2 fallback and an explicit in2 is never replaced."⟩,
-    ⟨``skipped_keeps_last, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["filters.FilterPrimitivesOverview"],
+    ⟨``skipped_keeps_last, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["filters.FilterPrimitivesOverview"],
       "A primitive whose required input is missing is skipped and keeps the previous result."⟩,
-    ⟨``result_space_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["property.color-interpolation-filters", "element.feFlood", "element.feImage"],
+    ⟨``result_space_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["property.color-interpolation-filters", "element.feFlood", "element.feImage"],
       "feFlood/feImage results are sRGB, feOffset/feTile keep the input space, others use color-interpolation-filters."⟩,
-    ⟨``produced_result_tagged, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["property.color-interpolation-filters"],
+    ⟨``produced_result_tagged, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["property.color-interpolation-filters"],
       "A produced primitive filter becomes the last result tagged with its result colour space."⟩,
-    ⟨``blur_morphology_pass_through, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["filters.feGaussianBlurElement", "filters.feMorphologyElement"],
+    ⟨``blur_morphology_pass_through, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["filters.feGaussianBlurElement", "filters.feMorphologyElement"],
       "feGaussianBlur and feMorphology pass their input through when they produce no filter."⟩,
-    ⟨``other_failure_clears, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["filters.FilterPrimitivesOverview"],
+    ⟨``other_failure_clears, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["filters.FilterPrimitivesOverview"],
       "Other primitives that produce no filter clear the last result."⟩,
-    ⟨``drop_shadow_unresolved_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L360", ["attribute.in"],
+    ⟨``drop_shadow_unresolved_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L16-L354", ["attribute.in"],
       "feDropShadow with an explicit unresolved in renders transparent black."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextDispatch

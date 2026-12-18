@@ -139,7 +139,7 @@ def laws : List LawEntry :=
     ⟨``output_limited_to_subregion, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L216-L228",
       ["filters.FilterPrimitiveSubRegion#1", "filters.FilterPrimitiveSubRegion"],
       "Each primitive is created with cropRect = its subregion: no output outside it."⟩,
-    ⟨``error_result_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L376-L396",
+    ⟨``error_result_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L375-L395",
       ["filters.feConvolveMatrixElement#4", "filters.feConvolveMatrixElement#5",
        "filters.feTurbulenceElement#1", "implnote.ErrorProcessing"],
       "A filter that ends without a result is invalid and the element is not rendered."⟩ ]

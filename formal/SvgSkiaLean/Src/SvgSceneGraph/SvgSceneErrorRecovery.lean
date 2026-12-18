@@ -94,7 +94,7 @@ def laws : List LawEntry :=
       ["implnote.ErrorProcessing#2"], "An element in error affects only itself."⟩,
     ⟨``negative_viewport_draws_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs", "L17-L43",
       ["extend.ForeignObjectElement#1"], "foreignObject with a negative size is not drawn (Chrome)."⟩,
-    ⟨``bad_primitive_dropped, .impl, "Svg.SceneGraph/SvgSceneFilterContext", "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L341-L344",
+    ⟨``bad_primitive_dropped, .impl, "Svg.SceneGraph/SvgSceneFilterContext", "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L340-L343",
       ["filters.CommonAttributes#1"], "A primitive with a negative size is dropped from the chain (Chrome)."⟩,
     ⟨``negative_sigma_passes_through, .impl, "Svg.SceneGraph/SvgSceneFilterContext", "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L49-L71",
       ["filters.feGaussianBlurElement#1"], "Negative stdDeviation passes the input through (Chrome)."⟩,

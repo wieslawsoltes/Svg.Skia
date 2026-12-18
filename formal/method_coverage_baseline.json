@@ -254,7 +254,7 @@
   "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": 52,
   "src/Svg.SceneGraph/SvgSceneCompiler.cs": 150,
   "src/Svg.SceneGraph/SvgSceneDocument.cs": 57,
-  "src/Svg.SceneGraph/SvgSceneFilterContext.cs": 165,
+  "src/Svg.SceneGraph/SvgSceneFilterContext.cs": 163,
   "src/Svg.SceneGraph/SvgSceneFilterSource.cs": 5,
   "src/Svg.SceneGraph/SvgSceneHitTestService.cs": 28,
   "src/Svg.SceneGraph/SvgSceneNode.cs": 40,

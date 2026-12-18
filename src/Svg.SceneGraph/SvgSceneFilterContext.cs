@@ -96,7 +96,6 @@ internal sealed partial class SvgSceneFilterContext
     private SvgSceneFilterResult? _lastResult;
     private readonly Dictionary<SKImageFilter, SKRect> _regions;
     private Dictionary<string, object?>? _feImageResourceCache;
-    private HashSet<SKImageFilter>? _linearPngGammaImageFilters;
     private bool _useTransparentBlackResult;
     private bool _usesTargetSourcePicture;
     private bool _usesGlobalFeImageCoordinates;

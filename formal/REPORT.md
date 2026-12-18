@@ -282,3 +282,8 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - upper-case units in presentation attributes (asserted by W3C `types-basic-02-f`): `types.BasicDataTypes#7`/`#8`;
   - animating `style`: `animate.TargetAttributes#2`;
   - clamping an out-of-circle focal point: `pservers.RadialGradients#2`.
+- Displacement maps from gamma-tagged PNGs (regression from #648, found by macOS CI). Once images were decoded through their PNG `gAMA` curve into sRGB, an older scene-graph workaround became wrong. It skipped the linearRGB conversion for `feImage` maps whose PNG has `gAMA` 1.0, because the raw bytes used to be linear already. With colour-managed decoding, the map arrives as sRGB (grey 127 → 187), so skipping the conversion displaced by the wrong amount. W3C `filters-displace-01-f` went from error 0.073 to 0.177 on macOS. Chrome applies `gAMA` in both `<image>` and `feImage` (probe: 127 → 187) and then converts the map like any other input.
+  - **Fix.** The workaround is removed (`HasLinearPngGamma` and its filter set), so every map goes through `ApplyColourInterpolationAndClip`. `filters-displace-01-f` improves to 0.065, below the 0.073 it had before the regression.
+  - **Proofs.** `SvgSceneFilterContextResults.lean` gains `srgb_map_linearised` and `ordinary_map_converted`, which is now unconditional.
+  - **Checks.** Pixel suites: 0 pass/fail changes, and no error value of a failing row changed except this improvement.
+  - **Process fix.** Pixel comparisons now also diff the error values of failing rows. A pass/fail-only diff missed this regression, because the row already fails on Linux for font reasons.
