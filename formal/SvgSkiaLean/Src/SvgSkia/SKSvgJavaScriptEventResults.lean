@@ -65,17 +65,17 @@ def laws : List LawEntry :=
   [
     ⟨``not_executed_is_inert, .impl, s, f, "L172-L178", ["script.EventHandling"],
       "NotExecuted neither mutates, cancels bubbling, nor prevents the default."⟩,
-    ⟨``merge_not_executed_left, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L364-L383", ["script.EventHandling"],
+    ⟨``merge_not_executed_left, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L367-L386", ["script.EventHandling"],
       "NotExecuted is a left identity for combining handler results."⟩,
-    ⟨``merge_not_executed_right, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L364-L383", ["script.EventHandling"],
+    ⟨``merge_not_executed_right, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L367-L386", ["script.EventHandling"],
       "NotExecuted is a right identity for executed handler results."⟩,
-    ⟨``merge_comm_executed, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L378-L382", [],
+    ⟨``merge_comm_executed, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L381-L385", [],
       "Combining executed handler results is order independent."⟩,
-    ⟨``merge_assoc, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L364-L383", [],
+    ⟨``merge_assoc, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L367-L386", [],
       "Combining handler results is associative."⟩,
-    ⟨``default_prevented_sticky, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L364-L383", ["script.EventHandling"],
+    ⟨``default_prevented_sticky, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L367-L386", ["script.EventHandling"],
       "A prevented default stays prevented."⟩,
-    ⟨``cancel_bubble_sticky, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L364-L383", ["interact.event-processing"],
+    ⟨``cancel_bubble_sticky, .impl, s, "src/Svg.Skia/SKSvg.Model.Part03.cs", "L367-L386", ["interact.event-processing"],
       "A cancelled bubble stays cancelled."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults

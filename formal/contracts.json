@@ -2443,6 +2443,13 @@
       "pattern": "\"image-rendering\",\\s*inherited: (true),",
       "expected": "true",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering.inherited_from_ancestor"
+    },
+    {
+      "id": "skia.svg.script_mutation_refreshes_animation_bindings",
+      "file": "src/Svg.Skia/SKSvg.Model.Part03.cs",
+      "pattern": "if \\(AnimationController is \\{ \\} controller\\)\\s*\\{\\s*(?://[^\\n]*\\s*)*controller\\.(RefreshBindings)\\(\\);",
+      "expected": "RefreshBindings",
+      "law": "SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh.mutated_handler_reads_new_base"
     }
   ]
 }

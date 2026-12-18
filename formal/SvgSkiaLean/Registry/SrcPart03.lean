@@ -3,6 +3,7 @@ import SvgSkiaLean.Core.LawEntry
 import SvgSkiaLean.Src.SvgSkia.SKSvgModelCore
 import SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers
 import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
+import SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh
 import SvgSkiaLean.Src.SvgSkia.SKSvgSettings
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextSelection
@@ -43,6 +44,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SKSvgModelCore.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgSettings.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgTextSelection.laws,

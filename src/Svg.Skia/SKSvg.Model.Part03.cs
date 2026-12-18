@@ -307,8 +307,11 @@ public partial class SKSvg
         }
 
         InvalidateRetainedSceneGraph();
-        if (AnimationController is { })
+        if (AnimationController is { } controller)
         {
+            // SMIL animations run on the current base value: re-read the bindings so a base value
+            // the script changed feeds to/by/additive animations from this frame on (#643).
+            controller.RefreshBindings();
             ClearAnimationRenderState();
             RefreshCurrentAnimationFrame(bypassThrottle: true);
         }

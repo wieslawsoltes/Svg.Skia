@@ -13,6 +13,7 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgLoading
 import SvgSkiaLean.Src.SvgSkia.SKSvgModelCore
 import SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers
 import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
+import SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh
 import SvgSkiaLean.Src.SvgSkia.SKSvgSettings
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextSelection

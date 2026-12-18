@@ -30762,8 +30762,8 @@
       ]
     },
     "src/Svg.Skia/SKSvg.Model.Part03.cs": {
-      "sha256": "ac432dca580797ee829e9b7cdf227db2d5b3c6446043ef5bb04a243bee1921fb",
-      "lines": 541,
+      "sha256": "aa804963305123d6e364605dff1cc2800923d300524b310ac24e90c8305e9ac8",
+      "lines": 544,
       "methods": [
         {
           "name": "SKSvg.TryRenderCurrentAnimatedDocumentRetained",
@@ -30870,109 +30870,109 @@
         {
           "name": "SKSvg.DispatchJavaScriptEvent",
           "start": 263,
-          "end": 321,
+          "end": 324,
           "decisions": 6
         },
         {
           "name": "SKSvg.ExecuteJavaScriptEventHandlerAndListeners",
-          "start": 323,
-          "end": 362,
+          "start": 326,
+          "end": 365,
           "decisions": 4
         },
         {
           "name": "SKSvg.CombineJavaScriptEventResults",
-          "start": 364,
-          "end": 383,
+          "start": 367,
+          "end": 386,
           "decisions": 5
         },
         {
           "name": "SKSvg.TryResolveJavaScriptUseInstanceTarget",
-          "start": 385,
-          "end": 419,
+          "start": 388,
+          "end": 422,
           "decisions": 8
         },
         {
           "name": "SKSvg.NormalizeJavaScriptEventElement",
-          "start": 421,
-          "end": 424,
+          "start": 424,
+          "end": 427,
           "decisions": 0
         },
         {
           "name": "SKSvg.NormalizeAnimationEventElement",
-          "start": 426,
-          "end": 429,
+          "start": 429,
+          "end": 432,
           "decisions": 1
         },
         {
           "name": "SKSvg.NormalizeSourceDocumentElement",
-          "start": 431,
-          "end": 441,
+          "start": 434,
+          "end": 444,
           "decisions": 3
         },
         {
           "name": "SKSvg.CreateJavaScriptSettings",
-          "start": 443,
-          "end": 452,
+          "start": 446,
+          "end": 455,
           "decisions": 0
         },
         {
           "name": "SKSvg.CreateJavaScriptEventInput",
-          "start": 454,
-          "end": 465,
+          "start": 457,
+          "end": 468,
           "decisions": 0
         },
         {
           "name": "SKSvg.ToJavaScriptMouseButton",
-          "start": 467,
-          "end": 478,
+          "start": 470,
+          "end": 481,
           "decisions": 6
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.SvgJavaScriptAnimationHostAdapter.ctor",
-          "start": 485,
-          "end": 489,
+          "start": 488,
+          "end": 492,
           "decisions": 0
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.CurrentTime.get",
-          "start": 491,
-          "end": 491,
+          "start": 494,
+          "end": 494,
           "decisions": 1
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.Seek",
-          "start": 493,
-          "end": 496,
+          "start": 496,
+          "end": 499,
           "decisions": 0
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.BeginElement",
-          "start": 498,
-          "end": 507,
+          "start": 501,
+          "end": 510,
           "decisions": 1
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.EndElement",
-          "start": 509,
-          "end": 518,
+          "start": 512,
+          "end": 521,
           "decisions": 1
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.TryGetStartTime",
-          "start": 520,
-          "end": 523,
+          "start": 523,
+          "end": 526,
           "decisions": 0
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.TryGetBaseAttributeValue",
-          "start": 525,
-          "end": 528,
+          "start": 528,
+          "end": 531,
           "decisions": 0
         },
         {
           "name": "SKSvg.SvgJavaScriptAnimationHostAdapter.TranslateOffset",
-          "start": 530,
-          "end": 538,
+          "start": 533,
+          "end": 541,
           "decisions": 1
         }
       ]
