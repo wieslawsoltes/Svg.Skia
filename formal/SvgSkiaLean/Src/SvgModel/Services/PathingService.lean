@@ -61,7 +61,10 @@ theorem explicit_zero_radius_rounded :
     have h1 : (0 : Rat) = 0 ∧ (5 : Rat) > 0 := ⟨rfl, by grind⟩
     have h2 : ¬ ((5 : Rat) = 0 ∧ (0 : Rat) > 0) := by grind
     simp only [h1, h2, and_self, ite_true, ite_false]
-    simp only [implRadii]; (repeat' split) <;> simp_all <;> grind
+    rw [impl_radii_eq_spec]
+    have h3 : ¬ ((5 : Rat) < 0) := by grind
+    have h4 : ¬ ((5 : Rat) = 0) := by grind
+    simp [specRadii, h3, h4]
 
 /-- For two positive radii the clip path and the rendered rectangle agree (before clamping). -/
 theorem clip_rect_positive_radii_agree {x y : Rat} (hx : 0 < x) (hy : 0 < y) :
@@ -70,7 +73,8 @@ theorem clip_rect_positive_radii_agree {x y : Rat} (hx : 0 < x) (hy : 0 < y) :
   have ny : ¬ y = 0 := by grind
   have nx' : ¬ x < 0 := by grind
   have ny' : ¬ y < 0 := by grind
-  simp [clipPathRadii, getterRadii, implRadii, nx, ny, nx', ny']
+  rw [impl_radii_eq_spec]
+  simp [clipPathRadii, getterRadii, specRadii, nx, ny, nx', ny']
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=

@@ -61,11 +61,6 @@ namespace Svg.Css
             var step = selector.Step;
             var offset = selector.Offset;
 
-            if (offset == 0)
-            {
-                return ops.FirstChild();
-            }
-
             return ops.NthChild(step, offset);
         }
 
@@ -95,11 +90,6 @@ namespace Svg.Css
         {
             var step = selector.Step;
             var offset = selector.Offset;
-
-            if (offset == 0)
-            {
-                return ops.LastChild();
-            }
 
             return ops.NthLastChild(step, offset);
         }
@@ -454,11 +444,20 @@ namespace Svg.Css
         public static int GetSpecificity(this ISelector selector)
         {
             SvgCssInputGuard.ValidateSelector(selector);
-            var specificity = 0x0;
-            specificity |= (1 << 12) * selector.Specificity.Ids;
-            specificity |= (1 << 8) * selector.Specificity.Classes;
-            specificity |= (1 << 4) * selector.Specificity.Tags;
-            return specificity;
+            return EncodeSpecificity(selector.Specificity.Ids, selector.Specificity.Classes, selector.Specificity.Tags);
+        }
+
+        /// <summary>
+        /// Packs (ids, classes, tags) into 4-bit fields below the inline-style specificity (1 &lt;&lt; 16).
+        /// Each component saturates at 15 (browsers likewise cap components), so 16 or more classes
+        /// can no longer overflow into the id field and outrank an id selector.
+        /// </summary>
+        internal static int EncodeSpecificity(int ids, int classes, int tags)
+        {
+            const int max = 15;
+            return (Math.Min(Math.Max(ids, 0), max) << 12)
+                + (Math.Min(Math.Max(classes, 0), max) << 8)
+                + (Math.Min(Math.Max(tags, 0), max) << 4);
         }
     }
 }

@@ -2,6 +2,7 @@
 import SvgSkiaLean.Src.SvgCustom.Animation
 import SvgSkiaLean.Src.SvgCustom.BasicShapes
 import SvgSkiaLean.Src.SvgCustom.Compatibility
+import SvgSkiaLean.Src.SvgCustom.DataTypes
 import SvgSkiaLean.Src.SvgCustom.Interaction
 import SvgSkiaLean.Src.SvgCustom.Painting
 import SvgSkiaLean.Src.SvgCustom.Paths

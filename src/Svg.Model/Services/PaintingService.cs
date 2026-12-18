@@ -1060,6 +1060,13 @@ internal static class PaintingService
             skPaint.FontVariantLigatures = null;
         }
 
+        // SVG 1.1 10.11 (text.SpacingProperties#1): kerning="auto" keeps auto-kerning; a <length>
+        // disables it. An explicit CSS font-kerning value takes precedence.
+        if (skPaint.FontKerning is null && ResolveSvgKerningDisablesAutoKerning(svgText))
+        {
+            skPaint.FontKerning = "none";
+        }
+
         var isVertical = IsVerticalWritingMode(svgText);
         skPaint.TextAlign = ToTextAlign(svgText.TextAnchor, isVertical ? false : IsRightToLeft(svgText));
 
@@ -1135,6 +1142,38 @@ internal static class PaintingService
         language = string.Empty;
         return false;
     }
+
+    /// <summary>
+    /// Resolves the inherited SVG 1.1 <c>kerning</c> property: <c>true</c> when the computed value is
+    /// a length (auto-kerning disabled), <c>false</c> for <c>auto</c>, an invalid value or no value.
+    /// </summary>
+    internal static bool ResolveSvgKerningDisablesAutoKerning(SvgElement element)
+    {
+        for (SvgElement? current = element; current is not null; current = current.Parent)
+        {
+            if (!current.TryGetAttribute("kerning", out var value) || string.IsNullOrWhiteSpace(value))
+            {
+                continue;
+            }
+
+            var trimmed = value.Trim();
+            if (trimmed.Equals("inherit", StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            return IsSvgKerningLength(trimmed);
+        }
+
+        return false;
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex s_svgKerningLength = new(
+        @"^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?(px|em|ex|in|cm|mm|pt|pc|%)?$",
+        System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+
+    internal static bool IsSvgKerningLength(string value)
+        => s_svgKerningLength.IsMatch(value);
 
     private static bool HasInheritedTextOpenTypePaintProperty(SvgElement element)
     {

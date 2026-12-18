@@ -114,8 +114,9 @@ namespace Svg.Css
 
         public Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> NthChild(int step, int offset)
         {
+            // CSS Selectors 3 :nth-child(an+b): the 1-based position must equal a*k+b for some k >= 0.
             return nodes => nodes.Where(n => n.Parent != null &&
-                                             GetByIds(n.Parent.Children, step == 0 ? new[] { offset } : Enumerable.Range(0, n.Parent.Children.Count / step).Select(i => step * i + offset)).Contains(n));
+                                             MatchesNthPosition(n.Parent.Children.IndexOf(n) + 1, step, offset));
         }
 
         public Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> OnlyChild()
@@ -150,8 +151,9 @@ namespace Svg.Css
 
         public Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> NthLastChild(int step, int offset)
         {
+            // :nth-last-child(an+b): the same test on the 1-based position counted from the end.
             return nodes => nodes.Where(n => n.Parent != null &&
-                                             GetByIdsReverse(n.Parent.Children, step == 0 ? new[] { offset } : Enumerable.Range(0, n.Parent.Children.Count / step).Select(i => step * i + offset)).Contains(n));
+                                             MatchesNthPosition(n.Parent.Children.Count - n.Parent.Children.IndexOf(n), step, offset));
         }
 
         public Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> Root()
@@ -182,28 +184,6 @@ namespace Svg.Css
                    attributeValue.StartsWith(selectorValue, StringComparison.Ordinal);
         }
 
-        private static IEnumerable<T> GetByIds<T>(IList<T> items, IEnumerable<int> indices)
-        {
-            foreach (var i in indices)
-            {
-                if (i >= 0 && i < items.Count)
-                {
-                    yield return items[i];
-                }
-            }
-        }
-
-        private static IEnumerable<T> GetByIdsReverse<T>(IList<T> items, IEnumerable<int> indices)
-        {
-            foreach (var i in indices)
-            {
-                if (i >= 0 && i < items.Count)
-                {
-                    yield return items[items.Count - 1 - i];
-                }
-            }
-        }
-
         private static IEnumerable<SvgElement> GetByTypes(IEnumerable<SvgElement> items, int step, int offset)
         {
             Dictionary<string, int> counter = new();
@@ -228,7 +208,7 @@ namespace Svg.Css
             }
         }
 
-        private static bool MatchesNthPosition(int position, int step, int offset)
+        internal static bool MatchesNthPosition(int position, int step, int offset)
         {
             if (step == 0)
             {

@@ -461,6 +461,13 @@ internal static class SvgScenePaintingService
                     var isLinearRgb = colorInterpolation == SvgColourInterpolation.LinearRGB;
                     var skColorSpace = isLinearRgb ? SKColorSpace.SrgbLinear : SKColorSpace.Srgb;
 
+                    // SVG 1.1 13.2.4 (pservers.GradientStops#1): no stops paints as 'none'; the
+                    // url() fallback is only for references that cannot be used.
+                    if (HasNoGradientStops(svgLinearGradientServer, svgVisualElement))
+                    {
+                        return false;
+                    }
+
                     if (svgLinearGradientServer.GradientUnits == SvgCoordinateUnits.ObjectBoundingBox &&
                         (skBounds.Width == 0f || skBounds.Height == 0f))
                     {
@@ -506,6 +513,13 @@ internal static class SvgScenePaintingService
                     var colorInterpolation = GetColorInterpolation(svgRadialGradientServer);
                     var isLinearRgb = colorInterpolation == SvgColourInterpolation.LinearRGB;
                     var skColorSpace = isLinearRgb ? SKColorSpace.SrgbLinear : SKColorSpace.Srgb;
+
+                    // SVG 1.1 13.2.4 (pservers.GradientStops#1): no stops paints as 'none'; the
+                    // url() fallback is only for references that cannot be used.
+                    if (HasNoGradientStops(svgRadialGradientServer, svgVisualElement))
+                    {
+                        return false;
+                    }
 
                     if (svgRadialGradientServer.GradientUnits == SvgCoordinateUnits.ObjectBoundingBox &&
                         (skBounds.Width == 0f || skBounds.Height == 0f))
@@ -795,6 +809,20 @@ internal static class SvgScenePaintingService
         {
             skPaint.PathEffect = dash;
         }
+    }
+
+    internal static bool HasNoGradientStops(SvgGradientServer svgGradientServer, SvgVisualElement svgVisualElement)
+    {
+        var chain = GetLinkedGradientServers(svgGradientServer, svgVisualElement);
+        for (var i = 0; i < chain.Count; i++)
+        {
+            if (chain[i].Stops.Count > 0)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static GradientServerChain GetLinkedGradientServers(SvgGradientServer svgGradientServer, SvgVisualElement svgVisualElement)

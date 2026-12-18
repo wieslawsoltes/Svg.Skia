@@ -192,10 +192,10 @@
       "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.combine_with_opacity_exact"
     },
     {
-      "id": "model.geometry.negative_radius_abs",
+      "id": "model.geometry.negative_radius_auto",
       "file": "src/Svg.Model/Services/SvgGeometryService.cs",
-      "pattern": "if \\(deviceRx < 0f\\)\\s*\\{\\s*deviceRx = Math\\.Abs\\(deviceRx\\);",
-      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.negative_radius_counterexample"
+      "pattern": "if \\(!rxAuto && deviceRx < 0f\\)\\s*\\{\\s*rxAuto = true;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.impl_radii_eq_spec"
     },
     {
       "id": "model.masking.legacy_comma_clip",
@@ -218,15 +218,14 @@
     {
       "id": "custom.css.specificity_packing",
       "file": "src/Svg.Custom/Compatibility/ExCssQuery.cs",
-      "pattern": "specificity \\|= \\(1 << (\\d+)\\) \\* selector\\.Specificity\\.Ids;",
-      "expected": "12",
-      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery.specificity_class_overflow_equals_id"
+      "pattern": "const int max = 15;\\s*return \\(Math\\.Min\\(Math\\.Max\\(ids, 0\\), max\\) << 12\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery.ids_dominate"
     },
     {
-      "id": "custom.css.nth_child_range",
+      "id": "custom.css.nth_child_membership",
       "file": "src/Svg.Custom/Compatibility/ExSvgElementOps.cs",
-      "pattern": "Enumerable\\.Range\\(0, n\\.Parent\\.Children\\.Count / step\\)",
-      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.nth_child_misses_tail"
+      "pattern": "MatchesNthPosition\\(n\\.Parent\\.Children\\.IndexOf\\(n\\) \\+ 1, step, offset\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.matches_every_member"
     },
     {
       "id": "custom.css.important_offset",
@@ -1029,6 +1028,78 @@
       "file": "src/Svg.Custom/Painting/SvgPaintServerFactory.cs",
       "pattern": "if \\(TryGetLegacyIccColorFallback\\(value, out var fallbackColor\\) &&\\s*TryParseCssConcreteColor\\(fallbackColor, out color\\)\\).*?fallbackColor = value\\.Substring\\(0, i\\)\\.Trim\\(\\);",
       "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerIccFallback.icc_falls_back_to_srgb"
+    },
+    {
+      "id": "model.geometry.ellipse_negative_radius_auto",
+      "file": "src/Svg.Model/Services/SvgGeometryService.cs",
+      "pattern": "if \\(!rxAuto && rx < 0f\\)\\s*\\{\\s*rxAuto = true;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors.ellipse_negative_radius_auto"
+    },
+    {
+      "id": "custom.viewbox.separators",
+      "file": "src/Svg.Custom/DataTypes/SvgViewBox.cs",
+      "pattern": "internal static readonly char\\[\\] ViewBoxSeparators = \\{ ',', ' ', '\\\\t', '\\\\r', '\\\\n' \\};",
+      "law": "SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox.tokens_separator_invariant"
+    },
+    {
+      "id": "custom.viewbox.negative_rejected",
+      "file": "src/Svg.Custom/DataTypes/SvgViewBox.cs",
+      "pattern": "=> width >= 0f && height >= 0f;",
+      "law": "SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox.negative_size_rejected"
+    },
+    {
+      "id": "custom.par.keyword_align",
+      "file": "src/Svg.Custom/DataTypes/SvgAspectRatioConverter.cs",
+      "pattern": "if \\(!TryParseAlign\\(sParts\\[nAlignIndex\\], out eAlign\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverter.accepted_only_keywords"
+    },
+    {
+      "id": "scenegraph.painting.stopless_gradient_none",
+      "file": "src/Svg.SceneGraph/SvgScenePaintingService.cs",
+      "pattern": "if \\(HasNoGradientStops\\(svgLinearGradientServer, svgVisualElement\\)\\)\\s*\\{\\s*return false;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGradientNoStops.no_stops_paints_none"
+    },
+    {
+      "id": "scenegraph.mask.empty_region",
+      "file": "src/Svg.SceneGraph/SvgSceneResource.cs",
+      "pattern": "var emptyRegionPayload = CreateEmptyMaskPayload\\(svgMask\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion.empty_region_hides_element"
+    },
+    {
+      "id": "animation.dur_positive",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.cs",
+      "pattern": "=> TryParseClockValue\\(animation\\.Duration, out duration\\) && duration > TimeSpan\\.Zero;",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity.invalid_duration_is_absent"
+    },
+    {
+      "id": "animation.repeat_count_positive",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.cs",
+      "pattern": "out repeatCount\\) && repeatCount > 0d\\)",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity.invalid_repeat_count_default"
+    },
+    {
+      "id": "animation.key_times_checked",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.cs",
+      "pattern": "if \\(!SvgAnimationValueValidation\\.AreKeyTimesAndSplinesValid\\(animation\\.CalcMode, values\\.Count, animation\\.KeyTimes, animation\\.KeySplines\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation.invalid_disables"
+    },
+    {
+      "id": "animation.key_points_checked",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.cs",
+      "pattern": "if \\(!SvgAnimationValueValidation\\.AreKeyPointsValid\\(animation\\.KeyPoints, animation\\.KeyTimes\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation.key_points_valid_spec"
+    },
+    {
+      "id": "animation.key_times_rules",
+      "file": "src/Svg.Animation/Animation/SvgAnimationValueValidation.cs",
+      "pattern": "return calcMode == SvgAnimationCalcMode\\.Discrete \\|\\| keyTimes\\[keyTimes\\.Count - 1\\] == 1f;",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation.key_times_valid_spec"
+    },
+    {
+      "id": "model.painting.svg_kerning_property",
+      "file": "src/Svg.Model/Services/PaintingService.cs",
+      "pattern": "if \\(skPaint\\.FontKerning is null && ResolveSvgKerningDisablesAutoKerning\\(svgText\\)\\)\\s*\\{\\s*skPaint\\.FontKerning = \"none\";",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning.length_disables_auto_kerning"
     }
   ]
 }

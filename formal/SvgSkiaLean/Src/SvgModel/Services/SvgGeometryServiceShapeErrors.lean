@@ -51,9 +51,49 @@ theorem odd_count_polygon_same_as_prefix (coords : List Rat) (x : Rat) (h : coor
   have h2 : ¬ coords.length < 4 := by omega
   simp only [polyPath, h1, h2, ite_false, odd_trailing_coordinate_ignored coords x h]
 
+/-- `CreateEllipsePath` radius resolution: a negative radius sets the `auto` flag; both `auto` →
+    no path; one `auto` copies the other; a non-positive result → no path. -/
+def fixRadius (o : Option Rat) : Option Rat :=
+  match o with | some x => if x < 0 then none else some x | none => none
+
+def ellipseRadii (rx ry : Option Rat) : Option (Rat × Rat) :=
+  match fixRadius rx, fixRadius ry with
+  | none, none => none
+  | none, some y => if y ≤ 0 then none else some (y, y)
+  | some x, none => if x ≤ 0 then none else some (x, x)
+  | some x, some y => if x ≤ 0 ∨ y ≤ 0 then none else some (x, y)
+
+/-- A negative `rx` (an error) is ignored and behaves as `auto` (rx = ry). -/
+theorem ellipse_negative_radius_auto (x y : Rat) (hx : x < 0) (hy : 0 < y) :
+    ellipseRadii (some x) (some y) = some (y, y) := by
+  have h1 : ¬ y < 0 := by grind
+  have h2 : ¬ y ≤ 0 := by grind
+  simp [ellipseRadii, fixRadius, hx, h1, h2]
+
+/-- Two negative radii (both errors) render nothing. -/
+theorem ellipse_both_negative_not_rendered (x y : Rat) (hx : x < 0) (hy : y < 0) :
+    ellipseRadii (some x) (some y) = none := by
+  simp [ellipseRadii, fixRadius, hx, hy]
+
+/-- A rendered ellipse always has positive radii. -/
+theorem ellipse_rendered_radii_positive (rx ry : Option Rat) (a b : Rat)
+    (h : ellipseRadii rx ry = some (a, b)) : 0 < a ∧ 0 < b := by
+  unfold ellipseRadii at h
+  cases hx : fixRadius rx <;> cases hy : fixRadius ry <;> simp only [hx, hy] at h <;>
+    (repeat' split at h) <;> simp_all <;> grind
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
-  [ ⟨``negative_radius_not_rendered, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",
+  [ ⟨``ellipse_negative_radius_auto, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",
+      "L340-L385", ["shapes.EllipseElement#1", "element.ellipse"],
+      "CreateEllipsePath: a negative rx/ry is ignored and behaves as auto."⟩,
+    ⟨``ellipse_both_negative_not_rendered, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",
+      "L340-L385", ["shapes.EllipseElement#1"],
+      "CreateEllipsePath: with both radii negative the ellipse is not rendered."⟩,
+    ⟨``ellipse_rendered_radii_positive, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",
+      "L340-L385", ["shapes.EllipseElement"],
+      "CreateEllipsePath only draws ellipses with positive radii."⟩,
+    ⟨``negative_radius_not_rendered, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",
       "L315-L320", ["shapes.CircleElement#1", "element.circle"],
       "CreateCirclePath: a negative radius (an error) creates no path; the circle is not rendered."⟩,
     ⟨``positive_radius_rendered, .impl, "Svg.Model/SvgGeometryService", "src/Svg.Model/Services/SvgGeometryService.cs",

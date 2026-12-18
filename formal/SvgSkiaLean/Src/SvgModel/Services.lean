@@ -6,6 +6,7 @@ import SvgSkiaLean.Src.SvgModel.Services.MaskingService
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
+import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind

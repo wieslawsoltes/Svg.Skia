@@ -1,40 +1,59 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.Custom/Compatibility/ExCssQuery.cs — selector specificity packing.
+  # src/Svg.Custom/Compatibility/ExCssQuery.cs — selector specificity packing
+
+  `EncodeSpecificity` packs `(ids, classes, tags)` into 4-bit fields below the inline-style
+  specificity `2¹⁶`, each component saturating at 15 (it used to OR unbounded shifted counts, so
+  16 classes collided with one id — formerly the counterexample `specificity_class_overflow_equals_id`).
+  The packing respects the CSS lexicographic order, strictly while components stay below 16.
 -/
 
 namespace SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 
-/-- `GetSpecificity`: `ids·2¹² | classes·2⁸ | tags·2⁴` (bitwise OR of shifted counts). -/
-def packed (ids classes tags : Nat) : Nat := (ids * 4096) ||| (classes * 256) ||| (tags * 16)
+def sat (x : Nat) : Nat := min x 15
+
+/-- `EncodeSpecificity`. -/
+def encode (ids classes tags : Nat) : Nat := sat ids * 4096 + sat classes * 256 + sat tags * 16
 
 /-- CSS specificity order: lexicographic on `(ids, classes, tags)`. -/
-def cssLt (a b : Nat × Nat × Nat) : Bool :=
-  a.1 < b.1 || (a.1 == b.1 && (a.2.1 < b.2.1 || (a.2.1 == b.2.1 && a.2.2 < b.2.2)))
+def cssLe (i c t i' c' t' : Nat) : Prop := i < i' ∨ (i = i' ∧ c < c') ∨ (i = i' ∧ c = c' ∧ t ≤ t')
 
-/-- DEFECT: 16 classes pack to the same value as one id, although `(1,0,0) > (0,16,0)` in CSS. -/
-theorem specificity_class_overflow_equals_id :
-    packed 0 16 0 = packed 1 0 0 ∧ cssLt (0, 16, 0) (1, 0, 0) = true := by decide
+/-- Every selector specificity stays below the inline-style specificity (`1 << 16`). -/
+theorem encode_below_inline (i c t : Nat) : encode i c t < 65536 := by
+  unfold encode sat; omega
 
-/-- DEFECT: OR-merging loses counts: `#a.c1…c16` packs equal to `#a` alone. -/
-theorem specificity_or_merge_loses_classes : packed 1 16 0 = packed 1 0 0 ∧ cssLt (1, 0, 0) (1, 16, 0) = true := by
-  decide
+/-- One more id always outranks any number of classes and tags (the overflow is gone). -/
+theorem id_outranks_classes (i c t c' t' : Nat) (h : i < 15) : encode i c t < encode (i + 1) c' t' := by
+  unfold encode sat; omega
 
-/-- Within 4-bit fields (< 16 each) packing is faithful to the CSS order (checked exhaustively). -/
-theorem specificity_faithful_small :
-    (List.range 4).all (fun i => (List.range 16).all (fun c => (List.range 16).all (fun t =>
-      packed i c t == i * 4096 + c * 256 + t * 16))) = true := by decide
+/-- More ids always win, whatever the classes and tags, while ids stay within the 4-bit field. -/
+theorem ids_dominate (i c t i' c' t' : Nat) (h : i < i') (h' : i' ≤ 15) :
+    encode i c t < encode i' c' t' := by
+  unfold encode sat; omega
+
+/-- Below 16 per component the packing is exactly the CSS order. -/
+theorem encode_faithful (i c t i' c' t' : Nat) (hi : i < 16) (hc : c < 16) (ht : t < 16)
+    (hi' : i' < 16) (hc' : c' < 16) (ht' : t' < 16) :
+    encode i c t ≤ encode i' c' t' ↔ cssLe i c t i' c' t' := by
+  unfold cssLe encode sat; omega
+
+/-- `#target` beats 16 classes (CssSelectorConformanceTests). -/
+theorem sixteen_classes_below_id : encode 0 16 1 < encode 1 0 0 := by decide
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/ExCssQuery"
-  [
-    ⟨``specificity_class_overflow_equals_id, .impl, s, "src/Svg.Custom/Compatibility/ExCssQuery.cs", "L454-L462", ["styling.StylingWithCSS", "styling.StyleElement"],
-      "DEFECT: 16 classes pack to the same specificity as one id."⟩,
-    ⟨``specificity_or_merge_loses_classes, .impl, s, "src/Svg.Custom/Compatibility/ExCssQuery.cs", "L454-L462", ["styling.StylingWithCSS"],
-      "DEFECT: OR packing loses class counts when fields overflow."⟩,
-    ⟨``specificity_faithful_small, .impl, s, "src/Svg.Custom/Compatibility/ExCssQuery.cs", "L454-L462", ["styling.CaseSensitivity"],
-      "Packing is faithful while each component stays below 16."⟩ ]
+  let f := "src/Svg.Custom/Compatibility/ExCssQuery.cs"
+  [ ⟨``encode_below_inline, .impl, s, f, "L438-L465", ["styling.StylingWithCSS", "styling.StyleAttribute"],
+      "Selector specificities stay below the inline-style specificity."⟩,
+    ⟨``id_outranks_classes, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1", "conform.ConformingSVGViewers#25"],
+      "An extra id selector always outranks any number of classes (no field overflow)."⟩,
+    ⟨``ids_dominate, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1", "styling.StylingWithCSS"],
+      "More id selectors always outrank fewer, whatever the class and tag counts."⟩,
+    ⟨``encode_faithful, .impl, s, f, "L438-L465", ["styling.StylingWithCSS"],
+      "Below 16 per component, packing is exactly the CSS order."⟩,
+    ⟨``sixteen_classes_below_id, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1"],
+      "Vector: #id beats a selector with 16 classes."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery

@@ -607,8 +607,24 @@ public class SvgAnimationControllerTests
         Assert.Equal(10f, invalidPair!.X.Value, 3);
     }
 
+    // SMIL / SVG 1.1 19.2.8 (animate.TimingAttributes#2/#3): dur <= 0 and repeatCount <= 0 are errors
+    // and are ignored, exactly as if the attribute were absent (verified against Chrome: dur="0s" keeps
+    // the from value, repeatCount="0" plays once).
+    [Theory]
+    [InlineData("dur=\"0s\"", "")]
+    [InlineData("dur=\"-1s\"", "")]
+    [InlineData("dur=\"1s\" repeatCount=\"0\"", "dur=\"1s\"")]
+    [InlineData("dur=\"1s\" repeatCount=\"-2\"", "dur=\"1s\"")]
+    public void CreateAnimatedDocument_IgnoresInvalidDurationAndRepeatCount(string invalid, string equivalent)
+    {
+        foreach (var seconds in new[] { 0d, 0.5d, 2d })
+        {
+            Assert.Equal(SampleX(equivalent, seconds), SampleX(invalid, seconds), 3);
+        }
+    }
+
     [Fact]
-    public void CreateAnimatedDocument_AppliesZeroDurationAnimateImmediately()
+    public void CreateAnimatedDocument_ZeroDurationDoesNotJumpToTheEndValue()
     {
         var document = SvgService.FromSvg(ZeroDurationAnimationSvg);
         Assert.NotNull(document);
@@ -618,7 +634,19 @@ public class SvgAnimationControllerTests
         var animated = controller.CreateAnimatedDocument(TimeSpan.Zero);
         var target = animated.GetElementById<SvgRectangle>("target");
         Assert.NotNull(target);
-        Assert.Equal(10f, target!.X.Value, 3);
+        Assert.NotEqual(10f, target!.X.Value, 3);
+    }
+
+    private static float SampleX(string timing, double seconds)
+    {
+        var document = SvgService.FromSvg(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\">" +
+            "<rect id=\"target\" x=\"3\" y=\"0\" width=\"4\" height=\"4\">" +
+            $"<animate attributeName=\"x\" from=\"0\" to=\"10\" {timing} fill=\"freeze\" /></rect></svg>");
+        Assert.NotNull(document);
+        using var controller = new SvgAnimationController(document!);
+        var animated = controller.CreateAnimatedDocument(TimeSpan.FromSeconds(seconds));
+        return animated.GetElementById<SvgRectangle>("target")!.X.Value;
     }
 
     [Fact]

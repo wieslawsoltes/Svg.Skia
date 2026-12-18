@@ -5,25 +5,27 @@ import SvgSkiaLean.Core.Models.Rat
   # src/Svg.Model/Services/SvgGeometryService.cs — equivalent shape paths & path length
 
   * `CreateRectanglePath` resolves `rx/ry` (`auto` copying, zero disables rounding, clamping to
-    half extents). For valid (non-negative) radii it matches SVG 1.1 §9.2 / SVG 2; for a negative
-    radius it uses `Math.Abs` where SVG 2 and browsers treat the value as invalid (`auto`).
+    half extents). A negative radius is an error and is ignored (treated as `auto`, as in SVG 2
+    and browsers); the resolution then matches the specification for every input.
   * Perimeters and `pathLength` normalisation.
 -/
 
 namespace SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 open SvgSkiaLean.Core.Models.Rat
 
-/-- `none` = `auto`. Implementation of the radius resolution (before clamping). -/
+/-- `none` = `auto`. A specified negative radius sets the `auto` flag (`!rxAuto && deviceRx < 0`). -/
+def autoIfNegative (o : Option Rat) : Option Rat :=
+  match o with | some x => if x < 0 then none else some x | none => none
+
+/-- Implementation of the radius resolution (before clamping). -/
 def implRadii (rx ry : Option Rat) : Rat × Rat :=
   let (a, b) : Rat × Rat :=
-    match rx, ry with
+    match autoIfNegative rx, autoIfNegative ry with
     | none, none => (0, 0)
     | none, some y => (y, y)
     | some x, none => (x, x)
     | some x, some y => (x, y)
-  if a < 0 ∧ b < 0 then (0, 0)
-  else if a = 0 ∨ b = 0 then (0, 0)
-  else ((if a < 0 then -a else a), (if b < 0 then -b else b))
+  if a = 0 ∨ b = 0 then (0, 0) else (a, b)
 
 /-- SVG 2 / browsers: a negative radius is invalid and behaves as `auto`. -/
 def specRadii (rx ry : Option Rat) : Rat × Rat :=
@@ -40,26 +42,27 @@ def clampRadius (r extent : Rat) : Rat := if 0 < r then rmin r (extent / 2) else
 theorem clamped_radius_le_half {r e : Rat} (hr : 0 < r) : clampRadius r e ≤ e / 2 := by
   unfold clampRadius; simp only [hr, ite_true]; exact rmin_le_right _ _
 
+/-- The implementation agrees with the specification for every pair of radii, negative ones
+    included (formerly a counterexample: `rx = -5, ry = 10` gave `(5, 10)`). -/
+theorem impl_radii_eq_spec (rx ry : Option Rat) : implRadii rx ry = specRadii rx ry := by
+  cases rx <;> cases ry <;> simp only [implRadii, specRadii, autoIfNegative] <;> (repeat' split) <;>
+    simp_all <;> grind
+
 /-- For non-negative (valid) radii the implementation agrees with the specification. -/
-theorem radii_agree_nonneg (x y : Rat) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+theorem radii_agree_nonneg (x y : Rat) (_hx : 0 ≤ x) (_hy : 0 ≤ y) :
     implRadii (some x) (some y) = specRadii (some x) (some y) ∧
     implRadii none (some y) = specRadii none (some y) ∧
     implRadii (some x) none = specRadii (some x) none ∧
-    implRadii none none = specRadii none none := by
-  simp only [implRadii, specRadii]
-  have nx : ¬ x < 0 := by grind
-  have ny : ¬ y < 0 := by grind
-  refine ⟨?_, ?_, ?_, rfl⟩ <;> simp [nx, ny] <;> (try split) <;> (try split) <;> simp_all <;> grind
+    implRadii none none = specRadii none none :=
+  ⟨impl_radii_eq_spec _ _, impl_radii_eq_spec _ _, impl_radii_eq_spec _ _, impl_radii_eq_spec _ _⟩
 
-/-- DEFECT: `rx = -5, ry = 10` — implementation rounds with `(5, 10)`, browsers use `(10, 10)`. -/
-theorem negative_radius_counterexample :
-    implRadii (some (-5)) (some 10) = (5, 10) ∧ specRadii (some (-5)) (some 10) = (10, 10) := by
-  simp only [implRadii, specRadii]
-  refine ⟨?_, ?_⟩ <;> (repeat' split) <;> simp_all <;> grind
+/-- A negative radius behaves as `auto`: `rx = -5, ry = 10` rounds with `(10, 10)`. -/
+theorem negative_radius_is_auto : implRadii (some (-5)) (some 10) = (10, 10) := by
+  decide +kernel
 
 /-- Zero in either radius disables rounding (square corners), as the spec requires. -/
 theorem zero_radius_square_corners (y : Rat) : implRadii (some 0) (some y) = (0, 0) := by
-  simp [implRadii]
+  rw [impl_radii_eq_spec]; unfold specRadii; by_cases h : y < 0 <;> simp [h]
 
 /-- `GetRectPerimeter`. -/
 def rectPerimeter (w h : Rat) : Rat := if w ≤ 0 ∨ h ≤ 0 then 0 else 2 * (w + h)
@@ -94,8 +97,10 @@ def laws : List LawEntry :=
   let f := "src/Svg.Model/Services/SvgGeometryService.cs"
   [ ⟨``radii_agree_nonneg, .impl, s, f, "L211-L306", ["shapes.RectElement", "element.rect", "attribute.rx", "attribute.ry"],
       "Rect corner radius resolution matches the spec for valid radii."⟩,
-    ⟨``negative_radius_counterexample, .impl, s, f, "L256-L270", ["shapes.RectElement"],
-      "DEFECT: negative rx/ry are made positive (Math.Abs) instead of treated as auto."⟩,
+    ⟨``impl_radii_eq_spec, .impl, s, f, "L240-L275", ["shapes.RectElement#1", "shapes.RectElement", "attribute.rx"],
+      "Rect corner radius resolution equals the specification for all inputs; negative radii act as auto."⟩,
+    ⟨``negative_radius_is_auto, .impl, s, f, "L244-L254", ["shapes.RectElement#1"],
+      "A negative rx is ignored and behaves as auto (rx = ry)."⟩,
     ⟨``zero_radius_square_corners, .impl, s, f, "L256-L262", ["shapes.RectElement"],
       "A zero rx or ry yields square corners."⟩,
     ⟨``clamped_radius_le_half, .impl, s, f, "L272-L280", ["shapes.RectElement"],

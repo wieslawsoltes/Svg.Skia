@@ -1874,7 +1874,7 @@ public sealed class SvgAnimationController : IDisposable
             return false;
         }
 
-        var hasDuration = TryParseClockValue(animation.Duration, out var duration);
+        var hasDuration = TryGetSimpleDuration(animation, out var duration);
         if (!hasDuration)
         {
             if (!allowIndefiniteDiscrete)
@@ -1886,17 +1886,6 @@ public sealed class SvgAnimationController : IDisposable
             return true;
         }
 
-        if (duration < TimeSpan.Zero)
-        {
-            return false;
-        }
-
-        if (duration == TimeSpan.Zero)
-        {
-            sample = new AnimationSample(1f, 0);
-            return true;
-        }
-
         var elapsed = interval.IsFrozen && interval.ActiveEnd.HasValue
             ? interval.ActiveEnd.Value - interval.Begin
             : time - interval.Begin;
@@ -1904,6 +1893,14 @@ public sealed class SvgAnimationController : IDisposable
         sample = CreateSampleAtElapsed(duration, elapsed);
         return true;
     }
+
+    /// <summary>
+    /// SMIL / SVG 1.1 19.2.8 (animate.TimingAttributes#2): the simple duration must be greater than 0.
+    /// A zero or negative <c>dur</c> is an error and is ignored, exactly as if <c>dur</c> were not
+    /// specified (indefinite simple duration), as in browsers.
+    /// </summary>
+    private static bool TryGetSimpleDuration(SvgAnimationElement animation, out TimeSpan duration)
+        => TryParseClockValue(animation.Duration, out duration) && duration > TimeSpan.Zero;
 
     private static RepeatCountMode ParseRepeatCount(string? value, out double repeatCount)
     {
@@ -1919,9 +1916,10 @@ public sealed class SvgAnimationController : IDisposable
             return RepeatCountMode.Indefinite;
         }
 
-        if (SvgAnimationParser.TryParseInvariantDouble(trimmed.AsSpan(), out repeatCount))
+        // SMIL / SVG 1.1 19.2.8 (animate.TimingAttributes#3): repeatCount must be greater than 0; any
+        // other value is an error and is ignored (the default single repetition applies), as in browsers.
+        if (SvgAnimationParser.TryParseInvariantDouble(trimmed.AsSpan(), out repeatCount) && repeatCount > 0d)
         {
-            repeatCount = Math.Max(0d, repeatCount);
             return RepeatCountMode.Finite;
         }
 
@@ -2655,7 +2653,7 @@ public sealed class SvgAnimationController : IDisposable
             }
         }
 
-        var hasDuration = TryParseClockValue(animation.Duration, out var duration);
+        var hasDuration = TryGetSimpleDuration(animation, out var duration);
         if (!hasDuration)
         {
             if (!allowIndefiniteDiscrete)
@@ -2665,11 +2663,6 @@ public sealed class SvgAnimationController : IDisposable
 
             activeEnd = ComputeIndefiniteActiveEnd(animation, begin, explicitEnd);
             return true;
-        }
-
-        if (duration < TimeSpan.Zero)
-        {
-            return false;
         }
 
         activeEnd = ComputeActiveEnd(animation, begin, duration, explicitEnd);
@@ -2701,7 +2694,7 @@ public sealed class SvgAnimationController : IDisposable
             break;
         }
 
-        var hasDuration = TryParseClockValue(animation.Duration, out var duration);
+        var hasDuration = TryGetSimpleDuration(animation, out var duration);
         if (!hasDuration)
         {
             if (!allowIndefiniteDiscrete)
@@ -2711,11 +2704,6 @@ public sealed class SvgAnimationController : IDisposable
 
             activeEnd = ComputeIndefiniteActiveEnd(animation, begin, explicitEnd);
             return true;
-        }
-
-        if (duration < TimeSpan.Zero)
-        {
-            return false;
         }
 
         activeEnd = ComputeActiveEnd(animation, begin, duration, explicitEnd);
@@ -2850,6 +2838,11 @@ public sealed class SvgAnimationController : IDisposable
             return false;
         }
 
+        if (!SvgAnimationValueValidation.AreKeyTimesAndSplinesValid(animation.CalcMode, values.Count, animation.KeyTimes, animation.KeySplines))
+        {
+            return false;
+        }
+
         if (values.Count == 1)
         {
             value = values[0];
@@ -2911,6 +2904,11 @@ public sealed class SvgAnimationController : IDisposable
             return false;
         }
 
+        if (!SvgAnimationValueValidation.AreKeyTimesAndSplinesValid(animation.CalcMode, values.Count, animation.KeyTimes, animation.KeySplines))
+        {
+            return false;
+        }
+
         if (values.Count == 1 || animation.CalcMode == SvgAnimationCalcMode.Discrete)
         {
             var discrete = values.Count == 1
@@ -2956,6 +2954,11 @@ public sealed class SvgAnimationController : IDisposable
         var motionSource = ResolveMotionSource(binding, animation);
         if (string.IsNullOrWhiteSpace(motionSource.PathData) &&
             motionSource.Points is not { Count: > 0 })
+        {
+            return false;
+        }
+
+        if (!SvgAnimationValueValidation.AreKeyPointsValid(animation.KeyPoints, animation.KeyTimes))
         {
             return false;
         }

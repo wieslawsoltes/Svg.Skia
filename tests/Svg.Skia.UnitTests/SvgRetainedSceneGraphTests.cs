@@ -5931,9 +5931,11 @@ public class SvgRetainedSceneGraphTests : SvgUnitTest
         const string fallbackSvg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="12">
               <defs>
-                <linearGradient id="empty" />
+                <!-- A reference to a non-paint-server element is unusable and falls through; a gradient
+                     without stops would be a valid server that paints none (pservers.GradientStops#1). -->
+                <g id="not-a-paint-server" />
                 <g id="template">
-                  <rect id="fallback-target" x="0" y="0" width="10" height="10" fill="url(#missing) url(#empty) context-stroke" />
+                  <rect id="fallback-target" x="0" y="0" width="10" height="10" fill="url(#missing) url(#not-a-paint-server) context-stroke" />
                 </g>
               </defs>
               <use id="instance" href="#template" x="2" y="1" fill="#abcdef" stroke="#123456" />

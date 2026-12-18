@@ -10,4 +10,6 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType

@@ -142,7 +142,12 @@ public sealed class SvgSceneResource
                 sceneDocument.IgnoreAttributes);
             if (maskNode is null)
             {
-                return null;
+                // SVG 1.1 14.4 (masking.Masking#3): CompileMaskNode only fails for a mask region with
+                // a zero (disables rendering) or negative (an error) width or height; the element is
+                // then masked out entirely instead of being drawn unmasked.
+                var emptyRegionPayload = CreateEmptyMaskPayload(svgMask);
+                _maskPayloads.Add(cacheKey, emptyRegionPayload);
+                return emptyRegionPayload;
             }
 
             sceneDocument.ResolveRuntimePayloadTree(maskNode);
