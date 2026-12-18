@@ -54,6 +54,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapesGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipUseDirectReference
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -309,6 +309,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapesGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipUseDirectReference.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverGeneral.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

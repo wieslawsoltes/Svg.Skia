@@ -125,7 +125,7 @@
  "src/Svg.SceneGraph/SvgFontTextRenderer.Part04.cs": 3,
  "src/Svg.SceneGraph/SvgFontTextRenderer.cs": 13,
  "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs": 16,
- "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": 16,
+ "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": 27,
  "src/Svg.SceneGraph/SvgSceneCompiler.Part01.cs": 11,
  "src/Svg.SceneGraph/SvgSceneCompiler.Part02.cs": 6,
  "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs": 12,
