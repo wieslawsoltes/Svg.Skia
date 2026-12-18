@@ -5,6 +5,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
+import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOpsGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementSelectorOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState

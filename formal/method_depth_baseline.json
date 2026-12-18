@@ -55,7 +55,7 @@
  "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs": 7,
  "src/Svg.Custom/Animation/SvgSemicolonNumberCollectionConverter.cs": 1,
  "src/Svg.Custom/Compatibility/ExCssQuery.cs": 4,
- "src/Svg.Custom/Compatibility/ExSvgElementOps.cs": 7,
+ "src/Svg.Custom/Compatibility/ExSvgElementOps.cs": 21,
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part01.cs": 11,
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part02.cs": 8,
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part03.cs": 5,

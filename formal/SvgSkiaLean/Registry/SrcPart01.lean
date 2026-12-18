@@ -119,6 +119,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
+import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOpsGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementSelectorOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
-import SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -374,6 +374,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOpsGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementSelectorOps.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

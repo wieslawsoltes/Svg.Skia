@@ -318,7 +318,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **Line breaking (UAX #14 subset):** the break-prohibited classes with and without strict breaking; numbers and joiners never break; the parenthesis rules are exact; LB26 only joins Hangul classes and joins every listed jamo sequence; regional indicators pair up; LVT syllables are characterised; and CJK scalars default to ideographic.
   - **Code points (Part37):** the cursive and emoji code-point tests are exact and the two are disjoint. Exactly `rl` and `rl-tb` are right-to-left writing modes. White-space-only text is exactly non-empty text that is all white space.
   - **References and bidi (Part44):** absolute URIs are never same-document references, every `#fragment` is one, and a same-document reference always contains `#`. Unknown `unicode-bidi` values are `normal`. Nothing below U+0590 is right-to-left. The nearest non-blank cascaded value wins and blank chains inherit nothing. `baseline-shift` applies exactly for a non-blank value other than `baseline`.
-- #612, further batches. Overall method depth is now **2860/3686 (77.6%)**, and the ratchet baseline is raised after each batch.
+- #612, further batches. Overall method depth is now **2874/3686 (78.0%)**, and the ratchet baseline is raised after each batch.
   - **Font size (Part39):** absolute font sizes resolve and relative ones never do. The attribute wins over the cascaded value. The nearest resolved ancestor size wins, an unsupported ancestor stops the fast path, and with nothing specified the size is 12. The result is always the default or one of the resolved ancestor sizes.
   - **Computed-style cascade (`SvgComputedStyle.cs`):**
     - own feature flags are exactly the requested candidate flags; adding a flag adds exactly the declared one and never removes another, and the geometry flag is sticky;
@@ -363,3 +363,9 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
     - normalised percentage opacities are always in [0, 1], and only malformed percentages are ignored;
     - kept computed-style declarations are characterised, never `filter: none` or a single `url()`;
     - event attributes are known script names declared as events by the element type.
+  - **CSS selector adapter (`ExSvgElementOps.cs`):**
+    - `MatchesNthPosition` holds exactly for positions `a·k + b` with `k ≥ 0`, for every step, offset and position; this replaces the bounded exhaustive check;
+    - `[a=v]` and `[a!=v]` need the attribute and never both match; `~=` is whole-word membership;
+    - `|=`, `^=`, `$=` and `*=` are characterised, never match an empty value or a missing attribute, and a `|=` match always has the value as a prefix;
+    - `GetByTypes` selects siblings in order, so `:nth-of-type` and `:nth-last-of-type` only select siblings and never a parentless element;
+    - descendant enumeration stays within its budget, and following siblings are a suffix of the sibling list.
