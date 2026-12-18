@@ -84,6 +84,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMarkers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode

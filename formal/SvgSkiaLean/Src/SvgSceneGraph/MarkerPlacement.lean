@@ -39,8 +39,8 @@ theorem marker_placement_of_raw_value : ∀ x : MarkerPlacement, MarkerPlacement
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``marker_placement_all_exhaustive, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L298-L303", [], "MarkerPlacement constructor list is exhaustive."⟩,
-  ⟨``marker_placement_values_distinct, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L298-L303", [], "MarkerPlacement discriminants are pairwise distinct."⟩,
-  ⟨``marker_placement_of_raw_value, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L298-L303", [], "MarkerPlacement raw values round-trip."⟩ ]
+  ⟨``marker_placement_all_exhaustive, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L315-L320", [], "MarkerPlacement constructor list is exhaustive."⟩,
+  ⟨``marker_placement_values_distinct, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L315-L320", [], "MarkerPlacement discriminants are pairwise distinct."⟩,
+  ⟨``marker_placement_of_raw_value, .impl, "SvgSceneGraph/MarkerPlacement", "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L315-L320", [], "MarkerPlacement raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement

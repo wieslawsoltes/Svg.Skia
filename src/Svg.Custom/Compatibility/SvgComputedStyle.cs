@@ -434,6 +434,14 @@ internal sealed partial class SvgComputedStyleMetadata
         initialValue: "normal",
         IsValidFontFeatureSettings);
 
+    // CSS Images 3 (adopted by SVG 2) extends the SVG 1.1 keywords with smooth, high-quality,
+    // pixelated and crisp-edges; the property is inherited.
+    public static readonly SvgComputedStyleMetadata ImageRendering = new(
+        "image-rendering",
+        inherited: true,
+        initialValue: "auto",
+        static value => IsCssIdentifier(value, "auto", "optimizeSpeed", "optimizeQuality", "smooth", "high-quality", "pixelated", "crisp-edges"));
+
     public static readonly SvgComputedStyleMetadata FontKerning = new(
         "font-kerning",
         inherited: true,
@@ -625,6 +633,7 @@ internal sealed partial class SvgComputedStyleMetadata
             "line-height" => LineHeight,
             "font-feature-settings" => FontFeatureSettings,
             "font-kerning" => FontKerning,
+            "image-rendering" => ImageRendering,
             "font-variant-ligatures" => FontVariantLigatures,
             "direction" => Direction,
             "unicode-bidi" => UnicodeBidi,

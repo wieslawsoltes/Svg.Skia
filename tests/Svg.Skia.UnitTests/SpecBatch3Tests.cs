@@ -10,7 +10,8 @@ namespace Svg.Skia.UnitTests;
 
 // Chrome-verified SVG 1.1 behaviours (fixtures served over HTTP):
 // painting.StrokeProperties#1 (#650) and coords.PreserveAspectRatioAttribute#2 (#628); and
-// text.WhiteSpace#2 for SVG fonts (#654; Chrome has no SVG fonts to compare with).
+// text.WhiteSpace#2 for SVG fonts (#654; Chrome has no SVG fonts to compare with); image-rendering
+// pixelated/crisp-edges.
 // Mirrored by formal/SvgSkiaLean/Src/SvgSkia/SkiaModelRoundRectStart.lean and
 // formal/SvgSkiaLean/Src/SvgSceneGraph/SvgSceneImageAspectDefer.lean.
 public class SpecBatch3Tests
@@ -65,6 +66,29 @@ public class SpecBatch3Tests
         Assert.True(Inked(bitmap.GetPixel(30, 45)), "first 'a'");
         Assert.False(Inked(bitmap.GetPixel(70, 45)), "the space glyph's outline is not drawn");
         Assert.True(Inked(bitmap.GetPixel(110, 45)), "second 'a' keeps the space's advance");
+    }
+
+    // CSS Images 3 / SVG 2 image-rendering (Chrome-verified): pixelated and crisp-edges scale raster
+    // images with nearest-neighbour sampling, whether set as an attribute, as CSS or inherited;
+    // auto and the SVG 1.1 optimizeSpeed keyword stay smooth (Chrome renders them identically).
+    private const string CheckerPng = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAFUlEQVR4nAXBAQEAAACAEP9PF4JQDBvyA/3bepXKAAAAAElFTkSuQmCC";
+
+    [Theory]
+    [InlineData("image-rendering=\"pixelated\"", "", true)]
+    [InlineData("image-rendering=\"crisp-edges\"", "", true)]
+    [InlineData("style=\"image-rendering:pixelated\"", "", true)]
+    [InlineData("", "image-rendering=\"pixelated\"", true)]
+    [InlineData("image-rendering=\"optimizeSpeed\"", "", false)]
+    [InlineData("", "", false)]
+    public void ImageRendering_PixelatedUsesNearestNeighbour(string imageAttribute, string groupAttribute, bool nearest)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"<svg xmlns=\"http://www.w3.org/2000/svg\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" width=\"200\" height=\"200\"><g {groupAttribute}><image xlink:href=\"{CheckerPng}\" width=\"200\" height=\"200\" preserveAspectRatio=\"none\" {imageAttribute}/></g></svg>");
+        using var bitmap = Render(svg, 200, 200);
+
+        // Just left of the cell boundary at x = 100: pure red with nearest-neighbour, a red/blue mix when smoothed.
+        var pixel = bitmap.GetPixel(98, 50);
+        Assert.Equal(nearest, pixel.Red == 255 && pixel.Blue == 0);
     }
 
     [Theory]

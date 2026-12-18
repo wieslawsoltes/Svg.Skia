@@ -40,7 +40,24 @@ public static partial class SvgSceneCompiler
         }
     }
 
-    private static SKPicture? CreateDirectImageModel(SKImage image, SKRect srcRect, SKRect destRect)
+    /// <summary>
+    /// <c>image-rendering: pixelated | crisp-edges</c> (CSS Images 3, SVG 2) scales raster images with
+    /// nearest-neighbour sampling, as Chrome does; every other value, including the SVG 1.1
+    /// <c>optimizeSpeed</c>/<c>optimizeQuality</c> keywords (smooth in Chrome too), keeps smooth resampling.
+    /// </summary>
+    internal static SKFilterQuality GetImageFilterQuality(SvgElement element)
+        => element.ComputedStyle.TryGetPropertyValue("image-rendering", out var value) && IsNearestNeighbourImageRendering(value)
+            ? SKFilterQuality.None
+            : SKFilterQuality.High;
+
+    internal static bool IsNearestNeighbourImageRendering(string? value)
+    {
+        var keyword = value?.Trim();
+        return string.Equals(keyword, "pixelated", StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(keyword, "crisp-edges", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static SKPicture? CreateDirectImageModel(SKImage image, SKRect srcRect, SKRect destRect, SKFilterQuality filterQuality = SKFilterQuality.High)
     {
         var cullRect = CreateLocalCullRect(destRect);
         if (cullRect.IsEmpty)
@@ -57,7 +74,7 @@ public static partial class SvgSceneCompiler
             new SKPaint
             {
                 IsAntialias = true,
-                FilterQuality = SKFilterQuality.High
+                FilterQuality = filterQuality
             });
 
         var picture = recorder.EndRecording();

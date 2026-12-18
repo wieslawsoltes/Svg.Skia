@@ -378,8 +378,9 @@
     {
       "id": "scenegraph.image.direct_draw_high_quality",
       "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs",
-      "pattern": "canvas\\.DrawImage\\(\\s*image,\\s*srcRect,\\s*destRect,\\s*new SKPaint\\s*\\{\\s*IsAntialias = true,\\s*FilterQuality = SKFilterQuality\\.High\\s*\\}\\);",
-      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling.image_sampling_is_bicubic"
+      "pattern": "CreateDirectImageModel\\(SKImage image, SKRect srcRect, SKRect destRect, SKFilterQuality filterQuality = SKFilterQuality\\.(High)\\).*FilterQuality = filterQuality",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling.image_sampling_is_bicubic",
+      "expected": "High"
     },
     {
       "id": "scenegraph.filter.fe_image_draw_high_quality",
@@ -2423,6 +2424,25 @@
       "file": "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs",
       "pattern": "svgGlyphItem\\.Definition\\.PathTemplate is \\{ IsEmpty: false \\} pathTemplate &&\\s*!IsWhitespaceGlyphText\\(svgGlyphItem\\.Text\\)",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgFontWhitespaceGlyphs.whitespace_glyph_blank"
+    },
+    {
+      "id": "scenegraph.image.rendering_nearest_keywords",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs",
+      "pattern": "string\\.Equals\\(keyword, \"pixelated\", StringComparison\\.OrdinalIgnoreCase\\) \\|\\|\\s*string\\.Equals\\(keyword, \"crisp-edges\", StringComparison\\.OrdinalIgnoreCase\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering.crisp_edges_is_nearest"
+    },
+    {
+      "id": "scenegraph.image.rendering_sampling",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs",
+      "pattern": "IsNearestNeighbourImageRendering\\(value\\)\\s*\\?\\s*SKFilterQuality\\.None\\s*:\\s*SKFilterQuality\\.High;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering.pixelated_is_nearest"
+    },
+    {
+      "id": "custom.computed_style.image_rendering_inherited",
+      "file": "src/Svg.Custom/Compatibility/SvgComputedStyle.cs",
+      "pattern": "\"image-rendering\",\\s*inherited: (true),",
+      "expected": "true",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering.inherited_from_ancestor"
     }
   ]
 }

@@ -254,7 +254,7 @@ public static partial class SvgSceneCompiler
         switch (image)
         {
             case SKImage skImage:
-                node.LocalModel = CreateDirectImageModel(skImage, srcRect, destRect);
+                node.LocalModel = CreateDirectImageModel(skImage, srcRect, destRect, GetImageFilterQuality(svgImage));
                 if (node.LocalModel is null)
                 {
                     node.IsRenderable = false;

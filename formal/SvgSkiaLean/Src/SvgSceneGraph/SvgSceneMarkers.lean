@@ -159,16 +159,16 @@ theorem nonpositive_size_not_rendered (w h : Rat) (hw : w < 0 ∨ h < 0) : compi
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  [ ⟨``start_mid_end_vertices, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L182-L295",
+  [ ⟨``start_mid_end_vertices, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L199-L312",
       ["painting.MarkerProperties#1", "painting.MarkerProperties#3", "painting.MarkersIntroduction#1",
        "property.marker-start", "property.marker-mid", "property.marker-end"],
       "marker-start/mid/end are drawn at the first/interior/last vertices with the referenced marker."⟩,
-    ⟨``none_draws_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L182-L295", ["painting.MarkerProperties#2"],
+    ⟨``none_draws_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L199-L312", ["painting.MarkerProperties#2"],
       "A marker property of none draws no marker."⟩,
-    ⟨``invalid_reference_draws_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L182-L295",
+    ⟨``invalid_reference_draws_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L199-L312",
       ["painting.MarkerProperties#4", "linking.processingIRI#15"],
       "A marker reference to a missing or non-marker element draws no marker."⟩,
-    ⟨``placements_on_vertices, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L182-L295", ["painting.MarkerProperties"],
+    ⟨``placements_on_vertices, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L199-L312", ["painting.MarkerProperties"],
       "Markers are only placed on path vertices."⟩,
     ⟨``marker_shorthand_applies_to_all, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part07.cs", "L30-L100",
       ["painting.MarkerProperties#5", "property.marker"],

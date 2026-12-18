@@ -71,7 +71,7 @@ def laws : List LawEntry :=
       "A negative image width/height makes the image non-renderable."⟩,
     ⟨``circular_use_renders_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs", "L451-L454", ["struct.UseElement#1"],
       "A circular use reference renders nothing."⟩,
-    ⟨``switch_renders_first_passing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L157-L175",
+    ⟨``switch_renders_first_passing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs", "L174-L192",
       ["extend.AnExample#1", "struct.SwitchElement"],
       "switch renders its first child that passes conditional processing."⟩,
     ⟨``svg_fonts_for_viewing, .impl, "Svg.SceneGraph/SvgFontTextRenderer",

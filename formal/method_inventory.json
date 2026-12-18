@@ -6717,8 +6717,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/SvgComputedStyle.cs": {
-      "sha256": "6450bce1beca061a7dd068079a48038b4c7e6b3ab7eb65b2bc35e9fd72c7ffbd",
-      "lines": 1724,
+      "sha256": "bd6e78937c6580759dbbe75e0001d4978278c21ad58d2a7fe1c3183c1217db1e",
+      "lines": 1733,
       "methods": [
         {
           "name": "SvgComputedStyleCache.GetOrCreate",
@@ -6968,290 +6968,290 @@
         },
         {
           "name": "SvgComputedStyleMetadata.SvgComputedStyleMetadata.ctor",
-          "start": 584,
-          "end": 598,
+          "start": 592,
+          "end": 606,
           "decisions": 0
         },
         {
           "name": "SvgComputedStyleMetadata.For",
-          "start": 612,
-          "end": 678,
-          "decisions": 37
+          "start": 620,
+          "end": 687,
+          "decisions": 38
         },
         {
           "name": "SvgComputedStyleMetadata.ShouldIgnoreInvalidDeclaration",
-          "start": 680,
-          "end": 692,
+          "start": 689,
+          "end": 701,
           "decisions": 4
         },
         {
           "name": "SvgComputedStyleMetadata.IsValid",
-          "start": 694,
-          "end": 697,
+          "start": 703,
+          "end": 706,
           "decisions": 0
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidTextOverflow",
-          "start": 699,
-          "end": 707,
+          "start": 708,
+          "end": 716,
           "decisions": 1
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidInlineSize",
-          "start": 709,
-          "end": 714,
+          "start": 718,
+          "end": 723,
           "decisions": 2
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidLineHeight",
-          "start": 716,
-          "end": 729,
+          "start": 725,
+          "end": 738,
           "decisions": 2
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidFontFeatureSettings",
-          "start": 731,
-          "end": 753,
+          "start": 740,
+          "end": 762,
           "decisions": 4
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidFontFeatureSetting",
-          "start": 755,
-          "end": 807,
+          "start": 764,
+          "end": 816,
           "decisions": 9
         },
         {
           "name": "SvgComputedStyleMetadata.IsOpenTypeFeatureTag",
-          "start": 809,
-          "end": 825,
+          "start": 818,
+          "end": 834,
           "decisions": 4
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidFontVariantLigatures",
-          "start": 827,
-          "end": 858,
+          "start": 836,
+          "end": 867,
           "decisions": 4
         },
         {
           "name": "SvgComputedStyleMetadata.SplitCssCommaList",
-          "start": 860,
-          "end": 905,
+          "start": 869,
+          "end": 914,
           "decisions": 7
         },
         {
           "name": "SvgElement.ComputedStyle.get",
-          "start": 926,
-          "end": 929,
+          "start": 935,
+          "end": 938,
           "decisions": 1
         },
         {
           "name": "SvgElement.MayHaveGeometryLengthCssDeclarations",
-          "start": 931,
-          "end": 938,
-          "decisions": 2
-        },
-        {
-          "name": "SvgElement.MayHaveTextOpenTypeDeclarations",
           "start": 940,
           "end": 947,
           "decisions": 2
         },
         {
-          "name": "SvgElement.TryGetOwnCascadedStyleValue",
+          "name": "SvgElement.MayHaveTextOpenTypeDeclarations",
           "start": 949,
-          "end": 983,
+          "end": 956,
+          "decisions": 2
+        },
+        {
+          "name": "SvgElement.TryGetOwnCascadedStyleValue",
+          "start": 958,
+          "end": 992,
           "decisions": 9
         },
         {
           "name": "SvgElement.TryGetOwnCascadedStyleDeclarationValue",
-          "start": 985,
-          "end": 1005,
+          "start": 994,
+          "end": 1014,
           "decisions": 5
         },
         {
           "name": "SvgElement.TryGetOwnCascadedCssDeclarationValue",
-          "start": 1007,
-          "end": 1025,
+          "start": 1016,
+          "end": 1034,
           "decisions": 5
         },
         {
           "name": "SvgElement.TryGetOwnPresentationStyleValue",
-          "start": 1027,
-          "end": 1050,
+          "start": 1036,
+          "end": 1059,
           "decisions": 7
         },
         {
           "name": "SvgElement.TryGetHighestCssDeclaration",
-          "start": 1052,
-          "end": 1065,
+          "start": 1061,
+          "end": 1074,
           "decisions": 2
         },
         {
           "name": "SvgElement.GetOwnCascadedStyleFeatureFlags",
-          "start": 1067,
-          "end": 1263,
+          "start": 1076,
+          "end": 1272,
           "decisions": 36
         },
         {
           "name": "SvgElement.GetOwnTextOpenTypeCascadedStyleFeatureFlags",
-          "start": 1265,
-          "end": 1293,
+          "start": 1274,
+          "end": 1302,
           "decisions": 3
         },
         {
           "name": "SvgElement.GetSubtreeCascadedStyleFeatureFlags",
-          "start": 1295,
-          "end": 1320,
+          "start": 1304,
+          "end": 1329,
           "decisions": 4
         },
         {
           "name": "SvgElement.GetOwnConditionalProcessingFeatureFlags",
-          "start": 1322,
-          "end": 1351,
+          "start": 1331,
+          "end": 1360,
           "decisions": 7
         },
         {
           "name": "SvgElement.GetSubtreeConditionalProcessingFeatureFlags",
-          "start": 1353,
-          "end": 1378,
+          "start": 1362,
+          "end": 1387,
           "decisions": 4
         },
         {
           "name": "SvgElement.AddStyleRulesFeatureFlag",
-          "start": 1380,
-          "end": 1388,
+          "start": 1389,
+          "end": 1397,
           "decisions": 2
         },
         {
           "name": "SvgElement.AddGeometryLengthCssFeatureFlag",
-          "start": 1390,
-          "end": 1411,
+          "start": 1399,
+          "end": 1420,
           "decisions": 6
         },
         {
           "name": "SvgElement.AddAttributeFeatureFlag",
-          "start": 1413,
-          "end": 1421,
+          "start": 1422,
+          "end": 1430,
           "decisions": 2
         },
         {
           "name": "SvgElement.AddCustomAttributeFeatureFlag",
-          "start": 1423,
-          "end": 1431,
+          "start": 1432,
+          "end": 1440,
           "decisions": 2
         },
         {
           "name": "SvgElement.AddCascadedStyleFeatureFlag",
-          "start": 1433,
-          "end": 1512,
+          "start": 1442,
+          "end": 1521,
           "decisions": 36
         },
         {
           "name": "SvgElement.IsTextOpenTypeFeatureProperty",
-          "start": 1514,
-          "end": 1531,
+          "start": 1523,
+          "end": 1540,
           "decisions": 3
         },
         {
           "name": "SvgElement.IsCursorDeclarationCandidateValue",
-          "start": 1533,
-          "end": 1538,
+          "start": 1542,
+          "end": 1547,
           "decisions": 1
         },
         {
           "name": "SvgElement.IsEnableBackgroundDeclarationCandidateValue",
-          "start": 1540,
-          "end": 1547,
+          "start": 1549,
+          "end": 1556,
           "decisions": 3
         },
         {
           "name": "SvgElement.HasFeatureFlag",
-          "start": 1549,
-          "end": 1554,
+          "start": 1558,
+          "end": 1563,
           "decisions": 0
         },
         {
           "name": "SvgElement.HasFeatureFlag",
-          "start": 1556,
-          "end": 1561,
+          "start": 1565,
+          "end": 1570,
           "decisions": 0
         },
         {
           "name": "SvgElement.IsMarkerReferenceProperty",
-          "start": 1563,
-          "end": 1569,
+          "start": 1572,
+          "end": 1578,
           "decisions": 3
         },
         {
           "name": "SvgElement.IsGeometryLengthCssProperty",
-          "start": 1571,
-          "end": 1586,
+          "start": 1580,
+          "end": 1595,
           "decisions": 12
         },
         {
           "name": "SvgElement.IsMarkerReferenceDeclarationCandidateValue",
-          "start": 1588,
-          "end": 1596,
+          "start": 1597,
+          "end": 1605,
           "decisions": 4
         },
         {
           "name": "SvgElement.IsDeclaredComputedStyleFeatureCandidate",
-          "start": 1598,
-          "end": 1605,
+          "start": 1607,
+          "end": 1614,
           "decisions": 3
         },
         {
           "name": "SvgElement.ConvertAttributeValueToStyleText",
-          "start": 1607,
-          "end": 1622,
+          "start": 1616,
+          "end": 1631,
           "decisions": 5
         },
         {
           "name": "SvgDocument.GetComputedStyle",
-          "start": 1634,
-          "end": 1644,
+          "start": 1643,
+          "end": 1653,
           "decisions": 1
         },
         {
           "name": "SvgDocument.BeginComputedStyleTemporaryParentScope",
-          "start": 1646,
-          "end": 1651,
-          "decisions": 0
-        },
-        {
-          "name": "SvgDocument.InvalidateComputedStyleCache",
-          "start": 1653,
+          "start": 1655,
           "end": 1660,
           "decisions": 0
         },
         {
-          "name": "SvgDocument.GetCascadedStyleFeatureFlags",
+          "name": "SvgDocument.InvalidateComputedStyleCache",
           "start": 1662,
-          "end": 1684,
+          "end": 1669,
+          "decisions": 0
+        },
+        {
+          "name": "SvgDocument.GetCascadedStyleFeatureFlags",
+          "start": 1671,
+          "end": 1693,
           "decisions": 3
         },
         {
           "name": "SvgDocument.GetConditionalProcessingFeatureFlags",
-          "start": 1686,
-          "end": 1690,
+          "start": 1695,
+          "end": 1699,
           "decisions": 0
         },
         {
           "name": "SvgDocument.EndComputedStyleTemporaryParentScope",
-          "start": 1692,
-          "end": 1700,
+          "start": 1701,
+          "end": 1709,
           "decisions": 1
         },
         {
           "name": "SvgDocument.SvgComputedStyleTemporaryParentScope.SvgComputedStyleTemporaryParentScope.ctor",
-          "start": 1706,
-          "end": 1709,
+          "start": 1715,
+          "end": 1718,
           "decisions": 0
         },
         {
           "name": "SvgDocument.SvgComputedStyleTemporaryParentScope.Dispose",
-          "start": 1711,
-          "end": 1721,
+          "start": 1720,
+          "end": 1730,
           "decisions": 1
         }
       ]
@@ -15626,7 +15626,7 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs": {
-      "sha256": "340fa6988d00a08ed80388f08d3ce03d5c4f38a3656aea722bfa0454c223741f",
+      "sha256": "41718d1e7a2ec63a13b6f030e3440847534ca753881565b43af046580976bc31",
       "lines": 592,
       "methods": [
         {
@@ -15704,8 +15704,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneCompiler.Part05.cs": {
-      "sha256": "10a4c5522e348edc13f02a9f316d6df214bd59d8d7789a311174ba94e12f8c7d",
-      "lines": 596,
+      "sha256": "23dcb58c52d8f788b696895728504f2bcdcd3de3ce4bf4b0d3648d8b61383690",
+      "lines": 613,
       "methods": [
         {
           "name": "SvgSceneCompiler.ResolveImageAutoSize",
@@ -15714,99 +15714,111 @@
           "decisions": 8
         },
         {
+          "name": "SvgSceneCompiler.GetImageFilterQuality",
+          "start": 48,
+          "end": 51,
+          "decisions": 2
+        },
+        {
+          "name": "SvgSceneCompiler.IsNearestNeighbourImageRendering",
+          "start": 53,
+          "end": 58,
+          "decisions": 1
+        },
+        {
           "name": "SvgSceneCompiler.CreateDirectImageModel",
-          "start": 43,
-          "end": 65,
+          "start": 60,
+          "end": 82,
           "decisions": 2
         },
         {
           "name": "SvgSceneCompiler.TryUseBrokenImagePlaceholder",
-          "start": 67,
-          "end": 91,
+          "start": 84,
+          "end": 108,
           "decisions": 5
         },
         {
           "name": "SvgSceneCompiler.CreateBrokenImagePlaceholderModel",
-          "start": 93,
-          "end": 142,
+          "start": 110,
+          "end": 159,
           "decisions": 2
         },
         {
           "name": "SvgSceneCompiler.CreateSourceRect",
-          "start": 144,
-          "end": 155,
+          "start": 161,
+          "end": 172,
           "decisions": 6
         },
         {
           "name": "SvgSceneCompiler.TryGetActiveSwitchChild",
-          "start": 157,
-          "end": 175,
+          "start": 174,
+          "end": 192,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.WithUseInstanceStyleScope",
-          "start": 177,
-          "end": 180,
+          "start": 194,
+          "end": 197,
           "decisions": 0
         },
         {
           "name": "SvgSceneCompiler.AppendDirectMarkers",
-          "start": 182,
-          "end": 296,
+          "start": 199,
+          "end": 313,
           "decisions": 22
         },
         {
           "name": "SvgSceneCompiler.MarkerVertex.MarkerVertex.ctor",
-          "start": 307,
-          "end": 311,
+          "start": 324,
+          "end": 328,
           "decisions": 0
         },
         {
           "name": "SvgSceneCompiler.CreateMarkerVertices",
-          "start": 322,
-          "end": 433,
+          "start": 339,
+          "end": 450,
           "decisions": 14
         },
         {
           "name": "SvgSceneCompiler.AppendPolyMarkerVertices",
-          "start": 435,
-          "end": 466,
+          "start": 452,
+          "end": 483,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.AppendRectMarkerVertices",
-          "start": 468,
-          "end": 488,
+          "start": 485,
+          "end": 505,
           "decisions": 2
         },
         {
           "name": "SvgSceneCompiler.AppendRoundRectMarkerVertices",
-          "start": 490,
-          "end": 527,
+          "start": 507,
+          "end": 544,
           "decisions": 4
         },
         {
           "name": "SvgSceneCompiler.AppendOvalMarkerVertices",
-          "start": 529,
-          "end": 557,
+          "start": 546,
+          "end": 574,
           "decisions": 2
         },
         {
           "name": "SvgSceneCompiler.AddLineMarkerSegment",
-          "start": 559,
-          "end": 564,
+          "start": 576,
+          "end": 581,
           "decisions": 0
         },
         {
           "name": "SvgSceneCompiler.AddCubicMarkerSegment",
-          "start": 566,
-          "end": 578,
+          "start": 583,
+          "end": 595,
           "decisions": 0
         },
         {
           "name": "SvgSceneCompiler.AddCloseMarkerSegment",
-          "start": 580,
-          "end": 594,
+          "start": 597,
+          "end": 611,
           "decisions": 2
         }
       ]

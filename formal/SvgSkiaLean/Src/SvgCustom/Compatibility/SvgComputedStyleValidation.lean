@@ -46,23 +46,23 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/Compatibility/SvgComputedStyle"
   [
-    ⟨``unknown_property_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L680-L692", ["styling.StylingWithCSS"],
+    ⟨``unknown_property_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L689-L701", ["styling.StylingWithCSS"],
       "Unknown properties are never dropped by validation."⟩,
-    ⟨``var_reference_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L680-L692", ["styling.StylingWithCSS"],
+    ⟨``var_reference_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L689-L701", ["styling.StylingWithCSS"],
       "Declarations with var() are validated later, not dropped."⟩,
-    ⟨``css_wide_keyword_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L680-L692", ["styling.Inheritance"],
+    ⟨``css_wide_keyword_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L689-L701", ["styling.Inheritance"],
       "CSS-wide keywords are always accepted."⟩,
-    ⟨``valid_value_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L680-L692", ["styling.StylingWithCSS"],
+    ⟨``valid_value_kept, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L689-L701", ["styling.StylingWithCSS"],
       "Valid non-empty values are kept."⟩,
-    ⟨``invalid_known_value_dropped, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L680-L692", ["styling.StylingWithCSS"],
+    ⟨``invalid_known_value_dropped, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L689-L701", ["styling.StylingWithCSS"],
       "Invalid values of known properties are dropped."⟩,
-    ⟨``empty_known_value_dropped, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L690-L691", ["styling.StylingWithCSS"],
+    ⟨``empty_known_value_dropped, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L699-L700", ["styling.StylingWithCSS"],
       "Empty values of known properties are dropped."⟩,
-    ⟨``zero_line_height_invalid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L716-L729", [],
+    ⟨``zero_line_height_invalid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L725-L738", [],
       "line-height: 0 is rejected."⟩,
-    ⟨``negative_line_height_invalid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L716-L729", [],
+    ⟨``negative_line_height_invalid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L725-L738", [],
       "Negative line-height is rejected."⟩,
-    ⟨``positive_line_height_valid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L716-L729", [],
+    ⟨``positive_line_height_valid, .impl, s, "src/Svg.Custom/Compatibility/SvgComputedStyle.cs", "L725-L738", [],
       "Positive line-height numbers are accepted."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
