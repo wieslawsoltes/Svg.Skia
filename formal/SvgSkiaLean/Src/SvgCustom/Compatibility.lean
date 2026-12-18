@@ -14,6 +14,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderEntryPoints
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascadeGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleKeywords
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataLaws
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleResolution

@@ -59,7 +59,7 @@
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part01.cs": 11,
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part02.cs": 8,
  "src/Svg.Custom/Compatibility/SvgComputedStyle.Part03.cs": 5,
- "src/Svg.Custom/Compatibility/SvgComputedStyle.cs": 24,
+ "src/Svg.Custom/Compatibility/SvgComputedStyle.cs": 35,
  "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs": 7,
  "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part02.cs": 3,
  "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part03.cs": 10,
