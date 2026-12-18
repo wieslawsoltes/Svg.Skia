@@ -177,6 +177,7 @@ import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestFlattening
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
+import SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
@@ -185,6 +186,8 @@ import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind
+import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths
+import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
@@ -247,9 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -432,6 +432,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.laws,
+  SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry.laws,
   SvgSkiaLean.Src.SvgModel.Services.MaskingService.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts.laws,
@@ -440,6 +441,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.PathingService.laws,
   SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
@@ -501,10 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

@@ -7,6 +7,7 @@ import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestFlattening
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
+import SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
@@ -15,6 +16,8 @@ import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind
+import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths
+import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
