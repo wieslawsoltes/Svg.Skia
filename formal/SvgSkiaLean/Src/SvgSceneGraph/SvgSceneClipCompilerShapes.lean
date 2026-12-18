@@ -189,7 +189,7 @@ theorem ellipse_negative_radius (cx l r : Rat) : ovalOk (ellipseRadius (.length 
   have : ¬ (0 : Rat) < -1 := by decide +kernel
   simp [ellipseRadius, ovalOk, this]
 
-/-- `TryCreateInsetClipPath`: one to four offsets; the `round` radii are cut off. -/
+/-- `TryCreateInsetClipPath`: one to four offsets, like `margin`. -/
 def insetOffsets : List Rat → Option (Rat × Rat × Rat × Rat)
   | [t] => some (t, t, t, t)
   | [t, r] => some (t, r, t, r)
@@ -197,21 +197,32 @@ def insetOffsets : List Rat → Option (Rat × Rat × Rat × Rat)
   | [t, r, b, l] => some (t, r, b, l)
   | _ => none
 
-/-- The inset path: a plain rectangle whatever radii follow `round`. -/
-def insetPath (offsets : List Rat) (_round : Option Rat) (L T R B : Rat) : Option (Rat × Rat × Rat × Rat) :=
+/-- The inset rectangle (empty rectangles give no clip path). -/
+def insetPath (offsets : List Rat) (L T R B : Rat) : Option (Rat × Rat × Rat × Rat) :=
   match insetOffsets offsets with
   | some (t, r, b, l) => if L + l < R - r ∧ T + t < B - b then some (L + l, T + t, R - r, B - b) else none
   | none => none
 
 theorem inset_three_values (t r b : Rat) : insetOffsets [t, r, b] = some (t, r, b, r) := rfl
 
-theorem inset_flat_rejected (L T R B : Rat) (h : R ≤ L) : insetPath [0] none L T R B = none := by
+theorem inset_flat_rejected (L T R B : Rat) (h : R ≤ L) : insetPath [0] L T R B = none := by
   simp [insetPath, insetOffsets]; intro; grind
 
-/-- DEFECT: `inset(... round r)` ignores the corner radii, so rounded insets clip as square
-    rectangles (CSS Shapes `inset()` rounds the corners). -/
-theorem defect_inset_round_ignored (os : List Rat) (r : Rat) (L T R B : Rat) :
-    insetPath os (some r) L T R B = insetPath os none L T R B := rfl
+/-- Corner shape emitted by `AddInsetRoundRect` (fixed, was DEFECT: radii were ignored). -/
+inductive Corners | square | uniform (rx ry : Rat) | perCorner
+  deriving DecidableEq
+
+def cornerShape (radii : List Rat) : Corners :=
+  match radii with
+  | [a, b, c, d, e, f, g, h] =>
+    if c = a ∧ e = a ∧ g = a ∧ d = b ∧ f = b ∧ h = b then
+      (if a ≤ 0 ∨ b ≤ 0 then .square else .uniform a b)
+    else .perCorner
+  | _ => .square
+
+theorem rounded_inset_keeps_radii : cornerShape [8, 8, 8, 8, 8, 8, 8, 8] = .uniform 8 8 := by decide
+theorem unrounded_inset_square : cornerShape [0, 0, 0, 0, 0, 0, 0, 0] = .square := by decide
+theorem mixed_corners_per_corner : cornerShape [10, 10, 0, 0, 0, 0, 0, 0] = .perCorner := by decide
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
@@ -241,8 +252,10 @@ def laws : List LawEntry :=
     ⟨``ellipse_one_radius_both_axes, .impl, s, f, "L491-L515", [], "Length radii are used as given."⟩,
     ⟨``circle_keyword_centered, .impl, s, f, "L517-L527", [], "closest-side and farthest-side of a circle."⟩,
     ⟨``ellipse_keyword_order, .impl, s, f, "L529-L537", [], "closest-side never exceeds farthest-side."⟩,
-    ⟨``inset_three_values, .impl, s, f, "L539-L579", [], "Three inset values reuse the right offset for the left."⟩,
-    ⟨``inset_flat_rejected, .impl, s, f, "L539-L579", [], "Insets that consume the box give no clip."⟩,
-    ⟨``defect_inset_round_ignored, .impl, s, f, "L539-L579", [], "DEFECT: inset() round radii are ignored, so rounded insets clip square."⟩ ]
+    ⟨``inset_three_values, .impl, s, f, "L539-L586", [], "Three inset values reuse the right offset for the left."⟩,
+    ⟨``inset_flat_rejected, .impl, s, f, "L539-L586", [], "Insets that consume the box give no clip."⟩,
+    ⟨``rounded_inset_keeps_radii, .impl, s, f, "L651-L691", ["property.clip-path"], "inset(… round r) rounds the corners (fixed)."⟩,
+    ⟨``unrounded_inset_square, .impl, s, f, "L651-L691", [], "Zero radii keep square corners."⟩,
+    ⟨``mixed_corners_per_corner, .impl, s, f, "L651-L691", [], "Different radii use a per-corner path."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes

@@ -12216,8 +12216,8 @@
       ]
     },
     "src/Svg.Model/Services/MaskingService.cs": {
-      "sha256": "af0ca1c14fc787d157f3d07a92fd45b25f8c78c982fdcc6ac6af93a8fbd5bf5b",
-      "lines": 502,
+      "sha256": "d8e9dde9de182259f7b998b1b93f83b5db1ea07830d978b2737f32ac6c0e5f01",
+      "lines": 509,
       "methods": [
         {
           "name": "MaskingService.CanDraw",
@@ -12240,73 +12240,79 @@
         {
           "name": "MaskingService.ToFillRule",
           "start": 29,
-          "end": 33,
-          "decisions": 2
-        },
-        {
-          "name": "MaskingService.GetSvgClipRule",
-          "start": 35,
-          "end": 47,
+          "end": 37,
           "decisions": 4
         },
         {
+          "name": "MaskingService.GetSvgClipRule",
+          "start": 39,
+          "end": 43,
+          "decisions": 0
+        },
+        {
+          "name": "MaskingService.ParseExplicitClipRule",
+          "start": 46,
+          "end": 54,
+          "decisions": 3
+        },
+        {
           "name": "MaskingService.GetClipPath",
-          "start": 49,
-          "end": 288,
+          "start": 56,
+          "end": 295,
           "decisions": 25
         },
         {
           "name": "MaskingService.WithUseInstanceStyleScope",
-          "start": 290,
-          "end": 297,
+          "start": 297,
+          "end": 304,
           "decisions": 0
         },
         {
           "name": "MaskingService.GetClipPath",
-          "start": 299,
-          "end": 313,
+          "start": 306,
+          "end": 320,
           "decisions": 3
         },
         {
           "name": "MaskingService.GetClipPathClipPath",
-          "start": 315,
-          "end": 346,
+          "start": 322,
+          "end": 353,
           "decisions": 3
         },
         {
           "name": "MaskingService.GetClipPath",
-          "start": 348,
-          "end": 389,
+          "start": 355,
+          "end": 396,
           "decisions": 5
         },
         {
           "name": "MaskingService.HasClipGeometry",
-          "start": 391,
-          "end": 405,
+          "start": 398,
+          "end": 412,
           "decisions": 2
         },
         {
           "name": "MaskingService.GetSvgVisualElementClipPath",
-          "start": 407,
-          "end": 426,
+          "start": 414,
+          "end": 433,
           "decisions": 3
         },
         {
           "name": "MaskingService.GetClipRect",
-          "start": 428,
-          "end": 468,
+          "start": 435,
+          "end": 475,
           "decisions": 10
         },
         {
           "name": "MaskingService.CreateLegacyOffsetClipRect",
-          "start": 470,
-          "end": 483,
+          "start": 477,
+          "end": 490,
           "decisions": 4
         },
         {
           "name": "MaskingService.TryResolveClipEdge",
-          "start": 485,
-          "end": 500,
+          "start": 492,
+          "end": 507,
           "decisions": 2
         }
       ]
@@ -14955,8 +14961,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs": {
-      "sha256": "96eb0bd1ea00d6049beaeecd8b6868a7e40db1a0fae6f0f9a1d80f276b0f3991",
-      "lines": 527,
+      "sha256": "f9417241dacf819b60d1be70b6b8f6b8767cc00b4102ef230d83cf20b40abf60",
+      "lines": 659,
       "methods": [
         {
           "name": "SvgSceneClipCompiler.TryCreatePolygonClipPath",
@@ -15007,88 +15013,124 @@
           "decisions": 3
         },
         {
+          "name": "SvgSceneClipCompiler.TryResolveShapePosition",
+          "start": 249,
+          "end": 317,
+          "decisions": 17
+        },
+        {
+          "name": "SvgSceneClipCompiler.TryResolvePositionComponent",
+          "start": 319,
+          "end": 347,
+          "decisions": 9
+        },
+        {
+          "name": "SvgSceneClipCompiler.IsHorizontalPositionKeyword",
+          "start": 349,
+          "end": 353,
+          "decisions": 1
+        },
+        {
+          "name": "SvgSceneClipCompiler.IsVerticalPositionKeyword",
+          "start": 355,
+          "end": 359,
+          "decisions": 1
+        },
+        {
           "name": "SvgSceneClipCompiler.TryResolveLength",
-          "start": 247,
-          "end": 267,
+          "start": 361,
+          "end": 381,
           "decisions": 2
         },
         {
           "name": "SvgSceneClipCompiler.HasClipGeometry",
-          "start": 269,
-          "end": 283,
+          "start": 383,
+          "end": 397,
           "decisions": 2
         },
         {
           "name": "SvgSceneClipCompiler.PopulateClipChildren",
-          "start": 285,
-          "end": 304,
+          "start": 399,
+          "end": 418,
           "decisions": 4
         },
         {
           "name": "SvgSceneClipCompiler.PopulateVisualClip",
-          "start": 306,
-          "end": 345,
+          "start": 420,
+          "end": 459,
           "decisions": 9
         },
         {
           "name": "SvgSceneClipCompiler.AddVisualPathClip",
-          "start": 347,
-          "end": 371,
+          "start": 461,
+          "end": 485,
           "decisions": 1
         },
         {
           "name": "SvgSceneClipCompiler.PopulateUseClip",
-          "start": 373,
-          "end": 418,
+          "start": 487,
+          "end": 532,
           "decisions": 12
         },
         {
           "name": "SvgSceneClipCompiler.CreateUseClipTransform",
-          "start": 420,
-          "end": 427,
+          "start": 534,
+          "end": 541,
           "decisions": 0
         },
         {
           "name": "SvgSceneClipCompiler.ApplyUseClipTransform",
-          "start": 429,
-          "end": 441,
+          "start": 543,
+          "end": 555,
           "decisions": 3
         },
         {
           "name": "SvgSceneClipCompiler.WithUseInstanceStyleScope",
-          "start": 443,
-          "end": 450,
+          "start": 557,
+          "end": 564,
           "decisions": 0
         },
         {
           "name": "SvgSceneClipCompiler.AddTextClip",
-          "start": 452,
-          "end": 477,
+          "start": 566,
+          "end": 591,
           "decisions": 2
         },
         {
           "name": "SvgSceneClipCompiler.PopulateNestedClipPath",
-          "start": 479,
-          "end": 501,
+          "start": 593,
+          "end": 615,
           "decisions": 4
         },
         {
           "name": "SvgSceneClipCompiler.ToFillRule",
-          "start": 503,
-          "end": 509,
-          "decisions": 2
+          "start": 617,
+          "end": 626,
+          "decisions": 3
         },
         {
           "name": "SvgSceneClipCompiler.GetSvgClipRule",
-          "start": 511,
-          "end": 525,
-          "decisions": 5
+          "start": 628,
+          "end": 633,
+          "decisions": 1
+        },
+        {
+          "name": "SvgSceneClipCompiler.TryGetOwnClipRule",
+          "start": 635,
+          "end": 646,
+          "decisions": 2
+        },
+        {
+          "name": "SvgSceneClipCompiler.ParseExplicitClipRule",
+          "start": 649,
+          "end": 657,
+          "decisions": 3
         }
       ]
     },
     "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": {
-      "sha256": "1f7247e3e80ebd11a5320e60641ad4e9734f203c9217a7a2c31654eac624a46d",
-      "lines": 581,
+      "sha256": "1e08a50043193fd2bc53d8c32f0b2e0252361a63b398a0f9433f5b494c66c152",
+      "lines": 693,
       "methods": [
         {
           "name": "SvgSceneClipCompiler.CompileClipPath",
@@ -15231,8 +15273,32 @@
         {
           "name": "SvgSceneClipCompiler.TryCreateInsetClipPath",
           "start": 539,
-          "end": 579,
-          "decisions": 12
+          "end": 586,
+          "decisions": 14
+        },
+        {
+          "name": "SvgSceneClipCompiler.TryResolveInsetRadii",
+          "start": 591,
+          "end": 616,
+          "decisions": 6
+        },
+        {
+          "name": "SvgSceneClipCompiler.TryResolveCornerRadii",
+          "start": 619,
+          "end": 641,
+          "decisions": 7
+        },
+        {
+          "name": "SvgSceneClipCompiler.ReduceRadiusFactor",
+          "start": 643,
+          "end": 649,
+          "decisions": 2
+        },
+        {
+          "name": "SvgSceneClipCompiler.AddInsetRoundRect",
+          "start": 651,
+          "end": 691,
+          "decisions": 5
         }
       ]
     },

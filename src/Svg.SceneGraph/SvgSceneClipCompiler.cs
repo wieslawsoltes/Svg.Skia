@@ -408,7 +408,7 @@ internal static partial class SvgSceneClipCompiler
                 }
             }
 
-            if (centerText.Length > 0 && !TryResolvePosition(centerText, owner, referenceBox, out centerX, out centerY))
+            if (centerText.Length > 0 && !TryResolveShapePosition(centerText, owner, referenceBox, out centerX, out centerY))
             {
                 return false;
             }
@@ -462,7 +462,7 @@ internal static partial class SvgSceneClipCompiler
                 }
             }
 
-            if (centerText.Length > 0 && !TryResolvePosition(centerText, owner, referenceBox, out centerX, out centerY))
+            if (centerText.Length > 0 && !TryResolveShapePosition(centerText, owner, referenceBox, out centerX, out centerY))
             {
                 return false;
             }
@@ -573,8 +573,120 @@ internal static partial class SvgSceneClipCompiler
             return false;
         }
 
+        var radii = new float[8];
+        if (roundIndex >= 0 &&
+            !TryResolveInsetRadii(owner, arguments.Substring(roundIndex + "round".Length), referenceBox, rect, radii))
+        {
+            return false;
+        }
+
         path = new SKPath { FillType = SKPathFillType.Winding };
-        path.AddRect(rect);
+        AddInsetRoundRect(path, rect, radii);
         return true;
+    }
+
+    // CSS Shapes 1 inset(): `round <border-radius>`, i.e. one to four horizontal radii, optionally
+    // followed by `/` and one to four vertical radii, expanded like border-radius and scaled down
+    // together when adjacent radii exceed the box (CSS Backgrounds 3 §5.5).
+    private static bool TryResolveInsetRadii(SvgElement owner, string text, SKRect referenceBox, SKRect rect, float[] radii)
+    {
+        var slashIndex = text.IndexOf('/');
+        var horizontalText = slashIndex >= 0 ? text.Substring(0, slashIndex) : text;
+        var verticalText = slashIndex >= 0 ? text.Substring(slashIndex + 1) : text;
+        if (!TryResolveCornerRadii(owner, horizontalText, referenceBox, UnitRenderingType.Horizontal, radii, 0) ||
+            !TryResolveCornerRadii(owner, verticalText, referenceBox, UnitRenderingType.Vertical, radii, 1))
+        {
+            return false;
+        }
+
+        var factor = 1f;
+        ReduceRadiusFactor(ref factor, radii[0] + radii[2], rect.Width);
+        ReduceRadiusFactor(ref factor, radii[6] + radii[4], rect.Width);
+        ReduceRadiusFactor(ref factor, radii[1] + radii[7], rect.Height);
+        ReduceRadiusFactor(ref factor, radii[3] + radii[5], rect.Height);
+        if (factor < 1f)
+        {
+            for (var i = 0; i < radii.Length; i++)
+            {
+                radii[i] *= factor;
+            }
+        }
+
+        return true;
+    }
+
+    // Fills radii[offset], radii[offset + 2], ... for top-left, top-right, bottom-right, bottom-left.
+    private static bool TryResolveCornerRadii(SvgElement owner, string text, SKRect referenceBox, UnitRenderingType renderType, float[] radii, int offset)
+    {
+        var tokens = SplitShapeTokens(text);
+        if (tokens.Length is < 1 or > 4)
+        {
+            return false;
+        }
+
+        var values = new float[tokens.Length];
+        for (var i = 0; i < tokens.Length; i++)
+        {
+            if (!TryResolveLength(tokens[i], owner, referenceBox, renderType, out values[i]) || values[i] < 0f)
+            {
+                return false;
+            }
+        }
+
+        radii[offset] = values[0];
+        radii[offset + 2] = values.Length >= 2 ? values[1] : values[0];
+        radii[offset + 4] = values.Length >= 3 ? values[2] : values[0];
+        radii[offset + 6] = values.Length >= 4 ? values[3] : radii[offset + 2];
+        return true;
+    }
+
+    private static void ReduceRadiusFactor(ref float factor, float sum, float available)
+    {
+        if (sum > 0f && sum > available)
+        {
+            factor = Math.Min(factor, available / sum);
+        }
+    }
+
+    private static void AddInsetRoundRect(SKPath path, SKRect rect, float[] radii)
+    {
+        var uniform = true;
+        for (var i = 2; i < radii.Length; i++)
+        {
+            if (radii[i] != radii[i % 2])
+            {
+                uniform = false;
+                break;
+            }
+        }
+
+        if (uniform)
+        {
+            if (radii[0] <= 0f || radii[1] <= 0f)
+            {
+                path.AddRect(rect);
+            }
+            else
+            {
+                path.AddRoundRect(rect, radii[0], radii[1]);
+            }
+
+            return;
+        }
+
+        // Quarter ellipses approximated by cubic Béziers.
+        const float k = 0.5522848f;
+        float tlx = radii[0], tly = radii[1], trx = radii[2], tr_y = radii[3];
+        float brx = radii[4], bry = radii[5], blx = radii[6], bly = radii[7];
+        path.MoveTo(rect.Left + tlx, rect.Top);
+        path.LineTo(rect.Right - trx, rect.Top);
+        path.CubicTo(rect.Right - trx + (k * trx), rect.Top, rect.Right, rect.Top + tr_y - (k * tr_y), rect.Right, rect.Top + tr_y);
+        path.LineTo(rect.Right, rect.Bottom - bry);
+        path.CubicTo(rect.Right, rect.Bottom - bry + (k * bry), rect.Right - brx + (k * brx), rect.Bottom, rect.Right - brx, rect.Bottom);
+        path.LineTo(rect.Left + blx, rect.Bottom);
+        path.CubicTo(rect.Left + blx - (k * blx), rect.Bottom, rect.Left, rect.Bottom - bly + (k * bly), rect.Left, rect.Bottom - bly);
+        path.LineTo(rect.Left, rect.Top + tly);
+        path.CubicTo(rect.Left, rect.Top + tly - (k * tly), rect.Left + tlx - (k * tlx), rect.Top, rect.Left + tlx, rect.Top);
+        path.Close();
     }
 }

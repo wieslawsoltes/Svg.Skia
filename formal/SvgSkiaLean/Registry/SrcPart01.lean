@@ -222,6 +222,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -477,6 +477,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

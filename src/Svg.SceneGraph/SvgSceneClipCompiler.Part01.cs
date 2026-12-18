@@ -244,6 +244,120 @@ internal static partial class SvgSceneClipCompiler
         return true;
     }
 
+    // CSS Values 4 <position> for circle()/ellipse() centres: one or two keywords/lengths (keywords
+    // in either order), or two keyword-offset pairs such as `right 10px top 5px`.
+    private static bool TryResolveShapePosition(string value, SvgElement owner, SKRect referenceBox, out float x, out float y)
+    {
+        x = referenceBox.Left + (referenceBox.Width * 0.5f);
+        y = referenceBox.Top + (referenceBox.Height * 0.5f);
+        var tokens = SplitShapeTokens(value);
+        float offset;
+        switch (tokens.Length)
+        {
+            case 1:
+                if (IsVerticalPositionKeyword(tokens[0]))
+                {
+                    if (!TryResolvePositionComponent(tokens[0], owner, referenceBox, vertical: true, out offset))
+                    {
+                        return false;
+                    }
+
+                    y = referenceBox.Top + offset;
+                    return true;
+                }
+
+                if (!TryResolvePositionComponent(tokens[0], owner, referenceBox, vertical: false, out offset))
+                {
+                    return false;
+                }
+
+                x = referenceBox.Left + offset;
+                return true;
+            case 2:
+                var first = tokens[0];
+                var second = tokens[1];
+                if (IsVerticalPositionKeyword(first) || IsHorizontalPositionKeyword(second))
+                {
+                    (first, second) = (second, first);
+                }
+
+                if (!TryResolvePositionComponent(first, owner, referenceBox, vertical: false, out var xOffset) ||
+                    !TryResolvePositionComponent(second, owner, referenceBox, vertical: true, out var yOffset))
+                {
+                    return false;
+                }
+
+                x = referenceBox.Left + xOffset;
+                y = referenceBox.Top + yOffset;
+                return true;
+            case 4:
+                var horizontalEdge = tokens[0];
+                var horizontalOffset = tokens[1];
+                var verticalEdge = tokens[2];
+                var verticalOffset = tokens[3];
+                if (IsVerticalPositionKeyword(horizontalEdge))
+                {
+                    (horizontalEdge, horizontalOffset, verticalEdge, verticalOffset) = (verticalEdge, verticalOffset, horizontalEdge, horizontalOffset);
+                }
+
+                if (!IsHorizontalPositionKeyword(horizontalEdge) ||
+                    !IsVerticalPositionKeyword(verticalEdge) ||
+                    !TryResolveLength(horizontalOffset, owner, referenceBox, UnitRenderingType.Horizontal, out var dx) ||
+                    !TryResolveLength(verticalOffset, owner, referenceBox, UnitRenderingType.Vertical, out var dy))
+                {
+                    return false;
+                }
+
+                x = horizontalEdge.Equals("left", StringComparison.OrdinalIgnoreCase) ? referenceBox.Left + dx : referenceBox.Right - dx;
+                y = verticalEdge.Equals("top", StringComparison.OrdinalIgnoreCase) ? referenceBox.Top + dy : referenceBox.Bottom - dy;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static bool TryResolvePositionComponent(string token, SvgElement owner, SKRect referenceBox, bool vertical, out float offset)
+    {
+        var size = vertical ? referenceBox.Height : referenceBox.Width;
+        if (token.Equals("center", StringComparison.OrdinalIgnoreCase))
+        {
+            offset = size * 0.5f;
+            return true;
+        }
+
+        if (vertical ? IsHorizontalPositionKeyword(token) : IsVerticalPositionKeyword(token))
+        {
+            offset = 0f;
+            return false;
+        }
+
+        if (token.Equals("left", StringComparison.OrdinalIgnoreCase) || token.Equals("top", StringComparison.OrdinalIgnoreCase))
+        {
+            offset = 0f;
+            return true;
+        }
+
+        if (token.Equals("right", StringComparison.OrdinalIgnoreCase) || token.Equals("bottom", StringComparison.OrdinalIgnoreCase))
+        {
+            offset = size;
+            return true;
+        }
+
+        return TryResolveLength(token, owner, referenceBox, vertical ? UnitRenderingType.Vertical : UnitRenderingType.Horizontal, out offset);
+    }
+
+    private static bool IsHorizontalPositionKeyword(string token)
+    {
+        return token.Equals("left", StringComparison.OrdinalIgnoreCase) ||
+               token.Equals("right", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsVerticalPositionKeyword(string token)
+    {
+        return token.Equals("top", StringComparison.OrdinalIgnoreCase) ||
+               token.Equals("bottom", StringComparison.OrdinalIgnoreCase);
+    }
+
     private static bool TryResolveLength(
         string value,
         SvgElement owner,
@@ -502,7 +616,10 @@ internal static partial class SvgSceneClipCompiler
 
     private static SvgFillRule ToFillRule(SvgVisualElement visualElement, SvgClipRule? svgClipPathClipRule)
     {
-        var svgClipRule = svgClipPathClipRule ?? visualElement.ClipRule;
+        // clip-rule is inherited: a value on the child itself wins over the <clipPath> element's.
+        var svgClipRule = TryGetOwnClipRule(visualElement, out var ownClipRule)
+            ? ownClipRule
+            : svgClipPathClipRule ?? visualElement.ClipRule;
         return svgClipRule == SvgClipRule.EvenOdd
             ? SvgFillRule.EvenOdd
             : SvgFillRule.NonZero;
@@ -510,16 +627,31 @@ internal static partial class SvgSceneClipCompiler
 
     private static SvgClipRule? GetSvgClipRule(SvgClipPath svgClipPath)
     {
-        if (!SvgService.TryGetAttribute(svgClipPath, "clip-rule", out var clipRuleString))
+        return SvgService.TryGetAttribute(svgClipPath, "clip-rule", out var clipRuleString)
+            ? ParseExplicitClipRule(clipRuleString)
+            : null;
+    }
+
+    private static bool TryGetOwnClipRule(SvgVisualElement visualElement, out SvgClipRule clipRule)
+    {
+        if (SvgService.TryGetAttribute(visualElement, "clip-rule", out var clipRuleString) &&
+            ParseExplicitClipRule(clipRuleString) is { } explicitClipRule)
         {
-            return null;
+            clipRule = explicitClipRule;
+            return true;
         }
 
-        return clipRuleString switch
+        clipRule = SvgClipRule.NonZero;
+        return false;
+    }
+
+    // `inherit` and unknown values are not explicit: the inherited value applies.
+    private static SvgClipRule? ParseExplicitClipRule(string? value)
+    {
+        return value?.Trim().ToLowerInvariant() switch
         {
             "nonzero" => SvgClipRule.NonZero,
             "evenodd" => SvgClipRule.EvenOdd,
-            "inherit" => SvgClipRule.Inherit,
             _ => null
         };
     }

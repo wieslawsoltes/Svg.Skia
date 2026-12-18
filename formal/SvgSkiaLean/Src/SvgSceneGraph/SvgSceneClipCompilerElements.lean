@@ -95,9 +95,8 @@ def resolvePosition (left top : Rat) (ts : List Tok) : Option (Rat × Rat) :=
 
 theorem resolve_position_lengths (l t x y : Rat) : resolvePosition l t [.length x, .length y] = some (l + x, t + y) := rfl
 
-/-- DEFECT (to confirm): position keywords such as `center` or `left top` are not lengths, so
-    `circle(50% at center)` gives no clip path; one-value positions are rejected too. -/
-theorem defect_position_keywords_rejected (l t : Rat) :
+/-- Polygon vertices are length pairs only (circle/ellipse centres use `TryResolveShapePosition`). -/
+theorem polygon_vertex_needs_lengths (l t : Rat) :
     resolvePosition l t [.keyword, .keyword] = none ∧ resolvePosition l t [.length 0] = none := ⟨rfl, rfl⟩
 
 /-- `TryResolveLength`: finite values only. -/
@@ -173,32 +172,28 @@ def nested (visited : List Nat) (ref : Option Nat) : Option Nat :=
 
 theorem nested_cycle (v : List Nat) (r : Nat) (h : r ∈ v) : nested v (some r) = none := by simp [nested, h]
 
-/-- `GetSvgClipRule` / `ToFillRule`. -/
+/-- `ParseExplicitClipRule` / `ToFillRule` (fixed, was DEFECT: the clipPath's rule won). -/
 inductive Rule where
   | nonzero
   | evenodd
-  | inherit
   deriving DecidableEq
 
-def clipRuleAttr (s : String) : Option Rule :=
-  match s with
+/-- `ParseExplicitClipRule` on the lower-cased value: `inherit` and unknown values are not explicit. -/
+def clipRuleAttr (lowered : String) : Option Rule :=
+  match lowered with
   | "nonzero" => some .nonzero
   | "evenodd" => some .evenodd
-  | "inherit" => some .inherit
   | _ => none
 
-def fillRule (clipPathRule : Option Rule) (own : Rule) : Rule :=
-  match clipPathRule.getD own with
-  | .evenodd => .evenodd
-  | _ => .nonzero
+/-- `ToFillRule`: the child's own explicit rule, else the clipPath's, else the inherited value. -/
+def fillRule (own clipPathRule : Option Rule) (inherited : Rule) : Rule :=
+  (own.orElse fun _ => clipPathRule).getD inherited
 
-theorem clip_rule_unknown : clipRuleAttr "EvenOdd" = none := by decide
+theorem inherit_not_explicit : clipRuleAttr "inherit" = none := by decide
 
-/-- DEFECT: a `clip-rule` on the `<clipPath>` element overrides the children's own `clip-rule`
-    (and `inherit` forces nonzero), although `clip-rule` is an inherited property that a child may
-    set itself. -/
-theorem defect_clip_path_rule_overrides_child : fillRule (some .nonzero) .evenodd = .nonzero ∧
-    fillRule (some .inherit) .evenodd = .nonzero := ⟨rfl, rfl⟩
+theorem child_rule_wins (c : Option Rule) (i r : Rule) : fillRule (some r) c i = r := rfl
+
+theorem clip_path_rule_inherited (r i : Rule) : fillRule none (some r) i = r := rfl
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
@@ -216,19 +211,20 @@ def laws : List LawEntry :=
     ⟨``tokens_no_empty, .impl, s, f, "L169-L196", [], "Shape tokens are never empty."⟩,
     ⟨``first_token_blank, .impl, s, f, "L198-L222", [], "Blank remainders have no token."⟩,
     ⟨``resolve_position_lengths, .impl, s, f, "L224-L245", [], "Positions offset from the reference box origin."⟩,
-    ⟨``defect_position_keywords_rejected, .impl, s, f, "L224-L245", [], "DEFECT: position keywords and one-value positions are rejected."⟩,
-    ⟨``resolve_length_infinite, .impl, s, f, "L247-L267", [], "Non-finite lengths are rejected."⟩,
-    ⟨``has_geometry_nested, .impl, s, f, "L269-L283", cp, "Nested clip paths count as geometry."⟩,
-    ⟨``has_geometry_none, .impl, s, f, "L269-L283", cp, "No clip path has no geometry."⟩,
-    ⟨``clip_child_hidden, .impl, s, f, "L285-L304", cp, "Undrawable children do not clip."⟩,
-    ⟨``image_no_clip, .impl, s, f, "L306-L345", cp, "Images do not contribute to clip paths."⟩,
-    ⟨``group_no_clip, .impl, s, f, "L306-L345", cp, "Groups do not contribute to clip paths."⟩,
-    ⟨``add_clip_none, .impl, s, f, "L347-L371", cp, "Missing shape paths add no clip."⟩,
-    ⟨``use_clip_symbol, .impl, s, f, "L373-L418", ["struct.UseElement"], "use of a symbol adds no clip."⟩,
-    ⟨``apply_from_keeps_prefix, .impl, s, f, "L429-L441", ["struct.UseElement"], "Only the use clips are transformed."⟩,
-    ⟨``text_clip_added, .impl, s, f, "L452-L477", cp, "Text adds one clip path."⟩,
-    ⟨``nested_cycle, .impl, s, f, "L479-L501", cp, "Nested clip path cycles stop."⟩,
-    ⟨``clip_rule_unknown, .impl, s, f, "L511-L525", ["property.clip-rule"], "clip-rule keywords are case-sensitive."⟩,
-    ⟨``defect_clip_path_rule_overrides_child, .impl, s, f, "L511-L525", ["property.clip-rule"], "DEFECT: the clipPath's clip-rule overrides the children's own clip-rule."⟩ ]
+    ⟨``polygon_vertex_needs_lengths, .impl, s, f, "L224-L245", [], "Polygon vertices need two lengths."⟩,
+    ⟨``resolve_length_infinite, .impl, s, f, "L361-L381", [], "Non-finite lengths are rejected."⟩,
+    ⟨``has_geometry_nested, .impl, s, f, "L383-L397", cp, "Nested clip paths count as geometry."⟩,
+    ⟨``has_geometry_none, .impl, s, f, "L383-L397", cp, "No clip path has no geometry."⟩,
+    ⟨``clip_child_hidden, .impl, s, f, "L399-L418", cp, "Undrawable children do not clip."⟩,
+    ⟨``image_no_clip, .impl, s, f, "L420-L459", cp, "Images do not contribute to clip paths."⟩,
+    ⟨``group_no_clip, .impl, s, f, "L420-L459", cp, "Groups do not contribute to clip paths."⟩,
+    ⟨``add_clip_none, .impl, s, f, "L461-L485", cp, "Missing shape paths add no clip."⟩,
+    ⟨``use_clip_symbol, .impl, s, f, "L487-L532", ["struct.UseElement"], "use of a symbol adds no clip."⟩,
+    ⟨``apply_from_keeps_prefix, .impl, s, f, "L543-L555", ["struct.UseElement"], "Only the use clips are transformed."⟩,
+    ⟨``text_clip_added, .impl, s, f, "L566-L591", cp, "Text adds one clip path."⟩,
+    ⟨``nested_cycle, .impl, s, f, "L593-L615", cp, "Nested clip path cycles stop."⟩,
+    ⟨``child_rule_wins, .impl, s, f, "L617-L626", ["property.clip-rule"], "A child's own clip-rule wins (fixed)."⟩,
+    ⟨``clip_path_rule_inherited, .impl, s, f, "L628-L633", ["property.clip-rule"], "Otherwise the clipPath's clip-rule is inherited."⟩,
+    ⟨``inherit_not_explicit, .impl, s, f, "L649-L657", [], "inherit is not an explicit clip-rule."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements

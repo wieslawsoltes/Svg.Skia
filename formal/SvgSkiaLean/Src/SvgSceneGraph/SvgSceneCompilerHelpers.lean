@@ -18,14 +18,15 @@ namespace SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers
 inductive Rule | nonZero | evenOdd
   deriving DecidableEq, Repr
 
-/-- `ToFillRule`: the `<clipPath>`'s `clip-rule` (when given) overrides the child's own. -/
-def toFillRule (clipPathRule : Option Rule) (elementRule : Rule) : Rule :=
-  if clipPathRule.getD elementRule = .evenOdd then .evenOdd else .nonZero
+/-- `ToFillRule`: the child's own explicit `clip-rule`, else the `<clipPath>`'s, else the
+    child's inherited value. -/
+def toFillRule (own clipPathRule : Option Rule) (elementRule : Rule) : Rule :=
+  if (own.orElse fun _ => clipPathRule).getD elementRule = .evenOdd then .evenOdd else .nonZero
 
-theorem clip_path_rule_overrides (r e : Rule) : toFillRule (some r) e = r := by
+theorem clip_path_rule_overrides (r e : Rule) : toFillRule none (some r) e = r := by
   cases r <;> rfl
 
-theorem element_rule_default (e : Rule) : toFillRule none e = e := by
+theorem element_rule_default (e : Rule) : toFillRule none none e = e := by
   cases e <;> rfl
 
 /-- `TryConsumePathFillRule(ref string, out rule)`: try the `evenodd` prefix first, then `nonzero`;
@@ -122,9 +123,9 @@ theorem resolved_mutation_delegates {E : Type} (e : E) (f : E → Bool × Nat ×
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  [ ⟨``clip_path_rule_overrides, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L503-L509", ["property.clip-rule"],
-      "ToFillRule uses the clipPath's clip-rule when present."⟩,
-    ⟨``element_rule_default, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L503-L509", ["property.clip-rule"],
+  [ ⟨``clip_path_rule_overrides, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L617-L626", ["property.clip-rule"],
+      "Without its own clip-rule a child uses the clipPath's."⟩,
+    ⟨``element_rule_default, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L617-L626", ["property.clip-rule"],
       "ToFillRule falls back to the child's clip-rule."⟩,
     ⟨``consume_prefers_evenodd, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L101-L113", ["property.clip-rule"],
       "TryConsumePathFillRule tries the evenodd prefix first."⟩,

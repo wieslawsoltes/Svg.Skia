@@ -1278,7 +1278,7 @@
     {
       "id": "scenegraph.clip.fill_rule_override",
       "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
-      "pattern": "var svgClipRule = svgClipPathClipRule \\?\\? visualElement\\.ClipRule;",
+      "pattern": ": svgClipPathClipRule \\?\\? visualElement\\.ClipRule;",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.clip_path_rule_overrides"
     },
     {
@@ -1832,6 +1832,90 @@
       "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs",
       "pattern": "scopedUseChild\\._parent = scopedUseElement;",
       "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication.use_parent_during_action"
+    },
+    {
+      "id": "scenegraph.document.mark_dirty_revision",
+      "file": "src/Svg.SceneGraph/SvgSceneDocument.cs",
+      "pattern": "Revision\\+\\+;\\s*return nodes\\.Count;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes.mark_dirty_bumps"
+    },
+    {
+      "id": "scenegraph.document.compilation_root_key_dedup",
+      "file": "src/Svg.SceneGraph/SvgSceneDocument.Part03.cs",
+      "pattern": "if \\(string\\.Equals\\(_second, compilationRootKey, StringComparison\\.Ordinal\\)\\)\\s*\\{\\s*return false;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets.add_key_present"
+    },
+    {
+      "id": "scenegraph.document.payload_invalid_filter",
+      "file": "src/Svg.SceneGraph/SvgSceneDocument.Part02.cs",
+      "pattern": "else\\s*\\{\\s*node\\.SuppressSubtreeRendering = true;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads.invalid_filter_suppresses"
+    },
+    {
+      "id": "scenegraph.document.reverse_dependency",
+      "file": "src/Svg.SceneGraph/SvgSceneDocument.Part01.cs",
+      "pattern": "resource\\.AddDependency\\(dependencyResource\\.Key\\);\\s*dependencyResource\\.AddReverseDependency\\(resource\\.Key\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies.deps_symmetric"
+    },
+    {
+      "id": "scenegraph.renderer.layers_skipped_on_until_path",
+      "file": "src/Svg.SceneGraph/SvgSceneRenderer.cs",
+      "pattern": "var enableMask = node\\.MaskPaint is not null && node\\.MaskNode is not null && !isOnUntilPath;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererPipeline.layers_on_until_path"
+    },
+    {
+      "id": "scenegraph.renderer.leaf_opacity_inlined",
+      "file": "src/Svg.SceneGraph/SvgSceneRenderer.Part01.cs",
+      "pattern": "var alpha = \\(byte\\)Math\\.Round\\(color\\.Alpha \\* child\\.OpacityValue\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererChildren.leaf_alpha_le"
+    },
+    {
+      "id": "scenegraph.renderer.stroke_inflation",
+      "file": "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs",
+      "pattern": "var inflation = node\\.StrokeWidth \\* 0\\.5f;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererLayers.inflate_contains"
+    },
+    {
+      "id": "scenegraph.node.opacity_state_cleared",
+      "file": "src/Svg.SceneGraph/SvgSceneNode.cs",
+      "pattern": "if \\(_opacityState is \\{ Opacity: null, OpacityValue: 1f \\}\\)\\s*\\{\\s*_opacityState = null;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeLazyState.clear_if_default_drops"
+    },
+    {
+      "id": "scenegraph.node.promote_inline_children",
+      "file": "src/Svg.SceneGraph/SvgSceneNode.cs",
+      "pattern": "PromoteChildrenToList\\(Math\\.Max\\(expectedChildCount, ChildCount \\+ 1\\)\\)\\.Add\\(child\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeChildren.add_child_appends"
+    },
+    {
+      "id": "scenegraph.node_bounds.union_children",
+      "file": "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs",
+      "pattern": "bounds = UnionNonEmpty\\(bounds, GetRenderableBounds\\(node\\.Children\\[i\\]\\)\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeRenderableBounds.renderable_leaf"
+    },
+    {
+      "id": "scenegraph.clip_compiler.inset_round_radii",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.cs",
+      "pattern": "path\\.AddRoundRect\\(rect, radii\\[0\\], radii\\[1\\]\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes.rounded_inset_keeps_radii"
+    },
+    {
+      "id": "scenegraph.clip_compiler.clip_rule_precedence",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
+      "pattern": "var svgClipRule = TryGetOwnClipRule\\(visualElement, out var ownClipRule\\)\\s*\\?\\s*ownClipRule\\s*:\\s*svgClipPathClipRule \\?\\? visualElement\\.ClipRule;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements.child_rule_wins"
+    },
+    {
+      "id": "scenegraph.painting.stop_offsets_monotone",
+      "file": "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs",
+      "pattern": "else if \\(pos < maxPos\\)\\s*\\{\\s*colorPos\\[i\\] = maxPos;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingStops.adjust_nondec"
+    },
+    {
+      "id": "scenegraph.painting.zero_radius_last_stop",
+      "file": "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs",
+      "pattern": "if \\(radius == 0f\\)\\s*\\{\\s*return SKShader\\.CreateColor\\(\\(SKColor\\)skColorsF\\[skColorsF\\.Length - 1\\], skColorSpace\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingShaders.radial_zero_radius"
     }
   ]
 }

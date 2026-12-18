@@ -28,20 +28,27 @@ internal static class MaskingService
 
     private static SvgFillRule ToFillRule(SvgVisualElement svgVisualElement, SvgClipRule? svgClipPathClipRule)
     {
-        var svgClipRule = svgClipPathClipRule ?? svgVisualElement.ClipRule;
+        // clip-rule is inherited: a value on the child itself wins over the <clipPath> element's.
+        var svgClipRule = SvgService.TryGetAttribute(svgVisualElement, "clip-rule", out var ownClipRule) &&
+                          ParseExplicitClipRule(ownClipRule) is { } explicitClipRule
+            ? explicitClipRule
+            : svgClipPathClipRule ?? svgVisualElement.ClipRule;
         return svgClipRule == SvgClipRule.EvenOdd ? SvgFillRule.EvenOdd : SvgFillRule.NonZero;
     }
 
     private static SvgClipRule? GetSvgClipRule(SvgClipPath svgClipPath)
     {
         SvgService.TryGetAttribute(svgClipPath, "clip-rule", out var clipRuleString);
+        return ParseExplicitClipRule(clipRuleString);
+    }
 
-        return clipRuleString switch
+    // `inherit` and unknown values are not explicit: the inherited value applies.
+    private static SvgClipRule? ParseExplicitClipRule(string? value)
+    {
+        return value?.Trim().ToLowerInvariant() switch
         {
             "nonzero" => SvgClipRule.NonZero,
             "evenodd" => SvgClipRule.EvenOdd,
-            // TODO: SvgClipRule.Inherit
-            "inherit" => SvgClipRule.Inherit,
             _ => null
         };
     }
