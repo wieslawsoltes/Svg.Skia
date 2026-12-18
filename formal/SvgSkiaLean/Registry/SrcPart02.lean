@@ -141,6 +141,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAdvanceReconciliation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedLeft
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedSequential
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerBaselineMetrics
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCodepointGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCodepointScalars
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompileEntry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompiledRuns
@@ -175,6 +176,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPlacementBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceBidiCaps
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerRotationState
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialBarriers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialBidi
@@ -248,8 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -396,6 +396,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedLeft.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedSequential.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerBaselineMetrics.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCodepointGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCodepointScalars.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompileEntry.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompiledRuns.laws,
@@ -430,6 +431,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceBidiCaps.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerRotationState.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialBarriers.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialBidi.laws,
@@ -502,9 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02
