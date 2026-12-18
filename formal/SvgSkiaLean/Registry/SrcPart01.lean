@@ -65,6 +65,10 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolatio
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity
@@ -190,6 +194,33 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssSteps
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUnits
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUrl
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextDispatch
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInlineStyle
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextLighting
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextPrimitiveParams
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextRegion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding
@@ -219,68 +250,8 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCodepoints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDom
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLength
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLineBreakBoundary
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPathPlacement
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutMethod
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutPlanner
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPlacementKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceCollapseMode
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceTrimMode
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode
-import SvgSkiaLean.Src.SvgSceneGraph.SvgUnicodeBidiMode
-import SvgSkiaLean.Src.SvgSceneGraph.TextPaintPhase
-import SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind
-import SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult
-import SvgSkiaLean.Src.SvgSkia.Interaction.SvgInteractionDispatcherMaps
-import SvgSkiaLean.Src.SvgSkia.Interaction.SvgMouseButton
-import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType
-import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase
-import SvgSkiaLean.Src.SvgSkia.SKPictureExtensions
-import SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers
-import SvgSkiaLean.Src.SvgSkia.SKSvgHitTest
-import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults
-import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton
-import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
-import SvgSkiaLean.Src.SvgSkia.SKSvgSettings
-import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
-import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
-import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
-import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
-import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
-import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
-import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
-import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages
-import SvgSkiaLean.Src.SvgSkia.SourceFormat
-import SvgSkiaLean.Src.SvgSkia.SvgTextSelectionDirection
-import SvgSkiaLean.Src.SvgSkia.TypefaceProviders.ProviderKind
-import SvgSkiaLean.Src.SvgSkia.TypefaceProviders.Providers
-import SvgSkiaLean.Src.SvgSkia.TypefaceProviders.SharedTypefaceCacheBounds
 
-namespace SvgSkiaLean.Registry.Src
+namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
 
 def laws : List LawEntry := List.flatten [
@@ -349,6 +320,10 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity.laws,
@@ -474,6 +449,33 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssSteps.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUnits.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUrl.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextDispatch.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInlineStyle.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextLighting.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextPrimitiveParams.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextRegion.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding.laws,
@@ -502,67 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCodepoints.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedText.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDom.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLength.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLineBreakBoundary.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPathPlacement.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutMethod.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutPlanner.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPlacementKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceCollapseMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceTrimMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgUnicodeBidiMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.TextPaintPhase.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult.laws,
-  SvgSkiaLean.Src.SvgSkia.Interaction.SvgInteractionDispatcherMaps.laws,
-  SvgSkiaLean.Src.SvgSkia.Interaction.SvgMouseButton.laws,
-  SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType.laws,
-  SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase.laws,
-  SvgSkiaLean.Src.SvgSkia.SKPictureExtensions.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgHitTest.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgSettings.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts.laws,
-  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages.laws,
-  SvgSkiaLean.Src.SvgSkia.SourceFormat.laws,
-  SvgSkiaLean.Src.SvgSkia.SvgTextSelectionDirection.laws,
-  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.ProviderKind.laws,
-  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.Providers.laws,
-  SvgSkiaLean.Src.SvgSkia.TypefaceProviders.SharedTypefaceCacheBounds.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDom.laws
 ]
 
-end SvgSkiaLean.Registry.Src
+end SvgSkiaLean.Registry.SrcPart01
