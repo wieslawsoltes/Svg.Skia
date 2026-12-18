@@ -180,10 +180,10 @@ theorem starts_chunk_explicit (a b c d : Nat) (r s : Bool) (h : startsChunk a b 
   simp only [startsChunk, explicitPositioning, Bool.or_eq_true, decide_eq_true_eq] at *
   grind
 
-/-- DEFECT: SVG 1.1 §10.4 starts a new text chunk only at an absolute position (`x` or `y`);
-    `StartsPositionedTextChunk` also reports a chunk for relative `dx`/`dy` and `baseline-shift`,
-    so a `<tspan dx="5"> b</tspan>` following `a` has its leading space trimmed as at a chunk
-    start. -/
+/-- Witness: `StartsPositionedTextChunk` also reports a chunk for relative `dx`/`dy` and
+    `baseline-shift`. It no longer drives white-space trimming (the child trim flag dropped it;
+    `SvgSceneTextWhitespaceBoundaries.child_trim_ignores_positioning`), so a
+    `<tspan dx="5"> b</tspan>` following `a` keeps its leading space, as in Chrome. -/
 theorem defect_relative_shift_starts_chunk : startsChunk 0 0 1 0 false = true := by decide
 
 /-- `CanUseFlattenedTextLengthLayout`. -/
@@ -219,7 +219,7 @@ def laws : List LawEntry :=
     ⟨``normalize_fallback_try, .impl, s, f, "L535-L546", [], "TryNormalize reports the (1, 0) fallback for degenerate vectors."⟩,
     ⟨``starts_chunk_explicit, .impl, s, f, "L548-L556", ["attribute.x", "attribute.rotate"], "Chunk starts are explicit positioning."⟩,
     ⟨``defect_relative_shift_starts_chunk, .impl, s, f, "L558-L565", ["text.TextLayoutIntroduction", "attribute.dx"],
-      "DEFECT: StartsPositionedTextChunk treats relative dx/dy as a new text chunk (SVG 1.1 §10.4)."⟩,
+      "Witness: StartsPositionedTextChunk counts relative dx/dy; it no longer trims white space."⟩,
     ⟨``flattened_needs_chunks_or_inline, .impl, s, f, "L567-L578", ["attribute.textLength"], "Flattened textLength layout needs positioned chunks or explicit inline-size."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSampling

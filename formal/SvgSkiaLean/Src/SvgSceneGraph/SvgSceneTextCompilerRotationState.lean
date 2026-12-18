@@ -155,11 +155,29 @@ def scaleHandles : Cmd → Bool
   | .close => false
   | _ => true
 
-/-- DEFECT: `RotatePath` passes `AddRect`, `AddRoundRect` and `AddOval` commands through
+/-- Witness (before #660): `RotatePath` passed `AddRect`, `AddRoundRect` and `AddOval` commands through
     unrotated, although `ScalePathX` transforms them; a rotated glyph outline containing such a
     command keeps that part axis-aligned (internally inconsistent with `ScalePathX`). -/
 theorem defect_rotate_path_skips_rect : rotateHandles .rect = false ∧ scaleHandles .rect = true ∧
     rotateHandles .oval = false ∧ scaleHandles .oval = true := by decide
+
+/-- `ExpandAxisAlignedShapeCommands` (#660): rectangles, rounded rectangles and ovals become closed
+    contours of moves, lines and arcs before rotation. -/
+def expansion : Cmd → List Cmd
+  | .rect => [.move, .line, .line, .line, .close]
+  | .roundRect => [.move, .line, .arc, .line, .arc, .line, .arc, .line, .arc, .close]
+  | .oval => [.move, .arc, .arc, .close]
+  | c => [c]
+
+/-- After expansion every command is rotated by `RotatePath` (closes carry no coordinates). -/
+theorem expanded_all_rotatable (c : Cmd) (h : c ≠ .close) :
+    ∀ d ∈ expansion c, d = .close ∨ rotateHandles d = true := by
+  cases c <;> simp_all [expansion, rotateHandles]
+
+/-- Expansion keeps a single closed contour for each shape: it starts with a move and ends with a close. -/
+theorem expansion_closed_contour (c : Cmd) (h : c = .rect ∨ c = .roundRect ∨ c = .oval) :
+    (expansion c).head? = some .move ∧ (expansion c).getLast? = some .close := by
+  rcases h with rfl | rfl | rfl <;> decide
 
 theorem scale_handles_rotated (c : Cmd) (h : rotateHandles c = true) : scaleHandles c = true := by
   cases c <;> simp_all [rotateHandles, scaleHandles]
@@ -185,8 +203,10 @@ def laws : List LawEntry :=
     ⟨``glyph_ops_rotate_first, .impl, s, f, "L330-L354", rot, "Rotation is applied before the x-scale."⟩,
     ⟨``scale_x_identity, .impl, s, f, "L356-L365", [], "Scale 1 keeps the bounds."⟩,
     ⟨``rotate_bounds_left, .impl, s, f, "L372-L393", rot, "Rotated bounds contain the rotated corners."⟩,
-    ⟨``defect_rotate_path_skips_rect, .impl, s, f, "L404-L453", rot, "DEFECT: RotatePath leaves rect/oval commands unrotated, unlike ScalePathX."⟩,
-    ⟨``scale_handles_rotated, .impl, s, f, "L455-L524", [], "ScalePathX handles every command RotatePath handles."⟩,
+    ⟨``defect_rotate_path_skips_rect, .impl, s, f, "L404-L457", rot, "Witness: before #660 RotatePath left rect/oval commands unrotated."⟩,
+    ⟨``expanded_all_rotatable, .impl, s, f, "L464-L487", rot, "After shape expansion RotatePath rotates every command."⟩,
+    ⟨``expansion_closed_contour, .impl, s, f, "L516-L540", rot, "Rect, round-rect and oval expand to one closed contour."⟩,
+    ⟨``scale_handles_rotated, .impl, s, f, "L542-L611", [], "ScalePathX handles every command RotatePath handles."⟩,
     ⟨``merge_positions_inherited_tail, .impl, s, f, "L137-L162", ["attribute.x"], "Inherited positions continue past the own list."⟩,
     ⟨``parse_rotate_nonempty, .impl, s, f, "L62-L92", rot, "Parsed rotate lists are non-empty."⟩,
     ⟨``expand_repeats_last, .impl, s, f, "L106-L121", rot, "The last rotate value repeats for remaining characters."⟩,

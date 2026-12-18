@@ -207,7 +207,7 @@ internal static partial class SvgSceneTextCompiler
                         }
 
                         var childStart = codepoints.Count;
-                        var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace || StartsPositionedTextChunk(svgTextSpan);
+                        var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace;
                         var childPreviousEndedWithSpace = false;
                         var childRotationState = assignRotations ? ResolveRotationState(svgTextSpan, rotationState) : null;
                         if (!TryCollectFlattenedTextCodepoints(GetContentNodeList(svgTextSpan), svgTextSpan, codepoints, ref childTrimLeadingWhitespace, ref childPreviousEndedWithSpace, viewport, assetLoader, preservePreLineBreaks, assignRotations, childRotationState))
@@ -453,7 +453,7 @@ internal static partial class SvgSceneTextCompiler
                             break;
                         }
 
-                        var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace || StartsPositionedTextChunk(svgTextSpan);
+                        var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace;
                         var childPreviousEndedWithSpace = false;
                         count += CountRenderedTextCodepoints(GetContentNodeList(svgTextSpan), svgTextSpan, ref childTrimLeadingWhitespace, ref childPreviousEndedWithSpace);
                         trimLeadingWhitespace = false;
@@ -563,7 +563,55 @@ internal static partial class SvgSceneTextCompiler
         return false;
     }
 
+    /// <summary>
+    /// Whether nothing renderable follows the content node in the whole text element. A node that ends its own tspan or
+    /// anchor is terminal only when every enclosing tspan, anchor or textPath also ends its parent: trailing white space
+    /// in <c>a &lt;tspan&gt; b &lt;/tspan&gt;c</c> separates b from c, as in Chrome.
+    /// </summary>
     private static bool IsTerminalContentNode(IReadOnlyList<ISvgNode> contentNodes, int index)
+    {
+        if (!IsLastContentNode(contentNodes, index))
+        {
+            return false;
+        }
+
+        if (!s_contentNodeListOwners.TryGetValue(contentNodes, out var current))
+        {
+            return true;
+        }
+
+        while (current is not SvgText &&
+               current.Parent is { } parent &&
+               parent is SvgTextBase or SvgAnchor)
+        {
+            var siblings = GetContentNodeList(parent);
+            var position = -1;
+            for (var i = 0; i < siblings.Count; i++)
+            {
+                if (ReferenceEquals(siblings[i], current))
+                {
+                    position = i;
+                    break;
+                }
+            }
+
+            if (position < 0)
+            {
+                return true;
+            }
+
+            if (!IsLastContentNode(siblings, position))
+            {
+                return false;
+            }
+
+            current = parent;
+        }
+
+        return true;
+    }
+
+    private static bool IsLastContentNode(IReadOnlyList<ISvgNode> contentNodes, int index)
     {
         for (var i = index + 1; i < contentNodes.Count; i++)
         {
@@ -572,7 +620,8 @@ internal static partial class SvgSceneTextCompiler
                 return false;
             }
 
-            if (!string.IsNullOrEmpty(contentNodes[i].Content))
+            // White space alone after the node collapses into the trailing white space that is trimmed.
+            if (!string.IsNullOrWhiteSpace(contentNodes[i].Content))
             {
                 return false;
             }

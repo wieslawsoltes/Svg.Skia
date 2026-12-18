@@ -4,7 +4,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode
 import SvgSkiaLean.Src.SvgSceneGraph.BidiClass
 import SvgSkiaLean.Src.SvgSceneGraph.CssCalcValueKind
 import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeFlow
-import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeLineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeTextPathFlowRunKind
 import SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement
@@ -154,7 +153,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal
@@ -205,13 +203,13 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrapSegments
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrappedTextLength
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLength
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLineBreakBoundary
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPathPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize

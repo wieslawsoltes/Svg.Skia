@@ -22,7 +22,7 @@ theorem lines_le_clusters (cap : Nat) (xs : List Nat) : (wrap cap xs).length ≤
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   [ ⟨``lines_le_clusters, .memory, "Performance/Svg.SceneGraph/TextWrapMemory",
-      "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs", "L457-L688", ["text.TextLayout"],
+      "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs", "L457-L689", ["text.TextLayout"],
       "Wrapped layout produces at most one line per cluster (linear memory)."⟩ ]
 
 end SvgSkiaLean.Performance.SvgSceneGraph.TextWrapMemory

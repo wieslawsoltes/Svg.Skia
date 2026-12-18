@@ -395,7 +395,7 @@ internal static partial class SvgSceneTextCompiler
                         break;
                     }
 
-                    var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace || StartsPositionedTextChunk(svgTextSpan);
+                    var childTrimLeadingWhitespace = trimLeadingWhitespace || previousEndedWithSpace;
                     DrawTextBase(
                         svgTextSpan,
                         ref currentX,

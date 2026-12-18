@@ -210,7 +210,29 @@ internal static partial class SvgSceneTextCompiler
         }
     }
 
+    // Owner of each content list handed out by GetContentNodeList, so that a trailing-whitespace decision can look past
+    // the end of a tspan to the rest of the text element (#660 follow-up: whitespace across element boundaries).
+    private static readonly ConditionalWeakTable<IReadOnlyList<ISvgNode>, SvgElement> s_contentNodeListOwners = new();
+
     private static IReadOnlyList<ISvgNode> GetContentNodeList(SvgElement element)
+    {
+        var list = GetContentNodeListCore(element);
+        if (list.Count > 0 && !s_contentNodeListOwners.TryGetValue(list, out _))
+        {
+            try
+            {
+                s_contentNodeListOwners.Add(list, element);
+            }
+            catch (ArgumentException)
+            {
+                // Registered concurrently for the same list; the owner is the same element.
+            }
+        }
+
+        return list;
+    }
+
+    private static IReadOnlyList<ISvgNode> GetContentNodeListCore(SvgElement element)
     {
         if (element.Nodes is { Count: > 0 } nodes)
         {

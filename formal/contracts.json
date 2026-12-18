@@ -1589,12 +1589,6 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns.single_rejects_two"
     },
     {
-      "id": "scenegraph.text_compiler.line_break_classes.zwj_class",
-      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs",
-      "pattern": "return scalar == 0x200D\\s*\\? InlineSizeLineBreakClass\\.ZeroWidthJoiner",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses.lb_class_vectors"
-    },
-    {
       "id": "scenegraph.text_compiler.line_metrics.bounds_key_text",
       "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part12.cs",
       "pattern": "return new RenderedTextLocalBoundsCacheKey\\(\\s*RuntimeHelpers\\.GetHashCode\\(assetLoader\\),\\s*text,",
@@ -1998,10 +1992,10 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer.pointer_all_ignores_visibility"
     },
     {
-      "id": "scenegraph.layout_planner.forced_break_flush",
+      "id": "scenegraph.layout_planner.forced_break_overflow",
       "file": "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs",
-      "pattern": "if \\(segment\\.ForcesLineBreak\\)\\s*\\{\\s*FlushLine\\(overflows: false\\);",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.defect_forced_break_hides_overflow"
+      "pattern": "FlushLine\\(lineAdvance > options\\.EffectiveInlineSize \\+ options\\.Wrapping\\.EffectiveTextLengthTolerance\\);\\s*continue;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.forced_break_keeps_overflow"
     },
     {
       "id": "scenegraph.layout_planner.rtl_run_reversal",
@@ -2667,6 +2661,18 @@
       "file": "src/Svg.Skia/SkiaModel.Caching.Part01.cs",
       "pattern": "var words = MemoryMarshal\\.Cast<byte, ulong>\\(span\\);",
       "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.word_wise_steps"
+    },
+    {
+      "id": "scenegraph.text.prepared_shortcut_collapses_edges",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part41.cs",
+      "pattern": "\\(whiteSpace\\.TrimsLeadingWhitespace \\|\\| collapsesEdges\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries.shortcut_sound"
+    },
+    {
+      "id": "scenegraph.text.child_trim_without_positioning",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs",
+      "pattern": "var childTrimLeadingWhitespace = trimLeadingWhitespace \\|\\| previousEndedWithSpace;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries.child_trim_ignores_positioning"
     }
   ]
 }

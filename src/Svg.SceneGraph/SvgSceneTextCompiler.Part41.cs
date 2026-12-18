@@ -36,15 +36,18 @@ internal static partial class SvgSceneTextCompiler
             return true;
         }
 
+        // The shortcut must agree with the full path: collapsing white space also trims at a requested leading or
+        // trailing edge (xml:space default), so `a <tspan> b</tspan>` keeps a single space, as in Chrome.
+        var collapsesEdges = !whiteSpace.PreservesTextWhitespace;
         if (trimLeadingWhitespace &&
-            whiteSpace.TrimsLeadingWhitespace &&
+            (whiteSpace.TrimsLeadingWhitespace || collapsesEdges) &&
             IsCssDocumentWhiteSpace(value[0]))
         {
             return false;
         }
 
         if (trimTrailingWhitespace &&
-            whiteSpace.TrimsTrailingWhitespace &&
+            (whiteSpace.TrimsTrailingWhitespace || collapsesEdges) &&
             IsCssDocumentWhiteSpace(value[value.Length - 1]))
         {
             return false;

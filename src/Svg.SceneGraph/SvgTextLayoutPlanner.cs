@@ -516,7 +516,8 @@ internal static partial class SvgTextLayoutPlanner
 
             if (segment.ForcesLineBreak)
             {
-                FlushLine(overflows: false);
+                // A forced break ends the line, but an over-long line still overflows (text-overflow marker).
+                FlushLine(lineAdvance > options.EffectiveInlineSize + options.Wrapping.EffectiveTextLengthTolerance);
                 continue;
             }
 

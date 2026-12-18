@@ -93,11 +93,34 @@ theorem lines_long_word_overflows : lines 10 [(1, 15, false), (1, 4, false)] 0 0
 
 theorem flush_line_empty (a : Rat) (o : Bool) : flushLine 0 a o = [] := rfl
 
-/-- DEFECT: a segment that ends in a forced break is flushed before the overflow check, so an
+/-- Witness (before the fix): a segment that ends in a forced break was flushed before the overflow check, so an
     over-long line ending in a newline is reported as not overflowing (no `text-overflow` marker),
     while the same line without the newline is marked as overflowing. -/
 theorem defect_forced_break_hides_overflow :
     lines 10 [(1, 15, true)] 0 0 = [(1, 15, false)] ∧ lines 10 [(1, 15, false)] 0 0 = [(1, 15, true)] := by
+  decide +kernel
+
+/-- `CreateWrappedClusterLines` after the fix: a forced break flushes with the overflow check. -/
+def linesFixed (w : Rat) : List (Nat × Rat × Bool) → Nat → Rat → List (Nat × Rat × Bool)
+  | [], c, a => flushLine c a (decide (w < a))
+  | (sc, sa, sf) :: rest, c, a =>
+    if sc = 0 then flushLine c a false ++ linesFixed w rest 0 0
+    else
+      let brk := decide (0 < c) && decide (w < a + sa)
+      let pre := if brk then flushLine c a false else []
+      let c1 := (if brk then 0 else c) + sc
+      let a1 := if brk then sa else a + sa
+      if sf then pre ++ [(c1, a1, decide (w < a1))] ++ linesFixed w rest 0 0
+      else if c1 = sc ∧ w < sa then pre ++ [(c1, a1, true)] ++ linesFixed w rest 0 0
+      else pre ++ linesFixed w rest c1 a1
+
+/-- With the fix, the newline no longer hides the overflow: both lines are marked. -/
+theorem forced_break_keeps_overflow :
+    linesFixed 10 [(1, 15, true)] 0 0 = [(1, 15, true)] ∧ linesFixed 10 [(1, 15, false)] 0 0 = [(1, 15, true)] := by
+  decide +kernel
+
+/-- A forced break ends a fitting line without an overflow mark. -/
+theorem forced_break_fitting_line : linesFixed 10 [(1, 4, true), (1, 4, false)] 0 0 = [(1, 4, false), (1, 4, false)] := by
   decide +kernel
 
 /-- `CreateWrappedTextLengthTargets`. -/
@@ -154,14 +177,16 @@ def laws : List LawEntry :=
     ⟨``segments_advance, .impl, s, f, "L407-L455", [], "Segments keep every cluster advance."⟩,
     ⟨``flush_segment_forced_empty, .impl, s, f, "L415-L432", ["text.WhiteSpace"], "A forced break with no clusters still breaks."⟩,
     ⟨``flush_segment_nothing, .impl, s, f, "L415-L432", [], "Nothing pending flushes nothing."⟩,
-    ⟨``lines_greedy, .impl, s, f, "L457-L536", [], "Lines are filled greedily."⟩,
-    ⟨``lines_long_word_overflows, .impl, s, f, "L457-L536", [], "A single over-long segment overflows its line."⟩,
-    ⟨``defect_forced_break_hides_overflow, .impl, s, f, "L457-L536", [], "DEFECT: an over-long line ending in a forced break is not marked as overflowing."⟩,
+    ⟨``lines_greedy, .impl, s, f, "L457-L537", [], "Lines are filled greedily."⟩,
+    ⟨``lines_long_word_overflows, .impl, s, f, "L457-L537", [], "A single over-long segment overflows its line."⟩,
+    ⟨``defect_forced_break_hides_overflow, .impl, s, f, "L457-L537", [], "Witness: before the fix an over-long line ending in a forced break was not marked as overflowing."⟩,
+    ⟨``forced_break_keeps_overflow, .impl, s, f, "L457-L537", [], "An over-long line ending in a forced break is marked as overflowing."⟩,
+    ⟨``forced_break_fitting_line, .impl, s, f, "L457-L537", [], "A fitting line ended by a forced break does not overflow."⟩,
     ⟨``flush_line_empty, .impl, s, f, "L470-L484", [], "Empty lines are not emitted."⟩,
-    ⟨``targets_without_length, .impl, s, f, "L538-L591", ["attribute.textLength"], "Without textLength lines keep their advance."⟩,
-    ⟨``targets_vector, .impl, s, f, "L538-L591", ["attribute.textLength"], "textLength is shared by the wrapped lines."⟩,
-    ⟨``spacing_reaches_target, .impl, s, f, "L593-L688", ["attribute.lengthAdjust"], "Spacing gaps make the line reach its target."⟩,
-    ⟨``visible_count_le, .impl, s, f, "L593-L688", [], "At most every cluster is visible."⟩,
-    ⟨``rendered_text_length, .impl, s, f, "L593-L688", ["attribute.textLength"], "textLength lines render at the target."⟩ ]
+    ⟨``targets_without_length, .impl, s, f, "L539-L592", ["attribute.textLength"], "Without textLength lines keep their advance."⟩,
+    ⟨``targets_vector, .impl, s, f, "L539-L592", ["attribute.textLength"], "textLength is shared by the wrapped lines."⟩,
+    ⟨``spacing_reaches_target, .impl, s, f, "L594-L689", ["attribute.lengthAdjust"], "Spacing gaps make the line reach its target."⟩,
+    ⟨``visible_count_le, .impl, s, f, "L594-L689", [], "At most every cluster is visible."⟩,
+    ⟨``rendered_text_length, .impl, s, f, "L594-L689", ["attribute.textLength"], "textLength lines render at the target."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping

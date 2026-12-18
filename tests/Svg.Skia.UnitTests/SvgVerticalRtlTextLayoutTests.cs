@@ -150,6 +150,28 @@ public class SvgVerticalRtlTextLayoutTests
             "Expected the marker to remain inside the vertical inline-size clip span.");
     }
 
+    [Fact]
+    public void CreateWrappedLayout_ForcedBreakKeepsOverflowMarker()
+    {
+        // An over-long line that ends in a forced break still overflows (formal finding: the forced
+        // break used to flush the line as not overflowing, so no text-overflow marker was drawn).
+        var plan = CreatePlan("ABCD\nE", whiteSpace: SvgWhiteSpace.PreLine);
+        var clusterAdvances = CreateClusterAdvances(plan, 10f);
+        var options = CreateOptions(
+            flow: "HorizontalLeftToRight",
+            origin: new SKPoint(10f, 10f),
+            inlineSize: 25f,
+            lineAdvance: 12f,
+            overflowMarker: "\u2026",
+            overflowMarkerAdvance: 5f);
+
+        var layout = CreateWrappedLayout(plan, clusterAdvances, options);
+        var lines = GetItems(layout, "Lines");
+
+        Assert.True(lines.Count >= 2);
+        Assert.NotNull(lines[0].GetType().GetProperty("OverflowMarker")!.GetValue(lines[0]));
+    }
+
     private static object CreatePlan(
         string text,
         string direction = "LeftToRight",

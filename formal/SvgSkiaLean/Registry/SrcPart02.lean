@@ -28,7 +28,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode
 import SvgSkiaLean.Src.SvgSceneGraph.BidiClass
 import SvgSkiaLean.Src.SvgSceneGraph.CssCalcValueKind
 import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeFlow
-import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeLineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.InlineSizeTextPathFlowRunKind
 import SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement
@@ -178,7 +177,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal
@@ -229,13 +227,13 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrapSegments
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrappedTextLength
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLength
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLineBreakBoundary
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPathPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize
@@ -250,6 +248,8 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -283,7 +283,6 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.BidiClass.laws,
   SvgSkiaLean.Src.SvgSceneGraph.CssCalcValueKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.InlineSizeFlow.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.InlineSizeLineBreakClass.laws,
   SvgSkiaLean.Src.SvgSceneGraph.InlineSizeTextPathFlowRunKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass.laws,
   SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement.laws,
@@ -433,7 +432,6 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal.laws,
@@ -484,13 +482,13 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrappedTextLength.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLength.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextLineBreakBoundary.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPathPlacement.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize.laws,
@@ -504,7 +502,9 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverGeneral.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

@@ -165,6 +165,6 @@ def laws : List LawEntry :=
     ⟨``text_length_hits_target, .impl, s, g, "L51-L67", tl, "Distributing over the counted gaps reaches textLength exactly."⟩,
     ⟨``effective_gap_absolute, .impl, s, g, "L86-L93", tl ++ ["attribute.x"], "There is no adjustable gap before an absolutely positioned code point."⟩,
     ⟨``effective_gap_vectors, .impl, s, g, "L86-L93", tl, "Gap vectors."⟩,
-    ⟨``terminal_last, .impl, s, g, "L566-L582", ["text.WhiteSpace"], "The last content node is terminal; a later text element is not."⟩ ]
+    ⟨``terminal_last, .impl, s, g, "L571-L631", ["text.WhiteSpace"], "The last content node is terminal; a later text element is not."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedTextLength

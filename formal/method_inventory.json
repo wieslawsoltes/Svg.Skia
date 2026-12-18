@@ -20575,169 +20575,19 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs": {
-      "sha256": "e082cd1dd45506932d7b6c0f1f02cccca262e8ac98c68086317292973d74626a",
-      "lines": 476,
+      "sha256": "205aee096a46a040ea1d1bf57e79062d649217c0305dff056e7036f684f211e8",
+      "lines": 31,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.AllowsInlineSizeSoftWrapOpportunity",
-          "start": 41,
-          "end": 56,
+          "start": 9,
+          "end": 24,
           "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.GetInlineSizeCodepointScalar",
-          "start": 58,
-          "end": 61,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeTypographicBreakBoundary",
-          "start": 63,
-          "end": 69,
-          "decisions": 3
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeEmergencyBreakSuppressed",
-          "start": 71,
-          "end": 79,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.GetInlineSizeLineBreakClass",
-          "start": 81,
-          "end": 208,
-          "decisions": 31
-        },
-        {
-          "name": "SvgSceneTextCompiler.ClassifyInlineSizeCjkLineBreakClass",
-          "start": 210,
-          "end": 245,
-          "decisions": 6
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeBreakProhibitedBefore",
-          "start": 247,
-          "end": 269,
-          "decisions": 3
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeBreakProhibitedAfter",
-          "start": 271,
-          "end": 285,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeAlphabeticNoBreak",
-          "start": 287,
-          "end": 293,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeAlphabeticLike",
-          "start": 295,
-          "end": 301,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeCjkBreakClass",
-          "start": 303,
-          "end": 307,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeWordInitialHyphenBreak",
-          "start": 309,
-          "end": 322,
-          "decisions": 4
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeNumericExpressionNoBreak",
-          "start": 324,
-          "end": 354,
-          "decisions": 10
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeNumericJoinerClass",
-          "start": 356,
-          "end": 361,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeNumericScalar",
-          "start": 363,
-          "end": 371,
-          "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.IsWhitespaceScalar",
-          "start": 373,
-          "end": 376,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeOpeningPunctuation",
-          "start": 378,
-          "end": 384,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeNonEastAsianClosingToAlnumNoBreak",
-          "start": 386,
-          "end": 392,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeAlnumToNonEastAsianOpeningNoBreak",
-          "start": 394,
-          "end": 400,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulSyllableNoBreak",
-          "start": 402,
-          "end": 412,
-          "decisions": 5
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeRegionalIndicatorPairNoBreak",
-          "start": 414,
-          "end": 439,
-          "decisions": 4
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeComplexContextCodepoint",
-          "start": 441,
-          "end": 447,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulJamoL",
-          "start": 449,
-          "end": 452,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulJamoV",
-          "start": 454,
-          "end": 457,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulJamoT",
-          "start": 459,
-          "end": 462,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulLvSyllable",
-          "start": 464,
-          "end": 468,
-          "decisions": 1
-        },
-        {
-          "name": "SvgSceneTextCompiler.IsInlineSizeHangulLvtSyllable",
-          "start": 470,
-          "end": 474,
+          "start": 26,
+          "end": 29,
           "decisions": 1
         }
       ]
@@ -21445,14 +21295,14 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part07.cs": {
-      "sha256": "bba8be8d082038a92ec009762f2ac93da6996d84553eaf918683ca51454d477f",
+      "sha256": "eb3969fe8872038cb73925e3b378ec229cc49224e2b75a43aab0e62d979d96a8",
       "lines": 380,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.AppendTextClipPathNodes",
           "start": 21,
           "end": 290,
-          "decisions": 68
+          "decisions": 67
         },
         {
           "name": "SvgSceneTextCompiler.AppendTextClipPathBase",
@@ -21469,14 +21319,14 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs": {
-      "sha256": "229681f6671d6d6e08032f2c3d5d44df4a43890297c4f4db99f195f178c385fa",
+      "sha256": "89cb9fe4e266b2560e5bf9a49a23c748bcb4112affafb220da35435d29b25853",
       "lines": 618,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.DrawTextNodes",
           "start": 21,
           "end": 422,
-          "decisions": 90
+          "decisions": 89
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawWrappedInlineSizeTextLengthLayout",
@@ -21829,7 +21679,7 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part12.cs": {
-      "sha256": "b18a4097fa0fde4aef9fe07b861085352d0177326dd9a824a5074b0534669779",
+      "sha256": "42c0daeb0fc645e5b02c38944c3c73851379deeb9c1ec01a19757ec3a9becfdc",
       "lines": 569,
       "methods": [
         {
@@ -21890,7 +21740,7 @@
           "name": "SvgSceneTextCompiler.MeasureTextNodes",
           "start": 340,
           "end": 567,
-          "decisions": 53
+          "decisions": 52
         }
       ]
     },
@@ -22039,8 +21889,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part14.cs": {
-      "sha256": "addd032d7b15bfb55e77bef0f98acbfbcebd73c77b7d5511b7fc5b433a7a499e",
-      "lines": 526,
+      "sha256": "eb7e0ff1fda21d91f8b5e5eefac67072f325da453645e5cc87bcddffb8670546",
+      "lines": 613,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryGetUniformRunRotation",
@@ -22189,19 +22039,43 @@
         {
           "name": "SvgSceneTextCompiler.RotatePath",
           "start": 404,
-          "end": 453,
+          "end": 457,
           "decisions": 12
         },
         {
+          "name": "SvgSceneTextCompiler.ExpandAxisAlignedShapeCommands",
+          "start": 464,
+          "end": 487,
+          "decisions": 7
+        },
+        {
+          "name": "SvgSceneTextCompiler.CreateRectContour",
+          "start": 489,
+          "end": 499,
+          "decisions": 0
+        },
+        {
+          "name": "SvgSceneTextCompiler.CreateOvalContour",
+          "start": 501,
+          "end": 514,
+          "decisions": 0
+        },
+        {
+          "name": "SvgSceneTextCompiler.CreateRoundRectContour",
+          "start": 516,
+          "end": 540,
+          "decisions": 2
+        },
+        {
           "name": "SvgSceneTextCompiler.ScalePathX",
-          "start": 455,
-          "end": 524,
+          "start": 542,
+          "end": 611,
           "decisions": 15
         },
         {
           "name": "SvgSceneTextCompiler.ScalePathX.ScaleCoordinate",
-          "start": 462,
-          "end": 465,
+          "start": 549,
+          "end": 552,
           "decisions": 0
         }
       ]
@@ -22357,8 +22231,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part16.cs": {
-      "sha256": "9156f4baeac393e899c9fcac50863b51004a72232f5e25867239575856793b18",
-      "lines": 540,
+      "sha256": "194543e9e315838f80b58da2e02a84287677f1790edf7062b94c1460a1026e40",
+      "lines": 562,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryCreateLinearDecorationPath",
@@ -22416,38 +22290,44 @@
         },
         {
           "name": "SvgSceneTextCompiler.GetContentNodeList",
-          "start": 213,
-          "end": 254,
+          "start": 217,
+          "end": 233,
+          "decisions": 3
+        },
+        {
+          "name": "SvgSceneTextCompiler.GetContentNodeListCore",
+          "start": 235,
+          "end": 276,
           "decisions": 11
         },
         {
           "name": "SvgSceneTextCompiler.ToContentNodeList",
-          "start": 256,
-          "end": 259,
+          "start": 278,
+          "end": 281,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.IsEmptyAltGlyph",
-          "start": 261,
-          "end": 274,
+          "start": 283,
+          "end": 296,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawSequentialTextRuns",
-          "start": 276,
-          "end": 393,
+          "start": 298,
+          "end": 415,
           "decisions": 20
         },
         {
           "name": "SvgSceneTextCompiler.TryMeasureSequentialTextRuns",
-          "start": 395,
-          "end": 516,
+          "start": 417,
+          "end": 538,
           "decisions": 25
         },
         {
           "name": "SvgSceneTextCompiler.CanMeasureSequentialTextRunsDirectly",
-          "start": 518,
-          "end": 538,
+          "start": 540,
+          "end": 560,
           "decisions": 5
         }
       ]
@@ -25525,133 +25405,133 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part41.cs": {
-      "sha256": "af1ed7ef2e62a626b76746d78c67cddf68ad2533efff1c58f1beeff61d011beb",
-      "lines": 543,
+      "sha256": "788579d8a635643ac536db4faba2138b240106d064dfb90d62503a4df521ef1c",
+      "lines": 546,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryUseAlreadyPreparedText",
           "start": 21,
-          "end": 78,
-          "decisions": 13
+          "end": 81,
+          "decisions": 15
         },
         {
           "name": "SvgSceneTextCompiler.GetTextWhiteSpaceModel",
-          "start": 80,
-          "end": 90,
+          "start": 83,
+          "end": 93,
           "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.NormalizeTextWhiteSpace",
-          "start": 92,
-          "end": 128,
+          "start": 95,
+          "end": 131,
           "decisions": 8
         },
         {
           "name": "SvgSceneTextCompiler.ApplyWhiteSpaceTrim",
-          "start": 130,
-          "end": 152,
+          "start": 133,
+          "end": 155,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.IsCssDocumentWhiteSpaceOnly",
-          "start": 154,
-          "end": 170,
+          "start": 157,
+          "end": 173,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.IsCssDocumentWhiteSpace",
-          "start": 172,
-          "end": 175,
+          "start": 175,
+          "end": 178,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.TrimCssDocumentWhiteSpace",
-          "start": 177,
-          "end": 180,
+          "start": 180,
+          "end": 183,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.TrimCssDocumentWhiteSpaceStart",
-          "start": 182,
-          "end": 191,
+          "start": 185,
+          "end": 194,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.TrimCssDocumentWhiteSpaceEnd",
-          "start": 193,
-          "end": 202,
+          "start": 196,
+          "end": 205,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.RemoveCssDocumentWhiteSpace",
-          "start": 204,
-          "end": 216,
+          "start": 207,
+          "end": 219,
           "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.TrimCssDocumentWhiteSpaceAroundLineBreaks",
-          "start": 218,
-          "end": 247,
+          "start": 221,
+          "end": 250,
           "decisions": 9
         },
         {
           "name": "SvgSceneTextCompiler.PreservesTextWhitespace",
-          "start": 249,
-          "end": 259,
+          "start": 252,
+          "end": 262,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.UsesPreLineWhitespace",
-          "start": 261,
-          "end": 266,
+          "start": 264,
+          "end": 269,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.UsesPreLineWhitespaceInTextSubtree",
-          "start": 268,
-          "end": 287,
+          "start": 271,
+          "end": 290,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.PreservesInlineLineBreaks",
-          "start": 289,
-          "end": 294,
+          "start": 292,
+          "end": 297,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.PreservesInlineLineBreaksInTextSubtree",
-          "start": 296,
-          "end": 315,
+          "start": 299,
+          "end": 318,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.HasDeclaredWhiteSpace",
-          "start": 317,
-          "end": 332,
+          "start": 320,
+          "end": 335,
           "decisions": 6
         },
         {
           "name": "SvgSceneTextCompiler.CollapsesTextWhitespace",
-          "start": 334,
-          "end": 337,
+          "start": 337,
+          "end": 340,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.PrepareResolvedContent",
-          "start": 339,
-          "end": 351,
+          "start": 342,
+          "end": 354,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawFlattenedRotatedSvgFontLayout",
-          "start": 353,
-          "end": 520,
+          "start": 356,
+          "end": 523,
           "decisions": 30
         },
         {
           "name": "SvgSceneTextCompiler.ContainsRotateValuesInTextSubtree",
-          "start": 522,
-          "end": 541,
+          "start": 525,
+          "end": 544,
           "decisions": 5
         }
       ]
@@ -25759,8 +25639,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part43.cs": {
-      "sha256": "2ff6bc70560ebc180e265e2d38ee356ffa30398979ae6799a192953a4f7f3c11",
-      "lines": 584,
+      "sha256": "8bd623920958fe2f4d2f67c7f713aac2db4dffc645b9cb5bdda0b01fdf7bf7ff",
+      "lines": 633,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.GetFlattenedTextLengthRangeAdvance",
@@ -25808,7 +25688,7 @@
           "name": "SvgSceneTextCompiler.TryCollectFlattenedTextCodepoints",
           "start": 170,
           "end": 308,
-          "decisions": 37
+          "decisions": 36
         },
         {
           "name": "SvgSceneTextCompiler.InjectCollapsedSiblingSpaces",
@@ -25838,7 +25718,7 @@
           "name": "SvgSceneTextCompiler.CountRenderedTextCodepoints",
           "start": 426,
           "end": 523,
-          "decisions": 19
+          "decisions": 18
         },
         {
           "name": "SvgSceneTextCompiler.EndsWithCollapsedSpace",
@@ -25848,8 +25728,14 @@
         },
         {
           "name": "SvgSceneTextCompiler.IsTerminalContentNode",
-          "start": 566,
-          "end": 582,
+          "start": 571,
+          "end": 612,
+          "decisions": 9
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsLastContentNode",
+          "start": 614,
+          "end": 631,
           "decisions": 3
         }
       ]
@@ -26833,14 +26719,14 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.Part03.cs": {
-      "sha256": "de889cf68c009a9a92ed89d036b78a4bc651ae60a7c0f11ae3653bd083c9777e",
+      "sha256": "883a760b62889430763c7d08483d95a527a3666c25f6531f41fe4bd7393275e0",
       "lines": 542,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryCollectTextContentMetricsNodes",
           "start": 15,
           "end": 284,
-          "decisions": 58
+          "decisions": 57
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateTextRunMetrics",
@@ -28495,8 +28381,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs": {
-      "sha256": "409835654db933bef12b5df5118bb1f6c641e3d4886d6f0a242db20e32ad9a38",
-      "lines": 691,
+      "sha256": "ae6a2a1ddbc74f47eea86d92261da59304b1e91a2821b2cd79a514da4a235fc3",
+      "lines": 692,
       "methods": [
         {
           "name": "SvgTextLayoutStyle.SvgTextLayoutStyle.ctor",
@@ -28579,7 +28465,7 @@
         {
           "name": "SvgTextLayoutPlanner.CreateWrappedClusterLines",
           "start": 457,
-          "end": 536,
+          "end": 537,
           "decisions": 11
         },
         {
@@ -28590,14 +28476,14 @@
         },
         {
           "name": "SvgTextLayoutPlanner.CreateWrappedTextLengthTargets",
-          "start": 538,
-          "end": 591,
+          "start": 539,
+          "end": 592,
           "decisions": 9
         },
         {
           "name": "SvgTextLayoutPlanner.CreateWrappedClusterPlacements",
-          "start": 593,
-          "end": 688,
+          "start": 594,
+          "end": 689,
           "decisions": 20
         }
       ]

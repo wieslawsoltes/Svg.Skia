@@ -412,6 +412,10 @@ internal static partial class SvgSceneTextCompiler
         var cos = (float)Math.Cos(radians);
         var sin = (float)Math.Sin(radians);
 
+        // Rect, round-rect and oval commands are axis-aligned by construction, so they are first spelled out as
+        // lines and arcs, which rotate exactly (#660).
+        ExpandAxisAlignedShapeCommands(path);
+
         for (var i = 0; i < path.Commands.Count; i++)
         {
             path.Commands[i] = path.Commands[i] switch
@@ -450,6 +454,89 @@ internal static partial class SvgSceneTextCompiler
                 _ => path.Commands[i]
             };
         }
+    }
+
+    /// <summary>
+    /// Replaces <see cref="AddRectPathCommand"/>, <see cref="AddRoundRectPathCommand"/> and <see cref="AddOvalPathCommand"/>
+    /// with the equivalent closed contour of move, line and arc commands (clockwise from the same start points Skia
+    /// uses), so that a rotation can map every command.
+    /// </summary>
+    internal static void ExpandAxisAlignedShapeCommands(SKPath path)
+    {
+        for (var i = path.Count - 1; i >= 0; i--)
+        {
+            List<PathCommand>? contour = path[i] switch
+            {
+                AddRectPathCommand rect => CreateRectContour(rect.Rect),
+                AddRoundRectPathCommand roundRect => CreateRoundRectContour(roundRect.Rect, roundRect.Rx, roundRect.Ry),
+                AddOvalPathCommand oval => CreateOvalContour(oval.Rect),
+                _ => null
+            };
+
+            if (contour is null)
+            {
+                continue;
+            }
+
+            path.RemoveAt(i);
+            for (var j = 0; j < contour.Count; j++)
+            {
+                path.Insert(i + j, contour[j]);
+            }
+        }
+    }
+
+    private static List<PathCommand> CreateRectContour(SKRect rect)
+    {
+        return new List<PathCommand>
+        {
+            new MoveToPathCommand(rect.Left, rect.Top),
+            new LineToPathCommand(rect.Right, rect.Top),
+            new LineToPathCommand(rect.Right, rect.Bottom),
+            new LineToPathCommand(rect.Left, rect.Bottom),
+            new ClosePathCommand()
+        };
+    }
+
+    private static List<PathCommand> CreateOvalContour(SKRect rect)
+    {
+        var rx = rect.Width / 2f;
+        var ry = rect.Height / 2f;
+        var cx = rect.Left + rx;
+        var cy = rect.Top + ry;
+        return new List<PathCommand>
+        {
+            new MoveToPathCommand(rect.Right, cy),
+            new ArcToPathCommand(rx, ry, 0f, SKPathArcSize.Small, SKPathDirection.Clockwise, rect.Left, cy),
+            new ArcToPathCommand(rx, ry, 0f, SKPathArcSize.Small, SKPathDirection.Clockwise, rect.Right, cy),
+            new ClosePathCommand()
+        };
+    }
+
+    private static List<PathCommand> CreateRoundRectContour(SKRect rect, float rx, float ry)
+    {
+        rx = Math.Min(Math.Abs(rx), rect.Width / 2f);
+        ry = Math.Min(Math.Abs(ry), rect.Height / 2f);
+        if (!(rx > 0f) || !(ry > 0f))
+        {
+            return CreateRectContour(rect);
+        }
+
+        const SKPathArcSize small = SKPathArcSize.Small;
+        const SKPathDirection clockwise = SKPathDirection.Clockwise;
+        return new List<PathCommand>
+        {
+            new MoveToPathCommand(rect.Left + rx, rect.Top),
+            new LineToPathCommand(rect.Right - rx, rect.Top),
+            new ArcToPathCommand(rx, ry, 0f, small, clockwise, rect.Right, rect.Top + ry),
+            new LineToPathCommand(rect.Right, rect.Bottom - ry),
+            new ArcToPathCommand(rx, ry, 0f, small, clockwise, rect.Right - rx, rect.Bottom),
+            new LineToPathCommand(rect.Left + rx, rect.Bottom),
+            new ArcToPathCommand(rx, ry, 0f, small, clockwise, rect.Left, rect.Bottom - ry),
+            new LineToPathCommand(rect.Left, rect.Top + ry),
+            new ArcToPathCommand(rx, ry, 0f, small, clockwise, rect.Left + rx, rect.Top),
+            new ClosePathCommand()
+        };
     }
 
     private static void ScalePathX(SKPath path, SKPoint pivot, float scaleX)

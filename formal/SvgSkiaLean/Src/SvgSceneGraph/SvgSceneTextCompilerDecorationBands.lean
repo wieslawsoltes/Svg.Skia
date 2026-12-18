@@ -190,8 +190,8 @@ def laws : List LawEntry :=
     ⟨``skia_metrics_iff, .impl, s, f, "L156-L169", [], "CanUseSkiaTextMetrics fails only when an SVG font lays the text out."⟩,
     ⟨``skia_metrics_without_fonts, .impl, s, f, "L171-L183", [], "CanUseSkiaTextMetrics (paint overload) fails only with an SVG font layout."⟩,
     ⟨``content_nodes_no_foreign, .impl, s, f, "L185-L211", [], "GetContentNodes never yields foreign elements."⟩,
-    ⟨``content_node_list_eq, .impl, s, f, "L213-L254", [], "GetContentNodeList equals the GetContentNodes enumeration."⟩,
-    ⟨``empty_alt_glyph_iff, .impl, s, f, "L261-L274", ["element.altGlyph"], "IsEmptyAltGlyph: no text child and no character data."⟩,
-    ⟨``measure_directly_nonempty, .impl, s, f, "L518-L538", [], "Direct sequential measurement needs at least one horizontal run."⟩ ]
+    ⟨``content_node_list_eq, .impl, s, f, "L217-L276", [], "GetContentNodeList equals the GetContentNodes enumeration."⟩,
+    ⟨``empty_alt_glyph_iff, .impl, s, f, "L283-L296", ["element.altGlyph"], "IsEmptyAltGlyph: no text child and no character data."⟩,
+    ⟨``measure_directly_nonempty, .impl, s, f, "L540-L560", [], "Direct sequential measurement needs at least one horizontal run."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationBands
