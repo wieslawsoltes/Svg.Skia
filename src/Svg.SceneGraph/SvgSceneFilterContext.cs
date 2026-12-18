@@ -4030,7 +4030,8 @@ internal sealed class SvgSceneFilterContext
     {
         TransformsService.GetOptionalNumbers(svgConvolveMatrix.Order, 3f, 3f, out var orderX, out var orderY);
 
-        if (orderX <= 0f || orderY <= 0f)
+        // SVG 1.1 15.13 (filters.feConvolveMatrixElement#3): order values must be integers > 0.
+        if (!IsValidConvolveOrder(orderX) || !IsValidConvolveOrder(orderY))
         {
             return default;
         }
@@ -4086,8 +4087,12 @@ internal sealed class SvgSceneFilterContext
         {
             targetY = (int)Math.Floor(orderY / 2f);
         }
-        targetX = Math.Max(0, Math.Min(targetX, (int)orderX - 1));
-        targetY = Math.Max(0, Math.Min(targetY, (int)orderY - 1));
+        // SVG 1.1 15.13 (filters.feConvolveMatrixElement#6, #7): 0 <= targetX < orderX and
+        // 0 <= targetY < orderY; any other value puts the primitive in error.
+        if (!IsValidConvolveTarget(targetX, kernelSize.Width) || !IsValidConvolveTarget(targetY, kernelSize.Height))
+        {
+            return default;
+        }
         var kernelOffset = new SKPointI(targetX, targetY);
         var tileMode = svgConvolveMatrix.EdgeMode switch
         {
@@ -4100,6 +4105,12 @@ internal sealed class SvgSceneFilterContext
 
         return SKImageFilter.CreateMatrixConvolution(kernelSize, kernel, gain, bias, kernelOffset, tileMode, convolveAlpha, input, cropRect);
     }
+
+    internal static bool IsValidConvolveOrder(float order)
+        => order > 0f && order <= int.MaxValue && Math.Floor(order) == order;
+
+    internal static bool IsValidConvolveTarget(int target, int order)
+        => target >= 0 && target < order;
 
     private SKPoint3 GetDirection(SvgDistantLight svgDistantLight)
     {

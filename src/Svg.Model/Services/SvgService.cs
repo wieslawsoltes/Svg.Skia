@@ -29,6 +29,91 @@ public static class SvgService
 
     private static byte[] GZipMagicHeaderBytes => new byte[] { 0x1f, 0x8b };
 
+    internal enum SvgCompressionKind
+    {
+        GZip,
+        ZLib,
+        RawDeflate
+    }
+
+    /// <summary>
+    /// Classifies a compressed SVG stream (SVG 1.1 G.3, conform.ConformingSVGViewers#10): gzip
+    /// (RFC 1952, magic 1F 8B), zlib-wrapped deflate (RFC 1950: CM = 8, CINFO &lt;= 7, no preset
+    /// dictionary, header check multiple of 31) or raw deflate (RFC 1951).
+    /// </summary>
+    internal static SvgCompressionKind GetCompressionKind(byte[] header)
+    {
+        if (header.Length >= 2 && header[0] == GZipMagicHeaderBytes[0] && header[1] == GZipMagicHeaderBytes[1])
+        {
+            return SvgCompressionKind.GZip;
+        }
+
+        if (header.Length >= 2
+            && (header[0] & 0x0F) == 8
+            && (header[0] >> 4) <= 7
+            && (header[1] & 0x20) == 0
+            && ((header[0] << 8) | header[1]) % 31 == 0)
+        {
+            return SvgCompressionKind.ZLib;
+        }
+
+        return SvgCompressionKind.RawDeflate;
+    }
+
+    internal static System.IO.MemoryStream Decompress(System.IO.Stream stream)
+    {
+        using var compressed = new System.IO.MemoryStream();
+        stream.CopyTo(compressed);
+        var bytes = compressed.ToArray();
+        var kind = GetCompressionKind(bytes);
+        var offset = kind == SvgCompressionKind.ZLib ? 2 : 0;
+        using var input = new System.IO.MemoryStream(bytes, offset, bytes.Length - offset);
+        using System.IO.Stream decoder = kind == SvgCompressionKind.GZip
+            ? new GZipStream(input, CompressionMode.Decompress)
+            : new DeflateStream(input, CompressionMode.Decompress);
+        var output = new System.IO.MemoryStream();
+        decoder.CopyTo(output);
+        output.Position = 0;
+        return output;
+    }
+
+    /// <summary>
+    /// Decodes RFC 3986 percent-escapes (<c>%HH</c>) into octets; other characters are UTF-8
+    /// encoded and malformed escapes are kept literally.
+    /// </summary>
+    internal static byte[] PercentDecode(string data)
+    {
+        var output = new System.IO.MemoryStream(data.Length);
+        var utf8 = new byte[4];
+        for (var i = 0; i < data.Length; i++)
+        {
+            var c = data[i];
+            if (c == '%' && i + 2 < data.Length
+                && TryHexValue(data[i + 1], out var high) && TryHexValue(data[i + 2], out var low))
+            {
+                output.WriteByte((byte)((high << 4) | low));
+                i += 2;
+                continue;
+            }
+
+            var length = char.IsHighSurrogate(c) && i + 1 < data.Length
+                ? Encoding.UTF8.GetBytes(data.ToCharArray(i++, 2), 0, 2, utf8, 0)
+                : Encoding.UTF8.GetBytes(new[] { c }, 0, 1, utf8, 0);
+            output.Write(utf8, 0, length);
+        }
+
+        return output.ToArray();
+    }
+
+    private static bool TryHexValue(char c, out int value)
+    {
+        value = c >= '0' && c <= '9' ? c - '0'
+            : c >= 'a' && c <= 'f' ? c - 'a' + 10
+            : c >= 'A' && c <= 'F' ? c - 'A' + 10
+            : -1;
+        return value >= 0;
+    }
+
     internal static HashSet<string> s_supportedFeatures = new()
     {
         "http://www.w3.org/TR/SVG11/feature#SVG",
@@ -875,7 +960,7 @@ public static class SvgService
                 var bytes = Convert.FromBase64String(data);
                 if (bytes.Length > 2)
                 {
-                    var isCompressed = bytes[0] == GZipMagicHeaderBytes[0] && bytes[1] == GZipMagicHeaderBytes[1];
+                    var isCompressed = GetCompressionKind(bytes) != SvgCompressionKind.RawDeflate;
                     if (isCompressed)
                     {
                         using var bytesStream = new System.IO.MemoryStream(bytes);
@@ -887,7 +972,8 @@ public static class SvgService
                 data = encoding.GetString(bytes);
             }
 
-            var buffer = Encoding.Default.GetBytes(data);
+            // RFC 2397: non-base64 data is percent-encoded (URL-escaped) octets.
+            var buffer = base64 ? Encoding.Default.GetBytes(data) : PercentDecode(data);
             using var stream = new System.IO.MemoryStream(buffer);
             return LoadSvg(stream, imageBaseUri, GetEffectiveSvgImageDocumentLoadOptions(svgOwnerElement));
         }
@@ -900,7 +986,7 @@ public static class SvgService
                 var bytes = Convert.FromBase64String(data);
                 if (bytes.Length > 2)
                 {
-                    var isCompressed = bytes[0] == GZipMagicHeaderBytes[0] && bytes[1] == GZipMagicHeaderBytes[1];
+                    var isCompressed = GetCompressionKind(bytes) != SvgCompressionKind.RawDeflate;
                     if (isCompressed)
                     {
                         using var bytesStream = new System.IO.MemoryStream(bytes);
@@ -913,7 +999,7 @@ public static class SvgService
             }
             else
             {
-                var bytes = Encoding.Default.GetBytes(data);
+                var bytes = PercentDecode(data);
                 using var stream = new System.IO.MemoryStream(bytes);
                 return LoadImage(assetLoader, stream, imageBaseUri, svgOwnerElement);
             }
@@ -973,10 +1059,7 @@ public static class SvgService
 
     private static SvgDocument LoadSvgz(System.IO.Stream stream, Uri baseUri, SvgDocumentLoadOptions? loadOptions, bool loadLinkedStylesheets = true)
     {
-        using var gzipStream = new GZipStream(stream, CompressionMode.Decompress);
-        using var memoryStream = new System.IO.MemoryStream();
-        gzipStream.CopyTo(memoryStream);
-        memoryStream.Position = 0;
+        using var memoryStream = Decompress(stream);
 
         return SvgDocumentCompatibilityLoader.Open<SvgDocument>(
             memoryStream,
@@ -1264,11 +1347,7 @@ public static class SvgService
     public static SvgDocument? OpenSvgz(string path, SvgParameters? parameters, bool captureCompatibilityStyleState)
     {
         using var fileStream = System.IO.File.OpenRead(path);
-        using var gzipStream = new GZipStream(fileStream, CompressionMode.Decompress);
-        using var memoryStream = new System.IO.MemoryStream();
-
-        gzipStream.CopyTo(memoryStream);
-        memoryStream.Position = 0;
+        using var memoryStream = Decompress(fileStream);
 
         return ApplyParameters(
             SvgDocumentCompatibilityLoader.Open<SvgDocument>(

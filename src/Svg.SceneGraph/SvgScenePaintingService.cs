@@ -26,6 +26,31 @@ internal sealed class SvgSceneContextPaint
 
 internal static class SvgScenePaintingService
 {
+    internal const float InitialStrokeMiterLimit = 4f;
+
+    /// <summary>
+    /// SVG 1.1 11.4 (painting.StrokeProperties#7, #8): a stroke-miterlimit must be a number greater
+    /// than or equal to 1; any other value is an error, so the declaration is ignored and the value
+    /// inherited from the nearest ancestor with a valid declaration (or the initial value 4) applies.
+    /// </summary>
+    internal static float ResolveStrokeMiterLimit(SvgElement element)
+    {
+        for (var current = element; current is not null; current = current.Parent)
+        {
+            if (current.Attributes.TryGetValue("stroke-miterlimit", out var value)
+                && value is float limit
+                && IsValidStrokeMiterLimit(limit))
+            {
+                return limit;
+            }
+        }
+
+        return InitialStrokeMiterLimit;
+    }
+
+    internal static bool IsValidStrokeMiterLimit(float value)
+        => value >= 1f && !float.IsInfinity(value);
+
     internal readonly record struct SolidFillPaintCacheKey(bool IsAntialias, SKColor Color, bool LinearRgb);
 
     internal sealed class GradientPaintCache
@@ -317,7 +342,7 @@ internal static class SvgScenePaintingService
             _ => SKStrokeJoin.Miter
         };
 
-        skPaint.StrokeMiter = svgVisualElement.StrokeMiterLimit;
+        skPaint.StrokeMiter = ResolveStrokeMiterLimit(svgVisualElement);
         skPaint.StrokeWidth = svgVisualElement.StrokeWidth.ToDeviceValue(UnitRenderingType.Other, svgVisualElement, skBounds);
         skPaint.IsStrokeNonScaling = svgVisualElement.VectorEffect == SvgVectorEffect.NonScalingStroke;
 

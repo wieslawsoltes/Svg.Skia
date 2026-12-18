@@ -669,7 +669,7 @@ internal static partial class SvgSceneTextCompiler
 
     private readonly record struct StretchedTextPathRun(SvgTextBase StyleSource, SvgTextBase CommandSource, SvgTextBase FilterSource, string Text, SKPath Path, IReadOnlyList<StretchedTextPathDecorationRun> Decorations);
 
-    private readonly record struct StretchedTextPathDecorationRun(TextDecorationLayer Layer, SKPath Path);
+    private readonly record struct StretchedTextPathDecorationRun(TextDecorationLayer Layer, SKPath Path, SvgTextDecoration Kind);
 
     private readonly record struct StretchedTextPathCluster(string Text, float NaturalOffset, float NaturalAdvance, SKPath? NaturalPath = null);
 
@@ -3651,11 +3651,19 @@ internal static partial class SvgSceneTextCompiler
         bool includeDecorations,
         Func<TextPaintPhase, float> drawPhase)
     {
+        // SVG 1.1 10.12 (text.TextDecorationProperties#2, #3) and CSS 2.1 16.3.1: underline and
+        // overline are drawn before the text is filled and stroked, line-through after it.
         var advance = 0f;
+        if (includeDecorations)
+        {
+            advance = Math.Max(advance, DrawDecorationKinds(SvgTextDecoration.Underline | SvgTextDecoration.Overline, drawPhase));
+        }
+
         for (var i = 0; i < 3; i++)
         {
             var phase = GetTextPaintPhase(paintOrderSource, i);
-            if (!ShouldDrawTextPaintPhase(phase, includeFill, includeStroke, includeDecorations))
+            if (phase == TextPaintPhase.Decorations ||
+                !ShouldDrawTextPaintPhase(phase, includeFill, includeStroke, includeDecorations))
             {
                 continue;
             }
@@ -3663,8 +3671,33 @@ internal static partial class SvgSceneTextCompiler
             advance = Math.Max(advance, drawPhase(phase));
         }
 
+        if (includeDecorations)
+        {
+            advance = Math.Max(advance, DrawDecorationKinds(SvgTextDecoration.LineThrough, drawPhase));
+        }
+
         return advance;
     }
+
+    [ThreadStatic]
+    private static SvgTextDecoration? s_decorationKindFilter;
+
+    private static float DrawDecorationKinds(SvgTextDecoration kinds, Func<TextPaintPhase, float> drawPhase)
+    {
+        var previous = s_decorationKindFilter;
+        s_decorationKindFilter = kinds;
+        try
+        {
+            return drawPhase(TextPaintPhase.Decorations);
+        }
+        finally
+        {
+            s_decorationKindFilter = previous;
+        }
+    }
+
+    private static bool ShouldDrawDecorationKind(SvgTextDecoration kind)
+        => s_decorationKindFilter is not { } filter || (filter & kind) != 0;
 
     private static TextPaintPhase GetTextPaintPhase(SvgVisualElement paintOrderSource, int index)
     {
@@ -5195,13 +5228,11 @@ internal static partial class SvgSceneTextCompiler
             glyphOrientation = glyphOrientation!.Trim();
             if (!glyphOrientation.Equals("auto", StringComparison.OrdinalIgnoreCase))
             {
-                if (glyphOrientation.EndsWith("deg", StringComparison.OrdinalIgnoreCase))
+                // SVG 1.1 10.7.3 (text.GlyphOrientation#4) and 4.2 <angle>: the angle is restricted to
+                // 0, 90, 180 and 270 degrees and is rounded to the closest permitted value.
+                if (Svg.DataTypes.SvgOrientConverter.TryParseAngle(glyphOrientation, out var angle))
                 {
-                    glyphOrientation = glyphOrientation.Substring(0, glyphOrientation.Length - 3);
-                }
-
-                if (float.TryParse(glyphOrientation, NumberStyles.Float, CultureInfo.InvariantCulture, out var explicitRotation))
-                {
+                    var explicitRotation = RoundGlyphOrientation(angle);
                     return IsUprightVerticalCodepoint(codepoint)
                         ? explicitRotation
                         : explicitRotation - 90f;
@@ -5210,6 +5241,17 @@ internal static partial class SvgSceneTextCompiler
         }
 
         return IsUprightVerticalCodepoint(codepoint) ? 0f : -90f;
+    }
+
+    /// <summary>
+    /// Rounds a glyph-orientation angle to the closest of 0, 90, 180 and 270 degrees (modulo 360;
+    /// a midpoint rounds up).
+    /// </summary>
+    internal static float RoundGlyphOrientation(float degrees)
+    {
+        var quarterTurns = (long)Math.Floor((degrees + 45d) / 90d);
+        var normalized = ((quarterTurns % 4) + 4) % 4;
+        return normalized * 90f;
     }
 
     private static bool IsUprightVerticalCodepoint(string codepoint)
@@ -8443,18 +8485,21 @@ internal static partial class SvgSceneTextCompiler
         SKCanvas canvas)
     {
         if (layer.Decorations.HasFlag(SvgTextDecoration.Overline) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.Overline) &&
             TryCreateLinearDecorationPath(startX, baselineY, advance, metricsPaint, metrics, SvgTextDecoration.Overline, out var overlinePath))
         {
             DrawDecorationPath(overlinePath, layer.PaintSource, fillPaint, strokePaint, canvas);
         }
 
         if (layer.Decorations.HasFlag(SvgTextDecoration.LineThrough) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.LineThrough) &&
             TryCreateLinearDecorationPath(startX, baselineY, advance, metricsPaint, metrics, SvgTextDecoration.LineThrough, out var lineThroughPath))
         {
             DrawDecorationPath(lineThroughPath, layer.PaintSource, fillPaint, strokePaint, canvas);
         }
 
         if (layer.Decorations.HasFlag(SvgTextDecoration.Underline) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.Underline) &&
             TryCreateLinearDecorationPath(startX, baselineY, advance, metricsPaint, metrics, SvgTextDecoration.Underline, out var underlinePath))
         {
             DrawDecorationPath(underlinePath, layer.PaintSource, fillPaint, strokePaint, canvas);
@@ -8473,18 +8518,21 @@ internal static partial class SvgSceneTextCompiler
         SKCanvas canvas)
     {
         if (layer.Decorations.HasFlag(SvgTextDecoration.Overline) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.Overline) &&
             TryCreatePositionedDecorationPath(placement, leftOffset, rightOffset, metricsPaint, metrics, SvgTextDecoration.Overline, out var overlinePath))
         {
             DrawDecorationPath(overlinePath, layer.PaintSource, fillPaint, strokePaint, canvas);
         }
 
         if (layer.Decorations.HasFlag(SvgTextDecoration.LineThrough) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.LineThrough) &&
             TryCreatePositionedDecorationPath(placement, leftOffset, rightOffset, metricsPaint, metrics, SvgTextDecoration.LineThrough, out var lineThroughPath))
         {
             DrawDecorationPath(lineThroughPath, layer.PaintSource, fillPaint, strokePaint, canvas);
         }
 
         if (layer.Decorations.HasFlag(SvgTextDecoration.Underline) &&
+            ShouldDrawDecorationKind(SvgTextDecoration.Underline) &&
             TryCreatePositionedDecorationPath(placement, leftOffset, rightOffset, metricsPaint, metrics, SvgTextDecoration.Underline, out var underlinePath))
         {
             DrawDecorationPath(underlinePath, layer.PaintSource, fillPaint, strokePaint, canvas);
@@ -15648,6 +15696,11 @@ internal static partial class SvgSceneTextCompiler
         for (var i = 0; i < decorations.Count; i++)
         {
             var decoration = decorations[i];
+            if (!ShouldDrawDecorationKind(decoration.Kind))
+            {
+                continue;
+            }
+
             var fillPaint = SvgScenePaintingService.IsValidFill(decoration.Layer.PaintSource)
                 ? SvgScenePaintingService.GetFillPaint(decoration.Layer.PaintSource, geometryBounds, assetLoader, ignoreAttributes, contextPaint)
                 : null;
@@ -17134,7 +17187,7 @@ internal static partial class SvgSceneTextCompiler
             return;
         }
 
-        decorations.Add(new StretchedTextPathDecorationRun(layer, stretchedDecorationPath));
+        decorations.Add(new StretchedTextPathDecorationRun(layer, stretchedDecorationPath, decorationKind));
     }
 
     private static bool TryWarpTextOutlinePath(

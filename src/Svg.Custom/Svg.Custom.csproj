@@ -69,6 +69,7 @@
     <Compile Remove="$(SvgSourcesBasePath)\Source\Css\ExCssQuery.cs" />
     <Compile Remove="$(SvgSourcesBasePath)\Source\Css\ExSvgElementOps.cs" />
     <Compile Remove="$(SvgSourcesBasePath)\Source\Paths\SvgPathBuilder.cs" />
+    <Compile Remove="$(SvgSourcesBasePath)\Source\DataTypes\SvgOrientConverter.cs" />
     <Compile Remove="$(SvgSourcesBasePath)\Source\Resources\svg11.dtd" />
     <Compile Remove="$(SvgSourcesBasePath)\Source\SvgElementFactory.cs" />
   </ItemGroup>
