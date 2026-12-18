@@ -43,6 +43,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCodepointScalars
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompileEntry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompiledRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeParsing
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeReferences
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationBands
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationDrawing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationLayers
@@ -55,6 +56,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerGeometrySignature
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineAdvance
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineBreakRules
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses
@@ -219,6 +221,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompileEntry.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompiledRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeParsing.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeReferences.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationBands.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationDrawing.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationLayers.laws,
@@ -231,6 +234,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineAdvance.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineBreakRules.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses.laws,

@@ -104,7 +104,7 @@
   "src/Svg.SceneGraph/SvgSceneTextCompiler.PreparedText.cs": 15,
   "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs": 48,
   "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.cs": 68,
-  "src/Svg.SceneGraph/SvgSceneTextCompiler.cs": 673,
+  "src/Svg.SceneGraph/SvgSceneTextCompiler.cs": 696,
   "src/Svg.SceneGraph/SvgSharedTextLayoutEngine.cs": 1,
   "src/Svg.SceneGraph/SvgTextBaselineResolver.cs": 1,
   "src/Svg.SceneGraph/SvgTextBidiResolver.cs": 7,
