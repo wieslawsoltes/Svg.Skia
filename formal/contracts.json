@@ -2085,6 +2085,18 @@
       "file": "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs",
       "pattern": "string\\.Concat\\(parentAddressKey, \"/\", indexText\\)",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGraphTextSupport.child_key_round_trip"
+    },
+    {
+      "id": "skia.model.text_shaping.quoted_tag_length",
+      "file": "src/Svg.Skia/SkiaModel.TextShaping.cs",
+      "pattern": "if \\(endQuote != 5\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelTextShaping.long_quoted_tag_rejected"
+    },
+    {
+      "id": "codegen.conversions.nan_literal",
+      "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs",
+      "pattern": "return \\\"float\\.NaN\\\";",
+      "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversions.nan_literal"
     }
   ]
 }
