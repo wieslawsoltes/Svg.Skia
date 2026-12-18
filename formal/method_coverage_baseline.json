@@ -56,7 +56,10 @@
   "src/Svg.Skia/SKSvgSettings.cs",
   "src/Svg.Skia/SkiaModel.Caching.cs",
   "src/Svg.Skia/SkiaModel.TextShaping.cs",
-  "src/Svg.Skia/SkiaModel.cs"
+  "src/Svg.Skia/SkiaModel.cs",
+  "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs",
+  "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
+  "src/Svg.Skia/SkiaSvgAssetLoader.cs"
  ],
  "minimum": {
   "src/ShimSkiaSharp/ClipPath.cs": 1,
@@ -113,7 +116,7 @@
   "src/Svg.Model/Services/PaintingService.cs": 7,
   "src/Svg.Model/Services/PathingService.cs": 4,
   "src/Svg.Model/Services/SvgGeometryService.cs": 3,
-  "src/Svg.Model/Services/SvgService.cs": 9,
+  "src/Svg.Model/Services/SvgService.cs": 44,
   "src/Svg.Model/Services/TransformsService.cs": 5,
   "src/Svg.Model/Services/VectorDrawableConverter.cs": 35,
   "src/Svg.SceneGraph/SvgCssShapeImageSampler.cs": 12,
@@ -161,8 +164,9 @@
   "src/Svg.Skia/SkiaModel.Caching.cs": 51,
   "src/Svg.Skia/SkiaModel.TextShaping.cs": 28,
   "src/Svg.Skia/SkiaModel.cs": 80,
-  "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": 2,
-  "src/Svg.Skia/SkiaSvgAssetLoader.cs": 2,
+  "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs": 15,
+  "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": 31,
+  "src/Svg.Skia/SkiaSvgAssetLoader.cs": 34,
   "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs": 1,
   "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs": 1,
   "src/Svg.Skia/TypefaceProviders/DocumentFontTypefaceProvider.cs": 1,

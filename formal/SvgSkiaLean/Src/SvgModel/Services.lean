@@ -19,12 +19,17 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
 import SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits

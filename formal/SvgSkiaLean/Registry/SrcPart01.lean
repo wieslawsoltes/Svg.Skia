@@ -189,12 +189,17 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
 import SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
+import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
@@ -245,11 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -444,12 +444,17 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgService.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions.laws,
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
@@ -499,12 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

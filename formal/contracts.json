@@ -2097,6 +2097,30 @@
       "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs",
       "pattern": "return \\\"float\\.NaN\\\";",
       "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversions.nan_literal"
+    },
+    {
+      "id": "skia.asset_loader.woff2_unsupported",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
+      "pattern": "knownFormat\\.Equals\\(\\\"woff\\\", StringComparison\\.OrdinalIgnoreCase\\) \\|\\|",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontFaces.woff2_unsupported"
+    },
+    {
+      "id": "skia.asset_loader.zlib_min_length",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
+      "pattern": "if \\(table\\.CompressedLength < 6\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontLoading.truncated_zlib_rejected"
+    },
+    {
+      "id": "skia.asset_loader.serif_default_ranges",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.cs",
+      "pattern": "if \\(codepoint <= 0x024F\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderMatching.latin_serif_eligible"
+    },
+    {
+      "id": "skia.asset_loader.paint_signature_shader_identity",
+      "file": "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs",
+      "pattern": "ReferenceEquals\\(Shader, other\\.Shader\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderKeys.shader_identity_matters"
     }
   ]
 }
