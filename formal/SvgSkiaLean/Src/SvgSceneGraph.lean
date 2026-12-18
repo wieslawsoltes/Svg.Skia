@@ -37,6 +37,10 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
@@ -84,7 +88,9 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintServerUse
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererChildren
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererPipeline
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRuntime

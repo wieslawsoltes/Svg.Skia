@@ -115,12 +115,17 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssProcessorPredicates
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
@@ -231,6 +236,10 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
@@ -241,15 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssSteps
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUnits
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUrl
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextDispatch
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -370,12 +370,17 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssProcessorPredicates.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory.laws,
@@ -486,6 +491,10 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerUseImage.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneConvolveMatrixValidation.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith.laws,
@@ -495,16 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssSteps.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUnits.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUrl.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextDispatch.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

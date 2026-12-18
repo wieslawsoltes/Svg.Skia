@@ -1766,6 +1766,72 @@
       "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part32.cs",
       "pattern": "AddCapacity\\(6 \\+ \\(4 \\* arcSteps\\)\\);",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextMetricsCaches.round_rect_capacity_exact"
+    },
+    {
+      "id": "css.import_scanning.keyword_boundary",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part04.cs",
+      "pattern": "boundaryIndex < endExclusive && IsCssIdentifierCharacter\\(cssText\\[boundaryIndex\\]\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.urlx_not_url"
+    },
+    {
+      "id": "css.import_scanning.empty_href_rejected",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part04.cs",
+      "pattern": "return !string\\.IsNullOrWhiteSpace\\(href\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.empty_url_rejected"
+    },
+    {
+      "id": "css.stylesheet_security.disabled_policy",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs",
+      "pattern": "SvgExternalResourcePolicy\\.Disabled => false",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity.disabled_loads_nothing"
+    },
+    {
+      "id": "css.stylesheet_security.trailing_separator",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs",
+      "pattern": "EnsureTrailingDirectorySeparator\\(baseDirectory\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity.sibling_prefix_not_under_base"
+    },
+    {
+      "id": "css.stylesheet_security.cycle_check",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part04.cs",
+      "pattern": "if \\(importChain\\.Contains\\(key\\)\\)\\s*\\{\\s*return false;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity.cycle_rejected"
+    },
+    {
+      "id": "css.media_queries.tolerance",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part03.cs",
+      "pattern": "currentPixels - 0\\.001d <= requestedPixels",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries.max_within_tolerance"
+    },
+    {
+      "id": "css.media_queries.landscape_inclusive",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part03.cs",
+      "pattern": "return mediaContext\\.WidthPixels >= mediaContext\\.HeightPixels;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries.square_is_landscape"
+    },
+    {
+      "id": "css.top_level_statements.charset_keeps_section",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part03.cs",
+      "pattern": "if \\(atRuleKind != CssAtRuleKind\\.Charset\\)\\s*\\{\\s*isInLeadingImportSection = false;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements.charset_keeps_import_section"
+    },
+    {
+      "id": "css.declaration_scanning.raw_name_count",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs",
+      "pattern": "name\\.Equals\\(\\\"y2\\\", StringComparison\\.OrdinalIgnoreCase\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning.raw_name_count"
+    },
+    {
+      "id": "css.root_selectors.operator_deferred",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs",
+      "pattern": "content\\[separatorIndex - 1\\] is '~' or '\\|' or '\\^' or '\\$' or '\\*'",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors.substring_operator_deferred"
+    },
+    {
+      "id": "css.rule_application.use_parent",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs",
+      "pattern": "scopedUseChild\\._parent = scopedUseElement;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication.use_parent_during_action"
     }
   ]
 }
