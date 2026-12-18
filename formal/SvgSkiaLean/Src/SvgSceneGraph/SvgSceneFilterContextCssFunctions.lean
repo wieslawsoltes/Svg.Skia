@@ -200,24 +200,23 @@ theorem shadow_needs_two_tokens {C : Type} (len : String → Option Rat) (col : 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``bad_item_invalidates, .impl, s, file, "L1501-L1578", ["property.filter"],
+  [ ⟨``bad_item_invalidates, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L16-L93", ["property.filter"],
       "One malformed item invalidates the whole CSS filter list."⟩,
-    ⟨``steps_match_items, .impl, s, file, "L1501-L1578", ["property.filter"],
+    ⟨``steps_match_items, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L16-L93", ["property.filter"],
       "A parsed CSS filter list has one step per item, in order."⟩,
-    ⟨``rule_table, .impl, s, file, "L1580-L1619", [],
+    ⟨``rule_table, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L95-L134", [],
       "Each CSS filter function reads its argument with its own rule and default."⟩,
-    ⟨``factor_range, .impl, s, file, "L1580-L1619", [],
+    ⟨``factor_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L95-L134", [],
       "Factor arguments are non-negative and clamped functions stay within [0, 1]."⟩,
-    ⟨``negative_factor_invalid, .impl, s, file, "L1580-L1619", [],
+    ⟨``negative_factor_invalid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L95-L134", [],
       "Negative factor arguments are invalid."⟩,
-    ⟨``blur_arg_nonneg, .impl, s, file, "L1580-L1619", ["filters.feGaussianBlurElement"],
+    ⟨``blur_arg_nonneg, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L95-L134", ["filters.feGaussianBlurElement"],
       "A CSS blur radius is non-negative (blank means 0)."⟩,
-    ⟨``two_lengths_defaults, .impl, s, file, "L1621-L1659", [],
+    ⟨``two_lengths_defaults, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L136-L174", [],
       "drop-shadow with two lengths has zero blur and uses currentColor."⟩,
-    ⟨``shadow_values_wellformed, .impl, s, file, "L1621-L1659", [],
+    ⟨``shadow_values_wellformed, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L136-L174", [],
       "An accepted drop-shadow carries dx, dy and a non-negative blur."⟩,
-    ⟨``shadow_needs_two_tokens, .impl, s, file, "L1621-L1659", [],
+    ⟨``shadow_needs_two_tokens, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L136-L174", [],
       "drop-shadow needs at least two tokens."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions

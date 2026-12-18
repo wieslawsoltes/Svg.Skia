@@ -88,20 +88,19 @@ theorem wrong_kind_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let file := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``missing_target_invalid, .impl, s, file, "L175-L217",
+  [ ⟨``missing_target_invalid, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L175-L217",
       ["linking.processingIRI#1", "linking.IRIReference"],
       "A reference to a missing element resolves to nothing (invalid reference)."⟩,
-    ⟨``inappropriate_target_invalid, .impl, s, file, "L210-L214", ["linking.processingIRI#2", "linking.processingIRI#11", "linking.processingIRI#12"],
+    ⟨``inappropriate_target_invalid, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L210-L214", ["linking.processingIRI#2", "linking.processingIRI#11", "linking.processingIRI#12"],
       "A reference to an inappropriate element kind resolves to nothing (svgElementById as T)."⟩,
-    ⟨``appropriate_target_resolved, .impl, s, file, "L175-L217", ["linking.IRIReference"],
+    ⟨``appropriate_target_resolved, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L175-L217", ["linking.IRIReference"],
       "A reference to an appropriate target is resolved."⟩,
-    ⟨``call_site_targets, .impl, s, file, "L175-L217",
+    ⟨``call_site_targets, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L175-L217",
       ["linking.processingIRI#4", "linking.processingIRI#11", "linking.processingIRI#12",
        "linking.processingIRI#14", "linking.processingIRI#15", "linking.processingIRI#16",
        "linking.processingIRI#17", "linking.processingIRI#18"],
       "Each typed call site accepts exactly the SVG 1.1 appropriate target kinds."⟩,
-    ⟨``wrong_kind_vectors, .impl, s, file, "L210-L214", ["linking.processingIRI#2", "linking.processingIRI#14", "linking.processingIRI#17", "linking.processingIRI#18"],
+    ⟨``wrong_kind_vectors, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L210-L214", ["linking.processingIRI#2", "linking.processingIRI#14", "linking.processingIRI#17", "linking.processingIRI#18"],
       "Concrete wrong-kind references are ignored; linear→radial gradient href is accepted."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences

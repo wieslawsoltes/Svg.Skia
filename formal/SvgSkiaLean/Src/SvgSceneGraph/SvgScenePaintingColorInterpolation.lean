@@ -67,14 +67,13 @@ theorem stops_match_space {C : Type} (toLinear : C → C) (ci : ColourInterpolat
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``srgb_interpolates_in_srgb, .impl, s, file, "L458-L508",
+  [ ⟨``srgb_interpolates_in_srgb, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L458-L508",
       ["painting.ColorInterpolationProperties#1", "property.color-interpolation"],
       "color-interpolation sRGB/auto: gradient stops are interpolated unchanged in sRGB."⟩,
-    ⟨``linear_rgb_interpolates_linearised, .impl, s, file, "L1013-L1023",
+    ⟨``linear_rgb_interpolates_linearised, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L444-L454",
       ["painting.ColorInterpolationProperties#2", "property.color-interpolation"],
       "color-interpolation linearRGB: stops are linearised and interpolated in linear sRGB."⟩,
-    ⟨``stops_match_space, .impl, s, file, "L741-L749", ["painting.ColorInterpolationProperties"],
+    ⟨``stops_match_space, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L172-L180", ["painting.ColorInterpolationProperties"],
       "Stop conversion and shader colour space always agree."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingColorInterpolation

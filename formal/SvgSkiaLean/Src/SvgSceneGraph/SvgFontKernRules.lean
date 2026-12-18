@@ -55,14 +55,13 @@ theorem no_rule_no_kerning {G : Type} (a b : G) : kerning ([] : List (Rule G)) a
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgFontTextRenderer"
-  let file := "src/Svg.SceneGraph/SvgFontTextRenderer.cs"
-  [ ⟨``empty_side_never_matches, .impl, s, file, "L2035-L2050", ["fonts.KernElements#2"],
+  [ ⟨``empty_side_never_matches, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part03.cs", "L396-L411", ["fonts.KernElements#2"],
       "A kern side with neither u nor g never matches."⟩,
-    ⟨``incomplete_rule_never_applies, .impl, s, file, "L2030-L2050", ["fonts.KernElements#2", "element.hkern"],
+    ⟨``incomplete_rule_never_applies, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part03.cs", "L391-L411", ["fonts.KernElements#2", "element.hkern"],
       "A kern rule missing u1/g1 or u2/g2 never applies."⟩,
-    ⟨``incomplete_rule_ignored, .impl, s, file, "L1202-L1213", ["fonts.KernElements#2"],
+    ⟨``incomplete_rule_ignored, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L399-L410", ["fonts.KernElements#2"],
       "Incomplete kern rules are ignored by GetKerning."⟩,
-    ⟨``no_rule_no_kerning, .impl, s, file, "L1202-L1213", ["fonts.KernElements"],
+    ⟨``no_rule_no_kerning, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L399-L410", ["fonts.KernElements"],
       "Without a matching kern rule there is no adjustment."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules

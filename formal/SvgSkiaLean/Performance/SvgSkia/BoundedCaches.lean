@@ -64,7 +64,7 @@ def laws : List LawEntry :=
       "Clear-on-full caches never exceed their limit."⟩,
     ⟨``insert_gt_bounded, .memory, s, "src/Svg.Skia/SkiaModel.TextShaping.cs", "L202-L208", [],
       "Clear-when-over-limit caches hold at most limit+1 entries."⟩,
-    ⟨``fold_insert_ge_bounded, .memory, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L734-L742", [],
+    ⟨``fold_insert_ge_bounded, .memory, s, "src/Svg.Skia/SkiaModel.Caching.Part01.cs", "L198-L206", [],
       "Any insertion sequence keeps bounded caches within the limit."⟩,
     ⟨``overflow_discards_working_set, .perf, s, "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs", "L1-L200", [],
       "PERF: clear-all eviction keeps 1 entry after overflow (hot set lost; LRU would keep limit-1)."⟩,

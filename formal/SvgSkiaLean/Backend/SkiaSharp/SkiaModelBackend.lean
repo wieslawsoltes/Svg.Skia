@@ -154,20 +154,19 @@ theorem skia_backend_refines_reference (α : Type) (B : SkiaSharp α) (cs : List
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/SkiaSharp"
-  let f := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``draw_cmd_eq_step, .backend, s, f, "L2513-L2783", ["render.RenderingOrder"],
+  [ ⟨``draw_cmd_eq_step, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L232-L502", ["render.RenderingOrder"],
       "SkiaModel.Draw translation of every shim command implements the reference step."⟩,
-    ⟨``draw_list_eq_run, .backend, s, f, "L2815-L2830", ["render.RenderingOrder"],
+    ⟨``draw_list_eq_run, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L534-L549", ["render.RenderingOrder"],
       "DrawPictureCommandsCore implements the reference run."⟩,
-    ⟨``non_scaling_rewrite_sound, .backend, s, f, "L2832-L2860", ["painting.StrokeProperties"],
+    ⟨``non_scaling_rewrite_sound, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L551-L579", ["painting.StrokeProperties"],
       "Non-scaling-stroke rewrite (pre-transform, ResetMatrix) preserves device geometry and state."⟩,
-    ⟨``image_image, .backend, s, f, "L2832-L2860", ["coords.NestedTransformations"],
+    ⟨``image_image, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L551-L579", ["coords.NestedTransformations"],
       "Mapping regions composes with matrix concatenation."⟩,
-    ⟨``set_matrix_total_irrelevant, .backend, s, f, "L2554-L2559", [],
+    ⟨``set_matrix_total_irrelevant, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L273-L278", [],
       "Recorded TotalMatrix is ignored by native replay (only DeltaMatrix is concatenated)."⟩,
-    ⟨``picture_cache_decision_irrelevant, .backend, s, f, "L2615-L2632", [],
+    ⟨``picture_cache_decision_irrelevant, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L334-L351", [],
       "Guarded picture rendering does not depend on the cache decision."⟩,
-    ⟨``skia_backend_refines_reference, .backend, s, f, "L2513-L2830", ["render.RenderingOrder"],
+    ⟨``skia_backend_refines_reference, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L232-L549", ["render.RenderingOrder"],
       "The SkiaSharp backend is lawful and emits the reference draw events."⟩ ]
 
 end SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend

@@ -118,17 +118,16 @@ theorem inflate_contains (l t w h : Rat) (hw : 0 ≤ w) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``rect_mapping_corners, .impl, s, file, "L4849-L4862", ["filters.feImageElement", "attribute.preserveAspectRatio"],
+  [ ⟨``rect_mapping_corners, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L554-L567", ["filters.feImageElement", "attribute.preserveAspectRatio"],
       "CreateRectMapping maps the source rect's corners onto the destination rect's corners."⟩,
-    ⟨``decompose_scale_positive, .impl, s, file, "L4864-L4878", [], "DecomposeScale never yields a non-positive scale."⟩,
-    ⟨``global_root_origin, .impl, s, file, "L4812-L4823", ["filters.feImageElement"],
+    ⟨``decompose_scale_positive, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L569-L583", [], "DecomposeScale never yields a non-positive scale."⟩,
+    ⟨``global_root_origin, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L517-L528", ["filters.feImageElement"],
       "The global root transform places content at the primitive subregion origin."⟩,
-    ⟨``pre_concat_apply, .impl, s, file, "L4797-L4810", [], "PreConcat applies the inner transform first."⟩,
-    ⟨``root_identity_target, .impl, s, file, "L4797-L4810", ["filters.feImageElement"],
+    ⟨``pre_concat_apply, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L502-L515", [], "PreConcat applies the inner transform first."⟩,
+    ⟨``root_identity_target, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L502-L515", ["filters.feImageElement"],
       "Under an identity target transform the root transform is the global root transform."⟩,
-    ⟨``picture_rules, .impl, s, file, "L4735-L4795", ["filters.feImageElement"],
+    ⟨``picture_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L440-L500", ["filters.feImageElement"],
       "feImage pictures need usable regions and an invertible transform; global layers only for skewed targets."⟩,
-    ⟨``inflate_contains, .impl, s, file, "L4735-L4795", [], "The inflated cull rect contains the original one."⟩ ]
+    ⟨``inflate_contains, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L440-L500", [], "The inflated cull rect contains the original one."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform

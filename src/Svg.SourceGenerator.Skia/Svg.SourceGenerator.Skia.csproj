@@ -28,8 +28,8 @@
     <Compile Include="..\Svg.CodeGen.Skia\SkiaCSharpCodeGen.cs">
       <Link>CodeGen\SkiaCSharpCodeGen.cs</Link>
     </Compile>
-    <Compile Include="..\Svg.CodeGen.Skia\SkiaCSharpModelExtensions.cs">
-      <Link>CodeGen\SkiaCSharpModelExtensions.cs</Link>
+    <Compile Include="..\Svg.CodeGen.Skia\SkiaCSharpModelExtensions*.cs">
+      <Link>CodeGen\%(Filename)%(Extension)</Link>
     </Compile>
     <Compile Include="..\Svg.CodeGen.Skia\SkiaCSharpCodeGenCounter.cs">
       <Link>CodeGen\SkiaCSharpCodeGenCounter.cs</Link>

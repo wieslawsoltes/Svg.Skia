@@ -119,26 +119,25 @@ theorem alpha_wraps_plain (c : Rect → Nat) (cache : List (Rect × Nat)) (r : R
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``key_equals_iff, .impl, s, file, "L3077-L3083", [],
+  [ ⟨``key_equals_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L470-L476", [],
       "Two transparent-black cache keys are equal exactly when their four edges are equal."⟩,
-    ⟨``key_equals_refl_nan, .impl, s, file, "L3077-L3083", [],
+    ⟨``key_equals_refl_nan, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L470-L476", [],
       "A cache key equals itself even with NaN edges (float.Equals semantics)."⟩,
-    ⟨``obj_equals_spec, .impl, s, file, "L3085-L3086", [],
+    ⟨``obj_equals_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L478-L479", [],
       "Equals(object) holds only for an equal cache key."⟩,
-    ⟨``usable_cacheable, .impl, s, file, "L3204-L3208", ["filters.FilterEffectsRegion"],
+    ⟨``usable_cacheable, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L16-L20", ["filters.FilterEffectsRegion"],
       "Every usable region is cacheable."⟩,
-    ⟨``cacheable_iff, .impl, s, file, "L3204-L3208", [],
+    ⟨``cacheable_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L16-L20", [],
       "A region is cacheable exactly when its four edges are finite."⟩,
-    ⟨``cache_hit, .impl, s, file, "L3173-L3202", ["filters.FilterElement"],
+    ⟨``cache_hit, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L566-L595", ["filters.FilterElement"],
       "A cached transparent-black filter is returned for the same region."⟩,
-    ⟨``cached_after_call, .impl, s, file, "L3173-L3202", [],
+    ⟨``cached_after_call, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L566-L595", [],
       "After a cacheable call the region is cached with the returned filter."⟩,
-    ⟨``cache_bounded, .impl, s, file, "L3173-L3202", [],
+    ⟨``cache_bounded, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L566-L595", [],
       "The process-wide transparent-black cache never exceeds 128 entries."⟩,
-    ⟨``uncacheable_not_stored, .impl, s, file, "L3173-L3202", [],
+    ⟨``uncacheable_not_stored, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L566-L595", [],
       "Regions with non-finite edges get a fresh filter and are not cached."⟩,
-    ⟨``alpha_wraps_plain, .impl, s, file, "L3173-L3202", ["filters.AccessingBackgroundImage"],
+    ⟨``alpha_wraps_plain, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L566-L595", ["filters.AccessingBackgroundImage"],
       "The alpha-only transparent black wraps the same cached plain filter."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack

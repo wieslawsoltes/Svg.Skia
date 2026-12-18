@@ -62,14 +62,13 @@ theorem collision_value_fits (h a a' b : Nat) (hb : b < 2 ^ 32) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Performance/Svg.Skia/RevisionHashing"
-  let f := "src/Svg.Skia/SkiaModel.Caching.cs"
-  [ ⟨``repeated_lookup_cost, .perf, s, f, "L595-L760", [],
+  [ ⟨``repeated_lookup_cost, .perf, s, "src/Svg.Skia/SkiaModel.Caching.Part01.cs", "L59-L224", [],
       "PERF DEFECT: every native cache lookup re-hashes the full object content (k draws x n bytes)."⟩,
-    ⟨``version_check_constant, .perf, s, f, "L1969-L1992", [],
+    ⟨``version_check_constant, .perf, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L279-L302", [],
       "A version-only validation would cost O(1) per lookup."⟩,
-    ⟨``revision_collision_constructible, .impl, s, f, "L2005-L2020", [],
+    ⟨``revision_collision_constructible, .impl, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L315-L330", [],
       "HAZARD: 32-bit revision hashes admit constructible collisions (stale native objects)."⟩,
-    ⟨``collision_value_fits, .impl, s, f, "L2005-L2020", [],
+    ⟨``collision_value_fits, .impl, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L315-L330", [],
       "Constructed collision values are valid 32-bit patterns (any float bit pattern)."⟩ ]
 
 end SvgSkiaLean.Performance.SvgSkia.RevisionHashing

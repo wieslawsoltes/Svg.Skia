@@ -47,19 +47,18 @@ theorem empty_selection_focus_is_start (c n : Int) (hn : n ≤ 0) : focus c n = 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SKSvg.Model"
-  let f := "src/Svg.Skia/SKSvg.Model.cs"
   [
-    ⟨``requested_end_fits_int, .impl, s, f, "L398-L407", ["text.TextLayout"],
+    ⟨``requested_end_fits_int, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L398-L407", ["text.TextLayout"],
       "The requested selection end saturates instead of overflowing int."⟩,
-    ⟨``requested_end_not_before_start, .impl, s, f, "L398-L407", [],
+    ⟨``requested_end_not_before_start, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L398-L407", [],
       "The requested selection end is not before charnum."⟩,
-    ⟨``bounded_end_within_text, .impl, s, f, "L409-L418", [],
+    ⟨``bounded_end_within_text, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L409-L418", [],
       "The bounded selection end never passes NumberOfChars."⟩,
-    ⟨``bounded_end_not_before_start, .impl, s, f, "L409-L418", [],
+    ⟨``bounded_end_not_before_start, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L409-L418", [],
       "The bounded end is not before an in-range charnum."⟩,
-    ⟨``focus_before_end, .impl, s, f, "L420-L423", [],
+    ⟨``focus_before_end, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L420-L423", [],
       "The focus character precedes the requested end."⟩,
-    ⟨``empty_selection_focus_is_start, .impl, s, f, "L398-L423", [],
+    ⟨``empty_selection_focus_is_start, .impl, s, "src/Svg.Skia/SKSvg.Model.cs", "L398-L423", [],
       "Empty selections focus their start."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange

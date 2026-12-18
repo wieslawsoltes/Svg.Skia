@@ -154,18 +154,17 @@ theorem malformed_aborts (p : String) (acc : Option String) (pre post : List Dec
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``declaration_end_is_semicolon, .impl, s, file, "L1220-L1277", ["attribute.style"],
+  [ ⟨``declaration_end_is_semicolon, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L245-L302", ["attribute.style"],
       "A declaration ends only at a semicolon character."⟩,
-    ⟨``scanner_vectors, .impl, s, file, "L1220-L1277", ["attribute.style"],
+    ⟨``scanner_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L245-L302", ["attribute.style"],
       "Quoted, parenthesised and escaped semicolons do not end a declaration; unbalanced quotes fail."⟩,
-    ⟨``separator_is_colon, .impl, s, file, "L1279-L1336", ["attribute.style"],
+    ⟨``separator_is_colon, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L304-L361", ["attribute.style"],
       "The name/value separator found is always a colon at top level."⟩,
-    ⟨``find_top_hits_target, .impl, s, file, "L1279-L1336", [],
+    ⟨``find_top_hits_target, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L304-L361", [],
       "The shared top-level scanner reports the index of a target character at or after the start."⟩,
-    ⟨``last_declaration_wins, .impl, s, file, "L1185-L1218", ["attribute.style"],
+    ⟨``last_declaration_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L210-L243", ["attribute.style"],
       "The last inline declaration of the property wins (case-insensitive names)."⟩,
-    ⟨``malformed_aborts, .impl, s, file, "L1185-L1218", ["attribute.style"],
+    ⟨``malformed_aborts, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L210-L243", ["attribute.style"],
       "A malformed inline declaration aborts the lookup."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInlineStyle

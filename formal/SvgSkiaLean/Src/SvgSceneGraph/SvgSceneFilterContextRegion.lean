@@ -176,31 +176,30 @@ theorem usable_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``usable_iff, .impl, s, file, "L5196-L5202", ["filters.FilterEffectsRegion"],
+  [ ⟨``usable_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L332-L338", ["filters.FilterEffectsRegion"],
       "IsUsableRegion accepts exactly the regions with finite edges and positive width and height."⟩,
-    ⟨``nonfinite_edge_unusable, .impl, s, file, "L5196-L5202", ["filters.FilterEffectsRegion"],
+    ⟨``nonfinite_edge_unusable, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L332-L338", ["filters.FilterEffectsRegion"],
       "A NaN or infinite edge makes a filter or primitive region unusable."⟩,
-    ⟨``is_finite_iff, .impl, s, file, "L5190-L5191", [],
+    ⟨``is_finite_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L326-L327", [],
       "IsFinite rejects NaN and both infinities and accepts every finite value."⟩,
-    ⟨``axis_aligned_iff, .impl, s, file, "L5193-L5194", [],
+    ⟨``axis_aligned_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L329-L330", [],
       "IsAxisAlignedScaleTranslate holds exactly when both skew terms are zero."⟩,
-    ⟨``convert_unit_finite, .impl, s, file, "L5204-L5222", ["filters.FilterPrimitiveSubRegion"],
+    ⟨``convert_unit_finite, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L340-L358", ["filters.FilterPrimitiveSubRegion"],
       "TryConvertUnit only accepts the parser's own unit and only when its value is finite."⟩,
-    ⟨``global_clip_only_with_global_layer, .impl, s, file, "L114-L116", ["filters.FilterEffectsRegion"],
+    ⟨``global_clip_only_with_global_layer, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L114-L116", ["filters.FilterEffectsRegion"],
       "GlobalClip is the transformed filter region on the global-layer path and null otherwise."⟩,
-    ⟨``reuse_iff, .impl, s, file, "L118-L118", [],
+    ⟨``reuse_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L118-L118", [],
       "A filter paint is reused across targets only without target source pictures or global feImage coordinates."⟩,
-    ⟨``filter_clip_is_region, .impl, s, file, "L399-L404", ["filters.FilterEffectsRegion"],
+    ⟨``filter_clip_is_region, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L399-L404", ["filters.FilterEffectsRegion"],
       "GetFilterClip clips to the filter region whenever it clips at all."⟩,
-    ⟨``filter_clip_dropped_iff, .impl, s, file, "L399-L404", ["filters.FilterEffectsRegion"],
+    ⟨``filter_clip_dropped_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L399-L404", ["filters.FilterEffectsRegion"],
       "The clip is dropped exactly for global feImage coordinates under a skewing target transform."⟩,
-    ⟨``transparent_black_defaults, .impl, s, file, "L406-L438",
+    ⟨``transparent_black_defaults, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L406-L438",
       ["filters.FilterEffectsRegion", "attribute.filterUnits", "attribute.primitiveUnits"],
       "Without a filter element the transparent-black region uses -10%/-10%/120%/120% and OBB units."⟩,
-    ⟨``transparent_black_region_from_calc, .impl, s, file, "L406-L438", ["filters.FilterEffectsRegion"],
+    ⟨``transparent_black_region_from_calc, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L406-L438", ["filters.FilterEffectsRegion"],
       "TryInitializeTransparentBlackFilterRegion fails exactly when the region cannot be computed."⟩,
-    ⟨``usable_vectors, .impl, s, file, "L5196-L5202", ["filters.FilterEffectsRegion"],
+    ⟨``usable_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L332-L338", ["filters.FilterEffectsRegion"],
       "Zero-width and NaN/infinite regions are unusable; a positive finite region is usable."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextRegion

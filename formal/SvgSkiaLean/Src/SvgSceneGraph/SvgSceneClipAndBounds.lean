@@ -64,13 +64,12 @@ theorem clip_keeps_bounding_box {C : Type} (n : Node C) (c : Option C) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneCompiler.cs"
-  [ ⟨``invalid_clip_reference_ignored, .impl, s, file, "L4632-L4651",
+  [ ⟨``invalid_clip_reference_ignored, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part08.cs", "L104-L123",
       ["masking.EstablishingANewClippingPath#2", "property.clip-path"],
       "An invalid clip-path reference is treated as if clip-path were not specified."⟩,
-    ⟨``root_clips_to_viewport, .impl, s, file, "L1417-L1433", ["masking.InitialClippingPath#1"],
+    ⟨``root_clips_to_viewport, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part02.cs", "L299-L315", ["masking.InitialClippingPath#1"],
       "The outermost svg clips its content to its viewport."⟩,
-    ⟨``clip_keeps_bounding_box, .impl, s, file, "L2014-L2014", ["masking.clipPath-geometry#1"],
+    ⟨``clip_keeps_bounding_box, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs", "L308-L308", ["masking.clipPath-geometry#1"],
       "Clipping does not change the element's geometry bounding box."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds

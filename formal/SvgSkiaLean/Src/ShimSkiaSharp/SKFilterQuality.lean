@@ -68,6 +68,6 @@ def laws : List LawEntry := [
   ⟨``s_k_filter_quality_all_exhaustive, .impl, "ShimSkiaSharp/SKFilterQuality", "src/ShimSkiaSharp/SKFilterQuality.cs", "L5-L11", [], "SKFilterQuality constructor list is exhaustive."⟩,
   ⟨``s_k_filter_quality_values_distinct, .impl, "ShimSkiaSharp/SKFilterQuality", "src/ShimSkiaSharp/SKFilterQuality.cs", "L5-L11", [], "SKFilterQuality discriminants are pairwise distinct."⟩,
   ⟨``s_k_filter_quality_of_raw_value, .impl, "ShimSkiaSharp/SKFilterQuality", "src/ShimSkiaSharp/SKFilterQuality.cs", "L5-L11", [], "SKFilterQuality raw values round-trip."⟩,
-  ⟨``s_k_filter_quality_fallback_arm, .impl, "ShimSkiaSharp/SKFilterQuality", "src/Svg.Skia/SkiaModel.cs", "L1614-L1624", [], "Out-of-range raw SKFilterQuality values convert to Default via the fallback arm."⟩ ]
+  ⟨``s_k_filter_quality_fallback_arm, .impl, "ShimSkiaSharp/SKFilterQuality", "src/Svg.Skia/SkiaModel.Part02.cs", "L489-L499", [], "Out-of-range raw SKFilterQuality values convert to Default via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKFilterQuality

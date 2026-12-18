@@ -42,15 +42,14 @@ theorem order_irrelevant (supported : String → Bool) (a b : String) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let file := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``all_extensions_required, .impl, s, file, "L594-L623",
+  [ ⟨``all_extensions_required, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L48-L77",
       ["struct.ConditionalProcessingRequiredExtensionsAttribute#1", "attribute.requiredExtensions"],
       "requiredExtensions lists required extensions: each must be supported."⟩,
-    ⟨``no_registered_extensions, .impl, s, file, "L594-L623",
+    ⟨``no_registered_extensions, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L48-L77",
       ["struct.ConditionalProcessingRequiredExtensionsAttribute#1",
        "struct.ConditionalProcessingRequiredExtensionsAttribute"],
       "Without supported extensions every listed extension fails; absence passes."⟩,
-    ⟨``order_irrelevant, .impl, s, file, "L606-L621",
+    ⟨``order_irrelevant, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L60-L75",
       ["struct.ConditionalProcessingRequiredExtensionsAttribute#2"],
       "The whitespace-separated IRIs are tested individually."⟩ ]
 

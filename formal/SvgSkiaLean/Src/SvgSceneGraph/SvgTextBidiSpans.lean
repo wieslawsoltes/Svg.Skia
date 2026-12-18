@@ -93,14 +93,13 @@ theorem paragraph_input_is_whole_block {α : Type} (spans : List (Span α)) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextBidiResolver"
-  let file := "src/Svg.SceneGraph/SvgTextBidiResolver.cs"
-  [ ⟨``normal_span_direction_ignored, .impl, s, file, "L573-L618",
+  [ ⟨``normal_span_direction_ignored, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs", "L13-L58",
       ["text.RelationshipWithBiDirectionality#2", "property.unicode-bidi"],
       "A span with unicode-bidi:normal adds no bidi control: its direction has no effect."⟩,
-    ⟨``embed_override_use_direction, .impl, s, file, "L573-L618",
+    ⟨``embed_override_use_direction, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs", "L13-L58",
       ["text.RelationshipWithBiDirectionality#2", "property.direction"],
       "embed and bidi-override make the span's direction effective."⟩,
-    ⟨``paragraph_input_is_whole_block, .impl, s, file, "L499-L545",
+    ⟨``paragraph_input_is_whole_block, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L499-L545",
       ["text.RelationshipWithBiDirectionality#1", "text.RelationshipWithBiDirectionality"],
       "The bidi algorithm runs once over the whole paragraph text, spans only add controls."⟩ ]
 

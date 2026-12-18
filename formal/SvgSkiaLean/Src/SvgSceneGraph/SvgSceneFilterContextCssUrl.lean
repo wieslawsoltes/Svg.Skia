@@ -145,20 +145,19 @@ theorem split_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``consume_plain_url, .impl, s, file, "L1422-L1480", ["property.filter"],
+  [ ⟨``consume_plain_url, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L447-L505", ["property.filter"],
       "url(body) yields its body and leaves the following text unconsumed."⟩,
-    ⟨``consume_vectors, .impl, s, file, "L1422-L1480", ["property.filter"],
+    ⟨``consume_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L447-L505", ["property.filter"],
       "Quotes protect parentheses, matching quotes are stripped, url() and unterminated urls fail."⟩,
-    ⟨``single_url_iff, .impl, s, file, "L1482-L1499", ["property.filter"],
+    ⟨``single_url_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L507-L524", ["property.filter"],
       "A single url filter is one consumed url followed only by whitespace."⟩,
-    ⟨``single_url_vectors, .impl, s, file, "L1482-L1499", ["property.filter"],
+    ⟨``single_url_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L507-L524", ["property.filter"],
       "A url followed by another function is not a single url filter."⟩,
-    ⟨``only_ws_iff_skip_empty, .impl, s, file, "L2507-L2520", [],
+    ⟨``only_ws_iff_skip_empty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L459-L472", [],
       "IsOnlyCssWhitespace holds exactly when skipping whitespace reaches the end."⟩,
-    ⟨``split_tokens_nonempty, .impl, s, file, "L2456-L2497", [],
+    ⟨``split_tokens_nonempty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L408-L449", [],
       "SplitCssFilterArgs never yields an empty token."⟩,
-    ⟨``split_vectors, .impl, s, file, "L2456-L2497", [],
+    ⟨``split_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L408-L449", [],
       "Arguments split at top-level whitespace while parenthesised groups stay whole."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUrl

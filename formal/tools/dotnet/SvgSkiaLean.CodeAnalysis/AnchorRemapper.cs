@@ -75,6 +75,19 @@ public static partial class AnchorRemapper
                 changed++;
                 return $"{m.Groups[1].Value}\"{mapped.Value.File}\"{m.Groups[3].Value}\"L{mapped.Value.Start}-L{mapped.Value.End}\"";
             });
+            // Drop `let f := "…"` bindings that no entry references any more (Lean rejects unused lets).
+            foreach (var (name, _) in lets)
+            {
+                var letLine = new Regex(@"^[ \t]*let\s+" + Regex.Escape(name) + @"\s*:=\s*""[^""]*""\s*\r?\n", RegexOptions.Multiline);
+                var match = letLine.Match(updated);
+                var code = Regex.Replace(updated, "\"[^\"]*\"|--[^\\n]*|/-[\\s\\S]*?-/", " ");
+                if (match.Success &&
+                    Regex.Matches(code, @"(?<![A-Za-z0-9_.`])" + Regex.Escape(name) + @"(?![A-Za-z0-9_'])").Count == 1)
+                {
+                    updated = updated.Remove(match.Index, match.Length);
+                }
+            }
+
             if (updated != text)
             {
                 File.WriteAllText(path, updated);
@@ -99,10 +112,12 @@ public static partial class AnchorRemapper
                 continue;
             }
 
-            var pattern = new Regex(contract["pattern"]!.GetValue<string>());
+            // Same semantics as formal/tools/check_contracts.py: whole-line // comments removed, '.' matches newlines.
+            var pattern = new Regex(contract["pattern"]!.GetValue<string>(), RegexOptions.Singleline);
             foreach (var candidate in new[] { file }.Concat(split.NewFiles))
             {
-                if (pattern.IsMatch(File.ReadAllText(Path.Combine(repoRoot, candidate))))
+                var source = Regex.Replace(File.ReadAllText(Path.Combine(repoRoot, candidate)), @"(?m)^\s*//.*$", "");
+                if (pattern.IsMatch(source))
                 {
                     if (candidate != file)
                     {

@@ -80,8 +80,8 @@ def laws : List LawEntry := [
   ⟨``s_k_shader_tile_mode_all_exhaustive, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/ShimSkiaSharp/SKShaderTileMode.cs", "L5-L11", [], "SKShaderTileMode constructor list is exhaustive."⟩,
   ⟨``s_k_shader_tile_mode_values_distinct, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/ShimSkiaSharp/SKShaderTileMode.cs", "L5-L11", [], "SKShaderTileMode discriminants are pairwise distinct."⟩,
   ⟨``s_k_shader_tile_mode_of_raw_value, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/ShimSkiaSharp/SKShaderTileMode.cs", "L5-L11", [], "SKShaderTileMode raw values round-trip."⟩,
-  ⟨``s_k_shader_tile_mode_to_native_injective, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.cs", "L900-L910", [], "ToSKShaderTileMode is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_shader_tile_mode_to_native_name_preserving, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.cs", "L900-L910", [], "ToSKShaderTileMode maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_shader_tile_mode_fallback_arm, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.cs", "L900-L910", [], "Out-of-range raw SKShaderTileMode values convert to Clamp via the fallback arm."⟩ ]
+  ⟨``s_k_shader_tile_mode_to_native_injective, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.Part01.cs", "L345-L355", [], "ToSKShaderTileMode is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_shader_tile_mode_to_native_name_preserving, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.Part01.cs", "L345-L355", [], "ToSKShaderTileMode maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_shader_tile_mode_fallback_arm, .impl, "ShimSkiaSharp/SKShaderTileMode", "src/Svg.Skia/SkiaModel.Part01.cs", "L345-L355", [], "Out-of-range raw SKShaderTileMode values convert to Clamp via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKShaderTileMode

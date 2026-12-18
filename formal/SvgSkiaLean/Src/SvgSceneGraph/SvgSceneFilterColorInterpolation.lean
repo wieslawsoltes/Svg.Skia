@@ -73,18 +73,17 @@ theorem final_result_srgb {C : Type} (toLin toSrgb : C → C) (inv : ∀ c, toSr
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``input_in_primitive_space, .impl, s, file, "L3538-L3570",
+  [ ⟨``input_in_primitive_space, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L350-L382",
       ["painting.ColorInterpolationProperties#3", "painting.ColorInterpolationProperties#4",
        "property.color-interpolation-filters", "filters.FilterPrimitivesOverview"],
       "Inputs are converted into the primitive's color-interpolation-filters space before use."⟩,
-    ⟨``srgb_operations_in_srgb, .impl, s, file, "L869-L879",
+    ⟨``srgb_operations_in_srgb, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L445-L455",
       ["painting.ColorInterpolationProperties#3", "property.color-interpolation-filters"],
       "color-interpolation-filters sRGB: filter colour operations run on sRGB values."⟩,
-    ⟨``linear_operations_in_linear, .impl, s, file, "L869-L879",
+    ⟨``linear_operations_in_linear, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L445-L455",
       ["painting.ColorInterpolationProperties#4", "property.color-interpolation-filters"],
       "color-interpolation-filters linearRGB/auto: filter colour operations run on linear values."⟩,
-    ⟨``final_result_srgb, .impl, s, file, "L376-L382", ["property.color-interpolation-filters"],
+    ⟨``final_result_srgb, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L376-L382", ["property.color-interpolation-filters"],
       "The filter result is converted back to sRGB before compositing."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation

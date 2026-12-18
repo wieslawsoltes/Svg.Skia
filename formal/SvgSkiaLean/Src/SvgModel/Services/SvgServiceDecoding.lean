@@ -93,18 +93,17 @@ theorem percent_decode_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let file := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``gzip_magic_is_gzip, .impl, s, file, "L32-L61", ["conform.ConformingSVGViewers#10"],
+  [ ⟨``gzip_magic_is_gzip, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L32-L61", ["conform.ConformingSVGViewers#10"],
       "GetCompressionKind recognises the gzip magic 1F 8B."⟩,
-    ⟨``zlib_header_well_formed, .impl, s, file, "L32-L61", ["conform.ConformingSVGViewers#10"],
+    ⟨``zlib_header_well_formed, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L32-L61", ["conform.ConformingSVGViewers#10"],
       "A stream classified as zlib has a well-formed RFC 1950 header (CM = 8, CINFO <= 7, check % 31 = 0)."⟩,
-    ⟨``gzip_never_zlib, .impl, s, file, "L32-L61", ["conform.ConformingSVGViewers#10"],
+    ⟨``gzip_never_zlib, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L32-L61", ["conform.ConformingSVGViewers#10"],
       "gzip and zlib classifications are disjoint."⟩,
-    ⟨``standard_zlib_headers, .impl, s, file, "L32-L77", ["conform.ConformingSVGViewers#10", "conform.ConformingSVGViewers"],
+    ⟨``standard_zlib_headers, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L32-L77", ["conform.ConformingSVGViewers#10", "conform.ConformingSVGViewers"],
       "Standard zlib headers are decoded as deflate; others fall back to raw deflate."⟩,
-    ⟨``decode_encode, .impl, s, file, "L79-L115", ["linking.IRIReference"],
+    ⟨``decode_encode, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L79-L115", ["linking.IRIReference"],
       "PercentDecode inverts percent-encoding of any octet string (RFC 2397 data: URLs)."⟩,
-    ⟨``percent_decode_vectors, .impl, s, file, "L79-L115", ["linking.IRIReference"],
+    ⟨``percent_decode_vectors, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L79-L115", ["linking.IRIReference"],
       "PercentDecode vectors: escapes decode, malformed escapes are kept."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding

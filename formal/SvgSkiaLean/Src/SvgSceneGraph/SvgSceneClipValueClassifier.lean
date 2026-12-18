@@ -35,15 +35,14 @@ theorem none_is_css_wide : isCssWide kwNone = true := by decide
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneClipCompiler"
-  let f := "src/Svg.SceneGraph/SvgSceneClipCompiler.cs"
   [
-    ⟨``css_wide_not_url, .impl, s, f, "L222-L234", ["property.clip-path"],
+    ⟨``css_wide_not_url, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.cs", "L222-L234", ["property.clip-path"],
       "CSS-wide clip-path keywords are never classified as references."⟩,
-    ⟨``fragment_reference_is_url, .impl, s, f, "L230-L234", ["property.clip-path"],
+    ⟨``fragment_reference_is_url, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.cs", "L230-L234", ["property.clip-path"],
       "A leading # is a clip-path reference."⟩,
-    ⟨``url_function_is_url, .impl, s, f, "L230-L234", ["property.clip-path"],
+    ⟨``url_function_is_url, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.cs", "L230-L234", ["property.clip-path"],
       "url(...) is a clip-path reference."⟩,
-    ⟨``none_is_css_wide, .impl, s, f, "L222-L228", ["property.clip-path"],
+    ⟨``none_is_css_wide, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.cs", "L222-L228", ["property.clip-path"],
       "clip-path:none is a keyword value."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier

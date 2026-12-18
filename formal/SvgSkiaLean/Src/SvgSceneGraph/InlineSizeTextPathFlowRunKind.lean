@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.SceneGraph/SvgSceneTextCompiler.cs :: `InlineSizeTextPathFlowRunKind`
+  # src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs :: `InlineSizeTextPathFlowRunKind`
 
   Discriminants parsed from C#: `Text=0`, `TextPath=1`.
 -/
@@ -36,8 +36,8 @@ theorem inline_size_text_path_flow_run_kind_of_raw_value : ∀ x : InlineSizeTex
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``inline_size_text_path_flow_run_kind_all_exhaustive, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L614-L618", [], "InlineSizeTextPathFlowRunKind constructor list is exhaustive."⟩,
-  ⟨``inline_size_text_path_flow_run_kind_values_distinct, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L614-L618", [], "InlineSizeTextPathFlowRunKind discriminants are pairwise distinct."⟩,
-  ⟨``inline_size_text_path_flow_run_kind_of_raw_value, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L614-L618", [], "InlineSizeTextPathFlowRunKind raw values round-trip."⟩ ]
+  ⟨``inline_size_text_path_flow_run_kind_all_exhaustive, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L64-L68", [], "InlineSizeTextPathFlowRunKind constructor list is exhaustive."⟩,
+  ⟨``inline_size_text_path_flow_run_kind_values_distinct, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L64-L68", [], "InlineSizeTextPathFlowRunKind discriminants are pairwise distinct."⟩,
+  ⟨``inline_size_text_path_flow_run_kind_of_raw_value, .impl, "SvgSceneGraph/InlineSizeTextPathFlowRunKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L64-L68", [], "InlineSizeTextPathFlowRunKind raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.InlineSizeTextPathFlowRunKind

@@ -71,18 +71,17 @@ theorem miter_limit_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``resolved_is_valid, .impl, s, file, "L30-L52",
+  [ ⟨``resolved_is_valid, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L30-L52",
       ["painting.StrokeProperties#7", "property.stroke-miterlimit"],
       "ResolveStrokeMiterLimit always yields a miter limit >= 1."⟩,
-    ⟨``invalid_declaration_ignored, .impl, s, file, "L30-L52",
+    ⟨``invalid_declaration_ignored, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L30-L52",
       ["painting.StrokeProperties#8", "implnote.ErrorProcessing"],
       "A stroke-miterlimit below 1 is an error: the declaration is ignored and the inherited value applies."⟩,
-    ⟨``valid_declaration_wins, .impl, s, file, "L30-L52", ["painting.StrokeProperties#7"],
+    ⟨``valid_declaration_wins, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L30-L52", ["painting.StrokeProperties#7"],
       "A valid stroke-miterlimit declaration is used as is."⟩,
-    ⟨``no_valid_declaration_is_initial, .impl, s, file, "L30-L52", ["painting.StrokeProperties"],
+    ⟨``no_valid_declaration_is_initial, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L30-L52", ["painting.StrokeProperties"],
       "Without a valid declaration on the ancestor chain the initial value 4 applies."⟩,
-    ⟨``miter_limit_vectors, .impl, s, file, "L30-L52", ["painting.StrokeProperties#8"],
+    ⟨``miter_limit_vectors, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L30-L52", ["painting.StrokeProperties#8"],
       "Concrete stroke-miterlimit resolution vectors (0.5 under 2 gives 2; lone 0.5 gives 4)."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneStrokeMiterLimit

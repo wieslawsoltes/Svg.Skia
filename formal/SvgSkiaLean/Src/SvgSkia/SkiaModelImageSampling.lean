@@ -88,19 +88,18 @@ theorem export_is_truecolor (c : ColorType) : 3 * bitsPerChannel (exportColorTyp
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaModel"
-  let file := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``image_sampling_is_bicubic, .impl, s, file, "L1614-L1624",
+  [ ⟨``image_sampling_is_bicubic, .impl, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L489-L499",
       ["painting.ImageRenderingProperty#4", "painting.ImageRenderingProperty#8",
        "conform.ConformingSVGViewers#8", "property.image-rendering", "filters.feImageElement#1"],
       "Raster images are always resampled with the Mitchell bicubic filter (quality over speed)."⟩,
-    ⟨``image_sampling_at_least_bilinear, .impl, s, file, "L2606-L2611",
+    ⟨``image_sampling_at_least_bilinear, .impl, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L325-L330",
       ["painting.ImageRenderingProperty#1", "painting.ImageRenderingProperty#2",
        "painting.ImageRenderingProperty#3", "painting.ImageRenderingProperty#5",
        "conform.ConformingSVGViewers#21", "render.PaintingRasterImages#1"],
       "Raster image resampling is at least bilinear (better than nearest neighbour)."⟩,
-    ⟨``to_sampling_monotone, .impl, s, file, "L1614-L1624", ["property.image-rendering"],
+    ⟨``to_sampling_monotone, .impl, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L489-L499", ["property.image-rendering"],
       "ToSKSamplingOptions is monotone in filter quality."⟩,
-    ⟨``export_is_truecolor, .impl, "Svg.Skia/SKSvg.Model", "src/Svg.Skia/SKSvg.Model.cs", "L1205-L1250",
+    ⟨``export_is_truecolor, .impl, "Svg.Skia/SKSvg.Model", "src/Svg.Skia/SKSvg.Model.Part02.cs", "L117-L162",
       ["painting.ImageRenderingProperty#9"],
       "Rasterisation targets are Rgba8888 bitmaps (truecolor), independent of settings."⟩ ]
 

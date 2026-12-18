@@ -57,15 +57,14 @@ theorem zero_shadow_is_identity (src : Rect) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let f := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
   [
-    ⟨``region_contains_source, .impl, s, f, "L1127-L1147", ["filters.FilterEffectsRegion"],
+    ⟨``region_contains_source, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L152-L172", ["filters.FilterEffectsRegion"],
       "CSS filter regions contain the source bounds."⟩,
-    ⟨``drop_shadow_contains_shadow, .impl, s, f, "L1140-L1144", ["filters.FilterEffectsRegion"],
+    ⟨``drop_shadow_contains_shadow, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L165-L169", ["filters.FilterEffectsRegion"],
       "The drop-shadow region contains the blurred shadow."⟩,
-    ⟨``blur_inflates_three_sigma, .impl, s, f, "L1137-L1139", ["filters.FilterEffectsRegion"],
+    ⟨``blur_inflates_three_sigma, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L162-L164", ["filters.FilterEffectsRegion"],
       "blur(σ) inflates the region by 3σ per side."⟩,
-    ⟨``zero_shadow_is_identity, .impl, s, f, "L1140-L1144", ["filters.FilterEffectsRegion"],
+    ⟨``zero_shadow_is_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L165-L169", ["filters.FilterEffectsRegion"],
       "A zero drop shadow leaves the region unchanged."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCssFilterRegion

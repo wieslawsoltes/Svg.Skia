@@ -51,18 +51,17 @@ theorem language_prefix_rule :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let f := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``conditional_is_conjunction, .impl, s, f, "L597-L603", ["struct.ConditionalProcessing", "struct.ConditionalProcessingOverview"],
+  [ ⟨``conditional_is_conjunction, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L51-L57", ["struct.ConditionalProcessing", "struct.ConditionalProcessingOverview"],
       "Conditional processing is the conjunction of the three test attributes."⟩,
-    ⟨``absent_attribute_passes, .impl, s, f, "L480-L486", ["struct.ConditionalProcessingRequiredFeaturesAttribute", "attribute.requiredFeatures"],
+    ⟨``absent_attribute_passes, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L480-L486", ["struct.ConditionalProcessingRequiredFeaturesAttribute", "attribute.requiredFeatures"],
       "An absent test attribute evaluates to true."⟩,
-    ⟨``empty_attribute_fails, .impl, s, f, "L480-L496", ["struct.ConditionalProcessingRequiredExtensionsAttribute", "attribute.requiredExtensions"],
+    ⟨``empty_attribute_fails, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L480-L496", ["struct.ConditionalProcessingRequiredExtensionsAttribute", "attribute.requiredExtensions"],
       "An empty test attribute evaluates to false."⟩,
-    ⟨``no_extensions_registered_fails, .impl, s, f, "L509-L538", ["struct.ConditionalProcessingRequiredExtensionsAttribute"],
+    ⟨``no_extensions_registered_fails, .impl, s, "src/Svg.Model/Services/SvgService.cs", "L509-L538", ["struct.ConditionalProcessingRequiredExtensionsAttribute"],
       "With no supported extensions any requiredExtensions list fails."⟩,
-    ⟨``language_exact, .impl, s, f, "L613-L630", ["struct.ConditionalProcessingSystemLanguageAttribute", "attribute.systemLanguage"],
+    ⟨``language_exact, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L67-L84", ["struct.ConditionalProcessingSystemLanguageAttribute", "attribute.systemLanguage"],
       "A language tag matches itself."⟩,
-    ⟨``language_prefix_rule, .impl, s, f, "L613-L630", ["struct.ConditionalProcessingSystemLanguageAttribute"],
+    ⟨``language_prefix_rule, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L67-L84", ["struct.ConditionalProcessingSystemLanguageAttribute"],
       "A requested language matches system tags it prefixes up to a hyphen only."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgService

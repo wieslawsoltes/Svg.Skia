@@ -155,21 +155,20 @@ theorem short_hex_expands (r g b a : Fin 16) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``clamp_bounds, .impl, s, file, "L2354-L2362", [], "Clamp stays within [min, max]."⟩,
-    ⟨``clamp_identity_in_range, .impl, s, file, "L2354-L2362", [], "Clamp leaves in-range values unchanged."⟩,
-    ⟨``hue_to_rgb_between, .impl, s, file, "L2316-L2344", [],
+  [ ⟨``clamp_bounds, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L306-L314", [], "Clamp stays within [min, max]."⟩,
+    ⟨``clamp_identity_in_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L306-L314", [], "Clamp leaves in-range values unchanged."⟩,
+    ⟨``hue_to_rgb_between, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L268-L296", [],
       "HueToRgb yields a channel between p and q."⟩,
-    ⟨``zero_saturation_gray, .impl, s, file, "L2290-L2314", [],
+    ⟨``zero_saturation_gray, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L242-L266", [],
       "Zero saturation yields an achromatic colour."⟩,
-    ⟨``alpha_carried, .impl, s, file, "L2290-L2314", [], "CreateColorFromHsl carries the alpha byte through."⟩,
-    ⟨``hsl_vectors, .impl, s, file, "L2290-L2314", [],
+    ⟨``alpha_carried, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L242-L266", [], "CreateColorFromHsl carries the alpha byte through."⟩,
+    ⟨``hsl_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L242-L266", [],
       "hsl(0,100%,50%) is red, hsl(120,…) green, hsl(-120,…) wraps to blue, zero saturation is gray."⟩,
-    ⟨``from_hex_digits, .impl, s, file, "L2436-L2454", [], "FromHex decodes every hex digit in either case."⟩,
-    ⟨``from_hex_rejects, .impl, s, file, "L2436-L2454", [], "FromHex rejects non-hex characters."⟩,
-    ⟨``hex_byte_range, .impl, s, file, "L2422-L2434", [], "TryParseHexByte yields a byte."⟩,
-    ⟨``hex_vectors, .impl, s, file, "L2379-L2417", [], "#rgba and #rrggbbaa parse; other lengths and non-hex fail."⟩,
-    ⟨``short_hex_expands, .impl, s, file, "L2379-L2417", [],
+    ⟨``from_hex_digits, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L388-L406", [], "FromHex decodes every hex digit in either case."⟩,
+    ⟨``from_hex_rejects, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L388-L406", [], "FromHex rejects non-hex characters."⟩,
+    ⟨``hex_byte_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L374-L386", [], "TryParseHexByte yields a byte."⟩,
+    ⟨``hex_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L331-L369", [], "#rgba and #rrggbbaa parse; other lengths and non-hex fail."⟩,
+    ⟨``short_hex_expands, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L331-L369", [],
       "Short #rgba expands each nibble n to 17n."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath

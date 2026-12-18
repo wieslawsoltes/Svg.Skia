@@ -33,15 +33,14 @@ theorem separated_ranges_do_not_overlap (a1 a2 b1 b2 : Rat) (h : a2 ≤ b1) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextLineAreaProvider"
-  let f := "src/Svg.SceneGraph/SvgTextLineAreaProvider.cs"
   [
-    ⟨``overlap_symmetric, .impl, s, f, "L1012-L1015", [],
+    ⟨``overlap_symmetric, .impl, s, "src/Svg.SceneGraph/SvgTextLineAreaProvider.Part01.cs", "L43-L46", [],
       "Range overlap is symmetric."⟩,
-    ⟨``touching_ranges_do_not_overlap, .impl, s, f, "L1012-L1015", [],
+    ⟨``touching_ranges_do_not_overlap, .impl, s, "src/Svg.SceneGraph/SvgTextLineAreaProvider.Part01.cs", "L43-L46", [],
       "Ranges that only touch do not overlap."⟩,
-    ⟨``common_interior_point_overlaps, .impl, s, f, "L1012-L1015", [],
+    ⟨``common_interior_point_overlaps, .impl, s, "src/Svg.SceneGraph/SvgTextLineAreaProvider.Part01.cs", "L43-L46", [],
       "A shared interior point implies overlap."⟩,
-    ⟨``separated_ranges_do_not_overlap, .impl, s, f, "L600-L660", [],
+    ⟨``separated_ranges_do_not_overlap, .impl, s, "src/Svg.SceneGraph/SvgTextLineAreaProvider.cs", "L600-L660", [],
       "Shapes entirely before the band are excluded."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges

@@ -71,7 +71,16 @@ def parse_enum(body: str) -> list[tuple[str, int]] | None:
     return members or None
 
 
-def parse_converter(model: str, enum: str):
+def parse_converter(models: list[tuple[str, str]], enum: str):
+    """Find `ToSK…(Enum x)` in any `SkiaModel*.cs` file (the class is split into part files)."""
+    for rel, model in models:
+        conv = _parse_converter_in(model, enum)
+        if conv is not None:
+            return (*conv, rel)
+    return None
+
+
+def _parse_converter_in(model: str, enum: str):
     m = re.search(r"SkiaSharp\.(\w+) ToSK\w*\(" + enum + r" \w+\)\s*\{(.*?)\n    \}", model, re.S)
     if not m:
         return None
@@ -106,7 +115,7 @@ def render(cs_file: pathlib.Path, enum: str, members, conv, enum_line: tuple[int
     laws.append((f"{snake(T)}_values_distinct", f"L{enum_line[0]}-L{enum_line[1]}", rel, f"{T} discriminants are pairwise distinct."))
     laws.append((f"{snake(T)}_of_raw_value", f"L{enum_line[0]}-L{enum_line[1]}", rel, f"{T} raw values round-trip."))
     if conv is not None:
-        native, arms, fb, (l0, l1) = conv
+        native, arms, fb, (l0, l1), conv_file = conv
         nat_names = []
         for _, b in arms:
             if b not in nat_names:
@@ -131,10 +140,10 @@ def render(cs_file: pathlib.Path, enum: str, members, conv, enum_line: tuple[int
         injective = len(set(amap.get(n, fb) for n, _ in members)) == len(members)
         if injective:
             out.append(f"theorem {snake(T)}_to_native_injective : ∀ x y : {T}, toNative x = toNative y → x = y := by\n  intro x y; cases x <;> cases y <;> decide\n\n")
-            laws.append((f"{snake(T)}_to_native_injective", f"L{l0}-L{l1}", "src/Svg.Skia/SkiaModel.cs", f"ToSK{native[2:]} is injective (no two shim values collapse)."))
+            laws.append((f"{snake(T)}_to_native_injective", f"L{l0}-L{l1}", conv_file, f"ToSK{native[2:]} is injective (no two shim values collapse)."))
         if complete and all(a == b for a, b in arms):
             out.append(f"theorem {snake(T)}_to_native_name_preserving : ∀ x : {T}, (toNative x).csName = x.csName := by\n  intro x; cases x <;> rfl\n\n")
-            laws.append((f"{snake(T)}_to_native_name_preserving", f"L{l0}-L{l1}", "src/Svg.Skia/SkiaModel.cs", f"ToSK{native[2:]} maps every member to the same-named SkiaSharp member."))
+            laws.append((f"{snake(T)}_to_native_name_preserving", f"L{l0}-L{l1}", conv_file, f"ToSK{native[2:]} maps every member to the same-named SkiaSharp member."))
         if fb:
             maxv = max(v for _, v in members) + 1
             destructive = DESTRUCTIVE_FALLBACK.get(T)
@@ -145,7 +154,7 @@ def render(cs_file: pathlib.Path, enum: str, members, conv, enum_line: tuple[int
                 name = f"{snake(T)}_fallback_is_destructive"
                 summary = f"DEFECT: out-of-range raw {T} values convert to {fb} (erases destination) instead of SrcOver."
             out.append(f"theorem {name} : {stmt} := by decide\n\n")
-            laws.append((name, f"L{l0}-L{l1}", "src/Svg.Skia/SkiaModel.cs", summary))
+            laws.append((name, f"L{l0}-L{l1}", conv_file, summary))
     out.append("open SvgSkiaLean.Core.LawEntry in\ndef laws : List LawEntry := [\n")
     out.append(",\n".join(f"  ⟨``{n}, .impl, \"{"/".join(module.split(".")[2:-1] + [T])}\", \"{f}\", \"{ln}\", [], \"{s}\"⟩" for n, ln, f, s in laws))
     out.append(" ]\n\nend " + ns + "\n")
@@ -157,7 +166,8 @@ def lean_seg(part: str) -> str:
 
 
 def generate() -> dict[pathlib.Path, str]:
-    model = SKIA_MODEL.read_text(encoding="utf-8")
+    model = [(p.relative_to(ROOT).as_posix(), p.read_text(encoding="utf-8"))
+             for p in sorted(SKIA_MODEL.parent.glob("SkiaModel*.cs"))]
     files: dict[pathlib.Path, str] = {}
     manifest = json.loads((FORMAL / "codebase_manifest.json").read_text())
     for unit in manifest["units"]:
@@ -165,7 +175,7 @@ def generate() -> dict[pathlib.Path, str]:
     return files
 
 
-def generate_unit(model: str, src: pathlib.Path, out: pathlib.Path) -> dict[pathlib.Path, str]:
+def generate_unit(model: list[tuple[str, str]], src: pathlib.Path, out: pathlib.Path) -> dict[pathlib.Path, str]:
     files: dict[pathlib.Path, str] = {}
     is_shim = src == SHIM
     for cs in sorted(p for p in src.rglob("*.cs") if not ({"bin", "obj"} & set(p.relative_to(src).parts))):

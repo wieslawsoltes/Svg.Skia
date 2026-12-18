@@ -33,10 +33,9 @@ theorem eol_vectors : eol ['a', '\r', '\n', 'b', '\r', 'c'] = ['a', '\n', 'b', '
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``eol_no_cr, .impl, s, file, "L22420-L22424", ["text.WhiteSpace#1", "text.WhiteSpace"],
+  [ ⟨``eol_no_cr, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part41.cs", "L92-L96", ["text.WhiteSpace#1", "text.WhiteSpace"],
       "Character data reaches text layout with every CR normalised to LF."⟩,
-    ⟨``eol_vectors, .impl, s, file, "L22420-L22424", ["text.WhiteSpace#1"],
+    ⟨``eol_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part41.cs", "L92-L96", ["text.WhiteSpace#1"],
       "CR LF and lone CR both become a single LF."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextPrepare

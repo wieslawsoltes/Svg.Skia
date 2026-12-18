@@ -211,16 +211,15 @@ theorem calc_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``trailing_input_rejected, .impl, s, file, "L2675-L2685", [], "Trailing input makes a CSS math function invalid."⟩,
-    ⟨``parse_complete, .impl, s, file, "L2675-L2685", [], "A parsed CSS math value consumed the whole input."⟩,
-    ⟨``expr_single_term, .impl, s, file, "L2687-L2713", [], "A term not followed by + or - is the whole expression."⟩,
-    ⟨``term_single_primary, .impl, s, file, "L2715-L2741", [], "A primary not followed by * or / is the whole term."⟩,
-    ⟨``unary_minus, .impl, s, file, "L2743-L2777", [], "A leading minus negates the operand and keeps its kind."⟩,
-    ⟨``core_token_and_group, .impl, s, file, "L2779-L2865", [], "Value tokens, parenthesised groups and calc() evaluate to their contents."⟩,
-    ⟨``core_unclosed, .impl, s, file, "L2779-L2865", [], "Unclosed groups and calc() are invalid."⟩,
-    ⟨``args_nonempty, .impl, s, file, "L2914-L2951", [], "Parsed math function argument lists are never empty."⟩,
-    ⟨``empty_args_invalid, .impl, s, file, "L2914-L2951", [], "An empty argument list is invalid."⟩,
-    ⟨``calc_vectors, .impl, s, file, "L2779-L2865", [], "calc/min/clamp evaluate with CSS precedence; px*px and division by zero are invalid."⟩ ]
+  [ ⟨``trailing_input_rejected, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L68-L78", [], "Trailing input makes a CSS math function invalid."⟩,
+    ⟨``parse_complete, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L68-L78", [], "A parsed CSS math value consumed the whole input."⟩,
+    ⟨``expr_single_term, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L80-L106", [], "A term not followed by + or - is the whole expression."⟩,
+    ⟨``term_single_primary, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L108-L134", [], "A primary not followed by * or / is the whole term."⟩,
+    ⟨``unary_minus, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L136-L170", [], "A leading minus negates the operand and keeps its kind."⟩,
+    ⟨``core_token_and_group, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L172-L258", [], "Value tokens, parenthesised groups and calc() evaluate to their contents."⟩,
+    ⟨``core_unclosed, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L172-L258", [], "Unclosed groups and calc() are invalid."⟩,
+    ⟨``args_nonempty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L307-L344", [], "Parsed math function argument lists are never empty."⟩,
+    ⟨``empty_args_invalid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L307-L344", [], "An empty argument list is invalid."⟩,
+    ⟨``calc_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L172-L258", [], "calc/min/clamp evaluate with CSS precedence; px*px and division by zero are invalid."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser

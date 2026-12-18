@@ -70,16 +70,15 @@ theorem merge_order_preserved {F : Type} (conv : Res → F) (inputs : List Res) 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``non_merge_children_ignored, .impl, s, file, "L5115-L5136", ["filters.feMergeElement", "element.feMergeNode"],
+  [ ⟨``non_merge_children_ignored, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L251-L272", ["filters.feMergeElement", "element.feMergeNode"],
       "Children of feMerge other than feMergeNode are ignored."⟩,
-    ⟨``unresolved_input_drops_merge, .impl, s, file, "L5115-L5136", ["filters.feMergeElement", "attribute.in"],
+    ⟨``unresolved_input_drops_merge, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L251-L272", ["filters.feMergeElement", "attribute.in"],
       "An unresolved feMergeNode input drops the whole merge."⟩,
-    ⟨``merge_inputs_length, .impl, s, file, "L5115-L5136", ["filters.feMergeElement"],
+    ⟨``merge_inputs_length, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L251-L272", ["filters.feMergeElement"],
       "A resolved merge has one input per feMergeNode."⟩,
-    ⟨``first_merge_node_without_in_dropped, .impl, s, file, "L5115-L5136", ["filters.CommonAttributes", "attribute.in"],
+    ⟨``first_merge_node_without_in_dropped, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L251-L272", ["filters.CommonAttributes", "attribute.in"],
       "DEFECT: a first-primitive feMergeNode without in reads the empty previous result instead of SourceGraphic."⟩,
-    ⟨``merge_order_preserved, .impl, s, file, "L5138-L5156", ["filters.feMergeElement"],
+    ⟨``merge_order_preserved, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L274-L292", ["filters.feMergeElement"],
       "CreateMerge stacks the converted inputs in document order."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge

@@ -103,12 +103,11 @@ theorem filter_applied_to_content {F C : Type} (f : F) (content : List C) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``no_new_ancestor_transparent, .impl, s, file, "L3309-L3340",
+  [ ⟨``no_new_ancestor_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L121-L152",
       ["filters.AccessingBackgroundImage#1", "filters.AccessingBackgroundImage#3",
        "property.enable-background"],
       "Without enable-background:new on an ancestor, BackgroundImage is transparent black."⟩,
-    ⟨``disabled_transparent, .impl, s, file, "L3311-L3317", ["filters.AccessingBackgroundImage#3"],
+    ⟨``disabled_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L123-L129", ["filters.AccessingBackgroundImage#3"],
       "With background inputs disabled a transparent black image is provided."⟩,
     ⟨``nearest_new_container_used, .impl, "Svg.SceneGraph/SvgSceneFilterSource",
       "src/Svg.SceneGraph/SvgSceneFilterSource.cs", "L35-L91", ["filters.AccessingBackgroundImage#2"],

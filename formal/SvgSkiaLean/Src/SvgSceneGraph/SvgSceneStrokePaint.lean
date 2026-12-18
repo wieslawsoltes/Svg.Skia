@@ -123,21 +123,20 @@ theorem opacity_clamped_when_used (o : Rat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``stroke_shader_is_fill_shader, .impl, s, file, "L224-L330",
+  [ ⟨``stroke_shader_is_fill_shader, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L224-L330",
       ["painting.StrokeProperties#3", "property.stroke"],
       "The stroke uses the same paint-server shader as a fill of the element geometry."⟩,
-    ⟨``dash_distances_one_scale, .impl, s, file, "L751-L790",
+    ⟨``dash_distances_one_scale, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L182-L221",
       ["painting.StrokeProperties#2", "property.stroke-dasharray", "property.stroke-dashoffset"],
       "Dash lengths and offset are converted with the one pathLength normalisation."⟩,
-    ⟨``no_path_length_identity, .impl, s, file, "L751-L790", ["property.stroke-dasharray"],
+    ⟨``no_path_length_identity, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L182-L221", ["property.stroke-dasharray"],
       "Without pathLength dash values are user units."⟩,
-    ⟨``negative_dash_disables, .impl, s, file, "L751-L790", ["property.stroke-dasharray"],
+    ⟨``negative_dash_disables, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L182-L221", ["property.stroke-dasharray"],
       "A negative dash value disables dashing."⟩,
-    ⟨``nonpositive_width_no_stroke, .impl, s, file, "L194-L200",
+    ⟨``nonpositive_width_no_stroke, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L194-L200",
       ["painting.StrokeProperties#6", "property.stroke-width"],
       "A negative stroke-width paints no stroke."⟩,
-    ⟨``opacity_clamped_when_used, .impl, s, file, "L168-L171",
+    ⟨``opacity_clamped_when_used, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L168-L171",
       ["implnote.RangeClamping#2", "property.opacity", "property.fill-opacity"],
       "Out-of-range opacity values are clamped into [0, 1] when the paint is built."⟩ ]
 

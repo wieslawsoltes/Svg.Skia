@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.SceneGraph/SvgSceneTextCompiler.cs :: `SimpleFontSizeResolutionStatus`
+  # src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs :: `SimpleFontSizeResolutionStatus`
 
   Discriminants parsed from C#: `NotSpecified=0`, `Resolved=1`, `Unsupported=2`.
 -/
@@ -39,8 +39,8 @@ theorem simple_font_size_resolution_status_of_raw_value : ∀ x : SimpleFontSize
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``simple_font_size_resolution_status_all_exhaustive, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L21787-L21792", [], "SimpleFontSizeResolutionStatus constructor list is exhaustive."⟩,
-  ⟨``simple_font_size_resolution_status_values_distinct, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L21787-L21792", [], "SimpleFontSizeResolutionStatus discriminants are pairwise distinct."⟩,
-  ⟨``simple_font_size_resolution_status_of_raw_value, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L21787-L21792", [], "SimpleFontSizeResolutionStatus raw values round-trip."⟩ ]
+  ⟨``simple_font_size_resolution_status_all_exhaustive, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L575-L580", [], "SimpleFontSizeResolutionStatus constructor list is exhaustive."⟩,
+  ⟨``simple_font_size_resolution_status_values_distinct, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L575-L580", [], "SimpleFontSizeResolutionStatus discriminants are pairwise distinct."⟩,
+  ⟨``simple_font_size_resolution_status_of_raw_value, .impl, "SvgSceneGraph/SimpleFontSizeResolutionStatus", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L575-L580", [], "SimpleFontSizeResolutionStatus raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus

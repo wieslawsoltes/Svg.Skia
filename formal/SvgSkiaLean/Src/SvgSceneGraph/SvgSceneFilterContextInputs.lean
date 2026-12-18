@@ -218,30 +218,29 @@ theorem self_reference_stops : linked (fun _ => some 7) 10 [7] 7 = [7] := by dec
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``implicit_input_chains, .impl, s, file, "L3232-L3429", ["filters.CommonAttributes", "attribute.in"],
+  [ ⟨``implicit_input_chains, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["filters.CommonAttributes", "attribute.in"],
       "A later primitive without in reads the previous result."⟩,
-    ⟨``implicit_first_is_source_graphic, .impl, s, file, "L3232-L3429", ["filters.CommonAttributes", "attribute.in"],
+    ⟨``implicit_first_is_source_graphic, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["filters.CommonAttributes", "attribute.in"],
       "The first primitive without in reads SourceGraphic."⟩,
-    ⟨``named_result_resolves, .impl, s, file, "L3232-L3429", ["attribute.in", "attribute.result"],
+    ⟨``named_result_resolves, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["attribute.in", "attribute.result"],
       "An in naming a stored result returns that result."⟩,
-    ⟨``unknown_reference_unresolved, .impl, s, file, "L3232-L3429", ["attribute.in"],
+    ⟨``unknown_reference_unresolved, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["attribute.in"],
       "An in naming neither a stored result nor a keyword is unresolved."⟩,
-    ⟨``keyword_inputs_srgb, .impl, s, file, "L3232-L3429", ["attribute.in", "property.color-interpolation-filters"],
+    ⟨``keyword_inputs_srgb, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["attribute.in", "property.color-interpolation-filters"],
       "Freshly built keyword inputs are tagged sRGB."⟩,
-    ⟨``background_disabled_transparent, .impl, s, file, "L3232-L3429", ["filters.AccessingBackgroundImage"],
+    ⟨``background_disabled_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["filters.AccessingBackgroundImage"],
       "Disabled background inputs are transparent black and do not read the target picture."⟩,
-    ⟨``background_missing_transparent, .impl, s, file, "L3232-L3429", ["filters.AccessingBackgroundImage"],
+    ⟨``background_missing_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["filters.AccessingBackgroundImage"],
       "An unavailable background image is transparent black."⟩,
-    ⟨``source_alpha_from_source_graphic, .impl, s, file, "L3232-L3429", ["attribute.in"],
+    ⟨``source_alpha_from_source_graphic, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["attribute.in"],
       "SourceAlpha is the alpha channel of an already-resolved SourceGraphic."⟩,
-    ⟨``fill_paint_masked, .impl, s, file, "L3232-L3429", ["attribute.in"],
+    ⟨``fill_paint_masked, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L44-L241", ["attribute.in"],
       "FillPaint is the fill paint composited over SourceAlpha."⟩,
-    ⟨``linked_chain_wellformed, .impl, s, file, "L3481-L3506", ["filters.FilterElement", "attribute.xlink:href"],
+    ⟨``linked_chain_wellformed, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L293-L318", ["filters.FilterElement", "attribute.xlink:href"],
       "The linked filter chain starts at the referenced filter and visits no filter twice."⟩,
-    ⟨``unresolved_no_chain, .impl, s, file, "L3481-L3506", ["filters.FilterProperty"],
+    ⟨``unresolved_no_chain, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L293-L318", ["filters.FilterProperty"],
       "An unresolved filter reference yields no chain."⟩,
-    ⟨``self_reference_stops, .impl, s, file, "L3481-L3506", ["attribute.xlink:href"],
+    ⟨``self_reference_stops, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L293-L318", ["attribute.xlink:href"],
       "A self-referencing filter is listed once."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs

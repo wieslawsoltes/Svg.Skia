@@ -193,22 +193,21 @@ theorem fragment_doc_outputs (s d : Bool) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``nearest_filter_wins, .impl, s, file, "L4974-L4985", ["filters.FilterElement"], "GetAncestorFilter returns the nearest filter ancestor."⟩,
-    ⟨``defs_ancestor_iff, .impl, s, file, "L5077-L5088", [], "HasDefinitionAncestor holds iff some ancestor is a defs element."⟩,
-    ⟨``fragment_has_no_hash, .impl, s, file, "L5020-L5038", [], "A reference fragment is the text after the last #."⟩,
-    ⟨``fragment_vectors, .impl, s, file, "L5020-L5038", ["attribute.xlink:href"], "url() wrappers and quotes are stripped before taking the fragment."⟩,
-    ⟨``uri_references_vector, .impl, s, file, "L5008-L5018", [], "URI fragments are compared ordinally with the filter id."⟩,
-    ⟨``element_references_css_authoritative, .impl, s, file, "L4987-L5006", ["property.filter"],
+  [ ⟨``nearest_filter_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L110-L121", ["filters.FilterElement"], "GetAncestorFilter returns the nearest filter ancestor."⟩,
+    ⟨``defs_ancestor_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L213-L224", [], "HasDefinitionAncestor holds iff some ancestor is a defs element."⟩,
+    ⟨``fragment_has_no_hash, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L156-L174", [], "A reference fragment is the text after the last #."⟩,
+    ⟨``fragment_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L156-L174", ["attribute.xlink:href"], "url() wrappers and quotes are stripped before taking the fragment."⟩,
+    ⟨``uri_references_vector, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L144-L154", [], "URI fragments are compared ordinally with the filter id."⟩,
+    ⟨``element_references_css_authoritative, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L123-L142", ["property.filter"],
       "An element with a CSS filter list without url() steps references no filter id."⟩,
-    ⟨``suppression_complete, .impl, s, file, "L4930-L4960", ["filters.feImageElement"],
+    ⟨``suppression_complete, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L66-L96", ["filters.feImageElement"],
       "Every visual node referencing the owning filter is suppressed, and the flag reports whether any was."⟩,
-    ⟨``no_owner_no_suppression, .impl, s, file, "L4930-L4960", [], "Without an owning filter nothing is suppressed."⟩,
-    ⟨``prune_level_spec, .impl, s, file, "L5051-L5075", [], "Pruning keeps only path children and root-level defs."⟩,
-    ⟨``referenced_never_pruned, .impl, s, file, "L5040-L5049", [], "The referenced element is never pruned."⟩,
-    ⟨``find_by_id_rules, .impl, s, file, "L5090-L5113", [], "Blank ids never match; a matching root returns its bounds."⟩,
-    ⟨``find_first_child_wins, .impl, s, file, "L5090-L5113", [], "Children are searched in order and the first match wins."⟩,
-    ⟨``fragment_doc_outputs, .impl, s, file, "L4880-L4928", ["filters.feImageElement"],
+    ⟨``no_owner_no_suppression, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L66-L96", [], "Without an owning filter nothing is suppressed."⟩,
+    ⟨``prune_level_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L187-L211", [], "Pruning keeps only path children and root-level defs."⟩,
+    ⟨``referenced_never_pruned, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L176-L185", [], "The referenced element is never pruned."⟩,
+    ⟨``find_by_id_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L226-L249", [], "Blank ids never match; a matching root returns its bounds."⟩,
+    ⟨``find_first_child_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L226-L249", [], "Children are searched in order and the first match wins."⟩,
+    ⟨``fragment_doc_outputs, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L16-L64", ["filters.feImageElement"],
       "The fragment is measured through a wrapper use and placed at the subregion origin per the suppression/defs flags."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment

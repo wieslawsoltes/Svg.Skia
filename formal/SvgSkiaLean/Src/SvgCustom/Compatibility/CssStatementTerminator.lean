@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs :: `CssStatementTerminator`
+  # src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs :: `CssStatementTerminator`
 
   Discriminants parsed from C#: `EndOfFile=0`, `Semicolon=1`, `Block=2`.
 -/
@@ -39,8 +39,8 @@ theorem css_statement_terminator_of_raw_value : ∀ x : CssStatementTerminator, 
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``css_statement_terminator_all_exhaustive, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2864-L2869", [], "CssStatementTerminator constructor list is exhaustive."⟩,
-  ⟨``css_statement_terminator_values_distinct, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2864-L2869", [], "CssStatementTerminator discriminants are pairwise distinct."⟩,
-  ⟨``css_statement_terminator_of_raw_value, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2864-L2869", [], "CssStatementTerminator raw values round-trip."⟩ ]
+  ⟨``css_statement_terminator_all_exhaustive, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L221-L226", [], "CssStatementTerminator constructor list is exhaustive."⟩,
+  ⟨``css_statement_terminator_values_distinct, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L221-L226", [], "CssStatementTerminator discriminants are pairwise distinct."⟩,
+  ⟨``css_statement_terminator_of_raw_value, .impl, "SvgCustom/Compatibility/CssStatementTerminator", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L221-L226", [], "CssStatementTerminator raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator

@@ -123,21 +123,20 @@ theorem horizontal_progresses_along_x (wm : WritingMode) (h : wm ≠ .tbRl) (d x
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``pen_advances_by_step, .impl, s, file, "L21346-L21388", ["text.TextLayoutIntroduction#1"],
+  [ ⟨``pen_advances_by_step, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L134-L176", ["text.TextLayoutIntroduction#1"],
       "The current text position advances by each glyph's advance."⟩,
-    ⟨``pen_end_sum, .impl, s, file, "L21346-L21388", ["text.TextLayoutIntroduction#1"],
+    ⟨``pen_end_sum, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L134-L176", ["text.TextLayoutIntroduction#1"],
       "The final pen position is the start plus all advances."⟩,
-    ⟨``adjusted_run_length, .impl, s, file, "L21303-L21333",
+    ⟨``adjusted_run_length, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L91-L121",
       ["text.TextElement#2", "text.TextElement#3", "attribute.textLength"],
       "textLength adjustment makes the run end exactly textLength after its start."⟩,
-    ⟨``spacing_adds_equal_gaps, .impl, s, file, "L21319-L21324",
+    ⟨``spacing_adds_equal_gaps, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L107-L112",
       ["text.TextElement#2", "attribute.lengthAdjust"],
       "lengthAdjust=spacing adds the same extra advance to every gap."⟩,
-    ⟨``tb_progresses_vertically, .impl, s, file, "L5185-L5195",
+    ⟨``tb_progresses_vertically, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L550-L560",
       ["text.SettingInlineProgressionDirection#1", "property.writing-mode"],
       "writing-mode tb advances the current text position vertically."⟩,
-    ⟨``horizontal_progresses_along_x, .impl, s, file, "L5185-L5195",
+    ⟨``horizontal_progresses_along_x, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L550-L560",
       ["text.SettingInlineProgressionDirection#1"],
       "writing-mode lr/rl advance the current text position along x."⟩ ]
 

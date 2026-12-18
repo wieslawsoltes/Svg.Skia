@@ -54,15 +54,14 @@ theorem instance_key_disjoint_from_uri (id : Nat) (base : String) (id' : Nat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  let f := "src/Svg.SceneGraph/SvgSceneCompiler.cs"
   [
-    ⟨``no_uri_no_key, .impl, s, f, "L360-L370", ["linking.IRIReference"],
+    ⟨``no_uri_no_key, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.cs", "L360-L370", ["linking.IRIReference"],
       "References without a URI are not cached."⟩,
-    ⟨``no_document_no_key, .impl, s, f, "L372-L376", ["linking.IRIReference"],
+    ⟨``no_document_no_key, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.cs", "L372-L376", ["linking.IRIReference"],
       "Detached elements are not cached."⟩,
-    ⟨``key_separates_documents, .perf, s, f, "L360-L382", ["linking.IRIReference"],
+    ⟨``key_separates_documents, .perf, s, "src/Svg.SceneGraph/SvgSceneCompiler.cs", "L360-L382", ["linking.IRIReference"],
       "Reference cache entries are never shared across documents."⟩,
-    ⟨``instance_key_disjoint_from_uri, .impl, s, f, "L345-L358", [],
+    ⟨``instance_key_disjoint_from_uri, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.cs", "L345-L358", [],
       "Instance document keys never collide with URI keys."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerCacheKey

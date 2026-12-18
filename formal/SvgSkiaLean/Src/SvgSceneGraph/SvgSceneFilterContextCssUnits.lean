@@ -167,30 +167,29 @@ theorem interpolate_endpoints (a b : List Rat) (h : a.length = b.length) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``is_length_iff, .impl, s, file, "L1703-L1707", [],
+  [ ⟨``is_length_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L218-L222", [],
       "IsCssLengthValue accepts lengths and the number zero."⟩,
-    ⟨``percentage_not_length, .impl, s, file, "L1709-L1740", [],
+    ⟨``percentage_not_length, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L224-L255", [],
       "Percentages are not CSS filter lengths."⟩,
-    ⟨``unitless_rules, .impl, s, file, "L1678-L1701", [],
+    ⟨``unitless_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L193-L216", [],
       "Non-zero unitless numbers are lengths only under attribute rules; zero always is."⟩,
-    ⟨``failed_math_invalid, .impl, s, file, "L1678-L1701", [],
+    ⟨``failed_math_invalid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L193-L216", [],
       "A math function that does not evaluate makes the length invalid."⟩,
-    ⟨``length_or_default_blank, .impl, s, file, "L1667-L1676", [],
+    ⟨``length_or_default_blank, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L182-L191", [],
       "A blank length argument takes the default."⟩,
-    ⟨``percent_factor, .impl, s, file, "L1793-L1815", [],
+    ⟨``percent_factor, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L308-L330", [],
       "A percentage factor is divided by 100."⟩,
-    ⟨``factor_clamped, .impl, s, file, "L1742-L1791", [],
+    ⟨``factor_clamped, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L257-L306", [],
       "Clamped factor arguments lie in [0, 1]."⟩,
-    ⟨``grad_before_rad, .impl, s, file, "L1852-L1891", [],
+    ⟨``grad_before_rad, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L367-L406", [],
       "The grad suffix is recognised before rad."⟩,
-    ⟨``angle_unit_vectors, .impl, s, file, "L1817-L1850", [],
+    ⟨``angle_unit_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L332-L365", [],
       "deg, grad, rad and turn suffixes are recognised; 90deg = 100grad = 0.25turn; unitless means degrees."⟩,
-    ⟨``starts_math_prefix, .impl, s, file, "L1906-L1913", [],
+    ⟨``starts_math_prefix, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L421-L428", [],
       "calc( and MAX( prefixes start a CSS math function (case-insensitive)."⟩,
-    ⟨``evaluate_requires_math, .impl, s, file, "L1893-L1904", [],
+    ⟨``evaluate_requires_math, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L408-L419", [],
       "TryEvaluateCssMath only evaluates values that start with a math function."⟩,
-    ⟨``interpolate_endpoints, .impl, s, file, "L2623-L2632", [],
+    ⟨``interpolate_endpoints, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L16-L25", [],
       "InterpolateColorMatrices yields the source matrix at 0 and the target matrix at 1."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssUnits

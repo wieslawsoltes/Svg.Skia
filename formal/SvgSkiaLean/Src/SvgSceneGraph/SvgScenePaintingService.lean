@@ -36,9 +36,9 @@ def laws : List LawEntry :=
       "Deferred paint-server chains are depth bounded (cycle safe)."⟩,
     ⟨``direct_server_valid, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L177-L197", ["painting.SpecifyingPaint"],
       "Direct paint servers are valid hit-test paints."⟩,
-    ⟨``full_opacity_no_layer, .perf, s, "src/Svg.SceneGraph/SvgSceneDocument.cs", "L1277-L1291", ["masking.ObjectAndGroupOpacityProperties"],
+    ⟨``full_opacity_no_layer, .perf, s, "src/Svg.SceneGraph/SvgSceneDocument.Part02.cs", "L202-L216", ["masking.ObjectAndGroupOpacityProperties"],
       "Opaque elements need no opacity layer."⟩,
-    ⟨``partial_opacity_layer_in_unit, .impl, s, "src/Svg.SceneGraph/SvgSceneDocument.cs", "L1277-L1291", ["masking.ObjectAndGroupOpacityProperties"],
+    ⟨``partial_opacity_layer_in_unit, .impl, s, "src/Svg.SceneGraph/SvgSceneDocument.Part02.cs", "L202-L216", ["masking.ObjectAndGroupOpacityProperties"],
       "Opacity layers carry an alpha in [0,1]."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService

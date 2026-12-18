@@ -74,15 +74,14 @@ theorem fe_image_references_any_resource :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let file := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``base64_data_urls_supported, .impl, s, file, "L905-L1010",
+  [ ⟨``base64_data_urls_supported, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L359-L464",
       ["conform.ConformingSVGViewers#13", "struct.ImageElement"],
       "Base64 data: URLs of SVG documents and raster images are decoded and loaded."⟩,
-    ⟨``image_references_any_resource, .impl, s, file, "L824-L903",
+    ⟨``image_references_any_resource, .impl, s, "src/Svg.Model/Services/SvgService.Part01.cs", "L278-L357",
       ["linking.processingIRI#13", "struct.ImageElement"],
       "image may reference raster images, SVG documents and data: resources."⟩,
     ⟨``fe_image_references_any_resource, .impl, "Svg.SceneGraph/SvgSceneFilterContext",
-      "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L4376-L4400",
+      "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L81-L105",
       ["linking.processingIRI#10", "filters.feImageElement"],
       "feImage may reference local elements, raster images and SVG documents."⟩ ]
 

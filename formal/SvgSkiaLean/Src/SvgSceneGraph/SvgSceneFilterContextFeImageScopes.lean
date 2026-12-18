@@ -138,18 +138,17 @@ theorem local_key_injective (d d' f f' h h' : List Char) (hd : '|' ∉ d) (hd' :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``add_key_spec, .impl, s, file, "L4555-L4563", [], "AddReference records a key only when it was not already active."⟩,
-    ⟨``push_invariant, .impl, s, file, "L4533-L4564", ["filters.feImageElement"],
+  [ ⟨``add_key_spec, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L260-L268", [], "AddReference records a key only when it was not already active."⟩,
+    ⟨``push_invariant, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L238-L269", ["filters.feImageElement"],
       "Pushing feImage document references only records keys that were not active before."⟩,
-    ⟨``push_dispose_restores, .impl, s, file, "L4583-L4594", ["filters.feImageElement"],
+    ⟨``push_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L288-L299", ["filters.feImageElement"],
       "Disposing a document-reference scope restores the previous active set."⟩,
-    ⟨``doc_key_selects, .impl, s, file, "L4566-L4572", [], "Document keys use the absolute URI when there is one."⟩,
-    ⟨``nested_push_not_entered, .impl, s, file, "L4698-L4705", ["filters.feImageElement"],
+    ⟨``doc_key_selects, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L271-L277", [], "Document keys use the absolute URI when there is one."⟩,
+    ⟨``nested_push_not_entered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L403-L410", ["filters.feImageElement"],
       "A nested push of an active local reference does not enter."⟩,
-    ⟨``entered_dispose_restores, .impl, s, file, "L4726-L4732", [],
+    ⟨``entered_dispose_restores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L431-L437", [],
       "An entered local scope removes its key on dispose."⟩,
-    ⟨``local_key_injective, .impl, s, file, "L4707-L4712", [],
+    ⟨``local_key_injective, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L412-L417", [],
       "Local feImage keys separate documents, owning filters and hrefs."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageScopes

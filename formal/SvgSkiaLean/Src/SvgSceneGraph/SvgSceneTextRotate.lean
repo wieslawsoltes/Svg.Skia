@@ -61,15 +61,14 @@ theorem consume_from_start (v0 : Rat) (vs : List Rat) (n : Nat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``extra_characters_use_last, .impl, s, file, "L7556-L7572",
+  [ ⟨``extra_characters_use_last, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part14.cs", "L105-L121",
       ["text.TSpanElement#1", "text.TSpanElement#5", "attribute.rotate"],
       "Characters beyond the rotate list use its last value."⟩,
-    ⟨``covered_characters_use_own, .impl, s, file, "L7556-L7572", ["attribute.rotate"],
+    ⟨``covered_characters_use_own, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part14.cs", "L105-L121", ["attribute.rotate"],
       "Characters covered by the rotate list use their own value."⟩,
-    ⟨``consume_split, .impl, s, file, "L1300-L1334", ["text.TSpanElement#2"],
+    ⟨``consume_split, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part02.cs", "L177-L211", ["text.TSpanElement#2"],
       "Descendants continue an ancestor's rotate list and repeat its last value past the end."⟩,
-    ⟨``consume_from_start, .impl, s, file, "L1300-L1334", ["text.TSpanElement#2"],
+    ⟨``consume_from_start, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part02.cs", "L177-L211", ["text.TSpanElement#2"],
       "RotationState.Consume from the start equals ExpandRotateValues."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate

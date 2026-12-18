@@ -42,11 +42,10 @@ theorem run_glyphs_independent {S G : Type} (shape : S → List Char → List G)
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs"
-  [ ⟨``draw_local, .impl, s, file, "L85-L116",
+  [ ⟨``draw_local, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs", "L85-L116",
       ["text.TextLayoutIntroduction#6", "text.TextLayoutIntroduction#7"],
       "Each run is shaped and drawn on its own: no ligature spans two runs."⟩,
-    ⟨``run_glyphs_independent, .impl, s, file, "L85-L116", ["text.TextLayoutIntroduction#6"],
+    ⟨``run_glyphs_independent, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs", "L85-L116", ["text.TextLayoutIntroduction#6"],
       "A run's glyphs do not depend on neighbouring runs."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns

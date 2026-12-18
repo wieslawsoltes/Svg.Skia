@@ -171,22 +171,21 @@ theorem draw_event_uses_current_clip {α : Type} (s : St α) (shape : Region) (a
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/CanvasState"
-  let f := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``balanced_run_frame_local, .backend, s, f, "L2531-L2570", ["render.RenderingOrder"],
+  [ ⟨``balanced_run_frame_local, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L289", ["render.RenderingOrder"],
       "Well-bracketed streams are context independent: they only read the current frame."⟩,
-    ⟨``balanced_preserves_stack, .backend, s, f, "L2531-L2570", ["render.RenderingOrder"],
+    ⟨``balanced_preserves_stack, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L289", ["render.RenderingOrder"],
       "Well-bracketed streams preserve the save stack."⟩,
-    ⟨``save_restore_neutral, .backend, s, f, "L2542-L2553", ["render.RenderingOrder"],
+    ⟨``save_restore_neutral, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L261-L272", ["render.RenderingOrder"],
       "save; body; restore restores matrix, clip and alpha."⟩,
-    ⟨``inline_eq_guarded_of_balanced, .backend, s, f, "L2615-L2632", ["struct.UseElement"],
+    ⟨``inline_eq_guarded_of_balanced, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L334-L351", ["struct.UseElement"],
       "Inline and guarded picture replay coincide for well-bracketed, state-neutral pictures."⟩,
-    ⟨``inline_unbalanced_corrupts_host, .backend, s, f, "L2785-L2830", [],
+    ⟨``inline_unbalanced_corrupts_host, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L504-L549", [],
       "DEFECT: unguarded picture replay lets an extra Restore pop the host canvas state."⟩,
-    ⟨``inline_missing_restore_leaks_matrix, .backend, s, f, "L2785-L2830", [],
+    ⟨``inline_missing_restore_leaks_matrix, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L504-L549", [],
       "DEFECT: unguarded picture replay leaks unrestored matrix changes into the host."⟩,
-    ⟨``clip_monotone_step, .backend, s, f, "L2522-L2541", ["masking.EstablishingANewClippingPath", "render.ClippingMaskingObjectOpacity#1"],
+    ⟨``clip_monotone_step, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L241-L260", ["masking.EstablishingANewClippingPath", "render.ClippingMaskingObjectOpacity#1"],
       "Clip commands only shrink the device clip."⟩,
-    ⟨``draw_event_uses_current_clip, .backend, s, f, "L2633-L2700", ["render.PaintersModel", "render.ClippingMaskingObjectOpacity#1"],
+    ⟨``draw_event_uses_current_clip, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L352-L419", ["render.PaintersModel", "render.ClippingMaskingObjectOpacity#1"],
       "Draws are emitted in order with the clip and matrix in effect."⟩ ]
 
 end SvgSkiaLean.Backend.CanvasState

@@ -54,13 +54,12 @@ theorem invalid_reference_without_fallback_not_painted {S : Type} :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``valid_reference_used, .impl, s, file, "L376-L386", ["painting.SpecifyingPaint"],
+  [ ⟨``valid_reference_used, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L376-L386", ["painting.SpecifyingPaint"],
       "A valid url() paint reference paints with the referenced server."⟩,
-    ⟨``invalid_reference_uses_fallback, .impl, s, file, "L376-L386",
+    ⟨``invalid_reference_uses_fallback, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L376-L386",
       ["painting.SpecifyingPaint#1", "linking.processingIRI#1"],
       "An invalid url() paint reference uses the fallback paint."⟩,
-    ⟨``invalid_reference_without_fallback_not_painted, .impl, s, file, "L376-L391",
+    ⟨``invalid_reference_without_fallback_not_painted, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L376-L391",
       ["painting.SpecifyingPaint#1"],
       "An invalid url() paint reference without fallback is not painted."⟩ ]
 

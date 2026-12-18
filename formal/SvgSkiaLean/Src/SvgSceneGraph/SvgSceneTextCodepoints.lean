@@ -50,12 +50,11 @@ theorem surrogate_pair_is_one_character (h l : Nat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``split_flatten, .impl, s, file, "L7399-L7421", ["text.CharactersAndGlyphs#2"],
+  [ ⟨``split_flatten, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part13.cs", "L513-L535", ["text.CharactersAndGlyphs#2"],
       "Splitting text into characters loses, duplicates or reorders no code unit."⟩,
-    ⟨``split_pieces, .impl, s, file, "L7399-L7421", ["text.CharactersAndGlyphs#2"],
+    ⟨``split_pieces, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part13.cs", "L513-L535", ["text.CharactersAndGlyphs#2"],
       "Each character is one code unit or one surrogate pair (one Unicode scalar)."⟩,
-    ⟨``surrogate_pair_is_one_character, .impl, s, file, "L7414-L7417", ["text.CharactersAndGlyphs"],
+    ⟨``surrogate_pair_is_one_character, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part13.cs", "L528-L531", ["text.CharactersAndGlyphs"],
       "A surrogate pair is counted as a single character."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCodepoints

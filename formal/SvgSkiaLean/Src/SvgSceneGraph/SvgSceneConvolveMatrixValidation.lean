@@ -67,19 +67,18 @@ theorem convolve_target_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``offset_inside_kernel, .impl, s, file, "L4080-L4096",
+  [ ⟨``offset_inside_kernel, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
       ["filters.feConvolveMatrixElement#6", "filters.feConvolveMatrixElement#7"],
       "CreateConvolveMatrix only produces a filter whose kernel offset satisfies 0 <= target < order."⟩,
-    ⟨``out_of_range_target_is_error, .impl, s, file, "L4080-L4096",
+    ⟨``out_of_range_target_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
       ["filters.feConvolveMatrixElement#6", "filters.feConvolveMatrixElement#7", "implnote.ErrorProcessing"],
       "An out-of-range targetX/targetY puts the primitive in error instead of being clamped."⟩,
-    ⟨``default_target_valid, .impl, s, file, "L4080-L4090", ["filters.feConvolveMatrixElement"],
+    ⟨``default_target_valid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L359", ["filters.feConvolveMatrixElement"],
       "The default target floor(order/2) lies inside every non-empty kernel."⟩,
-    ⟨``order_validation, .impl, s, file, "L4031-L4038",
+    ⟨``order_validation, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L300-L307",
       ["filters.feConvolveMatrixElement#3", "attribute.order"],
       "IsValidConvolveOrder accepts exactly the positive integers."⟩,
-    ⟨``convolve_target_vectors, .impl, s, file, "L4080-L4096",
+    ⟨``convolve_target_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
       ["filters.feConvolveMatrixElement#6"],
       "resvg targetX=3 and targetX=-1 render nothing; in-range targets keep their offset."⟩ ]
 

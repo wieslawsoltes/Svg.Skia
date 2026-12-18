@@ -34,11 +34,10 @@ theorem non_css_ignored : shouldApply (some .other) = false := rfl
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgCssCompatibilityProcessor"
-  let file := "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs"
-  [ ⟨``missing_type_is_css, .impl, s, file, "L1377-L1395",
+  [ ⟨``missing_type_is_css, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part02.cs", "L305-L323",
       ["styling.StyleElement#2", "element.style"],
       "A style element without type is processed as text/css."⟩,
-    ⟨``non_css_ignored, .impl, s, file, "L1377-L1395", ["styling.StyleElement"],
+    ⟨``non_css_ignored, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part02.cs", "L305-L323", ["styling.StyleElement"],
       "style elements with a non-CSS type are not applied as CSS."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType

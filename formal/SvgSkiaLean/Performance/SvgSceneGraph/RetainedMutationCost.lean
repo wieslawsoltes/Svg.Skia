@@ -40,8 +40,7 @@ theorem flat_document_incremental (m r : Nat) (hm : 1 ≤ m) : r * 1 ≤ 1 + m *
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Performance/Svg.SceneGraph/RetainedMutationCost"
-  let f := "src/Svg.SceneGraph/SvgSceneDocument.cs"
-  [ ⟨``child_smaller, .perf, s, f, "L800-L830", [], "Recompiling one compilation root touches strictly fewer nodes than the document."⟩,
-    ⟨``flat_document_incremental, .perf, s, f, "L800-L830", [], "One mutation in a flat document recompiles one root (r of 1+m*r nodes)."⟩ ]
+  [ ⟨``child_smaller, .perf, s, "src/Svg.SceneGraph/SvgSceneDocument.Part01.cs", "L287-L317", [], "Recompiling one compilation root touches strictly fewer nodes than the document."⟩,
+    ⟨``flat_document_incremental, .perf, s, "src/Svg.SceneGraph/SvgSceneDocument.Part01.cs", "L287-L317", [], "One mutation in a flat document recompiles one root (r of 1+m*r nodes)."⟩ ]
 
 end SvgSkiaLean.Performance.SvgSceneGraph.RetainedMutationCost

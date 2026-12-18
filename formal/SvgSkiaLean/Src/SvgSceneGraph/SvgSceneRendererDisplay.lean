@@ -55,13 +55,12 @@ theorem display_none_child_skipped {C : Type} (d : Display) (h : d ≠ .none) (o
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneRenderer"
-  let file := "src/Svg.SceneGraph/SvgSceneRenderer.cs"
-  [ ⟨``display_none_not_rendered, .impl, s, file, "L169-L177",
+  [ ⟨``display_none_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L169-L177",
       ["painting.VisibilityControl#1", "property.display"],
       "display:none renders neither the element nor its descendants."⟩,
-    ⟨``other_display_rendered, .impl, s, file, "L169-L177", ["painting.VisibilityControl#2"],
+    ⟨``other_display_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L169-L177", ["painting.VisibilityControl#2"],
       "Any display value other than none renders the element."⟩,
-    ⟨``display_none_child_skipped, .impl, s, file, "L925-L935", ["painting.VisibilityControl#1"],
+    ⟨``display_none_child_skipped, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part01.cs", "L347-L357", ["painting.VisibilityControl#1"],
       "A display:none child contributes nothing to its parent's rendering."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay

@@ -61,12 +61,11 @@ theorem absolute_set_matrix_equivalent {α : Type} (calls : List (Api α)) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.CodeGen.Skia/SkiaCSharpModelExtensions"
-  let f := "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs"
-  [ ⟨``escape_string_injection, .impl, s, f, "L51-L54", ["text.TextElement", "script.Chapter"],
+  [ ⟨``escape_string_injection, .impl, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs", "L51-L54", ["text.TextElement", "script.Chapter"],
       "SECURITY DEFECT: EspaceString does not escape backslashes; SVG text can inject C# code."⟩,
-    ⟨``escape_fixed_contains_payload, .impl, s, f, "L51-L54", [],
+    ⟨``escape_fixed_contains_payload, .impl, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs", "L51-L54", [],
       "Escaping backslashes before quotes keeps arbitrary text inside the literal."⟩,
-    ⟨``absolute_set_matrix_equivalent, .impl, s, f, "L1893-L1897", ["coords.NestedTransformations"],
+    ⟨``absolute_set_matrix_equivalent, .impl, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part04.cs", "L74-L78", ["coords.NestedTransformations"],
       "Emitted SetMatrix(TotalMatrix) in a fresh recording equals concatenated deltas."⟩ ]
 
 end SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions

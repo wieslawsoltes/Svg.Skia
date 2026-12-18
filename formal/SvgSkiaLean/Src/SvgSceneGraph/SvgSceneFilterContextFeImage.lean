@@ -149,26 +149,25 @@ theorem gamma_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``image_total, .impl, s, file, "L4368-L4476", ["filters.feImageElement", "attribute.xlink:href"],
+  [ ⟨``image_total, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement", "attribute.xlink:href"],
       "feImage yields a filter for every non-blank href; failures render transparent black."⟩,
-    ⟨``recursive_document_transparent, .impl, s, file, "L4368-L4476", ["filters.feImageElement"],
+    ⟨``recursive_document_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement"],
       "A recursive feImage document reference renders transparent black."⟩,
-    ⟨``missing_or_empty_transparent, .impl, s, file, "L4368-L4476", ["filters.feImageElement"],
+    ⟨``missing_or_empty_transparent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L73-L181", ["filters.feImageElement"],
       "Unloadable and empty images render transparent black."⟩,
-    ⟨``local_fragment_rules, .impl, s, file, "L4643-L4696", ["filters.feImageElement"],
+    ⟨``local_fragment_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L348-L401", ["filters.feImageElement"],
       "Local #fragment references are handled locally and a re-entered reference renders nothing."⟩,
-    ⟨``cache_hit_returns_stored, .impl, s, file, "L4478-L4490", [],
+    ⟨``cache_hit_returns_stored, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L183-L195", [],
       "A cached feImage resource is returned without reloading."⟩,
-    ⟨``cache_miss_stores, .impl, s, file, "L4478-L4490", [],
+    ⟨``cache_miss_stores, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L183-L195", [],
       "A loaded feImage resource is stored under its key."⟩,
-    ⟨``resource_key_separates_fragments, .impl, s, file, "L4492-L4501", [],
+    ⟨``resource_key_separates_fragments, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L197-L206", [],
       "Different fragments of one document get different cache keys."⟩,
-    ⟨``contains_ref_iff, .impl, s, file, "L4503-L4526", ["filters.feImageElement"],
+    ⟨``contains_ref_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L208-L231", ["filters.feImageElement"],
       "A document is a recursive reference iff it is the initial reference or an active reference."⟩,
-    ⟨``linear_gamma_requires_png, .impl, s, file, "L4597-L4633", [],
+    ⟨``linear_gamma_requires_png, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L302-L338", [],
       "HasLinearPngGamma only accepts data with a PNG signature."⟩,
-    ⟨``gamma_vectors, .impl, s, file, "L4597-L4633", [],
+    ⟨``gamma_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part08.cs", "L302-L338", [],
       "gAMA 100000 is linear, 45455 is not, a broken signature is rejected."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImage

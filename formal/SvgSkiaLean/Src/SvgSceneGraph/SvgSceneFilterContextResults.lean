@@ -159,29 +159,28 @@ theorem ordinary_map_converted (i : Res) (dst : CS) (sc : Bool) (lp : Nat → Bo
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``named_result_retrievable, .impl, s, file, "L3436-L3449", ["filters.CommonAttributes", "attribute.result"],
+  [ ⟨``named_result_retrievable, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L248-L261", ["filters.CommonAttributes", "attribute.result"],
       "A result stored under a non-blank result name is returned by later lookups of that name."⟩,
-    ⟨``no_filter_no_result, .impl, s, file, "L3436-L3449", ["attribute.result"],
+    ⟨``no_filter_no_result, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L248-L261", ["attribute.result"],
       "No image filter means no result and an unchanged result table."⟩,
-    ⟨``pass_through_preserves_input, .impl, s, file, "L3451-L3476", ["attribute.result"],
+    ⟨``pass_through_preserves_input, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L263-L288", ["attribute.result"],
       "A pass-through result keeps the input's filter and colour space and is stored under the result name."⟩,
-    ⟨``produced_filter_wins, .impl, s, file, "L3451-L3476", ["attribute.result"],
+    ⟨``produced_filter_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L263-L288", ["attribute.result"],
       "A produced filter is registered exactly as by GetFilterResult."⟩,
-    ⟨``explicit_unresolved_iff, .impl, s, file, "L3431-L3434", ["attribute.in"],
+    ⟨``explicit_unresolved_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L243-L246", ["attribute.in"],
       "An input is explicitly unresolved exactly when its key is non-blank and nothing resolved."⟩,
-    ⟨``clip_wraps_crop, .impl, s, file, "L3574-L3599", ["filters.FilterPrimitiveSubRegion"],
+    ⟨``clip_wraps_crop, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L386-L411", ["filters.FilterPrimitiveSubRegion"],
       "A present input is cropped to the primitive subregion whenever clipping is required."⟩,
-    ⟨``same_space_unclipped_passthrough, .impl, s, file, "L3574-L3599", ["property.color-interpolation-filters"],
+    ⟨``same_space_unclipped_passthrough, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L386-L411", ["property.color-interpolation-filters"],
       "An input already in the target colour space and region is passed through unchanged."⟩,
-    ⟨``space_mismatch_converted, .impl, s, file, "L3574-L3599", ["property.color-interpolation-filters"],
+    ⟨``space_mismatch_converted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L386-L411", ["property.color-interpolation-filters"],
       "Inputs are converted between sRGB and linearRGB to match color-interpolation-filters."⟩,
-    ⟨``clip_filter_input_shape, .impl, s, file, "L3617-L3628", ["filters.FilterPrimitiveSubRegion"],
+    ⟨``clip_filter_input_shape, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L429-L440", ["filters.FilterPrimitiveSubRegion"],
       "ClipFilterInput crops or passes the input through and never converts its colour space."⟩,
-    ⟨``linear_png_map_not_reconverted, .impl, s, file, "L3601-L3615",
+    ⟨``linear_png_map_not_reconverted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L427",
       ["filters.feDisplacementMapElement", "property.color-interpolation-filters"],
       "A linear-gamma PNG displacement map is clipped but not re-linearised."⟩,
-    ⟨``ordinary_map_converted, .impl, s, file, "L3601-L3615", ["filters.feDisplacementMapElement"],
+    ⟨``ordinary_map_converted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L413-L427", ["filters.feDisplacementMapElement"],
       "Other displacement maps go through the regular colour-space conversion and clip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults

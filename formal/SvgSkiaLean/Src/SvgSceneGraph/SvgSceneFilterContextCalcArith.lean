@@ -173,18 +173,17 @@ theorem skip_ws_no_leading (l : List Char) (c : Char) (h : (skipWs l).head? = so
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``unify_same, .impl, s, file, "L3021-L3043", [], "Equal kinds always unify."⟩,
-    ⟨``unify_picks_operand_kind, .impl, s, file, "L3021-L3043", [], "A unified kind is one of the operands' kinds."⟩,
-    ⟨``unify_rejects_mixed, .impl, s, file, "L3021-L3043", [], "Two different dimensions never unify."⟩,
-    ⟨``add_same_kind, .impl, s, file, "L2980-L2990", [], "TryAdd adds or subtracts values of one kind."⟩,
-    ⟨``divide_rules, .impl, s, file, "L2992-L3019", [], "Division is only by a non-zero number and keeps the dividend's kind."⟩,
-    ⟨``multiply_rules, .impl, s, file, "L2992-L3019", [], "Multiplying two dimensions is invalid; scaling keeps the dimension."⟩,
-    ⟨``fold_min_le, .impl, s, file, "L2867-L2893", [], "min() is a lower bound of all its arguments."⟩,
-    ⟨``fold_max_ge, .impl, s, file, "L2867-L2893", [], "max() is an upper bound of all its arguments."⟩,
-    ⟨``clamp_between, .impl, s, file, "L2895-L2912", [], "clamp(MIN, VAL, MAX) lies between MIN and MAX when MIN <= MAX."⟩,
-    ⟨``consume_fn_start_prefix, .impl, s, file, "L2953-L2963", [], "TryConsumeFunctionStart consumes name( case-insensitively."⟩,
-    ⟨``starts_fn_vectors, .impl, s, file, "L2965-L2970", [], "A function name must be immediately followed by an opening parenthesis."⟩,
-    ⟨``skip_ws_no_leading, .impl, s, file, "L2972-L2978", [], "SkipWhitespace stops at a non-whitespace character."⟩ ]
+  [ ⟨``unify_same, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L414-L436", [], "Equal kinds always unify."⟩,
+    ⟨``unify_picks_operand_kind, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L414-L436", [], "A unified kind is one of the operands' kinds."⟩,
+    ⟨``unify_rejects_mixed, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L414-L436", [], "Two different dimensions never unify."⟩,
+    ⟨``add_same_kind, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L373-L383", [], "TryAdd adds or subtracts values of one kind."⟩,
+    ⟨``divide_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L385-L412", [], "Division is only by a non-zero number and keeps the dividend's kind."⟩,
+    ⟨``multiply_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L385-L412", [], "Multiplying two dimensions is invalid; scaling keeps the dimension."⟩,
+    ⟨``fold_min_le, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L260-L286", [], "min() is a lower bound of all its arguments."⟩,
+    ⟨``fold_max_ge, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L260-L286", [], "max() is an upper bound of all its arguments."⟩,
+    ⟨``clamp_between, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L288-L305", [], "clamp(MIN, VAL, MAX) lies between MIN and MAX when MIN <= MAX."⟩,
+    ⟨``consume_fn_start_prefix, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L346-L356", [], "TryConsumeFunctionStart consumes name( case-insensitively."⟩,
+    ⟨``starts_fn_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L358-L363", [], "A function name must be immediately followed by an opening parenthesis."⟩,
+    ⟨``skip_ws_no_leading, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L365-L371", [], "SkipWhitespace stops at a non-whitespace character."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith

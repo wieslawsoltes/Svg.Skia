@@ -40,12 +40,11 @@ theorem fallback_not_used_vector : applyGradient [0, 0] (some 0xff0000) false = 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``no_stops_paints_none, .impl, s, file, "L460-L470", ["pservers.GradientStops#1", "pservers.GradientStops"],
+  [ ⟨``no_stops_paints_none, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L460-L470", ["pservers.GradientStops#1", "pservers.GradientStops"],
       "A gradient without stops paints as none; the url() fallback is not used."⟩,
-    ⟨``inherited_stops_count, .impl, s, file, "L814-L826", ["pservers.GradientStops#1", "attribute.xlink:href"],
+    ⟨``inherited_stops_count, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L245-L257", ["pservers.GradientStops#1", "attribute.xlink:href"],
       "HasNoGradientStops looks through the whole xlink:href chain."⟩,
-    ⟨``fallback_not_used_vector, .impl, s, file, "L460-L470", ["pservers.GradientStops#1"],
+    ⟨``fallback_not_used_vector, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L460-L470", ["pservers.GradientStops#1"],
       "Concrete vector: url(#stopless) red paints nothing."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGradientNoStops

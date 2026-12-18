@@ -108,21 +108,20 @@ theorem later_segment (p : Rat) (s s' : Seg) (rest : List Seg) (h : s.t1 < p) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationController"
-  let file := "src/Svg.Animation/Animation/SvgAnimationController.cs"
-  [ ⟨``offset_begin_instance, .impl, s, file, "L2010-L2014",
+  [ ⟨``offset_begin_instance, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs", "L412-L416",
       ["animate.TimingAttributes#1", "attribute.begin"],
       "An offset begin value is a begin instance at that time."⟩,
-    ⟨``event_resolves_instance, .impl, s, file, "L703-L720",
+    ⟨``event_resolves_instance, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part01.cs", "L168-L185",
       ["interact.event-processing#2", "animate.TimingAttributes#1"],
       "A dispatched event an animation listens to resolves the instance time t + offset."⟩,
-    ⟨``unlistened_event_ignored, .impl, s, file, "L703-L720", ["interact.event-processing", "interact.event-processing#2"],
+    ⟨``unlistened_event_ignored, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part01.cs", "L168-L185", ["interact.event-processing", "interact.event-processing#2"],
       "Events that no begin/end value listens to are ignored."⟩,
-    ⟨``at_key_time_end, .impl, s, file, "L3016-L3046",
+    ⟨``at_key_time_end, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L268-L298",
       ["animate.AnimateMotionElement#1", "attribute.keyPoints"],
       "At a keyTimes entry the element is at the corresponding keyPoints fraction."⟩,
-    ⟨``at_key_time_start, .impl, s, file, "L3725-L3772", ["animate.AnimateMotionElement#1"],
+    ⟨``at_key_time_start, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L403-L450", ["animate.AnimateMotionElement#1"],
       "At a segment's start keyTime the element is at the segment's start key point."⟩,
-    ⟨``later_segment, .impl, s, file, "L3750-L3772", ["animate.AnimateMotionElement#1"],
+    ⟨``later_segment, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L428-L450", ["animate.AnimateMotionElement#1"],
       "Progress past a keyTime moves on to the next keyTimes/keyPoints segment."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances

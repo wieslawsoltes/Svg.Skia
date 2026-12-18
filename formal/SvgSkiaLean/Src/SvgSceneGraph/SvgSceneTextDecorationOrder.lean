@@ -83,15 +83,14 @@ theorem paint_order_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``under_decorations_before_glyphs, .impl, s, file, "L3647-L3700",
+  [ ⟨``under_decorations_before_glyphs, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part06.cs", "L361-L414",
       ["text.TextDecorationProperties#2", "text.TextDecorationProperties#3", "text.TextDecorationProperties#4", "property.text-decoration"],
       "Underline/overline are drawn before the text fill and stroke; line-through after, for every paint-order."⟩,
-    ⟨``each_decoration_drawn_once, .impl, s, file, "L3647-L3700", ["text.TextDecorationProperties#2"],
+    ⟨``each_decoration_drawn_once, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part06.cs", "L361-L414", ["text.TextDecorationProperties#2"],
       "The filtered decoration passes draw every specified decoration exactly once."⟩,
-    ⟨``glyphs_filled_and_stroked_once, .impl, s, file, "L3647-L3700", ["text.TextDecorationProperties"],
+    ⟨``glyphs_filled_and_stroked_once, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part06.cs", "L361-L414", ["text.TextDecorationProperties"],
       "Glyphs are filled and stroked exactly once, in paint-order."⟩,
-    ⟨``paint_order_vectors, .impl, s, file, "L3647-L3700", ["text.TextDecorationProperties#3"],
+    ⟨``paint_order_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part06.cs", "L361-L414", ["text.TextDecorationProperties#3"],
       "Decoration/paint-order vectors shared with SvgTextPaintOrderTests."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextDecorationOrder

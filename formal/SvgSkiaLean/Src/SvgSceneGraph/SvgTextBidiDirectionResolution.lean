@@ -47,20 +47,19 @@ theorem plain_ltr_text_not_reordered : needsVisualOrdering false .normal false f
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextBidiResolver"
-  let f := "src/Svg.SceneGraph/SvgTextBidiResolver.cs"
   [
-    ⟨``declared_direction_overrides_writing_mode, .impl, s, f, "L124-L137", ["property.direction"],
+    ⟨``declared_direction_overrides_writing_mode, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L124-L137", ["property.direction"],
       "A declared direction takes precedence over writing-mode."⟩,
-    ⟨``undeclared_follows_writing_mode, .impl, s, f, "L124-L137",
+    ⟨``undeclared_follows_writing_mode, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L124-L137",
       ["property.direction", "text.SettingInlineProgressionDirection", "text.SettingInlineProgressionDirection#1"],
       "Without direction, writing-mode decides the inline direction."⟩,
-    ⟨``undeclared_unicode_bidi_normal, .impl, s, f, "L139-L148", ["property.unicode-bidi"],
+    ⟨``undeclared_unicode_bidi_normal, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L139-L148", ["property.unicode-bidi"],
       "unicode-bidi defaults to normal."⟩,
-    ⟨``empty_text_never_reordered, .impl, s, f, "L150-L161", ["text.RelationshipWithBiDirectionality"],
+    ⟨``empty_text_never_reordered, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L150-L161", ["text.RelationshipWithBiDirectionality"],
       "Empty text needs no visual reordering."⟩,
-    ⟨``override_always_reordered, .impl, s, f, "L150-L161", ["property.unicode-bidi"],
+    ⟨``override_always_reordered, .impl, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L150-L161", ["property.unicode-bidi"],
       "bidi-override text is always visually reordered."⟩,
-    ⟨``plain_ltr_text_not_reordered, .perf, s, f, "L150-L161", ["text.RelationshipWithBiDirectionality"],
+    ⟨``plain_ltr_text_not_reordered, .perf, s, "src/Svg.SceneGraph/SvgTextBidiResolver.cs", "L150-L161", ["text.RelationshipWithBiDirectionality"],
       "Plain unidirectional text skips the bidi reordering pass."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution

@@ -44,10 +44,9 @@ theorem pen_moves_by_horizontal_advance (y a : Rat) (as : List Rat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``top_edge_on_baseline, .impl, s, file, "L5378-L5393", ["text.TextLayoutIntroduction#3"],
+  [ ⟨``top_edge_on_baseline, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs", "L176-L191", ["text.TextLayoutIntroduction#3"],
       "Vertical glyph origin: top edge on the pen, centred on the vertical baseline."⟩,
-    ⟨``pen_moves_by_horizontal_advance, .impl, s, file, "L5371-L5392", ["text.TextLayoutIntroduction#2"],
+    ⟨``pen_moves_by_horizontal_advance, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs", "L169-L190", ["text.TextLayoutIntroduction#2"],
       "Vertical advance approximated by the glyph run's horizontal advance."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement

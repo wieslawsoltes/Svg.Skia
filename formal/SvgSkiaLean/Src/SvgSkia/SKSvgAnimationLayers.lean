@@ -38,13 +38,13 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SKSvgAnimationLayers"
   [
-    ⟨``prune_mono, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.cs", "L618-L661", [],
+    ⟨``prune_mono, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs", "L70-L113", [],
       "Pruning never drops an already-selected root."⟩,
-    ⟨``nested_root_pruned, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.cs", "L618-L661", ["animate.Introduction"],
+    ⟨``nested_root_pruned, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs", "L70-L113", ["animate.Introduction"],
       "Nested compilation roots under a selected root are pruned."⟩,
-    ⟨``sibling_roots_kept, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.cs", "L618-L661", [],
+    ⟨``sibling_roots_kept, .impl, s, "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs", "L70-L113", [],
       "Independent sibling roots are all kept."⟩,
-    ⟨``depth_comparator_cost, .perf, s, "src/Svg.Skia/SKSvg.AnimationLayers.cs", "L631-L632", [],
+    ⟨``depth_comparator_cost, .perf, s, "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs", "L83-L84", [],
       "PERF: depth sort recomputes O(depth) parent walks per comparison."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers

@@ -54,17 +54,17 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationControllerTiming"
   [
-    ⟨``defaults_to_simple_duration, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes", "animate.TimingAttributes", "attribute.dur"],
+    ⟨``defaults_to_simple_duration, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes", "animate.TimingAttributes", "attribute.dur"],
       "Active duration defaults to the simple duration."⟩,
-    ⟨``repeat_count_scales, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes", "attribute.repeatCount"],
+    ⟨``repeat_count_scales, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes", "attribute.repeatCount"],
       "repeatCount multiplies the simple duration."⟩,
-    ⟨``repeat_dur_caps, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes", "attribute.repeatDur"],
+    ⟨``repeat_dur_caps, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes", "attribute.repeatDur"],
       "repeatDur caps the active duration (min rule)."⟩,
-    ⟨``indefinite_count_finite_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes"],
+    ⟨``indefinite_count_finite_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes"],
       "Indefinite repeatCount is bounded by a finite repeatDur."⟩,
-    ⟨``indefinite_repeat_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes"],
+    ⟨``indefinite_repeat_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes"],
       "repeatDur=indefinite without repeatCount is indefinite."⟩,
-    ⟨``finite_count_beats_indefinite_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.cs", "L2741-L2775", ["animate.TimingAttributes"],
+    ⟨``finite_count_beats_indefinite_dur, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs", "L564-L585", ["animate.TimingAttributes"],
       "Finite repeatCount bounds an indefinite repeatDur."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming

@@ -94,15 +94,14 @@ theorem tiles_abut (x0 w m t : Rat) (k : Int) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaModel"
-  let file := "src/Svg.Skia/SkiaModel.cs"
-  [ ⟨``sobel_one_pixel_delta, .backend, s, file, "L1282-L1316",
+  [ ⟨``sobel_one_pixel_delta, .backend, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L157-L191",
       ["filters.feDiffuseLightingElement#3", "filters.feSpecularLightingElement#1"],
       "Without kernelUnitLength, lighting normals use one-pixel deltas of the offscreen image."⟩,
-    ⟨``cone_edge_smoothed, .backend, s, file, "L1476-L1523", ["filters.feSpotLightElement#1"],
+    ⟨``cone_edge_smoothed, .backend, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L351-L398", ["filters.feSpotLightElement#1"],
       "The spot light cone boundary is anti-aliased by a linear ramp."⟩,
-    ⟨``fractional_offset_interpolated, .backend, s, file, "L1387-L1399", ["filters.feOffsetElement#1"],
+    ⟨``fractional_offset_interpolated, .backend, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L262-L274", ["filters.feOffsetElement#1"],
       "Fractional feOffset values are applied with interpolation, not rounded."⟩,
-    ⟨``tiles_abut, .backend, s, file, "L1524-L1530", ["filters.feTileElement#1"],
+    ⟨``tiles_abut, .backend, s, "src/Svg.Skia/SkiaModel.Part02.cs", "L399-L405", ["filters.feTileElement#1"],
       "feTile copies abut in parameter space and stay abutting after the device transform."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay

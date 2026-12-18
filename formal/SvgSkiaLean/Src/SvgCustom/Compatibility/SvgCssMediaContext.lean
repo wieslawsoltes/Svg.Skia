@@ -39,15 +39,14 @@ theorem static_screen_aspect : staticScreen.width * 3 = staticScreen.height * 4 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/Compatibility/SvgCssCompatibilityProcessor"
-  let f := "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs"
   [
-    ⟨``no_document_uses_static_screen, .impl, s, f, "L130-L137", ["attribute.media"],
+    ⟨``no_document_uses_static_screen, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L130-L137", ["attribute.media"],
       "Media queries without a document use the static 480x360 screen."⟩,
-    ⟨``no_document_resolver_independent, .impl, s, f, "L130-L137", ["attribute.media"],
+    ⟨``no_document_resolver_independent, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L130-L137", ["attribute.media"],
       "Documentless media evaluation is deterministic."⟩,
-    ⟨``document_context_used, .impl, s, f, "L130-L137", ["attribute.media"],
+    ⟨``document_context_used, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L130-L137", ["attribute.media"],
       "With a document, its resolved viewport is used."⟩,
-    ⟨``static_screen_aspect, .impl, s, f, "L26-L27", [],
+    ⟨``static_screen_aspect, .impl, s, "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L26-L27", [],
       "The static media screen is 4:3."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext

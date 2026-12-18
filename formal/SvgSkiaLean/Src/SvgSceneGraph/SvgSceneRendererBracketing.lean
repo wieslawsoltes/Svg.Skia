@@ -107,17 +107,16 @@ theorem mask_condition_mismatch_unbalances {α : Type} (pre content maskContent 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneRenderer"
-  let f := "src/Svg.SceneGraph/SvgSceneRenderer.cs"
   [
-    ⟨``net_depth_plain, .impl, s, f, "L222-L247", ["render.RenderingOrder"],
+    ⟨``net_depth_plain, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L222-L247", ["render.RenderingOrder"],
       "Overflow, transform and clip commands do not change the save depth."⟩,
-    ⟨``net_depth_mask_pass, .impl, s, f, "L289-L294", ["masking.Masking"],
+    ⟨``net_depth_mask_pass, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L289-L294", ["masking.Masking"],
       "The mask DstIn pass is balanced."⟩,
-    ⟨``node_net_depth, .impl, s, f, "L151-L298", ["render.RenderingOrder"],
+    ⟨``node_net_depth, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L151-L298", ["render.RenderingOrder"],
       "Per-node save depth equals the mask save/restore condition difference."⟩,
-    ⟨``node_stream_depth_neutral, .impl, s, f, "L151-L298", ["render.RenderingOrder", "render.Grouping"],
+    ⟨``node_stream_depth_neutral, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L151-L298", ["render.RenderingOrder", "render.Grouping"],
       "Every rendered node restores the canvas save stack it started with."⟩,
-    ⟨``mask_condition_mismatch_unbalances, .impl, s, f, "L1401-L1404", ["masking.Masking"],
+    ⟨``mask_condition_mismatch_unbalances, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs", "L283-L286", ["masking.Masking"],
       "RestoreNode's mask condition is weaker than the save condition; a mask node without paint would over-restore."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing

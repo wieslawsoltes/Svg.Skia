@@ -34,15 +34,14 @@ theorem last_field_changes_hash (vs : List (BitVec 32)) (a b : BitVec 32) (h : a
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let f := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
   [
-    ⟨``combine_injective_in_value, .impl, s, f, "L18732-L18738", [],
+    ⟨``combine_injective_in_value, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part34.cs", "L299-L305", [],
       "CombineHash is injective in the combined value."⟩,
-    ⟨``empty_hash_is_seed, .impl, s, f, "L827-L850", [],
+    ⟨``empty_hash_is_seed, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L277-L300", [],
       "Hashing starts from the seed 17."⟩,
-    ⟨``order_sensitive, .impl, s, f, "L18732-L18738", [],
+    ⟨``order_sensitive, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part34.cs", "L299-L305", [],
       "CombineHash is order sensitive."⟩,
-    ⟨``last_field_changes_hash, .perf, s, f, "L827-L850", [],
+    ⟨``last_field_changes_hash, .perf, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L277-L300", [],
       "Keys differing only in their last field never collide."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerHash

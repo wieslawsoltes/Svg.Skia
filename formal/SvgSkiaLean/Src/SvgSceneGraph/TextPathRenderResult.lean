@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.SceneGraph/SvgSceneTextCompiler.cs :: `TextPathRenderResult`
+  # src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs :: `TextPathRenderResult`
 
   Discriminants parsed from C#: `NotRendered=0`, `Rendered=1`, `MissingGeometry=2`.
 -/
@@ -39,8 +39,8 @@ theorem text_path_render_result_of_raw_value : ∀ x : TextPathRenderResult, Tex
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``text_path_render_result_all_exhaustive, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L19781-L19786", [], "TextPathRenderResult constructor list is exhaustive."⟩,
-  ⟨``text_path_render_result_values_distinct, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L19781-L19786", [], "TextPathRenderResult discriminants are pairwise distinct."⟩,
-  ⟨``text_path_render_result_of_raw_value, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L19781-L19786", [], "TextPathRenderResult raw values round-trip."⟩ ]
+  ⟨``text_path_render_result_all_exhaustive, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs", "L245-L250", [], "TextPathRenderResult constructor list is exhaustive."⟩,
+  ⟨``text_path_render_result_values_distinct, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs", "L245-L250", [], "TextPathRenderResult discriminants are pairwise distinct."⟩,
+  ⟨``text_path_render_result_of_raw_value, .impl, "SvgSceneGraph/TextPathRenderResult", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs", "L245-L250", [], "TextPathRenderResult raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult

@@ -99,17 +99,16 @@ theorem transformed_samples_are_samples_of_transformed {P : Type} (m : P → P)
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``method_dispatch, .impl, s, file, "L6461-L6480", ["text.TextPathElement#1", "attribute.method"],
+  [ ⟨``method_dispatch, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part12.cs", "L123-L142", ["text.TextPathElement#1", "attribute.method"],
       "textPath method selects rigid placements (align) or warped outlines (stretch)."⟩,
-    ⟨``align_is_rigid, .impl, s, file, "L17406-L17412", ["text.TextPathElement#2"],
+    ⟨``align_is_rigid, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part31.cs", "L548-L554", ["text.TextPathElement#2"],
       "method=align places glyphs with a rotation and translation only (no stretching)."⟩,
-    ⟨``midpoint_on_path, .impl, s, file, "L17359-L17405",
+    ⟨``midpoint_on_path, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part31.cs", "L501-L547",
       ["text.TextPathElement#4", "text.TextpathLayoutRules", "text.TextPathElement#2"],
       "Each glyph's midpoint lies on the path at its advance distance."⟩,
-    ⟨``exact_spacing_offsets, .impl, s, file, "L17430-L17433", ["text.TextPathElement#4"],
+    ⟨``exact_spacing_offsets, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part31.cs", "L572-L575", ["text.TextPathElement#4"],
       "spacing=exact advances along the path by exactly the glyph advance plus spacing."⟩,
-    ⟨``transformed_samples_are_samples_of_transformed, .impl, s, file, "L18957-L18973",
+    ⟨``transformed_samples_are_samples_of_transformed, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part34.cs", "L524-L540",
       ["text.TextPathElement#7"],
       "A transformed reference path is laid out exactly as the transformed geometry."⟩ ]
 

@@ -162,26 +162,25 @@ theorem raw_requires_fragment (v : List Char) (c : List Char → Option (List Ch
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``reference_uri_is_head, .impl, s, file, "L898-L914", ["property.filter"],
+  [ ⟨``reference_uri_is_head, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L474-L490", ["property.filter"],
       "GetFilterReferenceUri is the first URI GetFilterReferenceUris enumerates."⟩,
-    ⟨``css_list_authoritative, .impl, s, file, "L921-L940", ["property.filter"],
+    ⟨``css_list_authoritative, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L497-L516", ["property.filter"],
       "A CSS filter list without url() steps yields no references, whatever the legacy attribute says."⟩,
-    ⟨``has_declaration_iff, .impl, s, file, "L881-L896", ["property.filter"],
+    ⟨``has_declaration_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L457-L472", ["property.filter"],
       "HasFilterDeclaration: a non-empty CSS list or a resolvable legacy reference."⟩,
-    ⟨``legacy_property_wins, .impl, s, file, "L942-L954", ["property.filter"],
+    ⟨``legacy_property_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L518-L530", ["property.filter"],
       "A non-none filter property is normalized and used."⟩,
-    ⟨``legacy_none_falls_back, .impl, s, file, "L942-L954", ["property.filter"],
+    ⟨``legacy_none_falls_back, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L518-L530", ["property.filter"],
       "A missing or none filter property falls back to the raw attribute."⟩,
-    ⟨``plain_reference_trimmed, .impl, s, file, "L3513-L3536", ["property.filter"],
+    ⟨``plain_reference_trimmed, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L325-L348", ["property.filter"],
       "NormalizeFilterReferenceUri only trims references that are not url() wrappers."⟩,
-    ⟨``unparsable_keeps_original, .impl, s, file, "L3513-L3536", [],
+    ⟨``unparsable_keeps_original, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L325-L348", [],
       "An unparsable normalized reference keeps the original URI."⟩,
-    ⟨``normalize_vectors, .impl, s, file, "L3513-L3536", ["property.filter"],
+    ⟨``normalize_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part06.cs", "L325-L348", ["property.filter"],
       "url(#f), URL( '#f' ) and quoted references normalize to the bare IRI."⟩,
-    ⟨``raw_none_keyword, .impl, s, file, "L956-L989", ["property.filter"],
+    ⟨``raw_none_keyword, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L532-L565", ["property.filter"],
       "A raw filter attribute equal to none in any case carries no reference."⟩,
-    ⟨``raw_requires_fragment, .impl, s, file, "L956-L989", ["property.filter"],
+    ⟨``raw_requires_fragment, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L532-L565", ["property.filter"],
       "A raw non-url() filter value needs a # fragment to be a reference."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences

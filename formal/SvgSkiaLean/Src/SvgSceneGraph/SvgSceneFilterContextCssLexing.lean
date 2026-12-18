@@ -182,22 +182,21 @@ theorem split_space_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``find_end_is_close_paren, .impl, s, file, "L2006-L2062", [],
+  [ ⟨``find_end_is_close_paren, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L521-L577", [],
       "TryFindCssFunctionEnd reports the index of a closing parenthesis."⟩,
-    ⟨``find_end_vectors, .impl, s, file, "L2006-L2062", [],
+    ⟨``find_end_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L521-L577", [],
       "Nested, quoted and escaped parentheses are skipped; an unclosed function fails."⟩,
-    ⟨``function_content_nonempty, .impl, s, file, "L1984-L2004", [],
+    ⟨``function_content_nonempty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L499-L519", [],
       "TryGetCssFunctionContent only succeeds with non-empty content."⟩,
-    ⟨``function_content_vectors, .impl, s, file, "L1984-L2004", [],
+    ⟨``function_content_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part03.cs", "L499-L519", [],
       "name(content) must span the whole value; the name or alias matches case-insensitively."⟩,
-    ⟨``split_top_nonempty, .impl, s, file, "L2114-L2160", [],
+    ⟨``split_top_nonempty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L66-L112", [],
       "SplitTopLevelCssArguments always yields at least one part."⟩,
-    ⟨``split_top_vectors, .impl, s, file, "L2114-L2160", [],
+    ⟨``split_top_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L66-L112", [],
       "Separators inside parentheses or quotes do not split arguments."⟩,
-    ⟨``split_space_tokens_nonempty, .impl, s, file, "L2162-L2207", [],
+    ⟨``split_space_tokens_nonempty, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L114-L159", [],
       "SplitCssColorSpaceTokens yields no empty token."⟩,
-    ⟨``split_space_vectors, .impl, s, file, "L2162-L2207", [],
+    ⟨``split_space_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L114-L159", [],
       "A top-level slash is its own token; slashes inside calc() are kept."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing

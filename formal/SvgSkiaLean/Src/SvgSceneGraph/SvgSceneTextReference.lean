@@ -86,10 +86,9 @@ theorem nested_markup_vector :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  let file := "src/Svg.SceneGraph/SvgSceneTextCompiler.cs"
-  [ ⟨``append_is_char_data, .impl, s, file, "L24054-L24096", ["text.TRefElement#1", "element.tref"],
+  [ ⟨``append_is_char_data, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part44.cs", "L69-L111", ["text.TRefElement#1", "element.tref"],
       "tref renders all character data of the referenced element, including nested markup."⟩,
-    ⟨``nested_markup_vector, .impl, s, file, "L24054-L24096", ["text.TRefElement#1"],
+    ⟨``nested_markup_vector, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part44.cs", "L69-L111", ["text.TRefElement#1"],
       "tref to <text>ab<tspan>cd</tspan>e</text> renders abcde."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextReference

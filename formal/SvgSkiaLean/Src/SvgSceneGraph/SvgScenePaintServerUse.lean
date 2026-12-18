@@ -120,26 +120,25 @@ theorem referenced_server_painted (r w h : Rat) (s : Nat) (hr : 0 ≤ r) (hw : 0
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgScenePaintingService"
-  let file := "src/Svg.SceneGraph/SvgScenePaintingService.cs"
-  [ ⟨``adjust_sorted, .impl, s, file, "L1025-L1040",
+  [ ⟨``adjust_sorted, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L456-L471",
       ["pservers.GradientStops#2", "attribute.offset"],
       "AdjustStopColorPos makes the stop offsets non-decreasing."⟩,
-    ⟨``adjust_ge, .impl, s, file, "L1025-L1040", ["pservers.GradientStops#2"],
+    ⟨``adjust_ge, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L456-L471", ["pservers.GradientStops#2"],
       "Each stop offset is at least every earlier offset."⟩,
-    ⟨``smaller_offset_raised, .impl, s, file, "L1025-L1040", ["pservers.GradientStops#2"],
+    ⟨``smaller_offset_raised, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part01.cs", "L456-L471", ["pservers.GradientStops#2"],
       "A stop offset smaller than an earlier one is raised to it."⟩,
-    ⟨``bbox_vector_in_element_geometry, .impl, s, file, "L1338-L1355",
+    ⟨``bbox_vector_in_element_geometry, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L265-L282",
       ["pservers.GradientsIntroduction#2", "attribute.gradientUnits"],
       "objectBoundingBox maps the gradient vector into the element's bounding box."⟩,
-    ⟨``user_space_identity, .impl, s, file, "L1363-L1375", ["pservers.GradientsIntroduction#2"],
+    ⟨``user_space_identity, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L290-L302", ["pservers.GradientsIntroduction#2"],
       "userSpaceOnUse gradient coordinates are the element's user coordinates."⟩,
-    ⟨``negative_radius_not_painted, .impl, s, file, "L1294-L1299",
+    ⟨``negative_radius_not_painted, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L221-L226",
       ["pservers.RadialGradients#1", "attribute.r"],
       "A negative radial gradient radius yields no paint."⟩,
     ⟨``negative_pattern_size_not_painted, .impl, "Svg.Model/SvgPatternPaintStateResolver",
       "src/Svg.Model/Services/SvgPatternPaintStateResolver.cs", "L155-L159",
       ["pservers.Patterns#2"], "A negative pattern width/height yields no paint."⟩,
-    ⟨``referenced_server_painted, .impl, s, file, "L430-L545",
+    ⟨``referenced_server_painted, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.cs", "L430-L545",
       ["pservers.GradientsIntroduction#1", "pservers.Patterns#1", "property.fill"],
       "A referenced gradient or pattern fills/strokes the element with its shader."⟩ ]
 

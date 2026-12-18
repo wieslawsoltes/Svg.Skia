@@ -108,26 +108,25 @@ theorem dash_all_zero_disables (n : Nat) : dashEnabled (List.replicate n 0) = fa
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PaintingService"
-  let f := "src/Svg.Model/Services/PaintingService.cs"
-  [ ⟨``combine_with_opacity_exact, .impl, s, f, "L21-L24", ["property.fill-opacity", "property.fill-opacity", "property.stroke-opacity"],
+  [ ⟨``combine_with_opacity_exact, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L21-L24", ["property.fill-opacity", "property.fill-opacity", "property.stroke-opacity"],
       "CombineWithOpacity multiplies alpha by opacity."⟩,
-    ⟨``combine_with_opacity_bounded, .impl, s, f, "L21-L24", ["property.stroke-opacity"],
+    ⟨``combine_with_opacity_bounded, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L21-L24", ["property.stroke-opacity"],
       "Combined alpha stays within [0, alpha] for clamped opacity."⟩,
-    ⟨``adjust_opacity_unit, .impl, s, f, "L16-L19", ["masking.ObjectAndGroupOpacityProperties", "property.opacity", "property.opacity"],
+    ⟨``adjust_opacity_unit, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L16-L19", ["masking.ObjectAndGroupOpacityProperties", "property.opacity", "property.opacity"],
       "AdjustSvgOpacity clamps to [0,1] idempotently."⟩,
-    ⟨``adjust_stops_sorted, .impl, s, f, "L184-L199", ["pservers.GradientStops", "pservers.GradientStops", "element.stop"],
+    ⟨``adjust_stops_sorted, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", ["pservers.GradientStops", "pservers.GradientStops", "element.stop"],
       "Adjusted gradient stop offsets are non-decreasing."⟩,
-    ⟨``adjust_stops_ge, .impl, s, f, "L184-L199", ["pservers.GradientStops"],
+    ⟨``adjust_stops_ge, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", ["pservers.GradientStops"],
       "Offsets below a previous offset are raised to the largest previous offset."⟩,
-    ⟨``adjust_stops_length, .impl, s, f, "L184-L199", [], "Stop adjustment keeps one position per stop."⟩,
-    ⟨``adjust_stops_sorted_noop, .impl, s, f, "L184-L199", [], "Sorted stops are unchanged."⟩,
-    ⟨``focal_point_on_circle, .impl, s, f, "L680-L698", ["pservers.RadialGradients", "attribute.fx", "attribute.fy", "pservers.RadialGradients"],
+    ⟨``adjust_stops_length, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", [], "Stop adjustment keeps one position per stop."⟩,
+    ⟨``adjust_stops_sorted_noop, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", [], "Sorted stops are unchanged."⟩,
+    ⟨``focal_point_on_circle, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L280-L298", ["pservers.RadialGradients", "attribute.fx", "attribute.fy", "pservers.RadialGradients"],
       "Out-of-range focal points are moved exactly onto the allowed circle."⟩,
-    ⟨``dash_intervals_even, .impl, s, f, "L51-L97", ["property.stroke-dasharray"],
+    ⟨``dash_intervals_even, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L51-L97", ["property.stroke-dasharray"],
       "Dash intervals passed to Skia always have even length."⟩,
-    ⟨``dash_negative_disables, .impl, s, f, "L51-L97", ["property.stroke-dasharray"],
+    ⟨``dash_negative_disables, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L51-L97", ["property.stroke-dasharray"],
       "A negative dash entry disables dashing."⟩,
-    ⟨``dash_all_zero_disables, .impl, s, f, "L51-L97", ["property.stroke-dasharray"],
+    ⟨``dash_all_zero_disables, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L51-L97", ["property.stroke-dasharray"],
       "All-zero dash arrays render as solid strokes."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops

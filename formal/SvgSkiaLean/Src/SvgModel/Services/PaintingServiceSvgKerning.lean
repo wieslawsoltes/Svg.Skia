@@ -60,16 +60,15 @@ theorem invalid_value_ignored (rest : List (Option Decl)) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PaintingService"
-  let file := "src/Svg.Model/Services/PaintingService.cs"
-  [ ⟨``length_disables_auto_kerning, .impl, s, file, "L1060-L1066", ["text.SpacingProperties#1", "property.kerning"],
+  [ ⟨``length_disables_auto_kerning, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L81-L87", ["text.SpacingProperties#1", "property.kerning"],
       "kerning=<length> disables auto-kerning (kern feature off)."⟩,
-    ⟨``auto_keeps_auto_kerning, .impl, s, file, "L1060-L1066", ["text.SpacingProperties#1"],
+    ⟨``auto_keeps_auto_kerning, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L81-L87", ["text.SpacingProperties#1"],
       "kerning=auto (or absent) keeps the font's auto-kerning."⟩,
-    ⟨``kerning_inherited, .impl, s, file, "L1150-L1175", ["text.SpacingProperties", "property.kerning"],
+    ⟨``kerning_inherited, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L171-L196", ["text.SpacingProperties", "property.kerning"],
       "The kerning property is inherited; inherit defers to the parent."⟩,
-    ⟨``font_kerning_precedence, .impl, s, file, "L1050-L1066", ["text.SpacingProperties"],
+    ⟨``font_kerning_precedence, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L71-L87", ["text.SpacingProperties"],
       "An explicit CSS font-kerning takes precedence over the SVG kerning property."⟩,
-    ⟨``invalid_value_ignored, .impl, s, file, "L1150-L1185", ["text.SpacingProperties#1"],
+    ⟨``invalid_value_ignored, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L171-L206", ["text.SpacingProperties#1"],
       "Invalid kerning values are ignored."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning

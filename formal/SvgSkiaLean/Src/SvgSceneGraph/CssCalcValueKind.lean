@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.SceneGraph/SvgSceneFilterContext.cs :: `CssCalcValueKind`
+  # src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs :: `CssCalcValueKind`
 
   Discriminants parsed from C#: `Number=0`, `Length=1`, `Angle=2`.
 -/
@@ -39,8 +39,8 @@ theorem css_calc_value_kind_of_raw_value : ∀ x : CssCalcValueKind, CssCalcValu
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``css_calc_value_kind_all_exhaustive, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L2642-L2647", [], "CssCalcValueKind constructor list is exhaustive."⟩,
-  ⟨``css_calc_value_kind_values_distinct, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L2642-L2647", [], "CssCalcValueKind discriminants are pairwise distinct."⟩,
-  ⟨``css_calc_value_kind_of_raw_value, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L2642-L2647", [], "CssCalcValueKind raw values round-trip."⟩ ]
+  ⟨``css_calc_value_kind_all_exhaustive, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L35-L40", [], "CssCalcValueKind constructor list is exhaustive."⟩,
+  ⟨``css_calc_value_kind_values_distinct, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L35-L40", [], "CssCalcValueKind discriminants are pairwise distinct."⟩,
+  ⟨``css_calc_value_kind_of_raw_value, .impl, "SvgSceneGraph/CssCalcValueKind", "src/Svg.SceneGraph/SvgSceneFilterContext.Part05.cs", "L35-L40", [], "CssCalcValueKind raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.CssCalcValueKind

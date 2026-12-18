@@ -230,8 +230,8 @@ def laws : List LawEntry := [
   ⟨``s_k_blend_mode_all_exhaustive, .impl, "ShimSkiaSharp/SKBlendMode", "src/ShimSkiaSharp/SKBlendMode.cs", "L5-L36", [], "SKBlendMode constructor list is exhaustive."⟩,
   ⟨``s_k_blend_mode_values_distinct, .impl, "ShimSkiaSharp/SKBlendMode", "src/ShimSkiaSharp/SKBlendMode.cs", "L5-L36", [], "SKBlendMode discriminants are pairwise distinct."⟩,
   ⟨``s_k_blend_mode_of_raw_value, .impl, "ShimSkiaSharp/SKBlendMode", "src/ShimSkiaSharp/SKBlendMode.cs", "L5-L36", [], "SKBlendMode raw values round-trip."⟩,
-  ⟨``s_k_blend_mode_to_native_injective, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.cs", "L1577-L1612", [], "ToSKBlendMode is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_blend_mode_to_native_name_preserving, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.cs", "L1577-L1612", [], "ToSKBlendMode maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_blend_mode_fallback_is_destructive, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.cs", "L1577-L1612", [], "DEFECT: out-of-range raw SKBlendMode values convert to Clear (erases destination) instead of SrcOver."⟩ ]
+  ⟨``s_k_blend_mode_to_native_injective, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "ToSKBlendMode is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_blend_mode_to_native_name_preserving, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "ToSKBlendMode maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_blend_mode_fallback_is_destructive, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "DEFECT: out-of-range raw SKBlendMode values convert to Clear (erases destination) instead of SrcOver."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode

@@ -40,21 +40,20 @@ theorem strip_never_lengthens (s : List Char) : (toJavaScriptEventType s).length
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/Interaction/SvgInteractionDispatcher"
-  let f := "src/Svg.Skia/Interaction/SvgInteractionDispatcher.cs"
   [
-    ⟨``button_value_injective, .impl, s, f, "L1047-L1058", ["interact.UIEvents"],
+    ⟨``button_value_injective, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L324-L335", ["interact.UIEvents"],
       "Distinct mouse buttons get distinct event-caller codes."⟩,
-    ⟨``button_value_range, .impl, s, f, "L1047-L1058", ["interact.UIEvents"],
+    ⟨``button_value_range, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L324-L335", ["interact.UIEvents"],
       "Mouse button codes are in 0..5."⟩,
-    ⟨``only_none_is_zero, .impl, s, f, "L1047-L1058", ["interact.UIEvents"],
+    ⟨``only_none_is_zero, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L324-L335", ["interact.UIEvents"],
       "Only the absent button maps to 0."⟩,
-    ⟨``strips_on_prefix, .impl, s, f, "L1060-L1065", ["script.EventAttributes"],
+    ⟨``strips_on_prefix, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L337-L342", ["script.EventAttributes"],
       "Event attribute names lose their on prefix."⟩,
-    ⟨``onclick_is_click, .impl, s, f, "L1060-L1065", ["script.EventAttributes"],
+    ⟨``onclick_is_click, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L337-L342", ["script.EventAttributes"],
       "onclick dispatches the click event type."⟩,
-    ⟨``plain_name_unchanged, .impl, s, f, "L1060-L1065", ["script.EventAttributes"],
+    ⟨``plain_name_unchanged, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L337-L342", ["script.EventAttributes"],
       "Names without the prefix are unchanged."⟩,
-    ⟨``strip_never_lengthens, .impl, s, f, "L1060-L1065", [],
+    ⟨``strip_never_lengthens, .impl, s, "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs", "L337-L342", [],
       "Prefix stripping never lengthens a name."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.Interaction.SvgInteractionDispatcherMaps

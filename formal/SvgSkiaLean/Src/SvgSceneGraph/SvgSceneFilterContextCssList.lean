@@ -139,24 +139,23 @@ theorem colorize_ignores_rgb (r g b a : Nat) (x y z α : Rat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``unresolved_url_skipped, .impl, s, file, "L991-L1062", ["property.filter"],
+  [ ⟨``unresolved_url_skipped, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L16-L87", ["property.filter"],
       "A url() step to a missing filter is skipped without affecting the rest of the list."⟩,
-    ⟨``all_unresolved_no_filter, .impl, s, file, "L991-L1062", ["property.filter"],
+    ⟨``all_unresolved_no_filter, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L16-L87", ["property.filter"],
       "A CSS list of only missing references is valid and applies no filter."⟩,
-    ⟨``failing_step_fails_list, .impl, s, file, "L991-L1062", ["property.filter"],
+    ⟨``failing_step_fails_list, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L16-L87", ["property.filter"],
       "A step that produces no filter fails the whole CSS filter list."⟩,
-    ⟨``functions_compose, .impl, s, file, "L991-L1062", ["property.filter"],
+    ⟨``functions_compose, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L16-L87", ["property.filter"],
       "CSS filter steps compose left to right."⟩,
-    ⟨``has_filter_iff, .impl, s, file, "L991-L1062", ["property.filter"],
+    ⟨``has_filter_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L16-L87", ["property.filter"],
       "TryInitializeCssFilterList reports hasFilter exactly when the chain produced a filter."⟩,
-    ⟨``fn_round_trip, .impl, s, file, "L1064-L1091", [],
+    ⟨``fn_round_trip, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L89-L116", [],
       "Each of the ten CSS filter function names dispatches to its own builder."⟩,
-    ⟨``unknown_fn_none, .impl, s, file, "L1064-L1091", [],
+    ⟨``unknown_fn_none, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L89-L116", [],
       "Unknown CSS filter function names produce no filter."⟩,
-    ⟨``drop_shadow_structure, .impl, s, file, "L1096-L1125", ["filters.feOffsetElement", "filters.feGaussianBlurElement", "filters.feMergeElement"],
+    ⟨``drop_shadow_structure, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L121-L150", ["filters.feOffsetElement", "filters.feGaussianBlurElement", "filters.feMergeElement"],
       "CSS drop-shadow merges the colorized, offset, blurred alpha of the input under the input."⟩,
-    ⟨``colorize_ignores_rgb, .impl, s, file, "L1096-L1125", [],
+    ⟨``colorize_ignores_rgb, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L121-L150", [],
       "The drop-shadow colorize matrix paints the shadow colour scaled by the source alpha."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList

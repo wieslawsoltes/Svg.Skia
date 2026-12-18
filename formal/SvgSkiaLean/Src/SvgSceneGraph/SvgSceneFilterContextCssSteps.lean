@@ -180,28 +180,27 @@ theorem skip_ws_suffix_and_head (l : List Char) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  let file := "src/Svg.SceneGraph/SvgSceneFilterContext.cs"
-  [ ⟨``css_wide_keywords_none, .impl, s, file, "L1338-L1396", ["property.filter"],
+  [ ⟨``css_wide_keywords_none, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L363-L421", ["property.filter"],
       "initial, unset, revert and revert-layer compute to the initial value none."⟩,
-    ⟨``inherit_not_handled, .impl, s, file, "L1338-L1396", ["property.filter"],
+    ⟨``inherit_not_handled, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L363-L421", ["property.filter"],
       "inherit is left to the inherited legacy filter property."⟩,
-    ⟨``invalid_value_rules, .impl, s, file, "L1338-L1396", ["property.filter"],
+    ⟨``invalid_value_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L363-L421", ["property.filter"],
       "An unparsable filter value yields no steps; only CSS declarations treat it as none."⟩,
-    ⟨``single_url_one_step, .impl, s, file, "L1338-L1396", ["property.filter"],
+    ⟨``single_url_one_step, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L363-L421", ["property.filter"],
       "A single url() value is one reference step."⟩,
-    ⟨``cascaded_wins, .impl, s, file, "L1151-L1183", ["property.filter"],
+    ⟨``cascaded_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L176-L208", ["property.filter"],
       "A cascaded CSS filter declaration wins over inline style and attributes."⟩,
-    ⟨``presentation_attribute_rules, .impl, s, file, "L1151-L1183", ["property.filter"],
+    ⟨``presentation_attribute_rules, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L176-L208", ["property.filter"],
       "A presentation attribute without var() uses attribute parsing rules."⟩,
-    ⟨``flags_complementary, .impl, s, file, "L1151-L1183", [],
+    ⟨``flags_complementary, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L176-L208", [],
       "Unitless lengths are allowed exactly when invalid values do not compute to none."⟩,
-    ⟨``ident_char_separators, .impl, s, file, "L1417-L1420", [],
+    ⟨``ident_char_separators, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L442-L445", [],
       "Whitespace and punctuation are not CSS identifier characters."⟩,
-    ⟨``leading_var_detected, .impl, s, file, "L1398-L1415", [],
+    ⟨``leading_var_detected, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L423-L440", [],
       "A value starting with var( contains a var() function."⟩,
-    ⟨``var_vectors, .impl, s, file, "L1398-L1415", [],
+    ⟨``var_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part02.cs", "L423-L440", [],
       "var( is detected case-insensitively but not inside identifiers or url fragments."⟩,
-    ⟨``skip_ws_suffix_and_head, .impl, s, file, "L2499-L2505", [],
+    ⟨``skip_ws_suffix_and_head, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs", "L451-L457", [],
       "SkipCssWhitespace drops exactly a whitespace prefix."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssSteps

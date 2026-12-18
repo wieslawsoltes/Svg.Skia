@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.SceneGraph/SvgSceneTextCompiler.cs :: `TextPathGeometrySourceKind`
+  # src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs :: `TextPathGeometrySourceKind`
 
   Discriminants parsed from C#: `InlinePathData=0`, `ReferencedElement=1`.
 -/
@@ -36,8 +36,8 @@ theorem text_path_geometry_source_kind_of_raw_value : ∀ x : TextPathGeometrySo
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``text_path_geometry_source_kind_all_exhaustive, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L760-L764", [], "TextPathGeometrySourceKind constructor list is exhaustive."⟩,
-  ⟨``text_path_geometry_source_kind_values_distinct, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L760-L764", [], "TextPathGeometrySourceKind discriminants are pairwise distinct."⟩,
-  ⟨``text_path_geometry_source_kind_of_raw_value, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.cs", "L760-L764", [], "TextPathGeometrySourceKind raw values round-trip."⟩ ]
+  ⟨``text_path_geometry_source_kind_all_exhaustive, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L210-L214", [], "TextPathGeometrySourceKind constructor list is exhaustive."⟩,
+  ⟨``text_path_geometry_source_kind_values_distinct, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L210-L214", [], "TextPathGeometrySourceKind discriminants are pairwise distinct."⟩,
+  ⟨``text_path_geometry_source_kind_of_raw_value, .impl, "SvgSceneGraph/TextPathGeometrySourceKind", "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs", "L210-L214", [], "TextPathGeometrySourceKind raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind

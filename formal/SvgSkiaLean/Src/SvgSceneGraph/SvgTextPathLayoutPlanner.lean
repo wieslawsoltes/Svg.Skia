@@ -39,9 +39,9 @@ def laws : List LawEntry :=
       "Glyphs whose midpoint is past the path end are not rendered."⟩,
     ⟨``before_start_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs", "L86-L184", ["text.TextpathLayoutRules"],
       "Glyphs whose midpoint precedes the path start are not rendered."⟩,
-    ⟨``normalize_closed_in_range, .impl, s, "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs", "L959-L970", ["text.TextPathElement"],
+    ⟨``normalize_closed_in_range, .impl, s, "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.Part01.cs", "L407-L418", ["text.TextPathElement"],
       "Closed-path offsets wrap into [0, length)."⟩,
-    ⟨``normalize_closed_periodic, .impl, s, "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs", "L959-L970", [],
+    ⟨``normalize_closed_periodic, .impl, s, "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.Part01.cs", "L407-L418", [],
       "Closed-path offset normalisation is periodic in the length."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathLayoutPlanner

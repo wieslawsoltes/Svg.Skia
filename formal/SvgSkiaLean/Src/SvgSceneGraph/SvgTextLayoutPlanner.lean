@@ -59,7 +59,7 @@ def laws : List LawEntry :=
   [
     ⟨``wrap_partition, .impl, s, "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs", "L299-L460", ["text.TextLayout", "text.TextLayoutIntroduction"],
       "Line wrapping partitions clusters without loss or reordering."⟩,
-    ⟨``wrap_lines_fit, .impl, s, "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs", "L457-L740", ["text.TextLayout"],
+    ⟨``wrap_lines_fit, .impl, s, "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs", "L457-L688", ["text.TextLayout"],
       "Every wrapped line fits the inline size unless it is a single over-wide cluster."⟩,
     ⟨``default_options_all_enabled, .impl, s, "src/Svg.SceneGraph/SvgTextLayoutEngine.cs", "L116-L127", [],
       "Default text layout options enable all features."⟩,

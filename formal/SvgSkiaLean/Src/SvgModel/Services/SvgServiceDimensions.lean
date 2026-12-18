@@ -51,14 +51,13 @@ theorem absolute_aspect_ratio (w h rw rh : Rat) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
-  let file := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``absolute_size_used, .impl, s, file, "L1265-L1324", ["coords.IntrinsicSizing#1"],
+  [ ⟨``absolute_size_used, .impl, s, "src/Svg.Model/Services/SvgService.Part02.cs", "L152-L211", ["coords.IntrinsicSizing#1"],
       "The intrinsic size comes from the width and height attributes."⟩,
-    ⟨``missing_is_hundred_percent, .impl, s, file, "L1265-L1324", ["coords.IntrinsicSizing#2"],
+    ⟨``missing_is_hundred_percent, .impl, s, "src/Svg.Model/Services/SvgService.Part02.cs", "L152-L211", ["coords.IntrinsicSizing#2"],
       "An unspecified width/height is 100%."⟩,
-    ⟨``viewbox_aspect_ratio, .impl, s, file, "L1273-L1309", ["coords.IntrinsicSizing#3", "struct.ImageElement#1"],
+    ⟨``viewbox_aspect_ratio, .impl, s, "src/Svg.Model/Services/SvgService.Part02.cs", "L160-L196", ["coords.IntrinsicSizing#3", "struct.ImageElement#1"],
       "Without absolute sizes the intrinsic aspect ratio is the viewBox's."⟩,
-    ⟨``absolute_aspect_ratio, .impl, s, file, "L1293-L1309", ["coords.IntrinsicSizing#3"],
+    ⟨``absolute_aspect_ratio, .impl, s, "src/Svg.Model/Services/SvgService.Part02.cs", "L180-L196", ["coords.IntrinsicSizing#3"],
       "With absolute sizes the intrinsic aspect ratio is width:height."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions

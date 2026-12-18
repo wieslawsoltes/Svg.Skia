@@ -2,7 +2,7 @@
 import SvgSkiaLean.Core.LawEntry
 
 /-!
-  # src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs :: `CssAtRuleKind`
+  # src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs :: `CssAtRuleKind`
 
   Discriminants parsed from C#: `None=0`, `Import=1`, `Charset=2`, `Media=3`, `Other=4`.
 -/
@@ -45,8 +45,8 @@ theorem css_at_rule_kind_of_raw_value : ∀ x : CssAtRuleKind, CssAtRuleKind.fro
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``css_at_rule_kind_all_exhaustive, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2871-L2878", [], "CssAtRuleKind constructor list is exhaustive."⟩,
-  ⟨``css_at_rule_kind_values_distinct, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2871-L2878", [], "CssAtRuleKind discriminants are pairwise distinct."⟩,
-  ⟨``css_at_rule_kind_of_raw_value, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.cs", "L2871-L2878", [], "CssAtRuleKind raw values round-trip."⟩ ]
+  ⟨``css_at_rule_kind_all_exhaustive, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L228-L235", [], "CssAtRuleKind constructor list is exhaustive."⟩,
+  ⟨``css_at_rule_kind_values_distinct, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L228-L235", [], "CssAtRuleKind discriminants are pairwise distinct."⟩,
+  ⟨``css_at_rule_kind_of_raw_value, .impl, "SvgCustom/Compatibility/CssAtRuleKind", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part05.cs", "L228-L235", [], "CssAtRuleKind raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind
