@@ -25,14 +25,14 @@ def combine (h : List Int → Int) (own : List Int) (children : List (Option Int
 theorem uncacheable_child_propagates (h : List Int → Int) (o : List Int) (cs : List (Option Int)) :
     combine h o (none :: cs) = none := by simp [combine]
 theorem childless_combines (h : List Int → Int) (o : List Int) : combine h o [] = some (h o) := by simp [combine]
-theorem map_some_mapM (rs : List Int) : (rs.map some).mapM id = some rs := by
+theorem map_some_map_m (rs : List Int) : (rs.map some).mapM id = some rs := by
   induction rs with
   | nil => rfl
   | cons r rs ih => simp [List.mapM_cons, ih]
 
 theorem all_children_cacheable (h : List Int → Int) (o : List Int) (rs : List Int) :
     combine h o (rs.map some) = some (h (o ++ rs)) := by
-  simp only [combine, map_some_mapM, Option.map_some]
+  simp only [combine, map_some_map_m, Option.map_some]
 
 /-- `TryAddPaintRevision`: a missing paint adds 0. -/
 def paintToken (paint : Option (Option Int)) : Option Int :=
