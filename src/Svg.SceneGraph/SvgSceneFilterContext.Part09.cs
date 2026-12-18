@@ -248,7 +248,7 @@ internal sealed partial class SvgSceneFilterContext
         return null;
     }
 
-    private List<SvgSceneFilterResult>? GetMergeInputFilters(SvgMerge svgMerge, SvgColourInterpolation colorInterpolationFilters)
+    private List<SvgSceneFilterResult>? GetMergeInputFilters(SvgMerge svgMerge, SvgColourInterpolation colorInterpolationFilters, bool isFirst)
     {
         var inputs = new List<SvgSceneFilterResult>();
 
@@ -259,7 +259,7 @@ internal sealed partial class SvgSceneFilterContext
                 continue;
             }
 
-            var inputFilter = GetInputFilter(svgMergeNode.Input, colorInterpolationFilters, _skFilterRegion, false);
+            var inputFilter = GetInputFilter(svgMergeNode.Input, colorInterpolationFilters, _skFilterRegion, isFirst);
             if (inputFilter is null)
             {
                 return null;

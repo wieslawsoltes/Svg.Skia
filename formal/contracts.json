@@ -1222,16 +1222,16 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextPrimitiveParams.blur_zero_passes_input"
     },
     {
-      "id": "scenegraph.filter_context.color_matrix_translation_255",
+      "id": "scenegraph.filter_context.color_matrix_translation_normalised",
       "file": "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs",
-      "pattern": "matrix\\[4\\] \\*= 255f;\\s*matrix\\[9\\] \\*= 255f;\\s*matrix\\[14\\] \\*= 255f;\\s*matrix\\[19\\] \\*= 255f;",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.translation_domain_inconsistent"
+      "pattern": "if \\(!TryParseFiniteSingle\\(parts\\[i\\], out matrix\\[i\\]\\)\\)\\s*\\{\\s*matrix = CreateIdentityColorMatrixArray\\(\\);\\s*break;\\s*\\}\\s*\\}\\s*\\}\\s*else",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.translation_domain_consistent"
     },
     {
       "id": "scenegraph.filter_context.css_invert_unit_intercept",
       "file": "src/Svg.SceneGraph/SvgSceneFilterContext.Part04.cs",
       "pattern": "var slope = 1f - \\(2f \\* amount\\);\\s*var intercept = amount;",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.translation_domain_inconsistent"
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.translation_domain_consistent"
     },
     {
       "id": "scenegraph.filter_context.specular_exponent_clamp",
@@ -1264,10 +1264,94 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageFragment.fragment_has_no_hash"
     },
     {
-      "id": "scenegraph.filter_context.merge_node_not_first",
+      "id": "scenegraph.filter_context.merge_node_uses_is_first",
       "file": "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs",
-      "pattern": "var inputFilter = GetInputFilter\\(svgMergeNode\\.Input, colorInterpolationFilters, _skFilterRegion, false\\);",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge.first_merge_node_without_in_dropped"
+      "pattern": "var inputFilter = GetInputFilter\\(svgMergeNode\\.Input, colorInterpolationFilters, _skFilterRegion, isFirst\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge.first_merge_node_reads_source_graphic"
+    },
+    {
+      "id": "hittest.orientation_epsilon",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.Part01.cs",
+      "pattern": "var value = \\(b\\.Y - a\\.Y\\) \\* \\(c\\.X - b\\.X\\) - \\(b\\.X - a\\.X\\) \\* \\(c\\.Y - b\\.Y\\);.*?return value > 0f \\? 1 : 2;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments.orientation_swap"
+    },
+    {
+      "id": "scenegraph.clip.fill_rule_override",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
+      "pattern": "var svgClipRule = svgClipPathClipRule \\?\\? visualElement\\.ClipRule;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.clip_path_rule_overrides"
+    },
+    {
+      "id": "scenegraph.clip.evenodd_first",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
+      "pattern": "!TryConsumePathFillRule\\(pathData, \\\"evenodd\\\".*?!TryConsumePathFillRule\\(pathData, \\\"nonzero\\\"",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.consume_prefers_evenodd"
+    },
+    {
+      "id": "scenegraph.compiler.capacity_saturates",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part01.cs",
+      "pattern": "if \\(addition <= 0 \\|\\| capacity >= MaxInitialAddressKeyCacheCapacity\\).*?next > MaxInitialAddressKeyCacheCapacity \\|\\| next < capacity",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.add_capacity_bounded"
+    },
+    {
+      "id": "scenegraph.compiler.cull_rect_abs",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part09.cs",
+      "pattern": "Math\\.Abs\\(bounds\\.Left\\) \\+ bounds\\.Width,\\s*Math\\.Abs\\(bounds\\.Top\\) \\+ bounds\\.Height",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.cull_contains_bounds"
+    },
+    {
+      "id": "scenegraph.document.root_key_count",
+      "file": "src/Svg.SceneGraph/SvgSceneDocument.Part03.cs",
+      "pattern": "\\(_first is null \\? 0 : 1\\) \\+\\s*\\(_second is null \\? 0 : 1\\) \\+\\s*_additionalCount;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.count_matches_enumeration"
+    },
+    {
+      "id": "text.bidi.al_is_r",
+      "file": "src/Svg.SceneGraph/SvgTextBidiResolver.Part02.cs",
+      "pattern": "BidiClass\\.R or BidiClass\\.AL => BidiClass\\.R,",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutHelpers.strong_class_idempotent"
+    },
+    {
+      "id": "text.planner.forced_breaks",
+      "file": "src/Svg.SceneGraph/SvgTextLayoutPlanner.Part02.cs",
+      "pattern": "opportunity\\.Value\\.Kind == SvgTextBreakOpportunityKind\\.ForcedLine \\|\\| allowsSoftWrapping",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutHelpers.forced_breaks_kept"
+    },
+    {
+      "id": "skia.layers.deferred_dispose",
+      "file": "src/Svg.Skia/SKSvg.AnimationLayers.cs",
+      "pattern": "if \\(deferredDisposals is null\\)\\s*\\{\\s*picture\\.Dispose\\(\\);\\s*\\}\\s*else\\s*\\{\\s*deferredDisposals\\.Add\\(picture\\);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.replaced_picture_disposed"
+    },
+    {
+      "id": "skia.selection.bounded_focus",
+      "file": "src/Svg.Skia/SKSvg.Model.Part05.cs",
+      "pattern": "var requestedEnd = \\(long\\)charnum \\+ nchars;\\s*return requestedEnd >= numberOfChars \\? numberOfChars - 1 : \\(int\\)requestedEnd - 1;",
+      "law": "SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.focus_within_text"
+    },
+    {
+      "id": "skia.model.wireframe_hairline",
+      "file": "src/Svg.Skia/SkiaModel.Part05.cs",
+      "pattern": "StrokeWidth = 0,.*?StrokeMiter = paint\\?\\.StrokeMiter \\?\\? 4,\\s*Color = new SkiaSharp\\.SKColor\\(128, 128, 128, 255\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers.wireframe_hairline"
+    },
+    {
+      "id": "skia.model.slant_first",
+      "file": "src/Svg.Skia/SkiaModel.Part01.cs",
+      "pattern": "var compare = SlantMismatch\\(candidateSlant, requested\\)\\.CompareTo\\(SlantMismatch\\(currentSlant, requested\\)\\);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers.slant_dominates"
+    },
+    {
+      "id": "skia.interaction.cursor_change_only",
+      "file": "src/Svg.Skia/Interaction/SvgInteractionDispatcher.cs",
+      "pattern": "if \\(string\\.Equals\\(CurrentCursor, cursor, StringComparison\\.Ordinal\\)\\)\\s*\\{\\s*return;",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers.same_cursor_silent"
+    },
+    {
+      "id": "codegen.path_effect_default",
+      "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part02.cs",
+      "pattern": "if \\(dashPathEffect\\.Intervals is null\\)\\s*\\{\\s*sb\\.AppendLine\\(\\$\\\"\\{indent\\}var \\{counter\\.PathEffectVarName\\}\\{counterPathEffect\\} = default\\(SKPathEffect\\);\\\"\\);",
+      "law": "SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters.dash_needs_intervals"
     }
   ]
 }

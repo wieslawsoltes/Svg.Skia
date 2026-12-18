@@ -247,7 +247,7 @@ internal sealed partial class SvgSceneFilterContext
                 }
             case SvgMerge svgMerge:
                 {
-                    var mergeInputs = GetMergeInputFilters(svgMerge, colorInterpolationFilters);
+                    var mergeInputs = GetMergeInputFilters(svgMerge, colorInterpolationFilters, isFirst);
                     if (mergeInputs is null)
                     {
                         break;

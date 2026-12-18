@@ -118,13 +118,13 @@ theorem error_result_not_rendered {F : Type} : elementRendered (none : Option F)
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``kernel_count_mismatch_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L309-L320",
+  [ ⟨``kernel_count_mismatch_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L302-L313",
       ["filters.feConvolveMatrixElement#4", "attribute.kernelMatrix"],
       "A kernelMatrix whose length is not orderX*orderY yields no filter (primitive in error)."⟩,
-    ⟨``zero_divisor_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L328-L332",
+    ⟨``zero_divisor_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L321-L325",
       ["filters.feConvolveMatrixElement#5", "attribute.divisor"],
       "An explicit divisor of zero yields no filter (primitive in error)."⟩,
-    ⟨``valid_kernel_accepted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L309-L346", ["filters.feConvolveMatrixElement"],
+    ⟨``valid_kernel_accepted, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L302-L339", ["filters.feConvolveMatrixElement"],
       "A well-sized kernel with a non-zero divisor is used."⟩,
     ⟨``negative_base_frequency_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L446-L449",
       ["filters.feTurbulenceElement#1", "attribute.baseFrequency"],
@@ -133,7 +133,7 @@ def laws : List LawEntry :=
       "feTurbulence type selects the turbulence or fractal noise function."⟩,
     ⟨``seed_forwarded_unrounded, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part09.cs", "L457-L490", ["filters.feTurbulenceElement#2"],
       "The seed is forwarded unrounded to the noise shader, which truncates it."⟩,
-    ⟨``missing_function_is_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L223-L265",
+    ⟨``missing_function_is_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L216-L258",
       ["filters.feComponentTransferElement#1"],
       "A missing feFuncX behaves as type=identity."⟩,
     ⟨``output_limited_to_subregion, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L209-L221",

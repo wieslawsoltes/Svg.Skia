@@ -4,7 +4,7 @@ import SvgSkiaLean.Core.LawEntry
   # src/Svg.SceneGraph/SvgSceneFilterContext.cs — `feColorMatrix` and `feComponentTransfer`
 
   `CreateColorMatrix` (SVG 1.1 §15.10: `matrix` needs 20 numbers, otherwise identity; translation
-  column scaled to the 0–255 backend domain; `saturate` clamped to `[0, 1]`; `luminanceToAlpha`),
+  column passed through in the normalised [0, 1] domain the backend expects; `saturate` clamped to `[0, 1]`; `luminanceToAlpha`),
   `TryParseFiniteSingle` (both overloads), and the transfer functions `Table`, `Discrete`,
   `Linear`, `Gamma`, `Apply` (SVG 1.1 §15.11), which fill a 256-entry byte lookup table.
 -/
@@ -32,7 +32,7 @@ def matrixBranch (parts : Option (List (Option Rat))) : List Rat :=
   | none => identity
   | some ps =>
     if ps.length = 20 ∧ ps.all Option.isSome then
-      (ps.map (·.getD 0)).mapIdx fun i v => if i = 4 ∨ i = 9 ∨ i = 14 ∨ i = 19 then v * 255 else v
+      ps.map (·.getD 0)
     else identity
 
 theorem matrix_wrong_count_identity (ps : List (Option Rat)) (h : ps.length ≠ 20) :
@@ -44,20 +44,16 @@ theorem matrix_unparsable_identity (ps : List (Option Rat)) (h : none ∈ ps) : 
     simp only [List.all_eq_false]; exact ⟨none, h, by simp⟩
   simp [matrixBranch, this]
 
-/-- A valid matrix keeps every entry except the translation column, which is scaled by 255. -/
-theorem matrix_translation_scaled (ps : List Rat) (h : ps.length = 20) (i : Nat) (hi : i < 20) :
-    (matrixBranch (some (ps.map some)))[i]? =
-      some (if i = 4 ∨ i = 9 ∨ i = 14 ∨ i = 19 then ps[i]! * 255 else ps[i]!) := by
+/-- A valid matrix is passed through verbatim, translation column included (SVG 1.1 §15.10: the
+    matrix applies to non-premultiplied colour values in [0, 1]). -/
+theorem matrix_values_verbatim (ps : List Rat) (h : ps.length = 20) :
+    matrixBranch (some (ps.map some)) = ps := by
   have hall : (ps.map some).all Option.isSome = true := by simp
   simp only [matrixBranch, List.length_map, h, hall, and_self, ite_true, List.map_map]
-  have : (List.map ((fun x => x.getD 0) ∘ some) ps) = ps := by
-    clear h hall
-    induction ps with
-    | nil => rfl
-    | cons x xs ih => simp only [List.map_cons, Function.comp_apply, Option.getD_some, ih]
-  rw [this, List.getElem?_mapIdx]
-  have hi' : i < ps.length := by omega
-  simp [hi']
+  clear h hall
+  induction ps with
+  | nil => rfl
+  | cons x xs ih => simp only [List.map_cons, Function.comp_apply, Option.getD_some, ih]
 
 /-- `saturate`: the matrix for a clamped value `s`. -/
 def saturate (s : Rat) : List Rat :=
@@ -81,15 +77,16 @@ theorem luminance_weights_sum_one : (luminanceToAlpha.drop 15).take 3 = [0.2125,
     (0.2125 : Rat) + 0.7154 + 0.0721 = 1 := by
   decide +kernel
 
-/-- DEFECT: the backend translation column is filled in two domains. `feColorMatrix` scales the SVG
-    translation by 255, while the CSS `invert(a)` matrix (same operation: `C' = (1 - 2a) C + a`) passes
-    `a` unscaled to the same `SKColorFilter.CreateColorMatrix`; for `a = 1` the two entries differ. -/
+/-- The backend translation column has one domain: `feColorMatrix` and the CSS `invert(a)` matrix
+    (same operation: `C' = (1 - 2a) C + a`) put the same normalised `a` into
+    `SKColorFilter.CreateColorMatrix`. (Formerly `feColorMatrix` scaled it by 255, saturating every
+    fractional offset.) -/
 def cssInvertRow (a : Rat) : List Rat := [1 - 2 * a, 0, 0, 0, a]
 
-theorem translation_domain_inconsistent :
-    ((matrixBranch (some ([cssInvertRow 1, [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0]].flatten.map some)))[4]?
-      = some 255) ∧ (cssInvertRow 1)[4]? = some 1 := by
-  decide +kernel
+theorem translation_domain_consistent (a : Rat) :
+    (matrixBranch (some ([cssInvertRow a, [0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [0, 0, 0, 1, 0]].flatten.map some)))[4]?
+      = (cssInvertRow a)[4]? := by
+  simp [matrixBranch, cssInvertRow]
 
 /-! ## Transfer functions (`Table`, `Discrete`, `Linear`, `Gamma`, `Apply`) -/
 
@@ -185,31 +182,31 @@ theorem transfer_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``parse_or_fallback, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L112-L116", ["attribute.values"],
+  [ ⟨``parse_or_fallback, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L105-L109", ["attribute.values"],
       "Blank or unparsable numbers take the fallback value."⟩,
-    ⟨``parse_finite_rejects_nonfinite, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L118-L122", [],
+    ⟨``parse_finite_rejects_nonfinite, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L111-L115", [],
       "TryParseFiniteSingle rejects non-finite values."⟩,
-    ⟨``matrix_wrong_count_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement", "attribute.values"],
+    ⟨``matrix_wrong_count_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement", "attribute.values"],
       "A matrix with other than 20 values falls back to the identity."⟩,
-    ⟨``matrix_unparsable_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement"],
+    ⟨``matrix_unparsable_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement"],
       "A matrix with an unparsable value falls back to the identity."⟩,
-    ⟨``matrix_translation_scaled, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement"],
-      "A valid matrix is passed through with its translation column scaled by 255."⟩,
-    ⟨``saturate_endpoints, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement", "attribute.type"],
+    ⟨``matrix_values_verbatim, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement"],
+      "A valid matrix is passed through verbatim, translation column included."⟩,
+    ⟨``saturate_endpoints, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement", "attribute.type"],
       "saturate(1) and clamped larger values are the identity; saturate(0) maps colour rows to luminance."⟩,
-    ⟨``luminance_weights_sum_one, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement"],
+    ⟨``luminance_weights_sum_one, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement"],
       "luminanceToAlpha weights 0.2125/0.7154/0.0721 sum to one."⟩,
-    ⟨``translation_domain_inconsistent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L110", ["filters.feColorMatrixElement"],
-      "DEFECT: feColorMatrix scales translations by 255 but CSS invert()/contrast() pass unit translations to the same backend call."⟩,
-    ⟨``byte_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L169-L180", ["filters.feComponentTransferElement"],
+    ⟨``translation_domain_consistent, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L16-L103", ["filters.feColorMatrixElement"],
+      "feColorMatrix and CSS invert()/contrast() use the same normalised translation domain."⟩,
+    ⟨``byte_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L162-L173", ["filters.feComponentTransferElement"],
       "Linear transfer outputs are clamped to a byte."⟩,
-    ⟨``apply_byte_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L197-L221", ["filters.feComponentTransferElement"],
+    ⟨``apply_byte_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L190-L214", ["filters.feComponentTransferElement"],
       "Every transfer function yields a byte for every table entry."⟩,
-    ⟨``empty_table_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L128-L146", ["filters.feComponentTransferElement", "attribute.tableValues"],
+    ⟨``empty_table_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L121-L139", ["filters.feComponentTransferElement", "attribute.tableValues"],
       "An empty table leaves the channel unchanged."⟩,
-    ⟨``transfer_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L148-L167", ["filters.feComponentTransferElement"],
+    ⟨``transfer_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L141-L160", ["filters.feComponentTransferElement"],
       "Linear, table and discrete transfer functions on sample entries."⟩,
-    ⟨``table_gamma_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L182-L195", ["filters.feComponentTransferElement", "attribute.exponent"],
+    ⟨``table_gamma_range, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L175-L188", ["filters.feComponentTransferElement", "attribute.exponent"],
       "Gamma and table outputs are clamped to a byte."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix

@@ -67,18 +67,18 @@ theorem convolve_target_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneFilterContext"
-  [ ⟨``offset_inside_kernel, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
+  [ ⟨``offset_inside_kernel, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L342-L358",
       ["filters.feConvolveMatrixElement#6", "filters.feConvolveMatrixElement#7"],
       "CreateConvolveMatrix only produces a filter whose kernel offset satisfies 0 <= target < order."⟩,
-    ⟨``out_of_range_target_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
+    ⟨``out_of_range_target_is_error, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L342-L358",
       ["filters.feConvolveMatrixElement#6", "filters.feConvolveMatrixElement#7", "implnote.ErrorProcessing"],
       "An out-of-range targetX/targetY puts the primitive in error instead of being clamped."⟩,
-    ⟨``default_target_valid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L359", ["filters.feConvolveMatrixElement"],
+    ⟨``default_target_valid, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L342-L352", ["filters.feConvolveMatrixElement"],
       "The default target floor(order/2) lies inside every non-empty kernel."⟩,
-    ⟨``order_validation, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L300-L307",
+    ⟨``order_validation, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L293-L300",
       ["filters.feConvolveMatrixElement#3", "attribute.order"],
       "IsValidConvolveOrder accepts exactly the positive integers."⟩,
-    ⟨``convolve_target_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L349-L365",
+    ⟨``convolve_target_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L342-L358",
       ["filters.feConvolveMatrixElement#6"],
       "resvg targetX=3 and targetX=-1 render nothing; in-range targets keep their offset."⟩ ]
 
