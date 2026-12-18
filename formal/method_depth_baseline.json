@@ -268,7 +268,7 @@
  "src/Svg.Skia/SkiaModel.Part03.cs": 17,
  "src/Svg.Skia/SkiaModel.Part04.cs": 8,
  "src/Svg.Skia/SkiaModel.Part05.cs": 2,
- "src/Svg.Skia/SkiaModel.TextShaping.cs": 11,
+ "src/Svg.Skia/SkiaModel.TextShaping.cs": 27,
  "src/Svg.Skia/SkiaModel.cs": 21,
  "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs": 13,
  "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": 15,

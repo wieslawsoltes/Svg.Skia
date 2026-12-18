@@ -32,6 +32,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShaping
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
+import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingGeneral
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders
 import SvgSkiaLean.Src.SvgSkia.SkiaPictureExportProviders
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader

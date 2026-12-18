@@ -58,6 +58,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShaping
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
+import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingGeneral
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders
 import SvgSkiaLean.Src.SvgSkia.SkiaPictureExportProviders
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
@@ -136,6 +137,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelTextShaping.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures.laws,
+  SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingGeneral.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaPictureExportProviders.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader.laws,
