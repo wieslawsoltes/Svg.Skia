@@ -206,10 +206,13 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompileContext
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerCacheKey
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerImagesVertices
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMarkers
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure
@@ -247,9 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGradientNoStops
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -461,10 +461,13 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompileContext.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerCacheKey.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerHelpers.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerImagesVertices.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMarkers.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerStructure.laws,
@@ -501,10 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGradientNoStops.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

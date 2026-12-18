@@ -184,11 +184,44 @@ theorem graphics_are_targets : [NodeKind.path, .shape, .text, .image, .use].all 
 
 theorem containers_not_targets : [NodeKind.fragment, .group, .anchor, .switch, .marker, .mask, .container].all (fun k => !defaultTarget k true) = true := rfl
 
+/-- `CompileTemporaryChildrenScene`: a synthetic group root carrying the requested opacity
+    (1 when opacity is ignored) with every compilable child appended in order. -/
+def temporaryRootOpacity (ignoreOpacity : Bool) (opacity : Int) : Int := if ignoreOpacity then 100 else max 0 (min 100 opacity)
+
+theorem ignored_opacity_is_one (o : Int) : temporaryRootOpacity true o = 100 := rfl
+
+theorem temporary_opacity_clamped (o : Int) : 0 ≤ temporaryRootOpacity false o ∧ temporaryRootOpacity false o ≤ 100 := by
+  simp [temporaryRootOpacity]; omega
+
+def temporaryChildren (compiled : List (Option Nat)) : List Nat := compiled.filterMap id
+
+theorem failed_children_skipped (rest : List (Option Nat)) : temporaryChildren (none :: rest) = temporaryChildren rest := rfl
+
+/-- Part08 `TryGetMaskResourceKey` / `GetReferenceUri`: no (or a blank) `mask` value, no key. -/
+def maskKey (value : Option String) (resolved : Option Nat) (passes : Bool) : Option Nat :=
+  match value with
+  | none => none
+  | some v => if v.isEmpty then none else match resolved with | some m => if passes then some m else none | none => none
+
+theorem no_mask_no_key (r : Option Nat) (p : Bool) : maskKey none r p = none := rfl
+
+theorem blank_mask_reference (r : Option Nat) (p : Bool) : maskKey (some "") r p = none := rfl
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
   let f := "src/Svg.SceneGraph/SvgSceneCompiler.Part07.cs"
-  [ ⟨``childless_marker_empty, .impl, s, f, "L17-L28", ["painting.MarkerElement"],
+  [ ⟨``ignored_opacity_is_one, .impl, s, f, "L314-L404", ["masking.ObjectAndGroupOpacityProperties"],
+      "Temporary scenes ignore opacity when requested."⟩,
+    ⟨``temporary_opacity_clamped, .impl, s, f, "L314-L404", ["masking.ObjectAndGroupOpacityProperties"],
+      "Temporary scene opacity is clamped to [0, 1]."⟩,
+    ⟨``failed_children_skipped, .impl, s, f, "L314-L404", [],
+      "Children that fail to compile are skipped."⟩,
+    ⟨``no_mask_no_key, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part08.cs", "L125-L138", ["property.mask"],
+      "Without a mask reference there is no mask key."⟩,
+    ⟨``blank_mask_reference, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part08.cs", "L415-L425", [],
+      "Blank reference values give no URI."⟩,
+    ⟨``childless_marker_empty, .impl, s, f, "L17-L28", ["painting.MarkerElement"],
       "A marker without children has no visual content."⟩,
     ⟨``marker_none_declares_none, .impl, s, f, "L30-L51", ["property.marker-start"],
       "marker-start:none suppresses the marker."⟩,
