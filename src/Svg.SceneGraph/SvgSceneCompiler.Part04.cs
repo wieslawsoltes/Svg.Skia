@@ -46,6 +46,23 @@ public static partial class SvgSceneCompiler
         return !bounds.IsEmpty;
     }
 
+    /// <summary>
+    /// SVG 1.1 5.6 (struct.UseElement#2) and 5.5: for a <c>use</c> of a <c>symbol</c> or <c>svg</c>, a
+    /// width or height of zero disables rendering, and a negative value is an error. Chrome
+    /// renders nothing in both cases, so neither does Svg.Skia. For other referenced elements
+    /// width and height are not used.
+    /// </summary>
+    internal static bool UseDimensionsDisableRendering(
+        SvgElement? referencedElement,
+        bool hasExplicitWidth,
+        float width,
+        bool hasExplicitHeight,
+        float height)
+    {
+        return referencedElement is SvgSymbol or SvgFragment &&
+               ((hasExplicitWidth && width <= 0f) || (hasExplicitHeight && height <= 0f));
+    }
+
     private static float ResolveUseDimension(
         SvgUse svgUse,
         SvgElement? referencedElement,

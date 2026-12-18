@@ -46,6 +46,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneErrorRecovery
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneExternalResourcesRequired
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
@@ -198,6 +199,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver

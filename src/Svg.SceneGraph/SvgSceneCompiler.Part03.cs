@@ -453,6 +453,7 @@ public static partial class SvgSceneCompiler
             ? null
             : SvgService.GetReference<SvgElement>(svgUse, referencedElementUri);
 
+        var disablesRendering = UseDimensionsDisableRendering(referencedElement, hasExplicitWidth, width, hasExplicitHeight, height);
         width = ResolveUseDimension(svgUse, referencedElement, hasExplicitWidth, width, UnitRenderingType.Horizontal, viewport);
         height = ResolveUseDimension(svgUse, referencedElement, hasExplicitHeight, height, UnitRenderingType.Vertical, viewport);
 
@@ -466,7 +467,8 @@ public static partial class SvgSceneCompiler
         useNode.TotalTransform = parentTotalTransform.PreConcat(useTransform);
 
         if (!useNode.IsRenderable ||
-            referencedElement is null)
+            referencedElement is null ||
+            disablesRendering)
         {
             useNode.IsRenderable = false;
             node = useNode;

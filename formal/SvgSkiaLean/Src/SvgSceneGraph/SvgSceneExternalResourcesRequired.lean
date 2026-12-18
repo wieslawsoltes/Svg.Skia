@@ -41,8 +41,8 @@ def laws : List LawEntry :=
   let f := "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs"
   let r := ["struct.ExternalResourcesRequired#3", "struct.ExternalResourcesRequired#4", "struct.ExternalResourcesRequired#5",
             "struct.ExternalResourcesRequired#6", "struct.ExternalResourcesRequired#7", "struct.ExternalResourcesRequired#8"]
-  [ ⟨``err_irrelevant, .impl, s, f, "L191-L214", r, "externalResourcesRequired is not consulted (Chrome-aligned, #626)."⟩,
-    ⟨``missing_required_does_not_suspend, .impl, s, f, "L191-L214", r, "A missing required resource suspends nothing (Chrome)."⟩,
-    ⟨``chrome_probe, .impl, s, f, "L191-L214", r, "Matches the Chrome probe: the rest of the document renders."⟩ ]
+  [ ⟨``err_irrelevant, .impl, s, f, "L208-L231", r, "externalResourcesRequired is not consulted (Chrome-aligned, #626)."⟩,
+    ⟨``missing_required_does_not_suspend, .impl, s, f, "L208-L231", r, "A missing required resource suspends nothing (Chrome)."⟩,
+    ⟨``chrome_probe, .impl, s, f, "L208-L231", r, "Matches the Chrome probe: the rest of the document renders."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneExternalResourcesRequired

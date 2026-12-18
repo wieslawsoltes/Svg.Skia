@@ -108,6 +108,7 @@ import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRuntimeAttributes
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution
 import SvgSkiaLean.Src.SvgCustom.BasicShapes.SvgShapesSvg2
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
-import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -363,6 +363,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRuntimeAttributes.laws,
+  SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution.laws,
   SvgSkiaLean.Src.SvgCustom.BasicShapes.SvgShapesSvg2.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
-  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws
+  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

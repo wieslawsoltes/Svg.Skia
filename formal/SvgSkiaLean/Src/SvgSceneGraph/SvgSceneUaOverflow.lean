@@ -43,7 +43,7 @@ theorem author_overflow_wins (k : Kind) (o : Overflow) : effective k (some o) = 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  [ ⟨``ua_overflow_hidden, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L365-L375",
+  [ ⟨``ua_overflow_hidden, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L382-L392",
       ["styling.UAStyleSheet#1", "styling.UAStyleSheet#2", "property.overflow"],
       "Viewport elements default to overflow:hidden and clip without any style sheet."⟩,
     ⟨``author_overflow_wins, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part06.cs", "L511-L534", ["styling.UAStyleSheet"],

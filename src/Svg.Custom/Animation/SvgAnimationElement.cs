@@ -24,7 +24,14 @@ namespace Svg
             {
                 if (ReferencedElement != null)
                 {
-                    return OwnerDocument?.IdManager.GetElementById(ReferencedElement);
+                    // SVG 1.1 19.2.6 (animate.TargetElement#1): the target must be part of the
+                    // current document fragment. Only same-document "#id" references resolve; an
+                    // IRI into another document has no target (the animation is ignored, as in
+                    // Chrome) and is never loaded, so a missing file cannot abort the load.
+                    var reference = ReferencedElement.OriginalString.Trim();
+                    return reference.Length > 1 && reference[0] == '#'
+                        ? OwnerDocument?.IdManager.GetElementById(reference)
+                        : null;
                 }
 
                 return Parent;

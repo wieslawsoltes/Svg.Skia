@@ -64,9 +64,9 @@ theorem svg_fonts_for_viewing : svgFontsUsed none = true ∧ svgFontsUsed (some 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  [ ⟨``raster_implicit_viewbox, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L209-L214", ["struct.ImageElement#2"],
+  [ ⟨``raster_implicit_viewbox, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L226-L231", ["struct.ImageElement#2"],
       "Raster images use the implicit viewBox 0 0 width height."⟩,
-    ⟨``negative_image_size_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L232-L237",
+    ⟨``negative_image_size_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs", "L249-L254",
       ["struct.ImageElement#3", "element.image"],
       "A negative image width/height makes the image non-renderable."⟩,
     ⟨``circular_use_renders_nothing, .impl, s, "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs", "L451-L454", ["struct.UseElement#1"],

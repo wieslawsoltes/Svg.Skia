@@ -59,11 +59,11 @@ def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
   let f := "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs"
   let r := ["coords.PreserveAspectRatioAttribute#2"]
-  [ ⟨``defer_uses_referenced, .impl, s, f, "L586-L589", r, "defer uses the referenced SVG root's preserveAspectRatio (#628)."⟩,
-    ⟨``no_defer_keeps_own, .impl, s, f, "L586-L589", r, "Without defer the image's own value applies."⟩,
-    ⟨``raster_ignores_defer, .impl, s, f, "L586-L589", r, "defer is ignored for raster images."⟩,
-    ⟨``defer_none_uses_root_meet, .impl, s, f, "L101-L312", r, "defer none letterboxes with the root's meet (Chrome)."⟩,
-    ⟨``plain_none_stretches, .impl, s, f, "L101-L312", r, "Plain none stretches SVG images (Chrome)."⟩,
-    ⟨``defer_meet_root_none_stretches, .impl, s, f, "L101-L312", r, "defer with a root none stretches (Chrome)."⟩ ]
+  [ ⟨``defer_uses_referenced, .impl, s, f, "L603-L606", r, "defer uses the referenced SVG root's preserveAspectRatio (#628)."⟩,
+    ⟨``no_defer_keeps_own, .impl, s, f, "L603-L606", r, "Without defer the image's own value applies."⟩,
+    ⟨``raster_ignores_defer, .impl, s, f, "L603-L606", r, "defer is ignored for raster images."⟩,
+    ⟨``defer_none_uses_root_meet, .impl, s, f, "L118-L329", r, "defer none letterboxes with the root's meet (Chrome)."⟩,
+    ⟨``plain_none_stretches, .impl, s, f, "L118-L329", r, "Plain none stretches SVG images (Chrome)."⟩,
+    ⟨``defer_meet_root_none_stretches, .impl, s, f, "L118-L329", r, "defer with a root none stretches (Chrome)."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer

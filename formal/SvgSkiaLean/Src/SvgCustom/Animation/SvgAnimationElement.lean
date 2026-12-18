@@ -49,7 +49,7 @@ def laws : List LawEntry :=
       "Document deep copies preserve document-level settings."⟩,
     ⟨``inactive_shows_base, .impl, s, "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs", "L1-L221", ["animate.AdditionAttributes"],
       "Inactive animations show the base value."⟩,
-    ⟨``active_shows_animated, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L1-L417", ["animate.AdditionAttributes", "element.animate", "element.set"],
+    ⟨``active_shows_animated, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L1-L424", ["animate.AdditionAttributes", "element.animate", "element.set"],
       "Active animations override the base value."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement

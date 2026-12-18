@@ -135,9 +135,9 @@ def laws : List LawEntry :=
   let rt := "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs"
   let da := "src/Svg.Custom/Animation/SvgDocument.Animation.cs"
   let sc := "src/Svg.Custom/Animation/SvgSemicolonNumberCollectionConverter.cs"
-  [ ⟨``no_href_targets_parent, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L31", ["animate.TargetElement"], "Without href an animation targets its parent."⟩,
-    ⟨``href_targets_referenced, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L31", [], "With href it targets the referenced element."⟩,
-    ⟨``dangling_href_no_target, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L31", [], "A dangling href has no target."⟩,
+  [ ⟨``no_href_targets_parent, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L38", ["animate.TargetElement"], "Without href an animation targets its parent."⟩,
+    ⟨``href_targets_referenced, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L38", [], "With href it targets the referenced element."⟩,
+    ⟨``dangling_href_no_target, .impl, s, "src/Svg.Custom/Animation/SvgAnimationElement.cs", "L23-L38", [], "A dangling href has no target."⟩,
     ⟨``typed_value_first, .impl, s, rt, "L9-L38", [], "Typed values are read first."⟩,
     ⟨``raw_before_namespaced, .impl, s, rt, "L9-L38", [], "Raw names come before namespaced names."⟩,
     ⟨``namespaced_fallback, .impl, s, rt, "L9-L38", [], "Namespaced spellings are tried."⟩,

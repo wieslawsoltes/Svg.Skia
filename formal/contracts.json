@@ -2527,6 +2527,20 @@
       "pattern": "ShouldIgnoreInvalidDeclaration\\(declaration\\.Name, value\\) \\|\\|\\s*(IsUnitlessCss2Length)\\(declaration\\.Name, value\\)",
       "expected": "IsUnitlessCss2Length",
       "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase.sheet_drops_unitless_font_size"
+    },
+    {
+      "id": "custom.animation.target_same_document_only",
+      "file": "src/Svg.Custom/Animation/SvgAnimationElement.cs",
+      "pattern": "return reference\\.Length > 1 && reference\\[0\\] == '#'\\s*\\? OwnerDocument\\?\\.IdManager\\.GetElementById\\(reference\\)\\s*: (null);",
+      "expected": "null",
+      "law": "SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution.external_has_no_target"
+    },
+    {
+      "id": "scenegraph.use.non_positive_size_disables",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs",
+      "pattern": "return referencedElement is SvgSymbol or SvgFragment &&\\s*\\(\\(hasExplicitWidth && width (<=) 0f\\)",
+      "expected": "<=",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize.negative_width_symbol_hidden"
     }
   ]
 }

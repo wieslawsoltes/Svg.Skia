@@ -5260,8 +5260,8 @@
       ]
     },
     "src/Svg.Custom/Animation/SvgAnimationElement.cs": {
-      "sha256": "b9d2c244b5fb7fdbdbb71d551421a6d70ef79adf2b591e203b969c48b49a8fae",
-      "lines": 418,
+      "sha256": "86bc4ed737c1d909f61192218e70e49618823321c57b4f91457468f7a3c5dd71",
+      "lines": 425,
       "methods": [
         {
           "name": "SvgAnimationElement.GetRawAnimationStringAttribute",
@@ -5284,589 +5284,589 @@
         {
           "name": "SvgAnimationElement.TargetElement.get",
           "start": 23,
-          "end": 31,
-          "decisions": 1
+          "end": 38,
+          "decisions": 3
         },
         {
           "name": "SvgAnimationElement.RequiredFeatures.get",
-          "start": 37,
-          "end": 37,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationElement.RequiredFeatures.set",
-          "start": 38,
-          "end": 38,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationElement.RequiredExtensions.get",
           "start": 44,
           "end": 44,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.RequiredExtensions.set",
+          "name": "SvgAnimationElement.RequiredFeatures.set",
           "start": 45,
           "end": 45,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.SystemLanguage.get",
+          "name": "SvgAnimationElement.RequiredExtensions.get",
           "start": 51,
           "end": 51,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.SystemLanguage.set",
+          "name": "SvgAnimationElement.RequiredExtensions.set",
           "start": 52,
           "end": 52,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.ExternalResourcesRequired.get",
+          "name": "SvgAnimationElement.SystemLanguage.get",
           "start": 58,
           "end": 58,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.ExternalResourcesRequired.set",
+          "name": "SvgAnimationElement.SystemLanguage.set",
           "start": 59,
           "end": 59,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Begin.get",
+          "name": "SvgAnimationElement.ExternalResourcesRequired.get",
           "start": 65,
           "end": 65,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Begin.set",
+          "name": "SvgAnimationElement.ExternalResourcesRequired.set",
           "start": 66,
           "end": 66,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Duration.get",
+          "name": "SvgAnimationElement.Begin.get",
           "start": 72,
           "end": 72,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Duration.set",
+          "name": "SvgAnimationElement.Begin.set",
           "start": 73,
           "end": 73,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.End.get",
+          "name": "SvgAnimationElement.Duration.get",
           "start": 79,
           "end": 79,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.End.set",
+          "name": "SvgAnimationElement.Duration.set",
           "start": 80,
           "end": 80,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Minimum.get",
+          "name": "SvgAnimationElement.End.get",
           "start": 86,
           "end": 86,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Minimum.set",
+          "name": "SvgAnimationElement.End.set",
           "start": 87,
           "end": 87,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Maximum.get",
+          "name": "SvgAnimationElement.Minimum.get",
           "start": 93,
           "end": 93,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Maximum.set",
+          "name": "SvgAnimationElement.Minimum.set",
           "start": 94,
           "end": 94,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Restart.get",
+          "name": "SvgAnimationElement.Maximum.get",
           "start": 100,
           "end": 100,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.Restart.set",
+          "name": "SvgAnimationElement.Maximum.set",
           "start": 101,
           "end": 101,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.RepeatCount.get",
+          "name": "SvgAnimationElement.Restart.get",
           "start": 107,
           "end": 107,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.RepeatCount.set",
+          "name": "SvgAnimationElement.Restart.set",
           "start": 108,
           "end": 108,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.RepeatDuration.get",
+          "name": "SvgAnimationElement.RepeatCount.get",
           "start": 114,
           "end": 114,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.RepeatDuration.set",
+          "name": "SvgAnimationElement.RepeatCount.set",
           "start": 115,
           "end": 115,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.AnimationFill.get",
+          "name": "SvgAnimationElement.RepeatDuration.get",
           "start": 121,
           "end": 121,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.AnimationFill.set",
+          "name": "SvgAnimationElement.RepeatDuration.set",
           "start": 122,
           "end": 122,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnBeginScript.get",
+          "name": "SvgAnimationElement.AnimationFill.get",
           "start": 128,
           "end": 128,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnBeginScript.set",
+          "name": "SvgAnimationElement.AnimationFill.set",
           "start": 129,
           "end": 129,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnEndScript.get",
+          "name": "SvgAnimationElement.OnBeginScript.get",
           "start": 135,
           "end": 135,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnEndScript.set",
+          "name": "SvgAnimationElement.OnBeginScript.set",
           "start": 136,
           "end": 136,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnRepeatScript.get",
+          "name": "SvgAnimationElement.OnEndScript.get",
           "start": 142,
           "end": 142,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnRepeatScript.set",
+          "name": "SvgAnimationElement.OnEndScript.set",
           "start": 143,
           "end": 143,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnLoadScript.get",
+          "name": "SvgAnimationElement.OnRepeatScript.get",
           "start": 149,
           "end": 149,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationElement.OnLoadScript.set",
+          "name": "SvgAnimationElement.OnRepeatScript.set",
           "start": 150,
           "end": 150,
           "decisions": 0
         },
         {
+          "name": "SvgAnimationElement.OnLoadScript.get",
+          "start": 156,
+          "end": 156,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationElement.OnLoadScript.set",
+          "start": 157,
+          "end": 157,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimationAttributeElement.AnimationAttributeName.get",
-          "start": 159,
-          "end": 159,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationAttributeElement.AnimationAttributeName.set",
-          "start": 160,
-          "end": 160,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationAttributeElement.AttributeType.get",
           "start": 166,
           "end": 166,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationAttributeElement.AttributeType.set",
+          "name": "SvgAnimationAttributeElement.AnimationAttributeName.set",
           "start": 167,
           "end": 167,
           "decisions": 0
         },
         {
+          "name": "SvgAnimationAttributeElement.AttributeType.get",
+          "start": 173,
+          "end": 173,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationAttributeElement.AttributeType.set",
+          "start": 174,
+          "end": 174,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimationValueElement.CalcMode.get",
-          "start": 176,
-          "end": 176,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationValueElement.CalcMode.set",
-          "start": 177,
-          "end": 177,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationValueElement.Values.get",
           "start": 183,
           "end": 183,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.Values.set",
+          "name": "SvgAnimationValueElement.CalcMode.set",
           "start": 184,
           "end": 184,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.KeyTimes.get",
+          "name": "SvgAnimationValueElement.Values.get",
+          "start": 190,
+          "end": 190,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationValueElement.Values.set",
           "start": 191,
           "end": 191,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.KeyTimes.set",
-          "start": 192,
-          "end": 192,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimationValueElement.KeySplines.get",
+          "name": "SvgAnimationValueElement.KeyTimes.get",
           "start": 198,
           "end": 198,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.KeySplines.set",
+          "name": "SvgAnimationValueElement.KeyTimes.set",
           "start": 199,
           "end": 199,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.From.get",
+          "name": "SvgAnimationValueElement.KeySplines.get",
           "start": 205,
           "end": 205,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.From.set",
+          "name": "SvgAnimationValueElement.KeySplines.set",
           "start": 206,
           "end": 206,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.To.get",
+          "name": "SvgAnimationValueElement.From.get",
           "start": 212,
           "end": 212,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.To.set",
+          "name": "SvgAnimationValueElement.From.set",
           "start": 213,
           "end": 213,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.By.get",
+          "name": "SvgAnimationValueElement.To.get",
           "start": 219,
           "end": 219,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.By.set",
+          "name": "SvgAnimationValueElement.To.set",
           "start": 220,
           "end": 220,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.Additive.get",
+          "name": "SvgAnimationValueElement.By.get",
           "start": 226,
           "end": 226,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.Additive.set",
+          "name": "SvgAnimationValueElement.By.set",
           "start": 227,
           "end": 227,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.Accumulate.get",
+          "name": "SvgAnimationValueElement.Additive.get",
           "start": 233,
           "end": 233,
           "decisions": 0
         },
         {
-          "name": "SvgAnimationValueElement.Accumulate.set",
+          "name": "SvgAnimationValueElement.Additive.set",
           "start": 234,
           "end": 234,
           "decisions": 0
         },
         {
-          "name": "SvgAnimate.DeepCopy",
+          "name": "SvgAnimationValueElement.Accumulate.get",
+          "start": 240,
+          "end": 240,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimationValueElement.Accumulate.set",
           "start": 241,
-          "end": 244,
+          "end": 241,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimate.DeepCopy",
+          "start": 248,
+          "end": 251,
           "decisions": 0
         },
         {
           "name": "SvgSet.To.get",
-          "start": 253,
-          "end": 253,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSet.To.set",
-          "start": 254,
-          "end": 254,
-          "decisions": 0
-        },
-        {
-          "name": "SvgSet.DeepCopy",
-          "start": 257,
+          "start": 260,
           "end": 260,
           "decisions": 0
         },
         {
+          "name": "SvgSet.To.set",
+          "start": 261,
+          "end": 261,
+          "decisions": 0
+        },
+        {
+          "name": "SvgSet.DeepCopy",
+          "start": 264,
+          "end": 267,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimateMotion.CalcMode.get",
-          "start": 269,
-          "end": 269,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateMotion.CalcMode.set",
-          "start": 270,
-          "end": 270,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateMotion.Values.get",
           "start": 276,
           "end": 276,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Values.set",
+          "name": "SvgAnimateMotion.CalcMode.set",
           "start": 277,
           "end": 277,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.KeyTimes.get",
+          "name": "SvgAnimateMotion.Values.get",
+          "start": 283,
+          "end": 283,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimateMotion.Values.set",
           "start": 284,
           "end": 284,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.KeyTimes.set",
-          "start": 285,
-          "end": 285,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateMotion.KeySplines.get",
+          "name": "SvgAnimateMotion.KeyTimes.get",
           "start": 291,
           "end": 291,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.KeySplines.set",
+          "name": "SvgAnimateMotion.KeyTimes.set",
           "start": 292,
           "end": 292,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.From.get",
+          "name": "SvgAnimateMotion.KeySplines.get",
           "start": 298,
           "end": 298,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.From.set",
+          "name": "SvgAnimateMotion.KeySplines.set",
           "start": 299,
           "end": 299,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.To.get",
+          "name": "SvgAnimateMotion.From.get",
           "start": 305,
           "end": 305,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.To.set",
+          "name": "SvgAnimateMotion.From.set",
           "start": 306,
           "end": 306,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.By.get",
+          "name": "SvgAnimateMotion.To.get",
           "start": 312,
           "end": 312,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.By.set",
+          "name": "SvgAnimateMotion.To.set",
           "start": 313,
           "end": 313,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Additive.get",
+          "name": "SvgAnimateMotion.By.get",
           "start": 319,
           "end": 319,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Additive.set",
+          "name": "SvgAnimateMotion.By.set",
           "start": 320,
           "end": 320,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Accumulate.get",
+          "name": "SvgAnimateMotion.Additive.get",
           "start": 326,
           "end": 326,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Accumulate.set",
+          "name": "SvgAnimateMotion.Additive.set",
           "start": 327,
           "end": 327,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.PathData.get",
+          "name": "SvgAnimateMotion.Accumulate.get",
           "start": 333,
           "end": 333,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.PathData.set",
+          "name": "SvgAnimateMotion.Accumulate.set",
           "start": 334,
           "end": 334,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.KeyPoints.get",
+          "name": "SvgAnimateMotion.PathData.get",
+          "start": 340,
+          "end": 340,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimateMotion.PathData.set",
           "start": 341,
           "end": 341,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.KeyPoints.set",
-          "start": 342,
-          "end": 342,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateMotion.Rotate.get",
+          "name": "SvgAnimateMotion.KeyPoints.get",
           "start": 348,
           "end": 348,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Rotate.set",
+          "name": "SvgAnimateMotion.KeyPoints.set",
           "start": 349,
           "end": 349,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Origin.get",
+          "name": "SvgAnimateMotion.Rotate.get",
           "start": 355,
           "end": 355,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.Origin.set",
+          "name": "SvgAnimateMotion.Rotate.set",
           "start": 356,
           "end": 356,
           "decisions": 0
         },
         {
-          "name": "SvgAnimateMotion.DeepCopy",
-          "start": 359,
+          "name": "SvgAnimateMotion.Origin.get",
+          "start": 362,
           "end": 362,
           "decisions": 0
         },
         {
+          "name": "SvgAnimateMotion.Origin.set",
+          "start": 363,
+          "end": 363,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimateMotion.DeepCopy",
+          "start": 366,
+          "end": 369,
+          "decisions": 0
+        },
+        {
           "name": "SvgAnimateColor.DeepCopy",
-          "start": 368,
-          "end": 371,
+          "start": 375,
+          "end": 378,
           "decisions": 0
         },
         {
           "name": "SvgAnimateTransform.TransformType.get",
-          "start": 380,
-          "end": 380,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateTransform.TransformType.set",
-          "start": 381,
-          "end": 381,
-          "decisions": 0
-        },
-        {
-          "name": "SvgAnimateTransform.DeepCopy",
-          "start": 384,
+          "start": 387,
           "end": 387,
           "decisions": 0
         },
         {
+          "name": "SvgAnimateTransform.TransformType.set",
+          "start": 388,
+          "end": 388,
+          "decisions": 0
+        },
+        {
+          "name": "SvgAnimateTransform.DeepCopy",
+          "start": 391,
+          "end": 394,
+          "decisions": 0
+        },
+        {
           "name": "SvgMPath.ReferencedPath.get",
-          "start": 396,
-          "end": 396,
-          "decisions": 0
-        },
-        {
-          "name": "SvgMPath.ReferencedPath.set",
-          "start": 397,
-          "end": 397,
-          "decisions": 0
-        },
-        {
-          "name": "SvgMPath.ExternalResourcesRequired.get",
           "start": 403,
           "end": 403,
           "decisions": 0
         },
         {
-          "name": "SvgMPath.ExternalResourcesRequired.set",
+          "name": "SvgMPath.ReferencedPath.set",
           "start": 404,
           "end": 404,
           "decisions": 0
         },
         {
+          "name": "SvgMPath.ExternalResourcesRequired.get",
+          "start": 410,
+          "end": 410,
+          "decisions": 0
+        },
+        {
+          "name": "SvgMPath.ExternalResourcesRequired.set",
+          "start": 411,
+          "end": 411,
+          "decisions": 0
+        },
+        {
           "name": "SvgMPath.TargetPath.get",
-          "start": 409,
-          "end": 409,
+          "start": 416,
+          "end": 416,
           "decisions": 0
         },
         {
           "name": "SvgMPath.DeepCopy",
-          "start": 412,
-          "end": 415,
+          "start": 419,
+          "end": 422,
           "decisions": 0
         }
       ]
@@ -15602,8 +15602,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneCompiler.Part03.cs": {
-      "sha256": "5b687e4815aef0b6d614533e1fdef7bbe3f4c38d7b454121b752ebb829009c02",
-      "lines": 578,
+      "sha256": "2c0ead2b3be184a11548dc58adedb1b5d053e85c98d6e2559830a337ad19ac4d",
+      "lines": 580,
       "methods": [
         {
           "name": "SvgSceneCompiler.TryGetForeignObjectBounds",
@@ -15668,32 +15668,32 @@
         {
           "name": "SvgSceneCompiler.TryCompileDirectUseNode",
           "start": 401,
-          "end": 530,
-          "decisions": 12
+          "end": 532,
+          "decisions": 13
         },
         {
           "name": "SvgSceneCompiler.ResolveUseTransform",
-          "start": 532,
-          "end": 547,
+          "start": 534,
+          "end": 549,
           "decisions": 1
         },
         {
           "name": "SvgSceneCompiler.HasExplicitUseDimension",
-          "start": 549,
-          "end": 554,
+          "start": 551,
+          "end": 556,
           "decisions": 2
         },
         {
           "name": "SvgSceneCompiler.CreateUseContextPaintBounds",
-          "start": 556,
-          "end": 576,
+          "start": 558,
+          "end": 578,
           "decisions": 3
         }
       ]
     },
     "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs": {
-      "sha256": "41718d1e7a2ec63a13b6f030e3440847534ca753881565b43af046580976bc31",
-      "lines": 592,
+      "sha256": "0b10334f3ceb931079d4bbe1626686a0a06285a532830012c2d67ed95c148fb9",
+      "lines": 609,
       "methods": [
         {
           "name": "SvgSceneCompiler.TryGetElementGeometryBounds",
@@ -15702,69 +15702,75 @@
           "decisions": 7
         },
         {
+          "name": "SvgSceneCompiler.UseDimensionsDisableRendering",
+          "start": 55,
+          "end": 64,
+          "decisions": 4
+        },
+        {
           "name": "SvgSceneCompiler.ResolveUseDimension",
-          "start": 49,
-          "end": 67,
+          "start": 66,
+          "end": 84,
           "decisions": 5
         },
         {
           "name": "SvgSceneCompiler.TryGetReferencedUseDimension",
-          "start": 69,
-          "end": 99,
+          "start": 86,
+          "end": 116,
           "decisions": 6
         },
         {
           "name": "SvgSceneCompiler.TryCompileDirectImageNode",
-          "start": 101,
-          "end": 312,
+          "start": 118,
+          "end": 329,
           "decisions": 31
         },
         {
           "name": "SvgSceneCompiler.CompileDirectSymbolReferenceNode",
-          "start": 314,
-          "end": 407,
+          "start": 331,
+          "end": 424,
           "decisions": 7
         },
         {
           "name": "SvgSceneCompiler.GetSymbolChildViewport",
-          "start": 409,
-          "end": 425,
+          "start": 426,
+          "end": 442,
           "decisions": 5
         },
         {
           "name": "SvgSceneCompiler.ApplySymbolReferencePoint",
-          "start": 427,
-          "end": 465,
+          "start": 444,
+          "end": 482,
           "decisions": 6
         },
         {
           "name": "SvgSceneCompiler.CompileEmbeddedImageSceneNode",
-          "start": 467,
-          "end": 513,
+          "start": 484,
+          "end": 530,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.CompileEmbeddedSvgDocumentImageSceneNode",
-          "start": 515,
-          "end": 561,
+          "start": 532,
+          "end": 578,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.ShouldUseReferencedSvgViewport",
-          "start": 563,
-          "end": 571,
+          "start": 580,
+          "end": 588,
           "decisions": 1
         },
         {
           "name": "SvgSceneCompiler.HasImplicitDocumentSize",
-          "start": 573,
-          "end": 579,
+          "start": 590,
+          "end": 596,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.GetEffectiveImageAspectRatio",
-          "start": 586,
-          "end": 589,
+          "start": 603,
+          "end": 606,
           "decisions": 3
         }
       ]
