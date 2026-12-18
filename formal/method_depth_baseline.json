@@ -227,7 +227,7 @@
  "src/Svg.SceneGraph/SvgSharedTextLayoutEngine.cs": 11,
  "src/Svg.SceneGraph/SvgTextBaselineResolver.cs": 1,
  "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs": 7,
- "src/Svg.SceneGraph/SvgTextBidiResolver.Part02.cs": 4,
+ "src/Svg.SceneGraph/SvgTextBidiResolver.Part02.cs": 18,
  "src/Svg.SceneGraph/SvgTextBidiResolver.cs": 13,
  "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs": 10,
  "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs": 9,

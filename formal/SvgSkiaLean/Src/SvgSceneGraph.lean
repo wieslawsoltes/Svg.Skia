@@ -222,6 +222,8 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiClassLookup
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiControls
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverGeneral
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses
