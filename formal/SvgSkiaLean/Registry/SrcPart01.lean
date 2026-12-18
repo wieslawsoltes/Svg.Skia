@@ -68,6 +68,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindingsGeneral
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -323,6 +323,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindingsGeneral.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgService.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

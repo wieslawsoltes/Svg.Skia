@@ -8,6 +8,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindingsGeneral
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers

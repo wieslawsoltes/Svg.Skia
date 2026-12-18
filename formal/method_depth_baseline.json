@@ -30,7 +30,7 @@
  "src/ShimSkiaSharp/SKTypeface.cs": 1,
  "src/Svg.Animation/Animation/SvgAnimationClock.cs": 2,
  "src/Svg.Animation/Animation/SvgAnimationController.Part01.cs": 19,
- "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs": 18,
+ "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs": 29,
  "src/Svg.Animation/Animation/SvgAnimationController.Part03.cs": 19,
  "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs": 16,
  "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs": 20,
