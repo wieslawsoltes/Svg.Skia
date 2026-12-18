@@ -209,7 +209,7 @@
   "src/Svg.Custom/Compatibility/SvgElement.CascadeStyles.cs": 1,
   "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs": 12,
   "src/Svg.Custom/Compatibility/SvgElement.JavaScriptDomState.cs": 7,
-  "src/Svg.Custom/Compatibility/SvgElementFactory.cs": 23,
+  "src/Svg.Custom/Compatibility/SvgElementFactory.cs": 21,
   "src/Svg.Custom/Compatibility/SvgInlineStyleAttributeParser.cs": 11,
   "src/Svg.Custom/Compatibility/SvgProcessingLimitException.cs": 1,
   "src/Svg.Custom/Compatibility/SvgProcessingLimits.cs": 5,

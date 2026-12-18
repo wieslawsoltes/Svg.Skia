@@ -45,10 +45,10 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgElementFactory"
   let file := "src/Svg.Custom/Compatibility/SvgElementFactory.cs"
-  [ ⟨``presentation_attribute_case_sensitive, .impl, s, file, "L172-L190",
+  [ ⟨``presentation_attribute_case_sensitive, .impl, s, file, "L172-L185",
       ["styling.CaseSensitivity#1", "styling.CaseSensitivity#2"],
       "Presentation attributes apply only under their exact (case-sensitive) name."⟩,
-    ⟨``fill_vectors, .impl, s, file, "L172-L190", ["styling.CaseSensitivity#2"],
+    ⟨``fill_vectors, .impl, s, file, "L172-L185", ["styling.CaseSensitivity#2"],
       "fill is a presentation attribute; Fill and FILL are not."⟩,
     ⟨``css_property_case_insensitive, .impl, "Svg.Custom/SvgDocument",
       "src/Svg.Custom/Compatibility/SvgDocument.cs", "L408-L418", ["styling.CaseSensitivity#5"],

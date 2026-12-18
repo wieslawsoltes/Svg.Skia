@@ -1356,8 +1356,9 @@ public class SvgAnimationControllerTests
     }
 
     [Fact]
-    public void CreateAnimatedDocument_AppliesAnimatedInlineStyle()
+    public void CreateAnimatedDocument_IgnoresAnimatedInlineStyle()
     {
+        // SVG 1.1 19.2.6 (animate.TargetAttributes#2): 'style' is not animatable; Chrome ignores it.
         var document = SvgService.FromSvg(StyleAnimationSvg);
         Assert.NotNull(document);
 
@@ -1367,8 +1368,8 @@ public class SvgAnimationControllerTests
         var target = animated.GetElementById<SvgRectangle>("target");
         Assert.NotNull(target);
         var fill = Assert.IsType<SvgColourServer>(target!.Fill);
-        Assert.Equal((byte)0, fill.Colour.R);
-        Assert.Equal((byte)128, fill.Colour.G);
+        Assert.Equal((byte)255, fill.Colour.R);
+        Assert.Equal((byte)0, fill.Colour.G);
         Assert.Equal((byte)0, fill.Colour.B);
     }
 

@@ -34,48 +34,6 @@ def isGeometry (n : Str) : Bool := geometryNames.contains (lower n)
 
 theorem geometry_examples : isGeometry "WIDTH".toList = true ∧ isGeometry "d".toList = false := by decide
 
-/-! ## HasUppercaseLengthUnitIdentifier (L317-L394) -/
-
-def dropSign (s : Str) : Str := match s with
-  | c :: r => if c = '+' ∨ c = '-' then r else s
-  | [] => []
-
-def afterExponent (r2 : Str) : Str :=
-  match r2 with
-  | e :: r =>
-    if e = 'e' ∨ e = 'E' then
-      let (ed, rest) := (dropSign r).span Char.isDigit
-      if ed.isEmpty then r2 else rest
-    else r2
-  | [] => []
-
-def hasUpperUnit (v : Str) : Bool :=
-  let (d1, r1) := (dropSign (trim v)).span Char.isDigit
-  let (frac, r2) := match r1 with
-    | '.' :: r => r.span Char.isDigit
-    | _ => ([], r1)
-  if d1.isEmpty && frac.isEmpty then false
-  else
-    match (afterExponent r2).dropWhile Char.isWhitespace with
-    | [] => false
-    | '%' :: _ => false
-    | r4 => (r4.takeWhile Char.isAlpha).any Char.isUpper
-
-theorem upper_unit_examples :
-    hasUpperUnit "10PX".toList = true ∧ hasUpperUnit " 10px ".toList = false ∧ hasUpperUnit "1E3PX".toList = true ∧
-    hasUpperUnit "2Em".toList = true ∧ hasUpperUnit "10%".toList = false ∧ hasUpperUnit "Auto".toList = false := by decide
-
-def caseSensitiveLengthNames : List Str :=
-  ["stroke-width", "font-size", "letter-spacing", "word-spacing", "baseline-shift", "kerning", "shape-padding",
-   "shape-margin", "inline-size"].map String.toList
-
-/-- `ShouldIgnoreInvalidPresentationStyleAttribute` (L297-L301). -/
-def ignoreInvalidPresentation (n v : Str) : Bool := caseSensitiveLengthNames.contains n && hasUpperUnit v
-
-theorem ignore_uppercase_stroke_width :
-    ignoreInvalidPresentation "stroke-width".toList "2PX".toList = true ∧
-    ignoreInvalidPresentation "x".toList "2PX".toList = false := by decide
-
 /-! ## Opacity percentages (L426-L459) -/
 
 /-- `Clamp` (L451-L459). -/
@@ -170,17 +128,15 @@ def laws : List LawEntry :=
   let s := "Svg.Custom/SvgElementFactory"
   let f := "src/Svg.Custom/Compatibility/SvgElementFactory.cs"
   let r := ["styling.UsingPresentationAttributes"]
-  [ ⟨``opacity_names_examples, .impl, s, f, "L282-L295", ["masking.ObjectAndGroupOpacityProperties"], "Opacity attributes are listed."⟩,
-    ⟨``ignore_uppercase_stroke_width, .impl, s, f, "L297-L301", ["types.BasicDataTypes"], "Upper-case units invalidate lengths."⟩,
-    ⟨``upper_unit_examples, .impl, s, f, "L317-L394", ["types.BasicDataTypes"], "Upper-case unit detection."⟩,
-    ⟨``percentage_opacity_examples, .impl, s, f, "L426-L449", ["masking.ObjectAndGroupOpacityProperties"], "Percent opacities normalise."⟩,
-    ⟨``clamp_bounds, .impl, s, f, "L451-L459", ["masking.ObjectAndGroupOpacityProperties"], "Clamp stays in [0, 1]."⟩,
-    ⟨``set_property_examples, .impl, s, f, "L461-L559", r, "Property values are routed in order."⟩,
-    ⟨``opacity_undefined, .impl, s, f, "L461-L559", r, "opacity=undefined means 1."⟩,
-    ⟨``keep_computed_geometry_auto, .impl, s, f, "L561-L570", r, "Geometry keywords stay CSS."⟩,
-    ⟨``keep_filter_examples, .impl, s, f, "L572-L582", ["filters.FilterProperty"], "Filter functions stay CSS."⟩,
-    ⟨``single_url_examples, .impl, s, f, "L584-L625", ["linking.IRIReference"], "Single url() references."⟩,
-    ⟨``white_space_single_keyword, .impl, s, f, "L627-L632", ["text.WhiteSpace"], "Single white-space keywords bind."⟩,
-    ⟨``geometry_examples, .impl, s, f, "L634-L649", r, "Geometry names match case-insensitively."⟩ ]
+  [ ⟨``opacity_names_examples, .impl, s, f, "L277-L290", ["masking.ObjectAndGroupOpacityProperties"], "Opacity attributes are listed."⟩,
+    ⟨``percentage_opacity_examples, .impl, s, f, "L322-L345", ["masking.ObjectAndGroupOpacityProperties"], "Percent opacities normalise."⟩,
+    ⟨``clamp_bounds, .impl, s, f, "L347-L355", ["masking.ObjectAndGroupOpacityProperties"], "Clamp stays in [0, 1]."⟩,
+    ⟨``set_property_examples, .impl, s, f, "L357-L455", r, "Property values are routed in order."⟩,
+    ⟨``opacity_undefined, .impl, s, f, "L357-L455", r, "opacity=undefined means 1."⟩,
+    ⟨``keep_computed_geometry_auto, .impl, s, f, "L457-L466", r, "Geometry keywords stay CSS."⟩,
+    ⟨``keep_filter_examples, .impl, s, f, "L468-L478", ["filters.FilterProperty"], "Filter functions stay CSS."⟩,
+    ⟨``single_url_examples, .impl, s, f, "L480-L521", ["linking.IRIReference"], "Single url() references."⟩,
+    ⟨``white_space_single_keyword, .impl, s, f, "L523-L528", ["text.WhiteSpace"], "Single white-space keywords bind."⟩,
+    ⟨``geometry_examples, .impl, s, f, "L530-L545", r, "Geometry names match case-insensitively."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues

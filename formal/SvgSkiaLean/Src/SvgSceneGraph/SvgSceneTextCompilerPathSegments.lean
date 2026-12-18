@@ -155,22 +155,41 @@ theorem resolve_ref_external {E : Type} (lookup : List Char → Option E) (g : O
     resolveRef lookup none (some (true, "http://x/a.svg#p".toList)) g = g := by
   simp [resolveRef, uriFragmentId]
 
+/-- `ResolveTextPathGeometryReference` keeps the resolved element only when it is a `path`
+    (SVG 1.1 10.13 and Chrome): any other target is an error and the text path renders nothing. -/
+def textPathTarget {E : Type} (isPath : E → Bool) (resolved : Option E) : Option E :=
+  resolved.filter isPath
+
+theorem non_path_target_rejected {E : Type} (isPath : E → Bool) (e : E) (h : isPath e = false) :
+    textPathTarget isPath (some e) = none := by simp [textPathTarget, Option.filter, h]
+
+theorem path_target_kept {E : Type} (isPath : E → Bool) (e : E) (h : isPath e = true) :
+    textPathTarget isPath (some e) = some e := by simp [textPathTarget, Option.filter, h]
+
+theorem missing_target_none {E : Type} (isPath : E → Bool) : textPathTarget isPath none = none := rfl
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
   let f := "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs"
   let tp := ["text.TextPathElement"]
-  [ ⟨``resolve_segment_vectors, .impl, s, f, "L356-L376", tp, "ResolvePathSegmentIndex prefers the cached segment."⟩,
+  [ ⟨``non_path_target_rejected, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs", "L487-L496",
+      ["text.TextPathElement#6", "linking.processingIRI#20"], "A textPath whose target is not a path renders nothing (SVG 1.1 and Chrome)."⟩,
+    ⟨``path_target_kept, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs", "L487-L496",
+      ["text.TextPathElement#6", "linking.processingIRI#20"], "A path target is used."⟩,
+    ⟨``missing_target_none, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs", "L487-L496",
+      ["text.TextPathElement#6"], "A missing target renders nothing."⟩,
+    ⟨``resolve_segment_vectors, .impl, s, f, "L356-L376", tp, "ResolvePathSegmentIndex prefers the cached segment."⟩,
     ⟨``binary_search_vectors, .impl, s, f, "L378-L399", tp, "BinarySearchPathSegmentIndex finds the segment containing a distance."⟩,
     ⟨``lower_bound_le, .impl, s, f, "L378-L399", tp, "The binary search stays within its high bound."⟩,
     ⟨``next_usable_spec, .impl, s, f, "L401-L412", tp, "FindNextUsablePathSegmentIndex skips subpath starts."⟩,
     ⟨``start_offset_percent, .impl, s, f, "L414-L431", ["attribute.startOffset"], "Percentage startOffset is a fraction of the path length."⟩,
     ⟨``start_offset_unset, .impl, s, f, "L414-L431", ["attribute.startOffset"], "A missing startOffset is 0."⟩,
-    ⟨``resolve_ref_external, .impl, s, f, "L487-L492", ["attribute.xlink:href"], "External text-path references use the generic resolution."⟩,
-    ⟨``resolve_ref_same_document, .impl, s, f, "L494-L511", ["attribute.xlink:href"], "Same-document #id references resolve by id."⟩,
+    ⟨``resolve_ref_external, .impl, s, f, "L487-L496", ["attribute.xlink:href"], "External text-path references use the generic resolution."⟩,
+    ⟨``resolve_ref_same_document, .impl, s, f, "L498-L515", ["attribute.xlink:href"], "Same-document #id references resolve by id."⟩,
     ⟨``next_usable_vectors, .impl, s, f, "L401-L412", tp, "Usable segment vectors."⟩,
-    ⟨``uri_fragment_absolute, .impl, s, f, "L525-L534", ["attribute.xlink:href"], "Absolute URIs are not same-document fragments."⟩,
-    ⟨``fragment_id_clean, .impl, s, f, "L536-L573", ["attribute.xlink:href"], "Fragment ids are non-empty without % or white space."⟩,
-    ⟨``fragment_id_vectors, .impl, s, f, "L513-L523", ["attribute.xlink:href"], "Same-document fragment references need #id."⟩ ]
+    ⟨``uri_fragment_absolute, .impl, s, f, "L529-L538", ["attribute.xlink:href"], "Absolute URIs are not same-document fragments."⟩,
+    ⟨``fragment_id_clean, .impl, s, f, "L540-L577", ["attribute.xlink:href"], "Fragment ids are non-empty without % or white space."⟩,
+    ⟨``fragment_id_vectors, .impl, s, f, "L517-L527", ["attribute.xlink:href"], "Same-document fragment references need #id."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSegments

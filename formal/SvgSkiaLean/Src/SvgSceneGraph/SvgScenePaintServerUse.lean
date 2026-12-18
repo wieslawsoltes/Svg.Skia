@@ -130,7 +130,7 @@ def laws : List LawEntry :=
     ⟨``bbox_vector_in_element_geometry, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L265-L282",
       ["pservers.GradientsIntroduction#2", "attribute.gradientUnits"],
       "objectBoundingBox maps the gradient vector into the element's bounding box."⟩,
-    ⟨``user_space_identity, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L290-L302", ["pservers.GradientsIntroduction#2"],
+    ⟨``user_space_identity, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L290-L298", ["pservers.GradientsIntroduction#2"],
       "userSpaceOnUse gradient coordinates are the element's user coordinates."⟩,
     ⟨``negative_radius_not_painted, .impl, s, "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs", "L221-L226",
       ["pservers.RadialGradients#1", "attribute.r"],

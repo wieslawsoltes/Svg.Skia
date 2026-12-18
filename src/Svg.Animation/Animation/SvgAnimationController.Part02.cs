@@ -435,6 +435,8 @@ public sealed partial class SvgAnimationController
         "id", "xml:base", "xml:lang", "xml:space", "lang",
         "requiredFeatures", "requiredExtensions", "systemLanguage", "externalResourcesRequired",
         "version", "baseProfile", "contentScriptType", "contentStyleType", "zoomAndPan",
+        // SVG 1.1 19.2.6 (animate.TargetAttributes#2): 'style' is not animatable; Chrome ignores it too.
+        "style",
     };
 
     internal static bool IsNonAnimatableAttribute(string attributeName)

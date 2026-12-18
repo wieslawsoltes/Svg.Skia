@@ -133,6 +133,6 @@ def laws : List LawEntry :=
     ⟨``locate_before_start, .impl, s, f, "L297-L354", tp, "Distances before the start use the first sample."⟩,
     ⟨``cache_key_inline_first, .impl, s, f, "L433-L485", tp, "Inline path data is keyed before references."⟩,
     ⟨``cache_key_unresolved, .impl, s, f, "L433-L485", tp, "Unresolved references produce no key."⟩,
-    ⟨``cached_hit, .impl, s, f, "L575-L605", [], "Cached geometry is returned on a hit."⟩ ]
+    ⟨``cached_hit, .impl, s, f, "L579-L609", [], "Cached geometry is returned on a hit."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSamples

@@ -44,6 +44,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryUnitCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleDeclarations
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase

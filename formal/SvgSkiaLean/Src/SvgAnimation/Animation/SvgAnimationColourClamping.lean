@@ -23,8 +23,8 @@ import SvgSkiaLean.Core.LawEntry
 
   **Animatable attributes** (animate.TargetAttributes#2). `IsNonAnimatableAttribute` drops
   animations of `id`, `xml:*`, conditional-processing attributes, `version`/`baseProfile`/... and
-  event handlers, as Chrome does. The `style` attribute deliberately stays animatable, which
-  Chrome does not do, so that sentence remains unsupported.
+  event handlers, as Chrome does. `style` is not animatable either (SVG 1.1 and Chrome agree), so an
+  animation of `style` is ignored.
 -/
 
 namespace SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping
@@ -64,13 +64,14 @@ theorem by_only_accumulates_offset : accumulate true 10 50 50 2 = 130 := by deci
 def nonAnimatable : List String :=
   ["id", "xml:base", "xml:lang", "xml:space", "lang", "requiredFeatures", "requiredExtensions",
    "systemLanguage", "externalResourcesRequired", "version", "baseProfile", "contentScriptType",
-   "contentStyleType", "zoomAndPan"]
+   "contentStyleType", "zoomAndPan", "style"]
 
 def binds (attr : String) : Bool := !nonAnimatable.contains attr
 
 theorem id_not_animated : binds "id" = false := by decide
 theorem system_language_not_animated : binds "systemLanguage" = false := by decide
 theorem class_animated : binds "class" = true := by decide
+theorem style_not_animated : binds "style" = false := by decide
 
 /-- Event handler attributes: "on" followed by ASCII lower-case letters only. -/
 def isEventHandler (name : List Char) : Bool :=
@@ -96,15 +97,17 @@ def laws : List LawEntry :=
       ["animate.AdditionAttributes"], "Mid-iteration: f(t) + i * f(end) (Chrome)."⟩,
     ⟨``by_only_accumulates_offset, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L361-L400",
       ["animate.AdditionAttributes"], "by-only animations accumulate the by offset (Chrome)."⟩,
-    ⟨``id_not_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L448",
+    ⟨``id_not_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L450",
       ["animate.TargetAttributes#2"], "Animations of id are dropped, as in Chrome."⟩,
-    ⟨``system_language_not_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L448",
+    ⟨``system_language_not_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L450",
       ["animate.TargetAttributes#2"], "Animations of conditional-processing attributes are dropped, as in Chrome."⟩,
-    ⟨``onclick_is_event_handler, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L450-L461",
+    ⟨``onclick_is_event_handler, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L452-L463",
       ["animate.TargetAttributes#2"], "Event handler attributes (on + lower-case letters) are not animated."⟩,
-    ⟨``opacity_is_not_event_handler, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L450-L461",
+    ⟨``opacity_is_not_event_handler, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L452-L463",
       ["animate.TargetAttributes#2"], "Ordinary attributes starting with o are not mistaken for handlers."⟩,
-    ⟨``class_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L448",
+    ⟨``style_not_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L440",
+      ["animate.TargetAttributes#2"], "An animation of the style attribute is ignored (SVG 1.1 and Chrome)."⟩,
+    ⟨``class_animated, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs", "L433-L450",
       ["animate.TargetAttributes#2"], "class remains animatable (Chrome)."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping

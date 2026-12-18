@@ -289,10 +289,6 @@ internal static partial class SvgScenePaintingService
         var skCenter = new SKPoint(centerX, centerY);
         var skFocal = new SKPoint(focalX, focalY);
         focalRadius = Math.Max(0f, focalRadius);
-        if (svgGradientUnits != SvgCoordinateUnits.ObjectBoundingBox)
-        {
-            skFocal = PaintingService.CorrectRadialGradientFocalPoint(skCenter, radius, skFocal, focalRadius);
-        }
 
         var isRadialGradient = focalRadius == 0f && skCenter.X == skFocal.X && skCenter.Y == skFocal.Y;
 

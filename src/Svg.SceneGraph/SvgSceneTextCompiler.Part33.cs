@@ -486,9 +486,13 @@ internal static partial class SvgSceneTextCompiler
 
     private static SvgElement? ResolveTextPathGeometryReference(SvgTextPath svgTextPath)
     {
-        return TryResolveSameDocumentTextPathReference(svgTextPath, out var referencedElement)
-            ? referencedElement
+        var referencedElement = TryResolveSameDocumentTextPathReference(svgTextPath, out var sameDocumentElement)
+            ? sameDocumentElement
             : SvgService.GetReference<SvgElement>(svgTextPath, SvgService.GetEffectiveReferenceUri(svgTextPath, svgTextPath.ReferencedPath));
+
+        // SVG 1.1 10.13 (text.TextPathElement#6, linking.processingIRI#20): textPath must
+        // reference a 'path' element; any other target is in error and renders nothing (as in Chrome).
+        return referencedElement as SvgPath;
     }
 
     private static bool TryResolveSameDocumentTextPathReference(SvgTextPath svgTextPath, out SvgElement? referencedElement)

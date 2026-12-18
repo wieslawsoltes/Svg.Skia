@@ -132,16 +132,16 @@ def laws : List LawEntry :=
   [ ⟨``create_document_requires_svg, .impl, s, f, "L49-L62", ["struct.SVGElement"], "The root must be svg."⟩,
     ⟨``create_document_svg, .impl, s, f, "L49-L62", ["struct.SVGElement"], "svg roots create documents."⟩,
     ⟨``create_element_null, .impl, s, f, "L70-L78", ["struct.SVGElement"], "A null reader throws."⟩,
-    ⟨``route_marker_ignored, .impl, s, f, "L123-L223", ["painting.MarkerProperties"], "The raw marker attribute is ignored."⟩,
-    ⟨``route_examples, .impl, s, f, "L123-L223", ["styling.UsingPresentationAttributes"], "Attributes are routed by kind."⟩,
-    ⟨``owner_falls_back, .impl, s, f, "L225-L229", ["styling.StyleAttribute"], "The element can be its own owner."⟩,
-    ⟨``owner_prefers_document, .impl, s, f, "L231-L235", ["styling.UsingPresentationAttributes"], "The owner document is used first."⟩,
-    ⟨``dom_name_examples, .impl, s, f, "L237-L246", ["linking.xlinkRefAttrs"], "xlink:href is exposed as href."⟩,
-    ⟨``can_bind_foreign, .impl, s, f, "L248-L254", ["extend.ForeignNamespaces"], "Foreign namespaces stay custom."⟩,
-    ⟨``geometry_not_presentation, .impl, s, f, "L256-L261", ["styling.UsingPresentationAttributes"], "Geometry is not a presentation attribute."⟩,
-    ⟨``fill_is_presentation, .impl, s, f, "L256-L261", ["styling.UsingPresentationAttributes"], "fill is a presentation attribute."⟩,
-    ⟨``event_attribute_requires_declaration, .impl, s, f, "L661-L673", ["script.EventAttributes"], "Events must be declared by the type."⟩,
-    ⟨``known_script_examples, .impl, s, f, "L675-L731", ["script.EventAttributes"], "Script attributes match case-insensitively."⟩,
-    ⟨``event_names_example, .impl, s, f, "L733-L746", ["script.EventAttributes"], "Event names come from event properties."⟩ ]
+    ⟨``route_marker_ignored, .impl, s, f, "L123-L218", ["painting.MarkerProperties"], "The raw marker attribute is ignored."⟩,
+    ⟨``route_examples, .impl, s, f, "L123-L218", ["styling.UsingPresentationAttributes"], "Attributes are routed by kind."⟩,
+    ⟨``owner_falls_back, .impl, s, f, "L220-L224", ["styling.StyleAttribute"], "The element can be its own owner."⟩,
+    ⟨``owner_prefers_document, .impl, s, f, "L226-L230", ["styling.UsingPresentationAttributes"], "The owner document is used first."⟩,
+    ⟨``dom_name_examples, .impl, s, f, "L232-L241", ["linking.xlinkRefAttrs"], "xlink:href is exposed as href."⟩,
+    ⟨``can_bind_foreign, .impl, s, f, "L243-L249", ["extend.ForeignNamespaces"], "Foreign namespaces stay custom."⟩,
+    ⟨``geometry_not_presentation, .impl, s, f, "L251-L256", ["styling.UsingPresentationAttributes"], "Geometry is not a presentation attribute."⟩,
+    ⟨``fill_is_presentation, .impl, s, f, "L251-L256", ["styling.UsingPresentationAttributes"], "fill is a presentation attribute."⟩,
+    ⟨``event_attribute_requires_declaration, .impl, s, f, "L557-L569", ["script.EventAttributes"], "Events must be declared by the type."⟩,
+    ⟨``known_script_examples, .impl, s, f, "L571-L627", ["script.EventAttributes"], "Script attributes match case-insensitively."⟩,
+    ⟨``event_names_example, .impl, s, f, "L629-L642", ["script.EventAttributes"], "Event names come from event properties."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting

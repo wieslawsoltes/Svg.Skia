@@ -569,8 +569,10 @@ public class SvgRetainedSceneGraphTests : SvgUnitTest
     }
 
     [Fact]
-    public void RetainedSceneGraph_TextPathHrefCanTargetBasicShape()
+    public void RetainedSceneGraph_TextPathHrefToBasicShapeRendersNothing()
     {
+        // SVG 1.1 10.13 (text.TextPathElement#6): a textPath must reference a path; any other
+        // target is in error and its contents are not rendered (Chrome renders nothing too).
         const string shapeTargetSvg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="120" height="100" viewBox="0 0 120 100">
               <defs>
@@ -588,13 +590,14 @@ public class SvgRetainedSceneGraphTests : SvgUnitTest
         var retainedModel = svg.CreateRetainedSceneGraphModel();
         Assert.NotNull(retainedModel);
 
-        var drawText = Assert.Single(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "B");
-        Assert.InRange(drawText.Y, 43f, 47f);
+        Assert.DoesNotContain(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "B");
     }
 
     [Fact]
-    public void RetainedSceneGraph_TextPathHrefCanTargetRectangle()
+    public void RetainedSceneGraph_TextPathHrefToRectangleRendersNothing()
     {
+        // SVG 1.1 10.13 (text.TextPathElement#6): a textPath must reference a path; any other
+        // target is in error and its contents are not rendered (Chrome renders nothing too).
         const string shapeTargetSvg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="140" height="120" viewBox="0 0 140 120">
               <defs>
@@ -612,14 +615,14 @@ public class SvgRetainedSceneGraphTests : SvgUnitTest
         var retainedModel = svg.CreateRetainedSceneGraphModel();
         Assert.NotNull(retainedModel);
 
-        var drawText = Assert.Single(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "C");
-        Assert.InRange(drawText.X, 28f, 38f);
-        Assert.InRange(drawText.Y, 28f, 34f);
+        Assert.DoesNotContain(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "C");
     }
 
     [Fact]
-    public void RetainedSceneGraph_TextPathHrefCanTargetRoundedRectangle()
+    public void RetainedSceneGraph_TextPathHrefToRoundedRectangleRendersNothing()
     {
+        // SVG 1.1 10.13 (text.TextPathElement#6): a textPath must reference a path; any other
+        // target is in error and its contents are not rendered (Chrome renders nothing too).
         const string shapeTargetSvg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="140" height="120" viewBox="0 0 140 120">
               <defs>
@@ -637,9 +640,7 @@ public class SvgRetainedSceneGraphTests : SvgUnitTest
         var retainedModel = svg.CreateRetainedSceneGraphModel();
         Assert.NotNull(retainedModel);
 
-        var drawText = Assert.Single(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "R");
-        Assert.InRange(drawText.X, 38f, 46f);
-        Assert.InRange(drawText.Y, 28f, 34f);
+        Assert.DoesNotContain(retainedModel!.FindCommands<DrawTextCanvasCommand>(), static cmd => cmd.Text == "R");
     }
 
     [Fact]

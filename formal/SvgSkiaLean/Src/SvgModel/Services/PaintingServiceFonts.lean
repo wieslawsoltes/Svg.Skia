@@ -51,12 +51,12 @@ theorem text_anchor_rtl_mirror (a : Anchor) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PaintingService/Fonts"
-  [ ⟨``bolder_matches_css, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L390-L413", ["property.font-weight", "property.font-weight"],
+  [ ⟨``bolder_matches_css, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L366-L389", ["property.font-weight", "property.font-weight"],
       "bolder resolves exactly per the CSS relative-weight table."⟩,
-    ⟨``lighter_matches_css, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L414-L431", ["property.font-weight"],
+    ⟨``lighter_matches_css, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L390-L407", ["property.font-weight"],
       "lighter resolves exactly per the CSS relative-weight table."⟩,
-    ⟨``bolder_monotone_not_lighter, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L390-L413", [], "bolder never decreases weight."⟩,
-    ⟨``lighter_never_heavier, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L414-L431", [], "lighter never increases weight."⟩,
+    ⟨``bolder_monotone_not_lighter, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L366-L389", [], "bolder never decreases weight."⟩,
+    ⟨``lighter_never_heavier, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L390-L407", [], "lighter never increases weight."⟩,
     ⟨``text_anchor_rtl_mirror, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L21-L29", ["property.text-anchor", "property.text-anchor"],
       "text-anchor start/end mirror under right-to-left direction."⟩ ]
 

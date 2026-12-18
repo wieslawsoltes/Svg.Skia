@@ -7,7 +7,6 @@ import SvgSkiaLean.Core.Models.Rat
   * `AdjustSvgOpacity` = clamp to `[0,1]`; `CombineWithOpacity(a, o) = round(o·a)`.
   * `GetGradientStopOffset` clamps (NaN/−∞ → 0, +∞ → 1); `AdjustStopColorPos` enforces the
     SVG rule "an offset less than a previous offset is set to the largest previous offset".
-  * `CorrectRadialGradientFocalPoint` pulls an outside focal point onto the circle `r − fr`.
   * `CreateDash`: odd lists are repeated, negative entries or zero sum disable dashing.
 -/
 
@@ -71,17 +70,6 @@ theorem adjust_stops_sorted_noop (m p q : Rat) (h1 : m < p) (h2 : p < q) :
     adjustStops m [p, q] = [p, q] := by
   simp [adjustStops, h1, h2]
 
-/-- Focal correction: scaling the focal offset by `maxDistance / distance` places it exactly at
-    squared distance `maxDistance²` from the centre (on the allowed circle). -/
-theorem focal_point_on_circle {dx dy d m : Rat} (hd : 0 < d) (hdd : d * d = dx * dx + dy * dy) :
-    (dx * (m / d)) * (dx * (m / d)) + (dy * (m / d)) * (dy * (m / d)) = m * m := by
-  have hne : d ≠ 0 := by grind
-  have e : (m / d) * (m / d) * (d * d) = m * m := by
-    rw [Rat.div_def]
-    have h := Rat.mul_inv_cancel d hne
-    grind
-  grind
-
 /-- `CreateDash`: odd-length arrays are concatenated with themselves (`intervals[i + count]`). -/
 def dashIntervals (xs : List Rat) : List Rat := if xs.length % 2 = 1 then xs ++ xs else xs
 
@@ -120,8 +108,6 @@ def laws : List LawEntry :=
       "Offsets below a previous offset are raised to the largest previous offset."⟩,
     ⟨``adjust_stops_length, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", [], "Stop adjustment keeps one position per stop."⟩,
     ⟨``adjust_stops_sorted_noop, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L184-L199", [], "Sorted stops are unchanged."⟩,
-    ⟨``focal_point_on_circle, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L280-L298", ["pservers.RadialGradients", "attribute.fx", "attribute.fy", "pservers.RadialGradients"],
-      "Out-of-range focal points are moved exactly onto the allowed circle."⟩,
     ⟨``dash_intervals_even, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L51-L97", ["property.stroke-dasharray"],
       "Dash intervals passed to Skia always have even length."⟩,
     ⟨``dash_negative_disables, .impl, s, "src/Svg.Model/Services/PaintingService.cs", "L51-L97", ["property.stroke-dasharray"],

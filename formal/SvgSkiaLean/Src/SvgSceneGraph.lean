@@ -106,6 +106,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingShaders
 import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingStops
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRadialFocalPoint
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererChildren
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay

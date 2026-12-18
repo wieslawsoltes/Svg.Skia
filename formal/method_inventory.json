@@ -3002,8 +3002,8 @@
       ]
     },
     "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs": {
-      "sha256": "803c515ae56c43d56c5e29e85b4e25657a17f43d8697435f050c58c42204676f",
-      "lines": 541,
+      "sha256": "d765aab23a7562df745447eaaedc5c8d991d7cddd27981b3df408c690e2979b6",
+      "lines": 543,
       "methods": [
         {
           "name": "SvgAnimationController.AddAccessKeyEventDependents",
@@ -3163,32 +3163,32 @@
         },
         {
           "name": "SvgAnimationController.IsNonAnimatableAttribute",
-          "start": 440,
-          "end": 448,
+          "start": 442,
+          "end": 450,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.IsAsciiLowerLetters",
-          "start": 450,
-          "end": 461,
+          "start": 452,
+          "end": 463,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveAttributeName",
-          "start": 463,
-          "end": 483,
+          "start": 465,
+          "end": 485,
           "decisions": 4
         },
         {
           "name": "SvgAnimationController.ResolveNamespacedAnimationAttributeName",
-          "start": 485,
-          "end": 517,
+          "start": 487,
+          "end": 519,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.TryResolveNamespace",
-          "start": 519,
-          "end": 539,
+          "start": 521,
+          "end": 541,
           "decisions": 5
         }
       ]
@@ -9189,8 +9189,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/SvgElementFactory.cs": {
-      "sha256": "b728cd72bb09f20c8f68d5f83f64e093709aaf2688e781c3a976ad2fc26ab576",
-      "lines": 786,
+      "sha256": "e2d7a02f540c6a56e1ee0429c4c20a2ac5c0222f523121b9e4f92d7cdeb75c58",
+      "lines": 682,
       "methods": [
         {
           "name": "SvgElementFactory.AvailableElements.get",
@@ -9225,169 +9225,151 @@
         {
           "name": "SvgElementFactory.SetAttributes",
           "start": 123,
-          "end": 223,
-          "decisions": 24
+          "end": 218,
+          "decisions": 23
         },
         {
           "name": "SvgElementFactory.TrackCompatibilityStyleStateCandidate",
-          "start": 225,
-          "end": 229,
+          "start": 220,
+          "end": 224,
           "decisions": 1
         },
         {
           "name": "SvgElementFactory.PreserveCompatibilityPresentationAttribute",
-          "start": 231,
-          "end": 235,
+          "start": 226,
+          "end": 230,
           "decisions": 1
         },
         {
           "name": "SvgElementFactory.GetJavaScriptDomAttributeName",
-          "start": 237,
-          "end": 246,
+          "start": 232,
+          "end": 241,
           "decisions": 3
         },
         {
           "name": "SvgElementFactory.CanBindAttributeNamespace",
-          "start": 248,
-          "end": 254,
+          "start": 243,
+          "end": 249,
           "decisions": 3
         },
         {
           "name": "SvgElementFactory.IsStyleAttribute",
-          "start": 256,
-          "end": 261,
+          "start": 251,
+          "end": 256,
           "decisions": 2
         },
         {
           "name": "SvgElementFactory.IsSvg2GeometryAttribute",
-          "start": 263,
-          "end": 280,
+          "start": 258,
+          "end": 275,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.IsOpacityAttribute",
-          "start": 282,
-          "end": 295,
+          "start": 277,
+          "end": 290,
           "decisions": 5
         },
         {
-          "name": "SvgElementFactory.ShouldIgnoreInvalidPresentationStyleAttribute",
-          "start": 297,
-          "end": 301,
-          "decisions": 1
-        },
-        {
-          "name": "SvgElementFactory.IsCaseSensitivePresentationLengthAttribute",
-          "start": 303,
-          "end": 315,
-          "decisions": 0
-        },
-        {
-          "name": "SvgElementFactory.HasUppercaseLengthUnitIdentifier",
-          "start": 317,
-          "end": 394,
-          "decisions": 23
-        },
-        {
           "name": "SvgElementFactory.TrimWhitespace",
-          "start": 396,
-          "end": 415,
+          "start": 292,
+          "end": 311,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.TryParseInvariantFloat",
-          "start": 417,
-          "end": 424,
+          "start": 313,
+          "end": 320,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.TryHandlePercentageOpacityAttribute",
-          "start": 426,
-          "end": 449,
+          "start": 322,
+          "end": 345,
           "decisions": 6
         },
         {
           "name": "SvgElementFactory.Clamp",
-          "start": 451,
-          "end": 459,
+          "start": 347,
+          "end": 355,
           "decisions": 2
         },
         {
           "name": "SvgElementFactory.SetPropertyValue",
-          "start": 461,
-          "end": 559,
+          "start": 357,
+          "end": 455,
           "decisions": 30
         },
         {
           "name": "SvgElementFactory.ShouldKeepComputedStyleDeclaration",
-          "start": 561,
-          "end": 570,
+          "start": 457,
+          "end": 466,
           "decisions": 6
         },
         {
           "name": "SvgElementFactory.ShouldKeepFilterComputedStyleDeclaration",
-          "start": 572,
-          "end": 582,
+          "start": 468,
+          "end": 478,
           "decisions": 2
         },
         {
           "name": "SvgElementFactory.IsSingleCssUrlReference",
-          "start": 584,
-          "end": 625,
+          "start": 480,
+          "end": 521,
           "decisions": 10
         },
         {
           "name": "SvgElementFactory.IsMultiKeywordWhiteSpaceDeclaration",
-          "start": 627,
-          "end": 632,
+          "start": 523,
+          "end": 528,
           "decisions": 2
         },
         {
           "name": "SvgElementFactory.IsGeometryAttribute",
-          "start": 634,
-          "end": 649,
+          "start": 530,
+          "end": 545,
           "decisions": 12
         },
         {
           "name": "SvgElementFactory.IsCssIdentifier",
-          "start": 651,
-          "end": 654,
+          "start": 547,
+          "end": 550,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.IsCssIdentifier",
-          "start": 656,
-          "end": 659,
+          "start": 552,
+          "end": 555,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.IsEventDescriptorAttribute",
-          "start": 661,
-          "end": 673,
+          "start": 557,
+          "end": 569,
           "decisions": 1
         },
         {
           "name": "SvgElementFactory.IsKnownScriptAttributeName",
-          "start": 675,
-          "end": 731,
+          "start": 571,
+          "end": 627,
           "decisions": 46
         },
         {
           "name": "SvgElementFactory.CreateEventDescriptorAttributeNameSet",
-          "start": 733,
-          "end": 746,
+          "start": 629,
+          "end": 642,
           "decisions": 3
         },
         {
           "name": "SvgElementFactory.ElementInfo.ElementInfo.ctor",
-          "start": 771,
-          "end": 775,
+          "start": 667,
+          "end": 671,
           "decisions": 0
         },
         {
           "name": "SvgElementFactory.ElementInfo.ElementInfo.ctor",
-          "start": 780,
-          "end": 782,
+          "start": 676,
+          "end": 678,
           "decisions": 0
         }
       ]
@@ -12426,97 +12408,91 @@
       ]
     },
     "src/Svg.Model/Services/PaintingService.Part01.cs": {
-      "sha256": "4decbfa1f1c8ac0a9fc88f1af44c1fe40b762e2ac3f0859f9e0315a69fc14e34",
-      "lines": 591,
+      "sha256": "c3eda8755823341afe7d11f5ddca0bcfcb23f96a5c34d8fc698fd1ef13c0bbc5",
+      "lines": 567,
       "methods": [
         {
           "name": "PaintingService.CreateTwoPointConicalGradient",
           "start": 12,
-          "end": 265,
-          "decisions": 61
+          "end": 261,
+          "decisions": 60
         },
         {
           "name": "PaintingService.IsAntialias",
-          "start": 267,
-          "end": 278,
+          "start": 263,
+          "end": 274,
           "decisions": 6
         },
         {
-          "name": "PaintingService.CorrectRadialGradientFocalPoint",
-          "start": 280,
-          "end": 298,
-          "decisions": 3
-        },
-        {
           "name": "PaintingService.IsValidFill",
-          "start": 300,
-          "end": 305,
+          "start": 276,
+          "end": 281,
           "decisions": 1
         },
         {
           "name": "PaintingService.IsValidStroke",
-          "start": 307,
-          "end": 314,
+          "start": 283,
+          "end": 290,
           "decisions": 2
         },
         {
           "name": "PaintingService.GetOpacityPaint",
-          "start": 316,
-          "end": 328,
+          "start": 292,
+          "end": 304,
           "decisions": 1
         },
         {
           "name": "PaintingService.ToFontStyleWeight",
-          "start": 330,
-          "end": 388,
+          "start": 306,
+          "end": 364,
           "decisions": 14
         },
         {
           "name": "PaintingService.ResolveFontWeight",
-          "start": 390,
-          "end": 432,
+          "start": 366,
+          "end": 408,
           "decisions": 23
         },
         {
           "name": "PaintingService.GetComputedFontWeight",
-          "start": 434,
-          "end": 442,
+          "start": 410,
+          "end": 418,
           "decisions": 1
         },
         {
           "name": "PaintingService.NormalizeRelativeFontWeight",
-          "start": 444,
-          "end": 452,
+          "start": 420,
+          "end": 428,
           "decisions": 3
         },
         {
           "name": "PaintingService.ToFontStyleWidth",
-          "start": 454,
-          "end": 510,
+          "start": 430,
+          "end": 486,
           "decisions": 12
         },
         {
           "name": "PaintingService.IsRightToLeft",
-          "start": 512,
-          "end": 540,
+          "start": 488,
+          "end": 516,
           "decisions": 9
         },
         {
           "name": "PaintingService.IsVerticalWritingMode",
-          "start": 542,
-          "end": 562,
+          "start": 518,
+          "end": 538,
           "decisions": 5
         },
         {
           "name": "PaintingService.TryResolveDeclaredDirection",
-          "start": 564,
-          "end": 582,
+          "start": 540,
+          "end": 558,
           "decisions": 3
         },
         {
           "name": "PaintingService.IsRightToLeftWritingModeValue",
-          "start": 584,
-          "end": 589,
+          "start": 560,
+          "end": 565,
           "decisions": 1
         }
       ]
@@ -19496,8 +19472,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs": {
-      "sha256": "5c9b6b6e191b48ba1f45d6774f68998a1cee7e93bbce985745ba755091a2b3c7",
-      "lines": 551,
+      "sha256": "c37693c80173e4f5acc63df67464d5ce5bc67b78c0a7caa932a6382ae1939bb0",
+      "lines": 547,
       "methods": [
         {
           "name": "SvgScenePaintingService.CreateLinearGradient",
@@ -19508,91 +19484,91 @@
         {
           "name": "SvgScenePaintingService.CreateTwoPointConicalGradient",
           "start": 158,
-          "end": 331,
-          "decisions": 56
+          "end": 327,
+          "decisions": 55
         },
         {
           "name": "SvgScenePaintingService.CreatePatternShader",
-          "start": 333,
-          "end": 385,
+          "start": 329,
+          "end": 381,
           "decisions": 9
         },
         {
           "name": "SvgScenePaintingService.CreateVisibleOverflowPatternPicture",
-          "start": 387,
-          "end": 441,
+          "start": 383,
+          "end": 437,
           "decisions": 12
         },
         {
           "name": "SvgScenePaintingService.CountIntersectingRepeats",
-          "start": 443,
-          "end": 468,
+          "start": 439,
+          "end": 464,
           "decisions": 3
         },
         {
           "name": "SvgScenePaintingService.GetRepeatStart",
-          "start": 470,
-          "end": 471,
+          "start": 466,
+          "end": 467,
           "decisions": 0
         },
         {
           "name": "SvgScenePaintingService.GetRepeatEnd",
-          "start": 473,
-          "end": 474,
+          "start": 469,
+          "end": 470,
           "decisions": 0
         },
         {
           "name": "SvgScenePaintingService.IsRepeatSearchTooLarge",
-          "start": 476,
-          "end": 483,
+          "start": 472,
+          "end": 479,
           "decisions": 2
         },
         {
           "name": "SvgScenePaintingService.OffsetRect",
-          "start": 485,
-          "end": 486,
+          "start": 481,
+          "end": 482,
           "decisions": 0
         },
         {
           "name": "SvgScenePaintingService.Intersects",
-          "start": 488,
-          "end": 489,
+          "start": 484,
+          "end": 485,
           "decisions": 3
         },
         {
           "name": "SvgScenePaintingService.IsActivePattern",
-          "start": 491,
-          "end": 492,
+          "start": 487,
+          "end": 488,
           "decisions": 0
         },
         {
           "name": "SvgScenePaintingService.HasPositiveArea",
-          "start": 494,
-          "end": 495,
+          "start": 490,
+          "end": 491,
           "decisions": 1
         },
         {
           "name": "SvgScenePaintingService.IsFinite",
-          "start": 497,
-          "end": 498,
+          "start": 493,
+          "end": 494,
           "decisions": 1
         },
         {
           "name": "SvgScenePaintingService.PushActivePattern",
-          "start": 500,
-          "end": 506,
+          "start": 496,
+          "end": 502,
           "decisions": 1
         },
         {
           "name": "SvgScenePaintingService.ActivePatternScope.ActivePatternScope.ctor",
-          "start": 515,
-          "end": 525,
+          "start": 511,
+          "end": 521,
           "decisions": 0
         },
         {
           "name": "SvgScenePaintingService.ActivePatternScope.Dispose",
-          "start": 527,
-          "end": 548,
+          "start": 523,
+          "end": 544,
           "decisions": 4
         }
       ]
@@ -24211,8 +24187,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs": {
-      "sha256": "6da30a0da13236ce45549dce3affbfb0af45afb3451aa685b1dcd03fd4b8f7df",
-      "lines": 607,
+      "sha256": "b9f1237278907cbdf8504605055fd1e52e753c62acef052abadabcecb68a89a6",
+      "lines": 611,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.BuildPathSamples",
@@ -24301,37 +24277,37 @@
         {
           "name": "SvgSceneTextCompiler.ResolveTextPathGeometryReference",
           "start": 487,
-          "end": 492,
+          "end": 496,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.TryResolveSameDocumentTextPathReference",
-          "start": 494,
-          "end": 511,
+          "start": 498,
+          "end": 515,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.TryResolveSameDocumentFragmentReference",
-          "start": 513,
-          "end": 523,
+          "start": 517,
+          "end": 527,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.TryGetSameDocumentFragmentReferenceId",
-          "start": 525,
-          "end": 534,
+          "start": 529,
+          "end": 538,
           "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.TryGetSameDocumentFragmentReferenceId",
-          "start": 536,
-          "end": 573,
+          "start": 540,
+          "end": 577,
           "decisions": 12
         },
         {
           "name": "SvgSceneTextCompiler.TryGetCachedTextPathGeometry",
-          "start": 575,
-          "end": 605,
+          "start": 579,
+          "end": 609,
           "decisions": 1
         }
       ]

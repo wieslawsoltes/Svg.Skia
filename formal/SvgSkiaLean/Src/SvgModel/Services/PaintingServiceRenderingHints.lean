@@ -81,16 +81,16 @@ theorem text_rendering_not_read (sr : ShapeRendering) (a b : TextRendering) :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PaintingService"
-  [ ⟨``auto_keeps_geometric_precision, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L267-L278",
+  [ ⟨``auto_keeps_geometric_precision, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L263-L274",
       ["painting.ShapeRenderingProperty#1", "property.shape-rendering"],
       "shape-rendering:auto keeps anti-aliasing on (geometric precision over speed and crisp edges)."⟩,
-    ⟨``geometric_precision_antialiased, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L267-L278",
+    ⟨``geometric_precision_antialiased, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L263-L274",
       ["painting.ShapeRenderingProperty#4"],
       "shape-rendering:geometricPrecision always anti-aliases."⟩,
-    ⟨``speed_and_crisp_edges_alias, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L267-L278",
+    ⟨``speed_and_crisp_edges_alias, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L263-L274",
       ["painting.ShapeRenderingProperty#2", "painting.ShapeRenderingProperty#3"],
       "shape-rendering:optimizeSpeed and crispEdges turn anti-aliasing off."⟩,
-    ⟨``antialias_iff, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L267-L278", ["property.shape-rendering"],
+    ⟨``antialias_iff, .impl, s, "src/Svg.Model/Services/PaintingService.Part01.cs", "L263-L274", ["property.shape-rendering"],
       "Only optimizeSpeed and crispEdges disable anti-aliasing."⟩,
     ⟨``text_uses_subpixel_antialias, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L60-L68",
       ["painting.TextRenderingProperty#1", "painting.TextRenderingProperty#3"],
