@@ -126,6 +126,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLimitsAndNames
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderEntryPoints
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -381,6 +381,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLimitsAndNames.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderEntryPoints.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

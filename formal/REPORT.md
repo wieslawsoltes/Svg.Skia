@@ -318,7 +318,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **Line breaking (UAX #14 subset):** the break-prohibited classes with and without strict breaking; numbers and joiners never break; the parenthesis rules are exact; LB26 only joins Hangul classes and joins every listed jamo sequence; regional indicators pair up; LVT syllables are characterised; and CJK scalars default to ideographic.
   - **Code points (Part37):** the cursive and emoji code-point tests are exact and the two are disjoint. Exactly `rl` and `rl-tb` are right-to-left writing modes. White-space-only text is exactly non-empty text that is all white space.
   - **References and bidi (Part44):** absolute URIs are never same-document references, every `#fragment` is one, and a same-document reference always contains `#`. Unknown `unicode-bidi` values are `normal`. Nothing below U+0590 is right-to-left. The nearest non-blank cascaded value wins and blank chains inherit nothing. `baseline-shift` applies exactly for a non-blank value other than `baseline`.
-- #612, further batches. Overall method depth is now **2918/3686 (79.2%)**, and the ratchet baseline is raised after each batch.
+- #612, further batches. Overall method depth is now **2934/3686 (79.6%)**, and the ratchet baseline is raised after each batch.
   - **Font size (Part39):** absolute font sizes resolve and relative ones never do. The attribute wins over the cascaded value. The nearest resolved ancestor size wins, an unsupported ancestor stops the fast path, and with nothing specified the size is 12. The result is always the default or one of the resolved ancestor sizes.
   - **Computed-style cascade (`SvgComputedStyle.cs`):**
     - own feature flags are exactly the requested candidate flags; adding a flag adds exactly the declared one and never removes another, and the geometry flag is sticky;
@@ -387,3 +387,9 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
     - hex digits decode below 16 and hex bytes below 256; percent-decoding never lengthens a payload and leaves `%`-free payloads unchanged;
     - readable ranges lie inside the buffer, checked `uint` conversions keep the value or fail with -1, and the SFNT entry selector is ⌊log₂ n⌋ for every table count;
     - typefaces need every loading stage, only `url()` sources are kept, and packaged fonts resolve under `resources/` with the requested file name.
+  - **Compatibility loader (`SvgDocumentCompatibilityLoader.cs`):**
+    - case-insensitive prefix and suffix tests accept every exact prefix and suffix, and a token found at an offset fits the input;
+    - the span scan finds every exact occurrence of a style-source token, the stream scan finds every token inside a chunk, and the carried tail is the last bytes read, at most 15;
+    - attribute lookups return a stored value under a case-insensitively equal name, and the exact attribute wins;
+    - a `rel` list is a style sheet exactly when it lists `stylesheet` and not `alternate`, and a missing type is CSS;
+    - pseudo-attribute parsing adds at most one attribute per step, whitespace skipping stops at a non-blank character, and aggregated text needs a content node.

@@ -12,6 +12,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLimitsAndNames
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderEntryPoints
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade

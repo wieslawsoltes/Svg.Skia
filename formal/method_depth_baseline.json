@@ -73,7 +73,7 @@
  "src/Svg.Custom/Compatibility/SvgDocument.DynamicStyles.cs": 28,
  "src/Svg.Custom/Compatibility/SvgDocument.ReferenceResolution.cs": 1,
  "src/Svg.Custom/Compatibility/SvgDocument.cs": 6,
- "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs": 14,
+ "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs": 30,
  "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs": 12,
  "src/Svg.Custom/Compatibility/SvgElement.JavaScriptDomState.cs": 7,
  "src/Svg.Custom/Compatibility/SvgElementFactory.cs": 21,
