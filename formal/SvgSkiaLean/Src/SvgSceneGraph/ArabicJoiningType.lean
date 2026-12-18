@@ -45,8 +45,8 @@ theorem arabic_joining_type_of_raw_value : ∀ x : ArabicJoiningType, ArabicJoin
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``arabic_joining_type_all_exhaustive, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L359-L366", [], "ArabicJoiningType constructor list is exhaustive."⟩,
-  ⟨``arabic_joining_type_values_distinct, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L359-L366", [], "ArabicJoiningType discriminants are pairwise distinct."⟩,
-  ⟨``arabic_joining_type_of_raw_value, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L359-L366", [], "ArabicJoiningType raw values round-trip."⟩ ]
+  ⟨``arabic_joining_type_all_exhaustive, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L367-L374", [], "ArabicJoiningType constructor list is exhaustive."⟩,
+  ⟨``arabic_joining_type_values_distinct, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L367-L374", [], "ArabicJoiningType discriminants are pairwise distinct."⟩,
+  ⟨``arabic_joining_type_of_raw_value, .impl, "SvgSceneGraph/ArabicJoiningType", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L367-L374", [], "ArabicJoiningType raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType

@@ -245,6 +245,14 @@ namespace Svg.Skia
                 return false;
             }
 
+            // SVG 1.1 10.14 / 5.3.1 (linking.processingIRI#3): altGlyph must reference an altGlyphDef
+            // or a glyph. Any other target is an invalid reference, so the altGlyph's own text is
+            // rendered instead.
+            if (owner is SvgAltGlyph && referencedElement is not (SvgGlyph or SvgAltGlyphDef))
+            {
+                return false;
+            }
+
             try
             {
                 return referencedElement switch

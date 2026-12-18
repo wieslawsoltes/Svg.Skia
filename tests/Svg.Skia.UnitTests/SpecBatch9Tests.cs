@@ -136,4 +136,67 @@ public class SpecBatch9Tests
         Assert.InRange(bitmap.GetPixel(50, 25).Red, expected - 2, expected + 2);
         Assert.InRange(bitmap.GetPixel(50, 75).Alpha, expected - 2, expected + 2);
     }
+
+    private static (int Min, int Max) InkSpan(string body)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"""<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="100">{body}</svg>""");
+        using var bitmap = new SKBitmap(300, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        int min = int.MaxValue, max = -1;
+        for (var y = 0; y < 100; y++)
+        {
+            for (var x = 0; x < 300; x++)
+            {
+                if (bitmap.GetPixel(x, y).Alpha > 128)
+                {
+                    min = Math.Min(min, x);
+                    max = Math.Max(max, x);
+                }
+            }
+        }
+
+        return (min, max);
+    }
+
+    private const string BoxFont = """
+        <defs><font id="f" horiz-adv-x="40">
+          <font-face font-family="Boxy" units-per-em="40" ascent="40" descent="0"/>
+          <missing-glyph horiz-adv-x="40" d="M0 0h40v40h-40z"/>
+          <glyph id="ga" unicode="a" glyph-name="a" horiz-adv-x="40" d="M0 0h30v30h-30z"/>
+          <glyph id="gb" unicode="b" glyph-name="b" horiz-adv-x="40" d="M0 0h30v30h-30z"/>
+          <glyph id="gw" unicode="w" glyph-name="w" horiz-adv-x="80" d="M0 0h70v30h-70z"/>
+          {0}
+        </font></defs>
+        """;
+
+    // fonts.KernElements#1: k is required; a kern element without it contributes no rule, so a
+    // later matching rule still applies.
+    [Fact]
+    public void KernWithoutK_IsIgnored()
+    {
+        var withBadFirst = InkSpan(string.Format(BoxFont, "<hkern u1=\"a\" u2=\"b\"/><hkern u1=\"a\" u2=\"b\" k=\"20\"/>") + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\">ab</text>");
+        var onlyGood = InkSpan(string.Format(BoxFont, "<hkern u1=\"a\" u2=\"b\" k=\"20\"/>") + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\">ab</text>");
+        var noKern = InkSpan(string.Format(BoxFont, "") + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\">ab</text>");
+        Assert.Equal(onlyGood, withBadFirst);
+        Assert.True(noKern.Max > onlyGood.Max, "the k=20 rule must still tighten the pair");
+    }
+
+    // linking.processingIRI#3: altGlyph must reference a glyph or altGlyphDef; a reference to a
+    // glyphRef is invalid and the altGlyph renders its own text instead.
+    [Fact]
+    public void AltGlyphReferencingGlyphRef_RendersOwnText()
+    {
+        var defs = string.Format(BoxFont, "") + "<defs><glyphRef id=\"gr\" xlink:href=\"#gw\"/></defs>";
+        var toGlyph = InkSpan(defs + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\"><altGlyph xlink:href=\"#gw\">a</altGlyph></text>");
+        var toGlyphRef = InkSpan(defs + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\"><altGlyph xlink:href=\"#gr\">a</altGlyph></text>");
+        var plain = InkSpan(defs + "<text x=\"10\" y=\"60\" font-family=\"Boxy\" font-size=\"40\">a</text>");
+        Assert.True(toGlyph.Max > plain.Max, "a glyph target is used (wide glyph)");
+        Assert.Equal(plain, toGlyphRef);
+    }
 }

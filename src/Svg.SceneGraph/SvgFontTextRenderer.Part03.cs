@@ -416,6 +416,14 @@ namespace Svg.Skia
                 var rightGlyphMatcher = SvgGlyphTokenMatcher.TryCreate(kern.Glyph2, out var g2Matcher) ? g2Matcher : null;
                 var leftUnicodeMatcher = SvgUnicodeTokenMatcher.TryCreate(kern.Unicode1, out var u1Matcher) ? u1Matcher : null;
                 var rightUnicodeMatcher = SvgUnicodeTokenMatcher.TryCreate(kern.Unicode2, out var u2Matcher) ? u2Matcher : null;
+                // SVG 1.1 20.7 (fonts.KernElements#1): k is required. A kern element without it is
+                // in error and contributes no rule (it used to become a 0 rule that shadowed later
+                // matching rules).
+                if (!kern.TryGetAttribute("k", out var kerningText) || string.IsNullOrWhiteSpace(kerningText))
+                {
+                    return null;
+                }
+
                 if (leftGlyphMatcher is null && rightGlyphMatcher is null && leftUnicodeMatcher is null && rightUnicodeMatcher is null)
                 {
                     return null;

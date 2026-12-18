@@ -189,10 +189,10 @@ def laws : List LawEntry :=
     ⟨``wildcard_example, .impl, s, f, "L325-L371", ["fonts.FontFaceElement"], "U+4?? covers U+400 to U+4FF."⟩,
     ⟨``unspecified_side_never_kerns, .impl, s, f, "L391-L394", ["fonts.KernElements"], "A kerning pair needs both sides."⟩,
     ⟨``glyph_or_unicode_side, .impl, s, f, "L391-L394", ["fonts.KernElements"], "A side matches by glyph or unicode."⟩,
-    ⟨``empty_kern_rule_dropped, .impl, s, f, "L413-L425", [], "Kerning elements without matchers are dropped."⟩,
-    ⟨``blank_glyph_list, .impl, s, f, "L442-L462", [], "Blank glyph lists create no matcher."⟩,
-    ⟨``multi_codepoint_needs_literal, .impl, s, f, "L476-L498", [], "Multi-character texts match only literally."⟩,
-    ⟨``empty_unicode_matcher, .impl, s, f, "L500-L533", [], "Empty unicode lists create no matcher."⟩,
-    ⟨``mixed_text_codepoints, .impl, s, f, "L535-L548", [], "Unicode matchers count surrogate pairs once."⟩ ]
+    ⟨``empty_kern_rule_dropped, .impl, s, f, "L413-L433", [], "Kerning elements without matchers are dropped."⟩,
+    ⟨``blank_glyph_list, .impl, s, f, "L450-L470", [], "Blank glyph lists create no matcher."⟩,
+    ⟨``multi_codepoint_needs_literal, .impl, s, f, "L484-L506", [], "Multi-character texts match only literally."⟩,
+    ⟨``empty_unicode_matcher, .impl, s, f, "L508-L541", [], "Empty unicode lists create no matcher."⟩,
+    ⟨``mixed_text_codepoints, .impl, s, f, "L543-L556", [], "Unicode matchers count surrogate pairs once."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions

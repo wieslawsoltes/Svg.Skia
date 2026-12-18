@@ -45,8 +45,8 @@ theorem svg_arabic_form_of_raw_value : ∀ x : SvgArabicForm, SvgArabicForm.from
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
-  ⟨``svg_arabic_form_all_exhaustive, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L350-L357", [], "SvgArabicForm constructor list is exhaustive."⟩,
-  ⟨``svg_arabic_form_values_distinct, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L350-L357", [], "SvgArabicForm discriminants are pairwise distinct."⟩,
-  ⟨``svg_arabic_form_of_raw_value, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L350-L357", [], "SvgArabicForm raw values round-trip."⟩ ]
+  ⟨``svg_arabic_form_all_exhaustive, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L358-L365", [], "SvgArabicForm constructor list is exhaustive."⟩,
+  ⟨``svg_arabic_form_values_distinct, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L358-L365", [], "SvgArabicForm discriminants are pairwise distinct."⟩,
+  ⟨``svg_arabic_form_of_raw_value, .impl, "SvgSceneGraph/SvgArabicForm", "src/Svg.SceneGraph/SvgFontTextRenderer.cs", "L358-L365", [], "SvgArabicForm raw values round-trip."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm

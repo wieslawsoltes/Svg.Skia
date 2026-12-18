@@ -2583,6 +2583,20 @@
       "pattern": "return (DecodeColorManagedImage)\\(image\\.Data\\) \\?\\? SkiaSharp\\.SKImage\\.FromEncodedData\\(image\\.Data\\);",
       "expected": "DecodeColorManagedImage",
       "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement.tagged_converted"
+    },
+    {
+      "id": "scenegraph.font.kern_requires_k",
+      "file": "src/Svg.SceneGraph/SvgFontTextRenderer.Part03.cs",
+      "pattern": "if \\(!kern\\.TryGetAttribute\\(\"(k)\", out var kerningText\\)",
+      "expected": "k",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules.kern_without_k_ignored"
+    },
+    {
+      "id": "scenegraph.font.altglyph_target_kinds",
+      "file": "src/Svg.SceneGraph/SvgFontTextRenderer.cs",
+      "pattern": "if \\(owner is SvgAltGlyph && referencedElement is not \\((SvgGlyph) or SvgAltGlyphDef\\)\\)",
+      "expected": "SvgGlyph",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules.glyph_ref_target_invalid"
     }
   ]
 }
