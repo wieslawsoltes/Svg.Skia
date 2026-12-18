@@ -88,7 +88,7 @@
  "src/Svg.Custom/Painting/SvgGradientStop.cs": 2,
  "src/Svg.Custom/Painting/SvgOrientConverter.cs": 2,
  "src/Svg.Custom/Painting/SvgPaintOrder.cs": 2,
- "src/Svg.Custom/Painting/SvgPaintServerFactory.cs": 21,
+ "src/Svg.Custom/Painting/SvgPaintServerFactory.cs": 33,
  "src/Svg.Custom/Painting/SvgPatternServer.cs": 2,
  "src/Svg.Custom/Painting/SvgStopInheritanceResolver.cs": 7,
  "src/Svg.Custom/Painting/SvgSystemColorProvider.cs": 6,

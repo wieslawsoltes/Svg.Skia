@@ -182,6 +182,7 @@ import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrder
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintReferences
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntaxGeneral
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorValues
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorValuesGeneral
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerIccFallback
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -437,6 +437,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintReferences.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntaxGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorValues.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorValuesGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerIccFallback.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgService.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01
