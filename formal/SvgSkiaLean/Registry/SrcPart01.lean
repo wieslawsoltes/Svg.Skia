@@ -170,6 +170,8 @@ import SvgSkiaLean.Src.SvgModel.GradientMesh
 import SvgSkiaLean.Src.SvgModel.MaskType
 import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables
 import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions
+import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestContours
+import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
@@ -195,6 +197,7 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
+import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
 import SvgSkiaLean.Src.SvgModel.SvgFilterResult
 import SvgSkiaLean.Src.SvgModel.SvgParameters
 import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
@@ -247,9 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -425,6 +425,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.MaskType.laws,
   SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables.laws,
   SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions.laws,
+  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestContours.laws,
+  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.laws,
   SvgSkiaLean.Src.SvgModel.Services.MaskingService.laws,
@@ -450,6 +452,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
   SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws,
+  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws,
   SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
   SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
   SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws,
@@ -501,10 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

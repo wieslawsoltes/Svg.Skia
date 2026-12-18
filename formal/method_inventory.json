@@ -27295,7 +27295,7 @@
       ]
     },
     "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs": {
-      "sha256": "42c0dff6b6a72c3fe03f67d39aa4dd11b200ee194d2152c53af68da7e5d150fc",
+      "sha256": "7410c112e2cacd35dd2c73b41a0ae06002c80b24946602b452d73680ee40603e",
       "lines": 590,
       "methods": [
         {
@@ -27392,7 +27392,7 @@
           "name": "SvgTextBidiResolver.ReorderRunsVisually",
           "start": 553,
           "end": 588,
-          "decisions": 8
+          "decisions": 7
         }
       ]
     },
@@ -27691,236 +27691,236 @@
       ]
     },
     "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs": {
-      "sha256": "f95b3747d33314d3ce05cab5b39569daef48fb603fe37a650e3367085f08f933",
-      "lines": 550,
+      "sha256": "16187272d75f2d6822ac1fe346977cb002d8899eff72e7013b18c3adc636b635",
+      "lines": 552,
       "methods": [
         {
           "name": "SvgTextBoundaryResolver.GetLineBreakClass",
           "start": 10,
-          "end": 137,
+          "end": 139,
           "decisions": 31
         },
         {
           "name": "SvgTextBoundaryResolver.ClassifyCjkLineBreakClass",
-          "start": 139,
-          "end": 174,
+          "start": 141,
+          "end": 176,
           "decisions": 6
         },
         {
           "name": "SvgTextBoundaryResolver.IsBreakProhibitedBefore",
-          "start": 176,
-          "end": 203,
+          "start": 178,
+          "end": 205,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsBreakProhibitedAfter",
-          "start": 205,
-          "end": 219,
+          "start": 207,
+          "end": 221,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsComplexContextBreak",
-          "start": 221,
-          "end": 242,
+          "start": 223,
+          "end": 244,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsAlphabeticNoBreak",
-          "start": 244,
-          "end": 248,
+          "start": 246,
+          "end": 250,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsAlphabeticLike",
-          "start": 250,
-          "end": 256,
+          "start": 252,
+          "end": 258,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsCjkBreakClass",
-          "start": 258,
-          "end": 261,
+          "start": 260,
+          "end": 263,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsKeepAllBreakClass",
-          "start": 263,
-          "end": 271,
+          "start": 265,
+          "end": 273,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsWordInitialHyphenBreak",
-          "start": 273,
-          "end": 285,
+          "start": 275,
+          "end": 287,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsNumericExpressionNoBreak",
-          "start": 287,
-          "end": 312,
+          "start": 289,
+          "end": 314,
           "decisions": 9
         },
         {
           "name": "SvgTextBoundaryResolver.IsApostropheNoBreak",
-          "start": 314,
-          "end": 331,
+          "start": 316,
+          "end": 333,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsNumericJoinerClass",
-          "start": 333,
-          "end": 338,
+          "start": 335,
+          "end": 340,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsNumericScalar",
-          "start": 340,
-          "end": 344,
+          "start": 342,
+          "end": 346,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsAlphabeticScalar",
-          "start": 346,
-          "end": 360,
+          "start": 348,
+          "end": 362,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsApostropheScalar",
-          "start": 362,
-          "end": 365,
+          "start": 364,
+          "end": 367,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsWhitespaceScalar",
-          "start": 367,
-          "end": 370,
+          "start": 369,
+          "end": 372,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsWhitespaceCodepoint",
-          "start": 372,
-          "end": 375,
+          "start": 374,
+          "end": 377,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsOpeningPunctuation",
-          "start": 377,
-          "end": 383,
+          "start": 379,
+          "end": 385,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsNonEastAsianClosingToAlnumNoBreak",
-          "start": 385,
-          "end": 389,
+          "start": 387,
+          "end": 391,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsAlnumToNonEastAsianOpeningNoBreak",
-          "start": 391,
-          "end": 395,
+          "start": 393,
+          "end": 397,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulSyllableNoBreak",
-          "start": 397,
-          "end": 405,
+          "start": 399,
+          "end": 407,
           "decisions": 5
         },
         {
           "name": "SvgTextBoundaryResolver.IsRegionalIndicatorPairNoBreak",
-          "start": 407,
-          "end": 432,
+          "start": 409,
+          "end": 434,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsComplexContextCodepoint",
-          "start": 434,
-          "end": 440,
+          "start": 436,
+          "end": 442,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsPrependCodepoint",
-          "start": 442,
-          "end": 447,
+          "start": 444,
+          "end": 449,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulGraphemeClusterContinuation",
-          "start": 449,
-          "end": 457,
+          "start": 451,
+          "end": 459,
           "decisions": 11
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulJamoL",
-          "start": 459,
-          "end": 462,
+          "start": 461,
+          "end": 464,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulJamoV",
-          "start": 464,
-          "end": 467,
+          "start": 466,
+          "end": 469,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulJamoT",
-          "start": 469,
-          "end": 472,
+          "start": 471,
+          "end": 474,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulLvSyllable",
-          "start": 474,
-          "end": 478,
+          "start": 476,
+          "end": 480,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsHangulLvtSyllable",
-          "start": 480,
-          "end": 484,
+          "start": 482,
+          "end": 486,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsCjkBreakCodepoint",
-          "start": 486,
-          "end": 504,
+          "start": 488,
+          "end": 506,
           "decisions": 13
         },
         {
           "name": "SvgTextBoundaryResolver.IsDashBreakCodepoint",
-          "start": 506,
-          "end": 509,
+          "start": 508,
+          "end": 511,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsStrictLineBreakProhibitedBefore",
-          "start": 511,
-          "end": 523,
+          "start": 513,
+          "end": 525,
           "decisions": 7
         },
         {
           "name": "SvgTextBoundaryResolver.IsRegionalIndicator",
-          "start": 525,
-          "end": 528,
+          "start": 527,
+          "end": 530,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.IsClusterBoundaryAroundInvisibleBreak",
-          "start": 530,
-          "end": 538,
+          "start": 532,
+          "end": 540,
           "decisions": 3
         },
         {
           "name": "SvgTextBoundaryResolver.IsCodepointClusterExtender",
-          "start": 540,
-          "end": 548,
+          "start": 542,
+          "end": 550,
           "decisions": 1
         }
       ]
     },
     "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs": {
-      "sha256": "188ef1bf0f7c216dbd427c50ddc68c1bf64ffde40565d186acf87d52a7b1d4e4",
-      "lines": 550,
+      "sha256": "2170d6b732d9ade432364f6208654f83171ed4e3c9f4e162df5ed701b97db49b",
+      "lines": 563,
       "methods": [
         {
           "name": "SvgTextBoundaryResolver.SvgTextBoundaryResolver.ctor",
@@ -27943,103 +27943,109 @@
         {
           "name": "SvgTextBoundaryResolver.AllowsSoftWrapOpportunity",
           "start": 223,
-          "end": 306,
-          "decisions": 27
+          "end": 308,
+          "decisions": 29
+        },
+        {
+          "name": "SvgTextBoundaryResolver.IsHangulClass",
+          "start": 312,
+          "end": 319,
+          "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.StartsNewGraphemeCluster",
-          "start": 308,
-          "end": 333,
+          "start": 321,
+          "end": 346,
           "decisions": 9
         },
         {
           "name": "SvgTextBoundaryResolver.GetGraphemeClusterStartCharIndexes",
-          "start": 335,
-          "end": 366,
+          "start": 348,
+          "end": 379,
           "decisions": 8
         },
         {
           "name": "SvgTextBoundaryResolver.IsGraphemeClusterBoundary",
-          "start": 368,
-          "end": 399,
+          "start": 381,
+          "end": 412,
           "decisions": 7
         },
         {
           "name": "SvgTextBoundaryResolver.IsGraphemeClusterExtender",
-          "start": 401,
-          "end": 412,
+          "start": 414,
+          "end": 425,
           "decisions": 8
         },
         {
           "name": "SvgTextBoundaryResolver.IsCombiningOrJoiningCodepoint",
-          "start": 414,
-          "end": 427,
+          "start": 427,
+          "end": 440,
           "decisions": 9
         },
         {
           "name": "SvgTextBoundaryResolver.IsBreakOpportunityWhitespace",
-          "start": 429,
-          "end": 444,
+          "start": 442,
+          "end": 457,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.IsInvisibleBreakOpportunity",
-          "start": 446,
-          "end": 462,
+          "start": 459,
+          "end": 475,
           "decisions": 4
         },
         {
           "name": "SvgTextBoundaryResolver.UpdateBidiFormattingDepth",
-          "start": 464,
-          "end": 472,
+          "start": 477,
+          "end": 485,
           "decisions": 3
         },
         {
           "name": "SvgTextBoundaryResolver.IsNoBreakAdjacentFormatControl",
-          "start": 474,
-          "end": 479,
+          "start": 487,
+          "end": 492,
           "decisions": 0
         },
         {
           "name": "SvgTextBoundaryResolver.AllowsClusterEmergencyBreak",
-          "start": 481,
-          "end": 506,
+          "start": 494,
+          "end": 519,
           "decisions": 9
         },
         {
           "name": "SvgTextBoundaryResolver.GetCodepointScalar",
-          "start": 508,
-          "end": 511,
+          "start": 521,
+          "end": 524,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsTypographicBreakBoundary",
-          "start": 513,
-          "end": 519,
+          "start": 526,
+          "end": 532,
           "decisions": 3
         },
         {
           "name": "SvgTextBoundaryResolver.IsEmergencyBreakSuppressed",
-          "start": 521,
-          "end": 531,
+          "start": 534,
+          "end": 544,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsHardNoBreakBoundary",
-          "start": 533,
-          "end": 537,
+          "start": 546,
+          "end": 550,
           "decisions": 1
         },
         {
           "name": "SvgTextBoundaryResolver.IsHardNoBreakFormatCodepoint",
-          "start": 539,
-          "end": 543,
+          "start": 552,
+          "end": 556,
           "decisions": 1
         },
         {
           "name": "SvgDefaultTextBoundaryResolver.Instance.get",
-          "start": 548,
-          "end": 548,
+          "start": 561,
+          "end": 561,
           "decisions": 0
         }
       ]

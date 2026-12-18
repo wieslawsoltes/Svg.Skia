@@ -158,27 +158,28 @@ def addRun (rs : List (Nat × Nat)) (len : Nat) (r : Nat × Nat) : List (Nat × 
 
 theorem add_run_empty (rs : List (Nat × Nat)) (r : Nat × Nat) : addRun rs 0 r = rs := rfl
 
-/-- `ReorderRunsVisually` (L2 on run levels). The lowest reversed level defaults to the paragraph
-    level when no run has an odd level. -/
+/-- `ReorderRunsVisually` (UAX #9 L2 on run levels): reverse from the highest level down to the
+    lowest level rounded up to odd. -/
 def reverseFrom (lvl : Nat) : List (Nat × Nat) → List (Nat × Nat) → List (Nat × Nat)
   | [], seg => seg.reverse
   | r :: rs, seg => if lvl ≤ r.1 then reverseFrom lvl rs (seg ++ [r]) else seg.reverse ++ r :: reverseFrom lvl rs []
 
-def reorder (rs : List (Nat × Nat)) (baseRtl : Bool) : List (Nat × Nat) :=
+def reorder (rs : List (Nat × Nat)) (_baseRtl : Bool) : List (Nat × Nat) :=
   let maxLevel := (rs.map (·.1)).foldl max 0
-  let odd := (rs.map (·.1)).filter (· % 2 = 1)
-  let minOdd := odd.foldl min (odd.headD (if baseRtl then 1 else 0))
+  let minLevel : Nat := (rs.map (·.1)).foldl min ((rs.map (·.1)).headD 0)
+  let minOdd := if minLevel % 2 = 1 then minLevel else minLevel + 1
   (List.range (maxLevel + 1 - minOdd)).foldl (fun acc k => reverseFrom (maxLevel - k) acc []) rs
 
 theorem reorder_rtl_run : reorder [(0, 0), (1, 1), (0, 2)] false = [(0, 0), (1, 1), (0, 2)] := by decide
 
 theorem reorder_rtl_pair : reorder [(1, 0), (1, 1)] true = [(1, 1), (1, 0)] := by decide
 
-/-- DEFECT (confirmed by running `TryGetVisualText` on the built assembly): with a left-to-right
-    paragraph and no odd levels — e.g. `abc` + LRI `def` PDI, levels 0 and 2 — the lowest reversed
-    level defaults to 0 and the whole line is reversed, so `abc⁦def⁩` becomes `def⁩abc⁦`; UAX #9 L2
-    only reverses down to the lowest odd level. -/
-theorem defect_reorder_reverses_even_levels : reorder [(0, 0), (2, 1)] false = [(2, 1), (0, 0)] := by decide
+/-- Fixed (was DEFECT, confirmed by running `TryGetVisualText`): a left-to-right paragraph with no
+    odd levels — `abc` + LRI `def` PDI, levels 0 and 2 — keeps its logical order. -/
+theorem even_levels_keep_order : reorder [(0, 0), (2, 1)] false = [(0, 0), (2, 1)] := by decide
+
+theorem nested_rtl_in_ltr_reversed : reorder [(0, 0), (1, 1), (1, 2), (0, 3)] false = [(0, 0), (1, 2), (1, 1), (0, 3)] := by
+  decide
 
 /-- `CreateParagraphVisualRuns`: a single logical run needs no reordering. -/
 def paragraphRuns (logical : List (Nat × Nat)) (baseRtl : Bool) : List (Nat × Nat) :=
@@ -214,6 +215,7 @@ def laws : List LawEntry :=
     ⟨``add_run_empty, .impl, s, f, "L525-L538", [], "Empty runs are dropped."⟩,
     ⟨``reorder_rtl_run, .impl, s, f, "L553-L588", bidi, "A single RTL run stays in place."⟩,
     ⟨``reorder_rtl_pair, .impl, s, f, "L553-L588", bidi, "RTL runs are reversed."⟩,
-    ⟨``defect_reorder_reverses_even_levels, .impl, s, f, "L553-L588", bidi, "DEFECT: without odd levels a left-to-right line is reversed at level 0."⟩ ]
+    ⟨``even_levels_keep_order, .impl, s, f, "L553-L588", bidi, "Without odd levels nothing is reversed (UAX #9 L2, fixed)."⟩,
+    ⟨``nested_rtl_in_ltr_reversed, .impl, s, f, "L553-L588", bidi, "Adjacent RTL runs inside LTR are reversed together."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiAlgorithm

@@ -56,13 +56,13 @@ theorem hangul_lv_vector : hangulLv 0xAC00 = true ∧ hangulLvt 0xAC01 = true �
 /-- `GetLineBreakClass` (with the Unicode category fallback as an input). -/
 def lbClass (combining : Bool) (fallback : LB) (s : Nat) : LB :=
   if combining then (if s = 0x200D then .zwj else .combining)
-  else if cjk s || (0x3000 ≤ s && s ≤ 0x303F) || (0xFF00 ≤ s && s ≤ 0xFFEF) then classifyCjk s
-  else if (0x0E00 ≤ s && s ≤ 0x0EFF) || (0x1000 ≤ s && s ≤ 0x109F) || (0x1780 ≤ s && s ≤ 0x17FF) then .complex
   else if (0x1100 ≤ s && s ≤ 0x115F) then .hangulL
   else if (0x1160 ≤ s && s ≤ 0x11A7) then .hangulV
   else if (0x11A8 ≤ s && s ≤ 0x11FF) then .hangulT
   else if hangulLv s then .hangulLv
   else if hangulLvt s then .hangulLvt
+  else if cjk s || (0x3000 ≤ s && s ≤ 0x303F) || (0xFF00 ≤ s && s ≤ 0xFFEF) then classifyCjk s
+  else if (0x0E00 ≤ s && s ≤ 0x0EFF) || (0x1000 ≤ s && s ≤ 0x109F) || (0x1780 ≤ s && s ≤ 0x17FF) then .complex
   else if s = 0x00A0 || s = 0x2007 || s = 0x202F then .glue
   else if s = 0x2060 || s = 0xFEFF then .wordJoiner
   else if s = 0x2D then .hyphen
@@ -74,10 +74,18 @@ theorem lb_class_vectors : lbClass false .other 0x4E00 = .ideographic ∧ lbClas
     lbClass false .other 0xA0 = .glue ∧ lbClass false .other 0x2D = .hyphen ∧ lbClass true .other 0x200D = .zwj ∧
     lbClass false .other 0x0E01 = .complex := by decide
 
-/-- DEFECT: Hangul syllables (U+AC00–U+D7A3) fall into the CJK range tested first, so the
-    `HangulLv` / `HangulLvt` classes (and the Korean syllable no-break pair rules) are unreachable. -/
-theorem defect_hangul_syllables_ideographic : lbClass false .other 0xAC00 = .ideographic ∧
-    lbClass false .other 0xAC01 = .ideographic := by decide
+/-- Fixed (was DEFECT, confirmed at runtime): Hangul syllables are classified before the CJK ranges,
+    so LV/LVT syllables reach the UAX #14 LB26/LB27 rules. -/
+theorem hangul_syllables_classified : lbClass false .other 0xAC00 = .hangulLv ∧
+    lbClass false .other 0xAC01 = .hangulLvt ∧ lbClass false .other 0x4E00 = .ideographic := by decide
+
+/-- `IsHangulClass`: Hangul classes break like ideographs outside syllable sequences (LB31). -/
+def isHangulClass : LB → Bool
+  | .hangulL | .hangulV | .hangulT | .hangulLv | .hangulLvt => true
+  | _ => false
+
+theorem hangul_class_vectors : isHangulClass .hangulLv = true ∧ isHangulClass .hangulT = true ∧
+    isHangulClass .ideographic = false := by decide
 
 theorem classify_cjk_vectors : classifyCjk 0x300C = .opening ∧ classifyCjk 0x3063 = .nonstarter ∧
     classifyCjk 0x30FB = .breakAfter := by decide
@@ -179,30 +187,32 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextBoundaryResolver"
   let f := "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs"
-  [ ⟨``lb_class_vectors, .impl, s, f, "L10-L137", [], "Line break classes follow the explicit tables."⟩,
-    ⟨``defect_hangul_syllables_ideographic, .impl, s, f, "L10-L137", [], "DEFECT: Hangul syllables are classified as ideographs, so the Hangul syllable classes are unreachable."⟩,
-    ⟨``classify_cjk_vectors, .impl, s, f, "L139-L174", [], "CJK punctuation and small kana get their classes."⟩,
-    ⟨``prohibited_before_closing, .impl, s, f, "L176-L203", [], "Closing punctuation never starts a line."⟩,
-    ⟨``prohibited_before_loose, .impl, s, f, "L176-L203", [], "Loose line breaking allows small kana to start a line."⟩,
-    ⟨``complex_without_dictionary, .impl, s, f, "L221-L242", [], "Complex scripts do not break without a dictionary."⟩,
-    ⟨``complex_not_involved, .impl, s, f, "L221-L242", [], "Other scripts are not complex-context breaks."⟩,
-    ⟨``alphabetic_no_break_word, .impl, s, f, "L244-L248", [], "Letters and digits do not break."⟩,
-    ⟨``keep_all_vectors, .impl, s, f, "L263-L271", [], "keep-all covers CJK and Hangul."⟩,
-    ⟨``word_initial_hyphen_vector, .impl, s, f, "L273-L285", [], "Word-initial hyphens keep to the word."⟩,
-    ⟨``numeric_decimal_point, .impl, s, f, "L287-L312", [], "Decimal numbers do not break."⟩,
-    ⟨``apostrophe_contraction, .impl, s, f, "L314-L331", [], "Contractions do not break."⟩,
-    ⟨``numeric_scalar_missing, .impl, s, f, "L340-L344", [], "Missing scalars are not digits."⟩,
-    ⟨``alphabetic_scalar_missing, .impl, s, f, "L346-L360", [], "Missing scalars are not letters."⟩,
-    ⟨``whitespace_scalar_missing, .impl, s, f, "L367-L370", [], "Missing scalars are not whitespace."⟩,
-    ⟨``whitespace_codepoint_empty, .impl, s, f, "L372-L375", [], "Empty code points are not whitespace."⟩,
-    ⟨``closing_to_alnum_vector, .impl, s, f, "L385-L389", [], "No break between ) and a letter."⟩,
-    ⟨``alnum_to_opening_vector, .impl, s, f, "L391-L395", [], "No break between a letter and (."⟩,
-    ⟨``regional_pair, .impl, s, f, "L407-L432", [], "Flags are pairs of regional indicators."⟩,
-    ⟨``hangul_lv_vector, .impl, s, f, "L474-L478", [], "LV syllables are multiples of 28 from U+AC00."⟩,
-    ⟨``hangul_lv_lvt_disjoint, .impl, s, f, "L480-L484", [], "A syllable is LV or LVT, not both."⟩,
-    ⟨``cjk_vectors, .impl, s, f, "L486-L504", [], "CJK ranges are recognised."⟩,
-    ⟨``strict_prohibited_vectors, .impl, s, f, "L511-L523", [], "Small kana are strictly prohibited at line start."⟩,
-    ⟨``around_invisible_extender, .impl, s, f, "L530-L538", [], "Invisible breaks next to extenders are not cluster boundaries."⟩,
-    ⟨``codepoint_extender_empty, .impl, s, f, "L540-L548", [], "Empty code points are not extenders."⟩ ]
+  [ ⟨``lb_class_vectors, .impl, s, f, "L10-L139", [], "Line break classes follow the explicit tables."⟩,
+    ⟨``hangul_class_vectors, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L312-L319", [],
+      "Hangul classes allow default breaks between syllables."⟩,
+    ⟨``hangul_syllables_classified, .impl, s, f, "L10-L139", [], "Hangul syllables are classified as LV/LVT before the CJK ranges (fixed)."⟩,
+    ⟨``classify_cjk_vectors, .impl, s, f, "L141-L176", [], "CJK punctuation and small kana get their classes."⟩,
+    ⟨``prohibited_before_closing, .impl, s, f, "L178-L205", [], "Closing punctuation never starts a line."⟩,
+    ⟨``prohibited_before_loose, .impl, s, f, "L178-L205", [], "Loose line breaking allows small kana to start a line."⟩,
+    ⟨``complex_without_dictionary, .impl, s, f, "L223-L244", [], "Complex scripts do not break without a dictionary."⟩,
+    ⟨``complex_not_involved, .impl, s, f, "L223-L244", [], "Other scripts are not complex-context breaks."⟩,
+    ⟨``alphabetic_no_break_word, .impl, s, f, "L246-L250", [], "Letters and digits do not break."⟩,
+    ⟨``keep_all_vectors, .impl, s, f, "L265-L273", [], "keep-all covers CJK and Hangul."⟩,
+    ⟨``word_initial_hyphen_vector, .impl, s, f, "L275-L287", [], "Word-initial hyphens keep to the word."⟩,
+    ⟨``numeric_decimal_point, .impl, s, f, "L289-L314", [], "Decimal numbers do not break."⟩,
+    ⟨``apostrophe_contraction, .impl, s, f, "L316-L333", [], "Contractions do not break."⟩,
+    ⟨``numeric_scalar_missing, .impl, s, f, "L342-L346", [], "Missing scalars are not digits."⟩,
+    ⟨``alphabetic_scalar_missing, .impl, s, f, "L348-L362", [], "Missing scalars are not letters."⟩,
+    ⟨``whitespace_scalar_missing, .impl, s, f, "L369-L372", [], "Missing scalars are not whitespace."⟩,
+    ⟨``whitespace_codepoint_empty, .impl, s, f, "L374-L377", [], "Empty code points are not whitespace."⟩,
+    ⟨``closing_to_alnum_vector, .impl, s, f, "L387-L391", [], "No break between ) and a letter."⟩,
+    ⟨``alnum_to_opening_vector, .impl, s, f, "L393-L397", [], "No break between a letter and (."⟩,
+    ⟨``regional_pair, .impl, s, f, "L409-L434", [], "Flags are pairs of regional indicators."⟩,
+    ⟨``hangul_lv_vector, .impl, s, f, "L476-L480", [], "LV syllables are multiples of 28 from U+AC00."⟩,
+    ⟨``hangul_lv_lvt_disjoint, .impl, s, f, "L482-L486", [], "A syllable is LV or LVT, not both."⟩,
+    ⟨``cjk_vectors, .impl, s, f, "L488-L506", [], "CJK ranges are recognised."⟩,
+    ⟨``strict_prohibited_vectors, .impl, s, f, "L513-L525", [], "Small kana are strictly prohibited at line start."⟩,
+    ⟨``around_invisible_extender, .impl, s, f, "L532-L540", [], "Invisible breaks next to extenders are not cluster boundaries."⟩,
+    ⟨``codepoint_extender_empty, .impl, s, f, "L542-L550", [], "Empty code points are not extenders."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses

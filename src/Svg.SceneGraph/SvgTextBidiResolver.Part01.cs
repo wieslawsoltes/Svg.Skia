@@ -552,13 +552,13 @@ internal static partial class SvgTextBidiResolver
 
     private static List<SvgTextBidiRun> ReorderRunsVisually(IReadOnlyList<SvgTextBidiRun> logicalRuns, SvgTextDirection baseDirection)
     {
+        _ = baseDirection;
         var visualRuns = logicalRuns.ToList();
         var maxLevel = visualRuns.Max(static run => run.Level);
-        var minOddLevel = visualRuns
-            .Select(static run => run.Level)
-            .Where(static level => (level & 1) == 1)
-            .DefaultIfEmpty(baseDirection == SvgTextDirection.RightToLeft ? 1 : 0)
-            .Min();
+
+        // UAX #9 rule L2: reverse from the highest level down to the lowest odd level on the line,
+        // i.e. the lowest level rounded up to odd. Without odd levels nothing at level 0 is reversed.
+        var minOddLevel = visualRuns.Min(static run => run.Level) | 1;
 
         for (var level = maxLevel; level >= minOddLevel; level--)
         {

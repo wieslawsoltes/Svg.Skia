@@ -16,17 +16,8 @@ internal sealed partial class SvgTextBoundaryResolver
                 : LineBreakClass.Combining;
         }
 
-        if (IsCjkBreakCodepoint(scalar) ||
-            scalar is >= 0x3000 and <= 0x303F or >= 0xFF00 and <= 0xFFEF)
-        {
-            return ClassifyCjkLineBreakClass(scalar);
-        }
-
-        if (IsComplexContextCodepoint(scalar))
-        {
-            return LineBreakClass.ComplexContext;
-        }
-
+        // Hangul (UAX #14 JL/JV/JT/H2/H3) is classified before the CJK ranges, which also span the
+        // precomposed syllables U+AC00..U+D7A3.
         if (IsHangulJamoL(scalar))
         {
             return LineBreakClass.HangulL;
@@ -50,6 +41,17 @@ internal sealed partial class SvgTextBoundaryResolver
         if (IsHangulLvtSyllable(scalar))
         {
             return LineBreakClass.HangulLvt;
+        }
+
+        if (IsCjkBreakCodepoint(scalar) ||
+            scalar is >= 0x3000 and <= 0x303F or >= 0xFF00 and <= 0xFFEF)
+        {
+            return ClassifyCjkLineBreakClass(scalar);
+        }
+
+        if (IsComplexContextCodepoint(scalar))
+        {
+            return LineBreakClass.ComplexContext;
         }
 
         if (IsRegionalIndicator(scalar))

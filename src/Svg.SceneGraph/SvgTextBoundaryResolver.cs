@@ -288,7 +288,9 @@ internal sealed partial class SvgTextBoundaryResolver : ISvgTextBoundaryResolver
             return false;
         }
 
-        return currentClass is LineBreakClass.Ideographic or
+        return IsHangulClass(currentClass) ||
+               IsHangulClass(nextClass) ||
+               currentClass is LineBreakClass.Ideographic or
                               LineBreakClass.ComplexContext or
                               LineBreakClass.Closing or
                               LineBreakClass.ClosingParenthesis or
@@ -303,6 +305,17 @@ internal sealed partial class SvgTextBoundaryResolver : ISvgTextBoundaryResolver
                             LineBreakClass.ComplexContext or
                             LineBreakClass.BreakBefore or
                             LineBreakClass.PrefixNumeric;
+    }
+
+    // Hangul breaks like ideographs (UAX #14 LB31) except inside syllable sequences (LB26/LB27),
+    // which IsHangulSyllableNoBreak has already excluded.
+    private static bool IsHangulClass(LineBreakClass lineBreakClass)
+    {
+        return lineBreakClass is LineBreakClass.HangulL or
+                                 LineBreakClass.HangulV or
+                                 LineBreakClass.HangulT or
+                                 LineBreakClass.HangulLv or
+                                 LineBreakClass.HangulLvt;
     }
 
     public bool StartsNewGraphemeCluster(

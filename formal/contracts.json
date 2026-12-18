@@ -2039,10 +2039,10 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution.subtract_avoids"
     },
     {
-      "id": "scenegraph.boundary.hangul_cjk_range",
+      "id": "scenegraph.boundary.hangul_before_cjk",
       "file": "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs",
-      "pattern": ">= 0xAC00 and <= 0xD7AF => true,",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses.defect_hangul_syllables_ideographic"
+      "pattern": "return LineBreakClass\\.HangulLvt;\\s*\\}\\s*if \\(IsCjkBreakCodepoint\\(scalar\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses.hangul_syllables_classified"
     },
     {
       "id": "scenegraph.boundary.nbsp_not_break",
@@ -2059,8 +2059,8 @@
     {
       "id": "scenegraph.bidi.reorder_min_odd_level",
       "file": "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs",
-      "pattern": "\\.DefaultIfEmpty\\(baseDirection == SvgTextDirection\\.RightToLeft \\? 1 : 0\\)",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiAlgorithm.defect_reorder_reverses_even_levels"
+      "pattern": "var minOddLevel = visualRuns\\.Min\\(static run => run\\.Level\\) \\| 1;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiAlgorithm.even_levels_keep_order"
     },
     {
       "id": "scenegraph.bidi.next_embedding_level",

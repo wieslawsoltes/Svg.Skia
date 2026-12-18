@@ -52,15 +52,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgTextBoundaryResolver"
   [
-    ⟨``update_nonneg, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L464-L472", ["text.RelationshipWithBiDirectionality"],
+    ⟨``update_nonneg, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L477-L485", ["text.RelationshipWithBiDirectionality"],
       "Bidi formatting depth stays non-negative per codepoint."⟩,
-    ⟨``run_nonneg, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L464-L472", ["text.RelationshipWithBiDirectionality"],
+    ⟨``run_nonneg, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L477-L485", ["text.RelationshipWithBiDirectionality"],
       "Bidi formatting depth stays non-negative over any codepoint sequence."⟩,
-    ⟨``unmatched_pop_saturates, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L469-L469", ["text.RelationshipWithBiDirectionality"],
+    ⟨``unmatched_pop_saturates, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L482-L482", ["text.RelationshipWithBiDirectionality"],
       "Unmatched PDF/PDI saturate at zero."⟩,
-    ⟨``open_close_restores, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L466-L469", ["text.RelationshipWithBiDirectionality"],
+    ⟨``open_close_restores, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L479-L482", ["text.RelationshipWithBiDirectionality"],
       "An embedding opener followed by a terminator restores the depth."⟩,
-    ⟨``update_step_bounded, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L464-L472", [],
+    ⟨``update_step_bounded, .impl, s, "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs", "L477-L485", [],
       "Depth changes by at most one per codepoint."⟩,
     ⟨``planner_delegates, .impl, s, "src/Svg.SceneGraph/SvgTextLineBreakPlanner.cs", "L111-L114",
       ["text.RelationshipWithBiDirectionality"],
