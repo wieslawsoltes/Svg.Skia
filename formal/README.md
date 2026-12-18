@@ -9,6 +9,30 @@ conformance vectors replayed against the live C# code, source contracts, and 100
 gates — plus two Svg.Skia-specific gates: **100% W3C SVG 1.1 spec catalog coverage** and
 **W3C + resvg test-corpus feature coverage**.
 
+## New to Lean?
+
+[Lean 4](https://lean-lang.org) is a functional programming language that is also a proof
+assistant. You state a property of a function as a theorem, and a small trusted kernel checks the
+proof for **every** input, not only the cases a unit test exercises. This suite uses Lean to model
+the C# code and the SVG 1.1 specification.
+
+What this suite adds to Svg.Skia's C#:
+- **Checkable specifications.** SVG 1.1 sentences become precise theorems.
+- **Properties over all inputs.** Theorems quantify over every input, so they also hold at zero,
+  negative values, empty lists and boundary values.
+- **A link from every method to a proof.** Every non-trivial method is tied to a theorem through
+  a Roslyn inventory, a coverage gate and analyzers.
+- **Ways to keep models honest.** Source contracts pin the C# tokens a law relies on, and
+  conformance vectors replay the models against the real code.
+
+The proofs are about models of the code. Contracts, vectors, unit tests and the W3C/resvg pixel
+suites check that the models match the C#.
+
+For a longer introduction aimed at C#/.NET developers, with tactics, a worked example and the
+limits of proofs, see
+[Lean 4 for .NET developers](https://wieslawsoltes.github.io/LeanTesting/articles/lean-for-dotnet/)
+in the LeanTesting docs.
+
 ## Quickstart
 
 ```bash
