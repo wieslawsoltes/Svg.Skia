@@ -23,10 +23,33 @@ theorem clamping_deferred :
     presented [1 / 4, 1 / 2] = 3 / 4 ∧ presented [2] = 1 ∧ presented [-1 / 2] = 0 := by
   decide +kernel
 
+/-- Whatever the intermediate contributions, the presented value is within range. -/
+theorem presented_in_range (contribs : List Rat) :
+    0 ≤ presented contribs ∧ presented contribs ≤ 1 := by
+  unfold presented clamp01
+  split
+  · grind
+  · split <;> grind
+
+/-- No error is raised for out-of-range intermediates: if the final composited value is in
+  range it is presented unchanged, however far partial results strayed. -/
+theorem in_range_final_value_kept (contribs : List Rat) (h0 : 0 ≤ contribs.sum)
+    (h1 : contribs.sum ≤ 1) : presented contribs = contribs.sum := by
+  unfold presented clamp01
+  have : ¬ contribs.sum < 0 := by grind
+  have : ¬ 1 < contribs.sum := by grind
+  simp [*]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   [ ⟨``clamping_deferred, .spec, "Spec/Implnote", "spec:implnote.html#RangeClamping", "-",
       ["implnote.RangeClamping#1", "implnote.RangeClamping#2"],
-      "Out-of-range intermediate values are not errors; only the presented value is clamped."⟩ ]
+      "Out-of-range intermediate values are not errors; only the presented value is clamped."⟩,
+    ⟨``presented_in_range, .spec, "Spec/Implnote", "spec:implnote.html#RangeClamping", "-",
+      ["implnote.RangeClamping#1", "implnote.RangeClamping#2"],
+      "For all contributions, the value checked at presentation time is within range."⟩,
+    ⟨``in_range_final_value_kept, .spec, "Spec/Implnote", "spec:implnote.html#RangeClamping", "-",
+      ["implnote.RangeClamping#1"],
+      "An in-range final value is presented unchanged whatever the intermediate values."⟩ ]
 
 end SvgSkiaLean.Spec.Implnote.RangeClamping

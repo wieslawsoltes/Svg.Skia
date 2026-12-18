@@ -55,6 +55,17 @@ theorem image_default_fits (iw ih : Rat) (rect : Viewport) (hw : 0 < iw) (hh : 0
     rect.x ≤ q.x ∧ q.x ≤ rect.x + rect.w ∧ rect.y ≤ q.y ∧ q.y ≤ rect.y + rect.h :=
   SvgSkiaLean.Spec.Coords.ViewBox.meet_contains_viewbox ⟨0, 0, iw, ih⟩ rect false .mid .mid hw hh hW hH p hp
 
+/-- For all sizes: an `image` is in error iff `width` or `height` is negative, and is drawn
+  iff both are positive. -/
+theorem image_status_iff (w h : Rat) :
+    (imageStatus w h = none ↔ (w < 0 ∨ h < 0)) ∧ (imageStatus w h = some true ↔ (0 < w ∧ 0 < h)) := by
+  unfold imageStatus
+  by_cases hn : w < 0 ∨ h < 0
+  · simp only [hn, ite_true, reduceCtorEq, false_iff]
+    refine ⟨trivial, ?_⟩; grind
+  · simp only [hn, ite_false, reduceCtorEq, Option.some.injEq, decide_eq_true_eq]
+    exact ⟨by simp, trivial⟩
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
@@ -68,6 +79,9 @@ def laws : List LawEntry :=
       ["struct.GElement", "element.g", "struct.Groups", "struct.GroupsOverview",
        "struct.InterfaceSVGGElement"],
       "g renders its children in document order."⟩,
+    ⟨``image_status_iff, .spec, s, "spec:struct.html#ImageElement", "-",
+      ["struct.ImageElement#3", "element.image"],
+      "For all sizes: image width/height negative is an error; both positive renders."⟩,
     ⟨``image_status, .spec, s, "spec:struct.html#ImageElement", "-",
       ["struct.ImageElement#3", "struct.ImageElement", "element.image", "attribute.width", "attribute.height"],
       "image width/height: negative is an error, zero disables rendering."⟩,

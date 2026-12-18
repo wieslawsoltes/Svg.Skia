@@ -41,6 +41,38 @@ theorem convolve_validity :
     convolveValid ⟨3, 3, 9, none, some 3, none⟩ = false ∧
     convolveValid ⟨3, 3, 9, none, none, some (-1)⟩ = false := by decide +kernel
 
+/-- Validity, decoded: integer orders > 0, `orderX · orderY` kernel entries, non-zero divisor,
+  `0 ≤ targetX < orderX`, `0 ≤ targetY < orderY`. -/
+theorem convolve_valid_iff (p : ConvolveParams) :
+    convolveValid p = true ↔
+      (p.orderX.den = 1 ∧ 0 < p.orderX) ∧ (p.orderY.den = 1 ∧ 0 < p.orderY) ∧
+      (p.kernelCount : Int) = p.orderX.num * p.orderY.num ∧ p.divisor ≠ some 0 ∧
+      (∀ v, p.targetX = some v → 0 ≤ v ∧ (v : Rat) < p.orderX) ∧
+      (∀ v, p.targetY = some v → 0 ≤ v ∧ (v : Rat) < p.orderY) := by
+  obtain ⟨ox, oy, k, d, tx, ty⟩ := p
+  cases tx <;> cases ty <;> simp [convolveValid, isPosInt, targetOk, and_assoc]
+
+private theorem int_of_den_one (r : Rat) (h : r.den = 1) : ((r.num : Int) : Rat) = r :=
+  Rat.ext (by simp) (by simp [h])
+
+/-- A valid kernel has exactly `orderX × orderY` entries. -/
+theorem convolve_kernel_count (p : ConvolveParams) (h : convolveValid p = true) :
+    (p.kernelCount : Rat) = p.orderX * p.orderY := by
+  obtain ⟨⟨hx, -⟩, ⟨hy, -⟩, hk, -⟩ := (convolve_valid_iff p).mp h
+  rw [← int_of_den_one _ hx, ← int_of_den_one _ hy, ← Rat.intCast_mul, ← hk]
+  rfl
+
+/-- Any single violation (zero divisor, target out of range) makes the primitive invalid. -/
+theorem convolve_violation_invalid (p : ConvolveParams) :
+    (p.divisor = some 0 → convolveValid p = false) ∧
+    (∀ v, p.targetX = some v → (v < 0 ∨ p.orderX ≤ (v : Rat)) → convolveValid p = false) ∧
+    (∀ v, p.targetY = some v → (v < 0 ∨ p.orderY ≤ (v : Rat)) → convolveValid p = false) := by
+  refine ⟨fun hd => ?_, fun v hv hb => ?_, fun v hv hb => ?_⟩ <;>
+    (rw [← Bool.not_eq_true, convolve_valid_iff]; intro hp)
+  · exact hp.2.2.2.1 hd
+  · have := hp.2.2.2.2.1 v hv; grind
+  · have := hp.2.2.2.2.2 v hv; grind
+
 /-- `kernelUnitLength`: `none` = error. -/
 def kernelUnitLengthStatus (dx dy : Rat) : Option (Rat × Rat) :=
   if dx ≤ 0 ∨ dy ≤ 0 then none else some (dx, dy)
@@ -99,6 +131,17 @@ def laws : List LawEntry :=
        "filters.feConvolveMatrixElement#5", "filters.feConvolveMatrixElement#6",
        "filters.feConvolveMatrixElement#7"],
       "feConvolveMatrix: integer orders > 0, orderX*orderY kernel values, divisor != 0, targets in range."⟩,
+    ⟨``convolve_valid_iff, .spec, s, a, "-",
+      ["filters.feConvolveMatrixElement#3", "filters.feConvolveMatrixElement#4",
+       "filters.feConvolveMatrixElement#5", "filters.feConvolveMatrixElement#6",
+       "filters.feConvolveMatrixElement#7", "attribute.order", "attribute.kernelMatrix"],
+      "For all parameters: valid iff orders are positive integers, count fits, divisor non-zero, targets in range."⟩,
+    ⟨``convolve_kernel_count, .spec, s, a, "-", ["filters.feConvolveMatrixElement#4"],
+      "A valid kernelMatrix has exactly orderX times orderY entries."⟩,
+    ⟨``convolve_violation_invalid, .spec, s, a, "-",
+      ["filters.feConvolveMatrixElement#5", "filters.feConvolveMatrixElement#6",
+       "filters.feConvolveMatrixElement#7"],
+      "A zero divisor or a target outside [0, order) makes the primitive invalid."⟩,
     ⟨``kernel_unit_length_status, .spec, s, a, "-",
       ["filters.feConvolveMatrixElement#8", "filters.feDiffuseLightingElement#4",
        "filters.feSpecularLightingElement#2", "attribute.kernelUnitLength"],

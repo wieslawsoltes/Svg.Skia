@@ -65,6 +65,22 @@ theorem round_to_closest (a : Rat) (h0 : 0 ≤ a) (h1 : a < 360) :
     by_cases c4 : a < 315 <;> simp only [c1, c2, c3, c4, ite_true, ite_false] <;>
     refine ⟨by decide, ?_⟩ <;> push_cast <;> split <;> split <;> constructor <;> grind
 
+/-- The canonical policy (upright full-width, everything else rotated 90°) conforms. -/
+theorem canonical_auto_conforms (fullWidth : Char → Bool) :
+    conformingAuto fullWidth (fun c => if fullWidth c then 0 else 90) := by
+  intro c; cases h : fullWidth c <;> simp [h]
+
+/-- User agents may differ: re-deciding any non-full-width character between 0° and 90° keeps
+  a conforming policy conforming. -/
+theorem auto_rotation_ua_choice (fullWidth : Char → Bool) (policy : Char → Nat) (c : Char)
+    (o : Nat) (hp : conformingAuto fullWidth policy) (hc : fullWidth c = false)
+    (ho : o = 0 ∨ o = 90) :
+    conformingAuto fullWidth (fun x => if x = c then o else policy x) := by
+  intro x
+  by_cases hx : x = c
+  · subst hx; simp [hc, ho]
+  · simp only [hx, ite_false]; exact hp x
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -75,6 +91,10 @@ def laws : List LawEntry :=
       "Rotated runs keep ligature clusters; rotation applies after glyph combining."⟩,
     ⟨``auto_rotation_may_vary, .spec, s, a, "-", ["text.GlyphOrientation#3"],
       "Different user agents may conformingly auto-rotate different characters."⟩,
+    ⟨``canonical_auto_conforms, .spec, s, a, "-", ["text.GlyphOrientation#3"],
+      "For every full-width classification, upright-ideographs/rotate-others conforms."⟩,
+    ⟨``auto_rotation_ua_choice, .spec, s, a, "-", ["text.GlyphOrientation#3"],
+      "Any non-full-width character's auto rotation (0 or 90) is a free user-agent choice."⟩,
     ⟨``round_to_closest, .spec, s, a, "-",
       ["text.GlyphOrientation#4", "property.glyph-orientation-vertical",
        "property.glyph-orientation-horizontal"],

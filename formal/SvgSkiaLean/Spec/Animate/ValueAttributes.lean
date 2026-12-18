@@ -163,6 +163,21 @@ theorem values_namespace_grammar :
     checkValues demoGrammar ("urn:x", "visibility") ["visible"] = .inError ∧
     checkValues demoGrammar ("", "visibility") ["visible", "on"] = .inError := by decide
 
+/-- Legality is judged only by the grammar of the expanded (namespace, local) name: two grammar
+  sets that agree on that name give the same outcome, whatever they say about other names. -/
+theorem values_judged_by_expanded_name (g g' : Grammar) (attr : AttrKey) (vs : List String)
+    (h : ∀ v, g attr v = g' attr v) : checkValues g attr vs = checkValues g' attr vs := by
+  have : g attr = g' attr := funext h
+  simp only [checkValues, this]
+
+theorem values_legal_iff (g : Grammar) (attr : AttrKey) (vs : List String) :
+    checkValues g attr vs = .ok ↔ ∀ v ∈ vs, g attr v = true := by
+  unfold checkValues
+  by_cases hv : vs.all (g attr) = true
+  · simp only [hv, ite_true, true_iff]; simpa using hv
+  · simp only [hv, Bool.false_eq_true, ite_false, reduceCtorEq, false_iff]
+    intro ha; exact hv (by simpa using ha)
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Animate"
@@ -186,6 +201,10 @@ def laws : List LawEntry :=
       ["animate.ValueAttributes#10", "animate.ValueAttributes#12", "attribute.values"],
       "Accepted animation values are all legal for the attribute; an illegal value is an error."⟩,
     ⟨``values_namespace_grammar, .spec, s, a, "-", ["animate.ValueAttributes#11"],
-      "Legality is judged by the grammar of the attribute's namespace-qualified name."⟩ ]
+      "Legality is judged by the grammar of the attribute's namespace-qualified name."⟩,
+    ⟨``values_judged_by_expanded_name, .spec, s, a, "-", ["animate.ValueAttributes#11"],
+      "Value legality depends only on the grammar of the attribute's expanded (namespace) name."⟩,
+    ⟨``values_legal_iff, .spec, s, a, "-", ["animate.ValueAttributes#11", "animate.ValueAttributes#10"],
+      "Animation values are accepted iff every value is legal for the target attribute."⟩ ]
 
 end SvgSkiaLean.Spec.Animate.ValueAttributes

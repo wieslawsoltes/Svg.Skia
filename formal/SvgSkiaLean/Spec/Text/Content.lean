@@ -89,6 +89,29 @@ theorem ligature_example :
     let chars := "ffi".toList
     chars.length = 3 ∧ clusterCount [3] = 1 := by decide
 
+theorem char_data_list_append (a b : List Node) :
+    charDataList (a ++ b) = charDataList a ++ charDataList b := by
+  induction a with
+  | nil => simp [charDataList]
+  | cons x xs ih => simp [charDataList, ih]
+
+/-- `tref` content: the character data of the referenced element (none for a broken link). -/
+def trefContent (lookup : String → Option Node) (iri : String) : List Char :=
+  match lookup iri with
+  | some n => charData n
+  | none => []
+
+/-- For every referenced element, the `tref` uses exactly its character data: all text
+  descendants concatenated in document order (child by child). -/
+theorem tref_uses_char_data (lookup : String → Option Node) (iri : String) (cs : List Node)
+    (h : lookup iri = some (.elem cs)) :
+    trefContent lookup iri = (cs.map charData).flatten := by
+  simp only [trefContent, h, charData]
+  clear h
+  induction cs with
+  | nil => simp [charDataList]
+  | cons x xs ih => simp [charDataList, ih]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -101,7 +124,13 @@ def laws : List LawEntry :=
       "xml:space=preserve keeps every character position."⟩,
     ⟨``tref_char_data, .spec, s, "spec:text.html#TRefElement", "-",
       ["text.TRefElement#1", "text.TRefElement", "element.tref", "text.InterfaceSVGTRefElement"],
-      "tref renders the concatenated character data of the referenced element."⟩,
+      "tref renders the referenced element's character data."⟩,
+    ⟨``tref_uses_char_data, .spec, "Spec/Text", "spec:text.html#TRefElement", "-",
+      ["text.TRefElement#1", "element.tref"],
+      "For every referenced element, tref's characters are its text descendants in order."⟩,
+    ⟨``char_data_list_append, .spec, "Spec/Text", "spec:text.html#TRefElement", "-",
+      ["text.TRefElement#1"],
+      "Character data of sibling sequences concatenates in document order."⟩,
     ⟨``alt_glyph_rules, .spec, s, "spec:text.html#AlternateGlyphDefinitions", "-",
       ["text.AlternateGlyphDefinitions", "text.AlternateGlyphs", "text.AltGlyphElement",
        "element.altGlyph", "element.altGlyphDef", "element.altGlyphItem", "element.glyphRef",

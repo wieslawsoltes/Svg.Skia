@@ -108,6 +108,25 @@ def lengthAdjustCodes : List (String × Nat) := [("spacing", 1), ("spacingAndGly
 
 theorem length_adjust_codes : lengthAdjustCodes.map (·.2) = [1, 2] := by decide
 
+/-- For every character beyond the element's `rotate` list, the element's *last* number is
+  used; characters within the list get their own number. -/
+theorem rotate_extra_characters_last (l : Layer) (ls : List Layer) (i : Nat)
+    (hs : l.start ≤ i) (he : i < l.stop) (hv : l.values ≠ []) :
+    (l.values.length ≤ i - l.start → rotateValue (l :: ls) i = some (l.values.getLast hv)) ∧
+    (∀ h : i - l.start < l.values.length, rotateValue (l :: ls) i = some l.values[i - l.start]) := by
+  have hc : l.start ≤ i ∧ i < l.stop ∧ l.values ≠ [] := ⟨hs, he, hv⟩
+  refine ⟨fun hl => ?_, fun h => ?_⟩
+  · rw [rotateValue, ite_eq_left hc, List.getD_eq_getElem?_getD, List.getElem?_eq_none hl,
+      List.getLastD_eq_getLast?, List.getLast?_eq_some_getLast hv]
+    rfl
+  · rw [rotateValue, ite_eq_left hc, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem h]
+    rfl
+
+/-- A descendant without its own `rotate` numbers defers to its ancestors' lists. -/
+theorem rotate_defers_to_ancestor (st sp i : Nat) (ls : List Layer) :
+    rotateValue (⟨st, sp, []⟩ :: ls) i = rotateValue ls i := by
+  simp [rotateValue]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -118,7 +137,12 @@ def laws : List LawEntry :=
       "Per-character x/y/dx/dy come from the nearest ancestor supplying a value."⟩,
     ⟨``rotate_last_value_propagates, .spec, s, t, "-",
       ["text.TSpanElement#1", "text.TSpanElement#5", "text.TSpanElement", "attribute.rotate"],
-      "rotate: extra numbers ignored, extra characters reuse the last number."⟩,
+      "rotate: extra characters reuse the last number; extra numbers are ignored."⟩,
+    ⟨``rotate_extra_characters_last, .spec, s, t, "-",
+      ["text.TSpanElement#1", "text.TSpanElement#5", "text.TSpanElement#2", "attribute.rotate"],
+      "For every character past the rotate list, the list's last number is applied."⟩,
+    ⟨``rotate_defers_to_ancestor, .spec, s, t, "-", ["text.TSpanElement#2", "attribute.rotate"],
+      "A tspan without rotate numbers takes the rotation from its ancestors' lists."⟩,
     ⟨``layout_plain, .spec, s, "spec:text.html#TextLayout", "-",
       ["text.TextLayoutIntroduction#1", "text.TextLayout", "text.TextLayoutIntroduction", "text.Introduction", "text.Chapter"],
       "Glyphs advance the current text position by their advances."⟩,

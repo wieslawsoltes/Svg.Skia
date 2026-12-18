@@ -50,6 +50,16 @@ theorem catch_all_alternative (feat ext : String → Bool) (ul : List String) (t
     · rw [switch_skips_false feat ext ul t ts ht, ih'.1]; rfl
     · rw [List.cons_append, switch_skips_false feat ext ul t _ ht, ih'.2]; simp
 
+/-- Tagging content for its audience: with only `en`, exactly users accepting English select
+  it; adding the content language `la` would also select it for every Latin reader. -/
+theorem audience_tag_only_en (ul : List String) :
+    (systemLanguage ul (some ["en"]) = true ↔ ∃ u ∈ ul, langMatches u "en" = true) ∧
+    ("la" ∈ ul → systemLanguage ul (some ["la", "en"]) = true) := by
+  refine ⟨by simp [systemLanguage], fun h => ?_⟩
+  simp only [systemLanguage, List.any_cons, List.any_nil, Bool.or_false, Bool.or_eq_true,
+    List.any_eq_true]
+  exact Or.inl ⟨"la", h, by decide⟩
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
@@ -62,6 +72,9 @@ def laws : List LawEntry :=
       ["struct.ConditionalProcessingSystemLanguageAttribute#1",
        "struct.ConditionalProcessingSystemLanguageAttribute#2"],
       "Selecting only en-gb misses en content; adding en (guidance) fixes it."⟩,
+    ⟨``audience_tag_only_en, .spec, s, a, "-",
+      ["struct.ConditionalProcessingSystemLanguageAttribute#3", "attribute.systemLanguage"],
+      "For every user: an en-only tag selects exactly English readers; adding la admits Latin readers."⟩,
     ⟨``tag_audience_not_content, .spec, s, a, "-",
       ["struct.ConditionalProcessingSystemLanguageAttribute#3"],
       "Tagging a Latin primer only en targets English readers, not Latin readers."⟩,

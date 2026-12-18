@@ -69,6 +69,30 @@ private partial def collectMemoAux
           (mergeAxioms acc dAxs, m')
         (axs, cache'.insert c axs)
 
+/-- A law is *quantified* when its statement (after `instantiateMVars`) is a pi type with at least
+one explicit or implicit binder ranging over data (not merely a proof of a proposition), i.e. it
+is universally quantified over some input rather than a closed proposition about literals. -/
+private def isQuantifiedType (type : Expr) : MetaM Bool := do
+  let type ← instantiateMVars type
+  unless type.isForall do return false
+  Meta.forallTelescope type fun xs _ => do
+    for x in xs do
+      let decl ← x.fvarId!.getDecl
+      let bi := decl.binderInfo
+      if bi.isExplicit || bi.isImplicit || bi.isStrictImplicit then
+        unless (← Meta.isProp decl.type) do
+          return true
+    return false
+
+private def lawIsQuantified (env : Environment) (declName : Name) : IO Bool := do
+  match env.find? declName with
+  | some (.thmInfo v) =>
+    let ctx : Core.Context := { fileName := "<audit>", fileMap := default }
+    let st : Core.State := { env }
+    let (b, _) ← ((isQuantifiedType v.type).run' {} {}).toIO ctx st
+    pure b
+  | _ => pure false
+
 private def jsonEscape (s : String) : String :=
   s.replace "\\" "\\\\" |>.replace "\"" "\\\"" |>.replace "\n" "\\n"
 
@@ -82,7 +106,7 @@ private def moduleOfDecl (env : Environment) (declName : Name) : String :=
 private def leanFileOfModule (modName : String) : String :=
   if modName.isEmpty then "" else "formal/" ++ modName.replace "." "/" ++ ".lean"
 
-private def formatManifestJson (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String)) (totalTheorems : Nat) : String := Id.run do
+private def formatManifestJson (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String × Bool)) (totalTheorems : Nat) : String := Id.run do
   let mut out :=
     "{\n" ++
     "  \"suite\": \"SvgSkiaLean\",\n" ++
@@ -91,7 +115,7 @@ private def formatManifestJson (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry
     s!"  \"totalTheorems\": {totalTheorems},\n" ++
     "  \"laws\": [\n"
   let mut first := true
-  for (law, modName, axs) in rows do
+  for (law, modName, axs, quantified) in rows do
     let axJson := "[" ++ String.intercalate ", " (axs.map fun a => s!"\"{jsonEscape a}\"") ++ "]"
     let leanFile := leanFileOfModule modName
     if !first then
@@ -108,18 +132,19 @@ private def formatManifestJson (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry
       s!"    \"sourceFile\": \"{jsonEscape law.sourceFile}\",\n" ++
       s!"    \"sourceLines\": \"{jsonEscape law.sourceLines}\",\n" ++
       s!"    \"summary\": \"{jsonEscape law.summary}\",\n" ++
+      s!"    \"quantified\": {if quantified then "true" else "false"},\n" ++
       s!"    \"axioms\": {axJson}\n" ++
       "  }"
   out := out ++ "\n  ]\n}\n"
   return out
 
-private def formatLawsMarkdown (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String)) : String := Id.run do
+private def formatLawsMarkdown (rows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String × Bool)) : String := Id.run do
   let mut out :=
     "# SvgSkiaLean Verified Laws Catalog\n\n" ++
     s!"> Auto-generated and kernel-audited by `formal/Audit.lean` (`Lean {Lean.versionString}`). Total registered laws: **{rows.size}** (0 `sorry`, 0 custom axioms).\n\n" ++
     "| Kind | Subsystem | Theorem | Proof Module | Source Anchor | Axioms | Summary |\n" ++
     "|---|---|---|---|---|---|---|\n"
-  for (law, modName, axs) in rows do
+  for (law, modName, axs, _) in rows do
     let axStr := if axs.isEmpty then "`none` (constructive)" else String.intercalate ", " (axs.map fun a => s!"`{a}`")
     out := out ++ s!"| {law.kind.tag} | {law.subsystem} | `{law.theoremName}` | `{modName}` | `{law.sourceFile}:{law.sourceLines}` | {axStr} | {law.summary} |\n"
   return out
@@ -128,7 +153,7 @@ def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let env ← importModules #[{ module := `SvgSkiaLean }] {} 0
   let mut failures : Array String := #[]
-  let mut auditedRows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String) := #[]
+  let mut auditedRows : Array (SvgSkiaLean.Core.LawEntry.LawEntry × String × List String × Bool) := #[]
   let mut axCache : NameMap (Array Name) := {}
 
   let mut seenLaws : NameSet := {}
@@ -150,7 +175,8 @@ def main (args : List String) : IO UInt32 := do
         failures := failures.push s!"FORBIDDEN AXIOMS in {law.theoremName}: {forbidden}"
       let axNames := (axList.map toString).mergeSort (· < ·)
       let modName := moduleOfDecl env n
-      auditedRows := auditedRows.push (law, modName, axNames)
+      let quantified ← lawIsQuantified env n
+      auditedRows := auditedRows.push (law, modName, axNames, quantified)
     | some _ =>
       failures := failures.push s!"NON-THEOREM registered in Registry.allLaws: {law.theoremName}"
 

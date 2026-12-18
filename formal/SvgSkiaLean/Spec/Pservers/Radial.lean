@@ -98,6 +98,18 @@ theorem template_inheritance {α : Type} (v : α) (rest : List (Option α)) (s :
     inheritStops (s :: srest) = s ∧ inheritStops ([] :: s :: srest) = s := by
   simp [inheritAttr, inheritStops, hs]
 
+/-- For every radius: negative is an error, zero disables painting (single last-stop colour
+  area), positive renders the gradient. -/
+theorem radius_status_iff (r : Rat) :
+    (radiusStatus r = none ↔ r < 0) ∧ (radiusStatus r = some true ↔ 0 < r) ∧
+    (radiusStatus r = some false ↔ r = 0) := by
+  unfold radiusStatus
+  by_cases hn : r < 0
+  · simp only [hn, ite_true, reduceCtorEq, false_iff]; refine ⟨trivial, ?_, ?_⟩ <;> grind
+  · simp only [hn, ite_false, reduceCtorEq, Option.some.injEq, decide_eq_true_eq,
+      decide_eq_false_iff_not]
+    refine ⟨trivial, trivial, ?_⟩; grind
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Pservers"
@@ -112,6 +124,8 @@ def laws : List LawEntry :=
       "The 0% stop maps to the centre/focus and the 100% stop to the circle."⟩,
     ⟨``radial_defaults_spec, .spec, s, a, "-", ids ++ ["attribute.r"],
       "cx=cy=r=50% by default; fx/fy default to cx/cy."⟩,
+    ⟨``radius_status_iff, .spec, s, a, "-", ["pservers.RadialGradients#1", "attribute.r"],
+      "For every r: negative is an error, zero disables the gradient, positive renders."⟩,
     ⟨``radius_status_spec, .spec, s, a, "-", ["pservers.RadialGradients#1", "pservers.RadialGradients", "attribute.r"],
       "Negative r is an error; r=0 paints the last stop color."⟩,
     ⟨``template_inheritance, .spec, s, "spec:pservers.html#LinearGradients", "-",

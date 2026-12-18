@@ -69,6 +69,52 @@ theorem compressed_headers_must_match (applied : Coding) (ce te : Option Coding)
   · unfold receiveCompressed; split <;> simp_all
   · simp [receiveCompressed]; exact fun e => h e.symm
 
+/-! ### Compressed streams, quantified
+
+  `compress`/`inflate` are the RFC 1952 (gzip) and RFC 1951 (deflate) codecs, abstracted by their
+  defining round-trip property. -/
+
+/-- Client-side decoding of a received stream: the content type is carried through untouched
+  and plays no part in the decision to decompress. -/
+def decodeStream (inflate : Coding → List Nat → List Nat) (contentType : String)
+    (enc : Option Coding) (body : List Nat) : String × List Nat :=
+  match enc with
+  | some c => if decompresses c then (contentType, inflate c body) else (contentType, body)
+  | none => (contentType, body)
+
+/-- gzip and deflate streams are decompressed for every content type (SVG, script, images). -/
+theorem compressed_streams_any_content_type (compress inflate : Coding → List Nat → List Nat)
+    (hrt : ∀ c ∈ acceptEncoding, ∀ bs, inflate c (compress c bs) = bs)
+    (contentType : String) (c : Coding) (hc : c = .gzip ∨ c = .deflate) (bs : List Nat) :
+    decodeStream inflate contentType (some c) (compress c bs) = (contentType, bs) := by
+  have hm : c ∈ acceptEncoding := by rcases hc with rfl | rfl <;> decide
+  have hd : decompresses c = true := by rcases hc with rfl | rfl <;> rfl
+  simp [decodeStream, hd, hrt c hm]
+
+/-- HTTP fetch: the client sends `Accept-Encoding: gzip, deflate`; a server honouring that header
+  picks a content coding from it (or none); the client decompresses what it receives. -/
+def httpFetch (compress inflate : Coding → List Nat → List Nat)
+    (server : List Coding → Option Coding) (contentType : String) (bs : List Nat) :
+    String × List Nat :=
+  match server acceptEncoding with
+  | some c => decodeStream inflate contentType (some c) (compress c bs)
+  | none => decodeStream inflate contentType none bs
+
+theorem http_fetch_recovers_resource (compress inflate : Coding → List Nat → List Nat)
+    (hrt : ∀ c ∈ acceptEncoding, ∀ bs, inflate c (compress c bs) = bs)
+    (server : List Coding → Option Coding)
+    (hs : ∀ acc c, server acc = some c → c ∈ acc) (contentType : String) (bs : List Nat) :
+    httpFetch compress inflate server contentType bs = (contentType, bs) ∧
+    Coding.gzip ∈ acceptEncoding ∧ Coding.deflate ∈ acceptEncoding := by
+  refine ⟨?_, by decide, by decide⟩
+  unfold httpFetch
+  split
+  · rename_i c hc
+    have hm := hs _ _ hc
+    have : c = .gzip ∨ c = .deflate := by simpa [acceptEncoding] using hm
+    exact compressed_streams_any_content_type compress inflate hrt contentType c this bs
+  · rfl
+
 abbrev Frame := Nat → Nat → Nat
 
 structure Rect where
@@ -103,6 +149,11 @@ def laws : List LawEntry :=
     ⟨``device_resolution_passed, .spec, s, a, "-",
       ["conform.ConformingSVGViewers#5", "conform.ConformingSVGViewers#6"],
       "Known physical resolution is passed through; otherwise a reasonable default (96 dpi)."⟩,
+    ⟨``compressed_streams_any_content_type, .spec, s, a, "-", ["conform.ConformingSVGViewers#10"],
+      "gzip- and deflate-encoded streams are decompressed for any content type."⟩,
+    ⟨``http_fetch_recovers_resource, .spec, s, a, "-",
+      ["conform.ConformingSVGViewers#11", "conform.ConformingSVGViewers#10"],
+      "Accept-Encoding lists gzip and deflate; any server choice from it is decompressed back."⟩,
     ⟨``http_codings, .spec, s, a, "-", ["conform.ConformingSVGViewers#11"],
       "Accept-Encoding advertises gzip and deflate, and both are decompressed."⟩,
     ⟨``compressed_headers_must_match, .spec, s, a, "-", ["conform.ConformingSVGViewers#12"],

@@ -82,6 +82,53 @@ theorem circular_references :
     followUses (fun n => if n = 1 then some 2 else if n = 2 then some 1 else none) 10 [] 1 = false ∧
     followUses (fun n => if n = 1 then some 2 else none) 10 [] 1 = true := by decide
 
+/-- `j` steps along the `use` reference chain from `m`. -/
+def iterRef (refs : Nat → Option Nat) : Nat → Nat → Option Nat
+  | 0, m => some m
+  | j + 1, m => match refs m with
+    | none => none
+    | some m' => iterRef refs j m'
+
+private theorem follow_hits_seen (refs : Nat → Option Nat) :
+    ∀ (fuel : Nat) (seen : List Nat) (m j x : Nat), iterRef refs j m = some x → x ∈ seen →
+      followUses refs fuel seen m = false := by
+  intro fuel
+  induction fuel with
+  | zero => intros; rfl
+  | succ f ih =>
+    intro seen m j x hj hx
+    unfold followUses
+    by_cases hm : seen.contains m = true
+    · rw [ite_eq_left hm]
+    · rw [ite_eq_right hm]
+      cases j with
+      | zero =>
+        simp only [iterRef, Option.some.injEq] at hj; subst hj
+        simp [hx] at hm
+      | succ k =>
+        simp only [iterRef] at hj
+        cases hr : refs m with
+        | none => rw [hr] at hj; cases hj
+        | some m' =>
+          rw [hr] at hj
+          exact ih (m :: seen) m' k x hj (List.mem_cons_of_mem _ hx)
+
+/-- Any `use` that lies on a reference cycle (directly or indirectly referencing itself) is
+  an error, however deep the processing goes. -/
+theorem circular_use_is_error (refs : Nat → Option Nat) (n k fuel : Nat)
+    (hcyc : iterRef refs (k + 1) n = some n) : followUses refs fuel [] n = false := by
+  cases fuel with
+  | zero => rfl
+  | succ f =>
+    unfold followUses
+    simp only [List.contains_nil, Bool.false_eq_true, ite_false]
+    simp only [iterRef] at hcyc
+    cases hr : refs n with
+    | none => rw [hr] at hcyc; cases hcyc
+    | some m' =>
+      rw [hr] at hcyc
+      exact follow_hits_seen refs f [n] m' k n hcyc (by simp)
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
@@ -97,6 +144,8 @@ def laws : List LawEntry :=
     ⟨``instance_visibility, .spec, s, a, "-",
       ids ++ ["struct.InterfaceSVGElementInstance", "struct.InterfaceSVGElementInstanceList"],
       "Instances inherit from the use, not the original parents; visible content shows in hidden use."⟩,
+    ⟨``circular_use_is_error, .spec, s, a, "-", ["struct.UseElement#1", "attribute.xlink:href"],
+      "For every reference graph: a use on a direct or indirect reference cycle is an error."⟩,
     ⟨``circular_references, .spec, s, a, "-", ids ++ ["struct.UseElement#1", "attribute.xlink:href"],
       "Circular use references are errors."⟩ ]
 

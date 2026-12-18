@@ -80,12 +80,43 @@ theorem undeclared_prefix_rejected :
     xlinkDeclared [] ["xlink"] = false ∧ xlinkDeclared [("xlink", xlinkNs)] ["xlink"] = true := by
   decide
 
+/-- XML Base: a relative reference gets the base's scheme and merged path; an absolute one is
+  kept; and the absolute version is what is used (resolving it again changes nothing). -/
+theorem relative_resolved_by_xml_base (base rel : Iri) (hb : base.scheme.isSome) :
+    (resolve base rel).scheme.isSome ∧
+    (rel.scheme.isSome → resolve base rel = rel) ∧
+    (rel.scheme = none → resolve base rel = ⟨base.scheme, base.rest ++ rel.rest⟩) ∧
+    hrefUri base (resolve base rel) = hrefUri base rel := by
+  have habs : (resolve base rel).scheme.isSome := by
+    unfold resolve; cases h : rel.scheme <;> simp_all
+  have keep : ∀ x : Iri, x.scheme.isSome → resolve base x = x := by
+    intro x hx; unfold resolve; cases h' : x.scheme <;> simp_all
+  refine ⟨habs, keep rel, fun h => by simp [resolve, h], ?_⟩
+  simp only [hrefUri, keep _ habs]
+
+/-- Role of a link: only a supplied (absolute) `xlink:role` value; nothing is inferred when the
+  attribute is absent. -/
+def linkRole (l : Link) : Option Iri := inferredRole l.role
+
+theorem no_role_inferred (l : Link) :
+    (l.role = none → linkRole l = none) ∧
+    (∀ r, linkRole l = some r → l.role = some r) := by
+  refine ⟨fun h => by simp [linkRole, inferredRole, h], fun r h => ?_⟩
+  simp only [linkRole, inferredRole] at h
+  cases hr : l.role with
+  | none => simp [hr] at h
+  | some v => rw [hr] at h; exact (Option.filter_eq_some_iff.mp h).1 ▸ rfl
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Linking"
   let a := "spec:linking.html#xlinkRefAttrs"
   [ ⟨``href_resolved_to_uri, .spec, s, a, "-", ["linking.xlinkRefAttrs#1", "attribute.xlink:href"],
       "xlink:href is resolved to an absolute IRI and converted to a URI before use."⟩,
+    ⟨``relative_resolved_by_xml_base, .spec, s, a, "-", ["linking.xlinkRefAttrs#2", "attribute.xml:base"],
+      "Relative IRIs are made absolute by XML Base before use; absolute ones are kept."⟩,
+    ⟨``no_role_inferred, .spec, s, a, "-", ["linking.xlinkRefAttrs#4", "attribute.xlink:role"],
+      "Without an xlink:role value no role is inferred; any role is the supplied value."⟩,
     ⟨``role_must_be_absolute, .spec, s, a, "-", ["linking.xlinkRefAttrs#3"],
       "Role IRIs must be absolute; a missing or relative role infers no role."⟩,
     ⟨``title_describes_resource, .spec, s, a, "-",

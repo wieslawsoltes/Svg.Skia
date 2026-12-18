@@ -97,10 +97,50 @@ theorem kerning_rules (adv : Rat) :
   simp only [kernedAdvance, kernAdjust]
   refine ⟨?_, ?_, ?_⟩ <;> simp <;> grind
 
+/-! ### Where SVG font support is required (§20.1)
+
+  Support for SVG fonts that accompany Web pages is required only in browsing and viewing
+  situations; other uses (authoring tools, converters, printing pipelines, ...) are not
+  constrained by this requirement. -/
+
+inductive UsageSituation | browsing | viewing | authoring | conversion | printing
+  deriving DecidableEq, Repr
+
+def svgFontSupportRequired (u : UsageSituation) : Bool := u == .browsing || u == .viewing
+
+/-- An implementation's SVG-font support per situation conforms iff it supports them wherever
+  required. -/
+def conformsFontSupport (supports : UsageSituation → Bool) : Prop :=
+  ∀ u, svgFontSupportRequired u = true → supports u = true
+
+theorem font_support_only_browsing_viewing (supports : UsageSituation → Bool) :
+    conformsFontSupport supports ↔
+      supports .browsing = true ∧ supports .viewing = true := by
+  constructor
+  · intro h; exact ⟨h .browsing rfl, h .viewing rfl⟩
+  · rintro ⟨hb, hv⟩ u hu
+    cases u <;> simp_all [svgFontSupportRequired]
+
+/-- Changing support in any situation other than browsing/viewing never affects conformance. -/
+theorem font_support_other_situations_free (supports : UsageSituation → Bool)
+    (u : UsageSituation) (b : Bool) (hu : u ≠ .browsing ∧ u ≠ .viewing) :
+    conformsFontSupport supports ↔
+      conformsFontSupport (fun x => if x = u then b else supports x) := by
+  rw [font_support_only_browsing_viewing, font_support_only_browsing_viewing]
+  have h1 : (UsageSituation.browsing = u) = False := propext ⟨fun e => hu.1 e.symm, False.elim⟩
+  have h2 : (UsageSituation.viewing = u) = False := propext ⟨fun e => hu.2 e.symm, False.elim⟩
+  simp only [h1, h2, ite_false]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Fonts"
-  [ ⟨``first_match_wins, .spec, s, "spec:fonts.html#GlyphSelectionRules", "-",
+  [ ⟨``font_support_only_browsing_viewing, .spec, s, "spec:fonts.html#SVGFontsOverview", "-",
+      ["fonts.SVGFontsOverview#1"],
+      "SVG-font support conforms iff it is present in browsing and viewing situations."⟩,
+    ⟨``font_support_other_situations_free, .spec, s, "spec:fonts.html#SVGFontsOverview", "-",
+      ["fonts.SVGFontsOverview#1"],
+      "The SVG-font support requirement does not constrain other situations."⟩,
+    ⟨``first_match_wins, .spec, s, "spec:fonts.html#GlyphSelectionRules", "-",
       ["fonts.SVGFontsOverview#1", "fonts.GlyphSelectionRules", "fonts.GlyphElement", "element.glyph", "attribute.unicode",
        "fonts.InterfaceSVGGlyphElement", "fonts.SVGFontsOverview", "fonts.Introduction", "fonts.Chapter"],
       "The first glyph whose unicode matches is used; ligatures must come first."⟩,

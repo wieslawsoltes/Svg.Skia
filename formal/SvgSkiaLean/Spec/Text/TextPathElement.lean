@@ -69,6 +69,17 @@ theorem path_transform_applied (tx ty : Rat) (pts : List (Rat × Rat)) :
     layoutPath tx ty pts = layoutPath 0 0 (pts.map (fun p => (p.1 + tx, p.2 + ty))) := by
   simp [layoutPath, Rat.add_zero]
 
+/-- The rendered contents of a `textPath` for a reference target. -/
+def renderTextPath {G : Type} (t : RefTarget) (contents : List G) : List G :=
+  if rendersContents t then contents else []
+
+/-- For any contents: an invalid reference (missing, or not a `path`) puts the `textPath` in
+  error and none of its contents is rendered; a valid `path` renders all of them. -/
+theorem invalid_text_path_renders_nothing {G : Type} (t : RefTarget) (contents : List G) :
+    (t ≠ .path → renderTextPath t contents = []) ∧ renderTextPath .path contents = contents := by
+  refine ⟨fun h => ?_, rfl⟩
+  cases t <;> simp_all [renderTextPath, rendersContents]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -81,6 +92,9 @@ def laws : List LawEntry :=
        "attribute.spacing"],
       "spacing=exact follows the midpoint layout rules exactly; auto may adjust advances."⟩,
     ⟨``invalid_reference_renders_nothing, .spec, s, a, "-",
+      ["text.TextPathElement#6", "linking.processingIRI#20"],
+      "An invalid textPath reference renders none of its contents."⟩,
+    ⟨``invalid_text_path_renders_nothing, .spec, s, a, "-",
       ["text.TextPathElement#6", "linking.processingIRI#20"],
       "A textPath whose reference is missing or not a path renders none of its contents."⟩,
     ⟨``path_transform_applied, .spec, s, a, "-", ["text.TextPathElement#7"],

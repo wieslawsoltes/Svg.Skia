@@ -95,6 +95,17 @@ theorem copy_only_visually_selected (text : List Char) (vis : Nat → Nat) (a b 
   · rintro ⟨i, hi, rfl, h1, h2⟩
     exact ⟨i, hi, by simp [hi, h1, h2]⟩
 
+/-- Selection is in logical order: the selected characters are exactly a contiguous logical
+  range, and the highlighted glyph positions are its image under the (bidi) visual order — so
+  they may be discontinuous on the canvas. -/
+theorem selection_logical_order (n s e : Nat) (vis : Nat → Nat) (i j : Nat) :
+    (i ∈ logicalSel n s e ↔ i < n ∧ min s e ≤ i ∧ i ≤ max s e) ∧
+    (j ∈ (logicalSel n s e).map vis ↔ ∃ k, (k < n ∧ min s e ≤ k ∧ k ≤ max s e) ∧ vis k = j) := by
+  have hm : ∀ k, k ∈ logicalSel n s e ↔ k < n ∧ min s e ≤ k ∧ k ≤ max s e := by
+    intro k; simp [logicalSel]
+  refine ⟨hm i, ?_⟩
+  simp only [List.mem_map, hm]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -106,6 +117,8 @@ def laws : List LawEntry :=
     ⟨``logical_range_highlighted, .spec, s, a, "-", ["text.TextSelection#3"],
       "All logically selected characters are highlighted regardless of canvas or occlusion."⟩,
     ⟨``bidi_logical_discontinuous, .spec, s, a, "-", ["text.TextSelection#5"],
+      "Bidi text is selected in logical order; highlighted glyphs may be discontinuous."⟩,
+    ⟨``selection_logical_order, .spec, s, a, "-", ["text.TextSelection#5"],
       "Logical selection of bidi text highlights visually discontinuous glyphs."⟩,
     ⟨``copy_only_visually_selected, .spec, s, a, "-", ["text.TextSelection#6"],
       "Visual-order selection copies exactly the visually selected characters."⟩ ]

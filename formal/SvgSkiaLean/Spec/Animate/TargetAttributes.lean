@@ -72,6 +72,58 @@ theorem target_scope_example :
     animatedAttr scopeOf true ⟨some "x", "href"⟩ = some (some "http://www.w3.org/1999/xlink", "href") ∧
     animatedAttr scopeOf true ⟨some "y", "href"⟩ = none := by decide
 
+/-! ## Matching `attributeName` (`attributeType="auto"`): CSS properties first, then XML
+
+  Rows map a name to whether the property/attribute is animatable in this specification. -/
+
+inductive Target | css (name : String) | xml (name : String)
+  deriving DecidableEq, Repr
+
+/-- Search the CSS property list first; only if no property matches, the element's attributes in
+  the default XML namespace. A match that is not animatable yields no target. -/
+def resolveTarget (props attrs : List (String × Bool)) (name : String) : Option Target :=
+  match props.lookup name with
+  | some anim => if anim then some (.css name) else none
+  | none =>
+    match attrs.lookup name with
+    | some anim => if anim then some (.xml name) else none
+    | none => none
+
+theorem resolve_target_css_first (props attrs : List (String × Bool)) (name : String) (b : Bool)
+    (h : props.lookup name = some b) :
+    resolveTarget props attrs name = if b then some (.css name) else none := by
+  simp [resolveTarget, h]
+
+theorem resolve_target_xml_fallback (props attrs : List (String × Bool)) (name : String)
+    (h : props.lookup name = none) :
+    resolveTarget props attrs name =
+      (attrs.lookup name).bind fun b => if b then some (.xml name) else none := by
+  simp only [resolveTarget, h]
+  cases attrs.lookup name <;> rfl
+
+/-- Soundness: a resolved target matches `attributeName` exactly, is animatable, and is an XML
+  attribute only when no CSS property of that name exists. -/
+theorem resolve_target_sound (props attrs : List (String × Bool)) (name : String) (t : Target)
+    (h : resolveTarget props attrs name = some t) :
+    (t = .css name ∧ props.lookup name = some true) ∨
+      (t = .xml name ∧ props.lookup name = none ∧ attrs.lookup name = some true) := by
+  unfold resolveTarget at h
+  cases hp : props.lookup name with
+  | some b => cases b <;> simp_all
+  | none =>
+    cases ha : attrs.lookup name with
+    | some b => cases b <;> simp_all
+    | none => simp_all
+
+/-- Non-animatable or unknown names cannot be animated. -/
+theorem resolve_target_requires_animatable (props attrs : List (String × Bool)) (name : String)
+    (h : props.lookup name = some false ∨
+      (props.lookup name = none ∧ (attrs.lookup name = none ∨ attrs.lookup name = some false))) :
+    resolveTarget props attrs name = none := by
+  rcases h with h | ⟨h, h' | h'⟩
+  · simp [resolveTarget, h]
+  all_goals simp [resolveTarget, h, h']
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Animate"
@@ -81,6 +133,15 @@ def laws : List LawEntry :=
     ⟨``resolved_namespace_declared, .spec, s, a, "-", ["animate.TargetAttributes#1"],
       "A resolved namespace is one declared in scope of the target element."⟩,
     ⟨``target_scope_example, .spec, s, a, "-", ["animate.TargetAttributes#1"],
-      "The target's scope, not the animation's, decides the namespace; unbound prefixes fail."⟩ ]
+      "The target's scope, not the animation's, decides the namespace; unbound prefixes fail."⟩,
+    ⟨``resolve_target_css_first, .spec, s, a, "-", ["animate.TargetAttributes#4", "attribute.attributeType"],
+      "attributeName is first matched against the CSS property list."⟩,
+    ⟨``resolve_target_xml_fallback, .spec, s, a, "-", ["animate.TargetAttributes#4", "attribute.attributeType"],
+      "Only when no CSS property matches is the default XML namespace of the element searched."⟩,
+    ⟨``resolve_target_sound, .spec, s, a, "-",
+      ["animate.TargetAttributes#2", "animate.TargetAttributes#3", "animate.TargetAttributes#4"],
+      "A resolved target matches attributeName, is animatable, and is XML only if no CSS match."⟩,
+    ⟨``resolve_target_requires_animatable, .spec, s, a, "-", ["animate.TargetAttributes#2"],
+      "Attributes not defined as animatable (or unknown names) are never animation targets."⟩ ]
 
 end SvgSkiaLean.Spec.Animate.TargetAttributes

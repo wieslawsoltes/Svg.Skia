@@ -95,6 +95,24 @@ theorem upgraded_content_supported (d : DocInfo) (h : identify d = some .working
     identify (upgrade d) = some .svg11 ∧ mustRender (upgrade d) = true := by
   unfold upgrade; rw [h]; exact ⟨rfl, rfl⟩
 
+/-- Rendering is only obligatory for an identified, supported version. -/
+theorem need_not_render_iff (d : DocInfo) :
+    mustRender d = false ↔ (identify d = none ∨ ∃ v, identify d = some v ∧ supported v = false) := by
+  unfold mustRender
+  cases h : identify d with
+  | none => simp
+  | some v => cases hv : supported v <;> simp [hv]
+
+/-- Missing version information: not required to render. -/
+theorem missing_version_need_not_render (d : DocInfo) (hp : d.publicId = none)
+    (hx : d.xmlns = none) : mustRender d = false := by
+  simp [mustRender, identify, hp, hx]
+
+/-- Future (or other unsupported) versions: not required to render. -/
+theorem future_version_need_not_render (d : DocInfo) (h : identify d = some .future) :
+    mustRender d = false := by
+  simp [mustRender, h, supported]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Implnote"
@@ -104,6 +122,15 @@ def laws : List LawEntry :=
     ⟨``unsupported_need_not_render, .spec, s, a, "-",
       ["implnote.VersionControl#2", "implnote.VersionControl#3"],
       "Missing, unknown or future versions need not be rendered."⟩,
+    ⟨``need_not_render_iff, .spec, s, a, "-",
+      ["implnote.VersionControl#2"],
+      "For every document: rendering is optional iff the version is missing or unsupported."⟩,
+    ⟨``missing_version_need_not_render, .spec, s, a, "-",
+      ["implnote.VersionControl#2"],
+      "A document without version information need not be rendered."⟩,
+    ⟨``future_version_need_not_render, .spec, s, a, "-",
+      ["implnote.VersionControl#3"],
+      "Documents of future SVG versions need not be rendered."⟩,
     ⟨``unsupported_alert, .spec, s, a, "-", ["implnote.VersionControl#4"],
       "Where alerts are possible, unsupported versions are reported with the upgrade suggestion."⟩,
     ⟨``working_draft_alert, .spec, s, a, "-", ["implnote.VersionControl#5"],

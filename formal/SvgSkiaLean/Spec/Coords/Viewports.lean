@@ -81,6 +81,44 @@ theorem intrinsic_aspect_ratio_examples :
   simp only [intrinsicAspectRatio]
   refine ⟨?_, ?_, trivial⟩ <;> grind
 
+/-- Rule 1: absolute `width` and `height` give the ratio `width / height`, whatever the viewBox. -/
+theorem intrinsic_ratio_from_size (w h : Rat) (vb : Option ViewBox) (hh : 0 < h) :
+    intrinsicAspectRatio (some w) (some h) vb = some (w / h) := by
+  simp [intrinsicAspectRatio, hh]
+
+/-- Rule 2: otherwise a valid `viewBox` gives `viewBox.width / viewBox.height`. -/
+theorem intrinsic_ratio_from_viewbox (absW absH : Option Rat) (b : ViewBox)
+    (hn : absW = none ∨ absH = none) (hw : 0 < b.w) (hh : 0 < b.h) :
+    intrinsicAspectRatio absW absH (some b) = some (b.w / b.h) := by
+  rcases hn with rfl | rfl
+  · simp [intrinsicAspectRatio, hw, hh]
+  · cases absW <;> simp [intrinsicAspectRatio, hw, hh]
+
+/-- Rule 3: with neither absolute size nor `viewBox`, no intrinsic aspect ratio exists. -/
+theorem intrinsic_ratio_unspecified (absW absH : Option Rat) (hn : absW = none ∨ absH = none) :
+    intrinsicAspectRatio absW absH none = none := by
+  rcases hn with rfl | rfl
+  · rfl
+  · cases absW <;> rfl
+
+/-- §7.12 intrinsic `width`/`height`: an absent attribute is taken as `100%`. -/
+inductive SizeValue | abs (v : Rat) | pct (p : Rat)
+  deriving DecidableEq, Repr
+
+def intrinsicDimension (attr : Option SizeValue) : SizeValue := attr.getD (.pct 100)
+
+def SizeValue.resolve (container : Rat) : SizeValue → Rat
+  | .abs v => v
+  | .pct p => p / 100 * container
+
+theorem intrinsic_dimension_default (attr : Option SizeValue) (v : SizeValue) (container : Rat) :
+    intrinsicDimension none = .pct 100 ∧
+    (attr = some v → intrinsicDimension attr = v) ∧
+    (intrinsicDimension none).resolve container = container := by
+  refine ⟨rfl, fun h => by simp [intrinsicDimension, h], ?_⟩
+  simp only [intrinsicDimension, Option.getD_none, SizeValue.resolve]
+  grind
+
 /-- §7.14 `svg:transform`: `none` means identity; the recommended north-up mapping of a
     projected CRS is the y-flip `matrix(1 0 0 -1 0 0)`, an involution sending positive
     northings to negative SVG y (north at the top). -/
@@ -114,6 +152,18 @@ def laws : List LawEntry :=
     ⟨``new_viewport_without_viewbox, .spec, s, "spec:coords.html#EstablishingANewViewport", "-",
       ["coords.EstablishingANewViewport", "types.InterfaceSVGFitToViewBox"],
       "A new viewport without viewBox only translates to (x,y) with unchanged unit size."⟩,
+    ⟨``intrinsic_ratio_from_size, .spec, s, "spec:coords.html#IntrinsicSizing", "-",
+      ["coords.IntrinsicSizing#3", "coords.IntrinsicSizing"],
+      "Absolute width and height determine the intrinsic aspect ratio width/height."⟩,
+    ⟨``intrinsic_ratio_from_viewbox, .spec, s, "spec:coords.html#IntrinsicSizing", "-",
+      ["coords.IntrinsicSizing#3"],
+      "Without absolute size, a valid viewBox determines the intrinsic aspect ratio."⟩,
+    ⟨``intrinsic_ratio_unspecified, .spec, s, "spec:coords.html#IntrinsicSizing", "-",
+      ["coords.IntrinsicSizing#3"],
+      "Without absolute size or viewBox the intrinsic aspect ratio is unspecified."⟩,
+    ⟨``intrinsic_dimension_default, .spec, s, "spec:coords.html#IntrinsicSizing", "-",
+      ["coords.IntrinsicSizing#2", "coords.IntrinsicSizing#1"],
+      "An unspecified intrinsic width/height is 100% (the full container); a given value is kept."⟩,
     ⟨``intrinsic_aspect_ratio_examples, .spec, s, "spec:coords.html#IntrinsicSizing", "-",
       ["coords.IntrinsicSizing#3", "coords.IntrinsicSizing"],
       "Intrinsic aspect ratio from absolute width/height, else from viewBox, else none."⟩,

@@ -42,6 +42,7 @@ import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.SVGGlobalTransformAttribute
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
+import SvgSkiaLean.Spec.Coords.ViewBoxPart2
 import SvgSkiaLean.Spec.Coords.Viewports
 import SvgSkiaLean.Spec.Extend.ForeignObject
 import SvgSkiaLean.Spec.Filters.AccessingBackgroundImage
@@ -77,6 +78,7 @@ import SvgSkiaLean.Spec.Implnote.ArcConversion
 import SvgSkiaLean.Spec.Implnote.ArcConversionEndpointToCenter
 import SvgSkiaLean.Spec.Implnote.ErrorProcessing
 import SvgSkiaLean.Spec.Implnote.PathElementImplementationNotes
+import SvgSkiaLean.Spec.Implnote.PathElementImplementationNotesPart2
 import SvgSkiaLean.Spec.Implnote.PrintingImplementationNotes
 import SvgSkiaLean.Spec.Implnote.ProcessingRules
 import SvgSkiaLean.Spec.Implnote.RangeClamping
@@ -159,6 +161,7 @@ import SvgSkiaLean.Spec.Struct.Use
 import SvgSkiaLean.Spec.Struct.UseElement
 import SvgSkiaLean.Spec.Styling.AuralStyleSheets
 import SvgSkiaLean.Spec.Styling.Cascade
+import SvgSkiaLean.Spec.Styling.CascadePart2
 import SvgSkiaLean.Spec.Styling.CaseSensitivity
 import SvgSkiaLean.Spec.Styling.DefaultStyleSheetLanguage
 import SvgSkiaLean.Spec.Styling.PropertyIndex
@@ -252,6 +255,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Coords.SVGGlobalTransformAttribute.laws,
   SvgSkiaLean.Spec.Coords.Transforms.laws,
   SvgSkiaLean.Spec.Coords.ViewBox.laws,
+  SvgSkiaLean.Spec.Coords.ViewBoxPart2.laws,
   SvgSkiaLean.Spec.Coords.Viewports.laws,
   SvgSkiaLean.Spec.Extend.ForeignObject.laws,
   SvgSkiaLean.Spec.Filters.AccessingBackgroundImage.laws,
@@ -287,6 +291,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Implnote.ArcConversionEndpointToCenter.laws,
   SvgSkiaLean.Spec.Implnote.ErrorProcessing.laws,
   SvgSkiaLean.Spec.Implnote.PathElementImplementationNotes.laws,
+  SvgSkiaLean.Spec.Implnote.PathElementImplementationNotesPart2.laws,
   SvgSkiaLean.Spec.Implnote.PrintingImplementationNotes.laws,
   SvgSkiaLean.Spec.Implnote.ProcessingRules.laws,
   SvgSkiaLean.Spec.Implnote.RangeClamping.laws,
@@ -369,6 +374,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Struct.UseElement.laws,
   SvgSkiaLean.Spec.Styling.AuralStyleSheets.laws,
   SvgSkiaLean.Spec.Styling.Cascade.laws,
+  SvgSkiaLean.Spec.Styling.CascadePart2.laws,
   SvgSkiaLean.Spec.Styling.CaseSensitivity.laws,
   SvgSkiaLean.Spec.Styling.DefaultStyleSheetLanguage.laws,
   SvgSkiaLean.Spec.Styling.PropertyIndex.laws,

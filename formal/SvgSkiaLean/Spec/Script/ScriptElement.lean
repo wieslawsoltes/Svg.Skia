@@ -62,6 +62,19 @@ theorem onactivate_reaches_more_users :
     onclickFires .keyboardEnter = false ∧ onactivateFires .keyboardEnter = true := by
   refine ⟨fun _ _ => rfl, rfl, rfl⟩
 
+/-- For any audience (the activation modalities its users rely on), `onactivate` reaches every
+  user `onclick` reaches, and strictly more as soon as one user does not click a pointer. -/
+theorem onactivate_reaches_widest_range (users : List Activation) :
+    (users.filter onclickFires).length ≤ (users.filter onactivateFires).length ∧
+    ((∃ u ∈ users, u ≠ .pointerClick) →
+      (users.filter onclickFires).length < (users.filter onactivateFires).length) := by
+  have hall : users.filter onactivateFires = users := List.filter_eq_self.mpr (fun _ _ => rfl)
+  rw [hall]
+  refine ⟨List.length_filter_le _ _, fun ⟨u, hu, hne⟩ => ?_⟩
+  apply List.length_filter_lt_length_iff_exists.mpr
+  refine ⟨u, hu, ?_⟩
+  cases u <;> simp_all [onclickFires]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Script"
@@ -73,6 +86,8 @@ def laws : List LawEntry :=
       "Missing type: contentScriptType inside svg, application/ecmascript outside."⟩,
     ⟨``unsupported_example, .spec, s, a, "-", ["script.ScriptElement#3"],
       "A script in an unsupported language is not executed."⟩,
+    ⟨``onactivate_reaches_widest_range, .spec, s, a, "-", ["script.ScriptElement#1", "attribute.onactivate"],
+      "For every audience, onactivate reaches at least the onclick users, more if any don't click."⟩,
     ⟨``onactivate_reaches_more_users, .spec, s, a, "-", ["script.ScriptElement#1"],
       "onactivate fires for every activation modality, onclick only for pointer clicks."⟩ ]
 

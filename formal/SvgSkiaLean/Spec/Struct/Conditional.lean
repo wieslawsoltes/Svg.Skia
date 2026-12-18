@@ -104,10 +104,70 @@ theorem has_extension_consistent (ext : String → Bool) (uri : String) :
     allSupported ext (some [uri]) = hasExtension ext uri := by
   simp [allSupported, hasExtension]
 
+/-! ### `requiredExtensions`: white-space separated IRI list, quantified -/
+
+def isWsp (c : Char) : Bool := c == ' ' || c == '\t' || c == '\n' || c == '\r'
+
+private theorem ws_tokens_word (t r acc : List Char) (ht : ∀ c ∈ t, isWsp c = false) :
+    wsTokens (t ++ r) acc = wsTokens r (t.reverse ++ acc) := by
+  induction t generalizing acc with
+  | nil => rfl
+  | cons c cs ih =>
+    have hc : (c == ' ' || c == '\t' || c == '\n' || c == '\r') = false := ht c (by simp)
+    simp only [List.cons_append, wsTokens, hc, Bool.false_eq_true, ite_false]
+    rw [ih _ (fun x hx => ht x (by simp [hx]))]
+    simp
+
+private theorem ws_tokens_seps (sep r : List Char) (hs : ∀ c ∈ sep, isWsp c = true) :
+    wsTokens (sep ++ r) [] = wsTokens r [] := by
+  induction sep with
+  | nil => rfl
+  | cons c cs ih =>
+    have hc : (c == ' ' || c == '\t' || c == '\n' || c == '\r') = true := hs c (by simp)
+    simp only [List.cons_append, wsTokens, hc, ite_true, List.isEmpty_nil]
+    exact ih (fun x hx => hs x (by simp [hx]))
+
+theorem ws_tokens_cons (iri sep r : List Char) (hi : iri ≠ [] ∧ ∀ c ∈ iri, isWsp c = false)
+    (hs : sep ≠ [] ∧ ∀ c ∈ sep, isWsp c = true) :
+    wsTokens (iri ++ sep ++ r) [] = iri :: wsTokens r [] := by
+  obtain ⟨c, cs, rfl⟩ : ∃ c cs, sep = c :: cs := by
+    cases sep with
+    | nil => exact absurd rfl hs.1
+    | cons c cs => exact ⟨c, cs, rfl⟩
+  rw [List.append_assoc, ws_tokens_word _ _ _ hi.2, List.append_nil, List.cons_append]
+  have hne : iri.reverse.isEmpty = false := by simpa using hi.1
+  have hc : (c == ' ' || c == '\t' || c == '\n' || c == '\r') = true := hs.2 c (by simp)
+  simp only [wsTokens, hc, ite_true, hne, Bool.false_eq_true, ite_false,
+    List.reverse_reverse, List.cons.injEq, true_and]
+  exact ws_tokens_seps cs r (fun x hx => hs.2 x (by simp [hx]))
+
+/-- Any white-space separated sequence of IRI references is read as exactly that list, and the
+  test is true iff every listed extension is supported. -/
+theorem required_extensions_iri_list (sup : String → Bool) (items : List (List Char × List Char))
+    (h : ∀ x ∈ items, (x.1 ≠ [] ∧ ∀ c ∈ x.1, isWsp c = false) ∧
+      (x.2 ≠ [] ∧ ∀ c ∈ x.2, isWsp c = true)) :
+    wsTokens (items.flatMap fun x => x.1 ++ x.2) [] = items.map (·.1) ∧
+    (items ≠ [] → (allSupported sup (some ((items.map (·.1)).map String.ofList)) = true ↔
+      ∀ x ∈ items, sup (String.ofList x.1) = true)) := by
+  refine ⟨?_, fun hne => ?_⟩
+  · induction items with
+    | nil => rfl
+    | cons x xs ih =>
+      have ⟨h1, h2⟩ := h x (by simp)
+      rw [List.flatMap_cons, ws_tokens_cons _ _ _ h1 h2, ih (fun y hy => h y (by simp [hy]))]
+      rfl
+  · cases items with
+    | nil => exact absurd rfl hne
+    | cons x xs => simp [allSupported]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Struct"
-  [ ⟨``required_extensions_list, .spec, s,
+  [ ⟨``required_extensions_iri_list, .spec, s,
+      "spec:struct.html#ConditionalProcessingRequiredExtensionsAttribute", "-",
+      ["struct.ConditionalProcessingRequiredExtensionsAttribute#2", "attribute.requiredExtensions"],
+      "For every value: white-space separated IRIs form the extension list; all must be supported."⟩,
+    ⟨``required_extensions_list, .spec, s,
       "spec:struct.html#ConditionalProcessingRequiredExtensionsAttribute", "-",
       ["struct.ConditionalProcessingRequiredExtensionsAttribute#2", "attribute.requiredExtensions"],
       "requiredExtensions is a white-space separated IRI list; all must be supported."⟩,

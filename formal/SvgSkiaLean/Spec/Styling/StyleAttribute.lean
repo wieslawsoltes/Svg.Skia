@@ -72,12 +72,74 @@ theorem shared_style_consistent {V : Type} (v w fb : V) (n i j : Nat) (hi : i < 
 theorem inline_styles_diverge :
     computed (Styling.inline [1, 2]) 2 0 0 ≠ computed (Styling.inline [1, 2]) 2 1 0 := by decide
 
+private theorem lower_ascii_idem_ascii : ∀ n : Fin 128,
+    lowerAscii (lowerAscii (Char.ofNat n.val)) = lowerAscii (Char.ofNat n.val) := by decide
+
+private theorem lower_ascii_idem (c : Char) : lowerAscii (lowerAscii c) = lowerAscii c := by
+  by_cases hc : c.toNat < 128
+  · have := lower_ascii_idem_ascii ⟨c.toNat, hc⟩
+    simpa using this
+  · have hn : ¬('A' ≤ c ∧ c ≤ 'Z') := by
+      intro ⟨_, h2⟩
+      rw [Char.le_def, UInt32.le_iff_toNat_le] at h2
+      have : c.toNat = c.val.toNat := rfl
+      have : ('Z' : Char).val.toNat = 90 := rfl
+      omega
+    have hl : lowerAscii c = c := by simp [lowerAscii, hn]
+    rw [hl, hl]
+
+private theorem split_on_ne_nil (sep : Char) (s : List Char) : splitOn sep s ≠ [] := by
+  cases s with
+  | nil => simp [splitOn]
+  | cons c cs =>
+    simp only [splitOn]
+    split
+    · simp
+    · split <;> simp
+
+/-- CSS declaration blocks: `;` separates independent declarations. -/
+theorem split_on_append (sep : Char) (s t : List Char) :
+    splitOn sep (s ++ sep :: t) = splitOn sep s ++ splitOn sep t := by
+  induction s with
+  | nil => simp [splitOn]
+  | cons c cs ih =>
+    simp only [List.cons_append, splitOn, ih]
+    split
+    · simp
+    · obtain ⟨g, gs, hg⟩ : ∃ g gs, splitOn sep cs = g :: gs := by
+        cases h : splitOn sep cs with
+        | nil => exact absurd h (split_on_ne_nil sep cs)
+        | cons g gs => exact ⟨g, gs, rfl⟩
+      simp [hg]
+
+/-- Every `style` value is parsed declaration by declaration across `;`, as in CSS. -/
+theorem parse_style_append (s t : List Char) :
+    parseStyle (s ++ ';' :: t) = parseStyle s ++ parseStyle t := by
+  simp [parseStyle, split_on_append]
+
+/-- CSS rules: property names are matched case-insensitively (normalised to lower case). -/
+theorem declaration_name_lowercase (d n v : List Char) (h : declaration d = some (n, v)) :
+    n.map lowerAscii = n := by
+  unfold declaration at h
+  dsimp only at h
+  split at h
+  · simp at h
+  · simp only [Option.some.injEq, Prod.mk.injEq] at h
+    rw [← h.1, List.map_map]
+    congr 1; funext c; exact lower_ascii_idem c
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   [ ⟨``style_attribute_css_syntax, .spec, "Spec/Styling", "spec:styling.html#StyleAttribute", "-",
       ["styling.StyleAttribute#1", "styling.StylingWithCSS#3", "styling.CaseSensitivity#5",
        "attribute.style"],
       "style attributes are parsed as CSS declarations (case-insensitive names, ';' separated)."⟩,
+    ⟨``parse_style_append, .spec, "Spec/Styling", "spec:styling.html#StyleAttribute", "-",
+      ["styling.StyleAttribute#1", "styling.StylingWithCSS#3", "styling.CaseSensitivity#5"],
+      "For all style values: ';'-separated declarations are parsed independently (CSS syntax)."⟩,
+    ⟨``declaration_name_lowercase, .spec, "Spec/Styling", "spec:styling.html#StyleAttribute", "-",
+      ["styling.CaseSensitivity#5", "styling.StyleAttribute#1", "styling.StylingWithCSS#3"],
+      "For all declarations: property names are case-normalised, as CSS rules require."⟩,
     ⟨``style_length_needs_unit, .spec, "Spec/Styling", "spec:styling.html#StyleAttribute", "-",
       ["styling.StyleAttribute#2"],
       "Non-zero lengths of CSS properties in style attributes need a unit."⟩,

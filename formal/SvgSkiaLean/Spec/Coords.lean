@@ -10,4 +10,5 @@ import SvgSkiaLean.Spec.Coords.PreserveAspectRatio
 import SvgSkiaLean.Spec.Coords.SVGGlobalTransformAttribute
 import SvgSkiaLean.Spec.Coords.Transforms
 import SvgSkiaLean.Spec.Coords.ViewBox
+import SvgSkiaLean.Spec.Coords.ViewBoxPart2
 import SvgSkiaLean.Spec.Coords.Viewports

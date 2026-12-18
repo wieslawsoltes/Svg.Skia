@@ -67,10 +67,21 @@ theorem speed_may_sacrifice_linear_rgb :
     0 < (choose .optimizeSpeed linearRgb [srgbApprox]).error ∧
     choose .optimizeQuality linearRgb [srgbApprox] = linearRgb := by decide
 
+/-- Whenever a cheaper colour strategy than exact linearRGB is available, `optimizeSpeed`
+  gives up linearRGB precision for it: the chosen strategy is strictly faster. -/
+theorem speed_over_linear_rgb (ss : List Strategy) (h : ∃ c ∈ ss, c.cost < linearRgb.cost) :
+    (choose .optimizeSpeed linearRgb ss).cost < linearRgb.cost ∧
+    choose .optimizeSpeed linearRgb ss ≠ linearRgb := by
+  obtain ⟨c, hc, hlt⟩ := h
+  have := optimize_speed_fastest linearRgb ss c (List.mem_cons_of_mem _ hc)
+  exact ⟨by omega, fun e => by rw [e] at this; omega⟩
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let a := "spec:painting.html#ColorRenderingProperty"
-  [ ⟨``optimize_speed_fastest, .spec, "Spec/Painting", a, "-", ["painting.ColorRenderingProperty#3"],
+  [ ⟨``speed_over_linear_rgb, .spec, "Spec/Painting", a, "-", ["painting.ColorRenderingProperty#1"],
+      "Given any faster colour strategy, optimizeSpeed sacrifices linearRGB precision for speed."⟩,
+    ⟨``optimize_speed_fastest, .spec, "Spec/Painting", a, "-", ["painting.ColorRenderingProperty#3"],
       "color-rendering optimizeSpeed selects a fastest colour strategy (speed over quality)."⟩,
     ⟨``speed_may_sacrifice_linear_rgb, .spec, "Spec/Painting", a, "-",
       ["painting.ColorRenderingProperty#1"],

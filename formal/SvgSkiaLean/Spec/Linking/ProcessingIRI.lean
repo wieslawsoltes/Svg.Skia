@@ -76,6 +76,60 @@ theorem cursor_and_script_targets (t : Option Target) :
   | none => simp [validReference]
   | some x => cases x <;> simp [validReference, appropriate, providesImage]
 
+/-! ### The target table, quantified over every possible target -/
+
+/-- An inappropriate target is treated exactly like a missing node: invalid. -/
+theorem inappropriate_treated_invalid (site : Site) (t : Target) (h : appropriate site t = false) :
+    validReference site (some t) = false ∧ validReference site (some t) = validReference site none := by
+  simp [validReference, h]
+
+theorem alt_glyph_targets (t : Option Target) :
+    validReference .altGlyph t = true ↔ t = some .altGlyphDef ∨ t = some .glyph := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
+theorem clip_path_targets (t : Option Target) :
+    validReference .clipPathProp t = true ↔ t = some .clipPath := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
+theorem color_profile_targets (t : Option Target) :
+    (validReference .colorProfileElem t = true ↔ t = some .iccProfile) ∧
+    (validReference .colorProfileProp t = true ↔ t = some .iccProfile ∨ t = some .colorProfile) ∧
+    (validReference .colorProfileSrc t = true ↔ t = some .iccProfile ∨ t = some .colorProfile) := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
+theorem any_resource_targets (t : Option Target) :
+    (validReference .feImage t = true ↔ t.isSome) ∧ (validReference .image t = true ↔ t.isSome) := by
+  cases t <;> simp [validReference, appropriate]
+
+theorem filter_targets (t : Option Target) :
+    (validReference .filterElem t = true ↔ t = some .filter) ∧
+    (validReference .filterProp t = true ↔ t = some .filter) := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
+theorem gradient_targets (t : Option Target) :
+    (validReference .linearGradient t = true ↔ t = some .linearGradient ∨ t = some .radialGradient) ∧
+    (validReference .radialGradient t = true ↔ t = some .linearGradient ∨ t = some .radialGradient) := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
+theorem single_kind_targets (t : Option Target) :
+    (validReference .markerProps t = true ↔ t = some .marker) ∧
+    (validReference .maskProp t = true ↔ t = some .mask) ∧
+    (validReference .pattern t = true ↔ t = some .pattern) ∧
+    (validReference .textPath t = true ↔ t = some .path) := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Linking"
@@ -90,6 +144,25 @@ def laws : List LawEntry :=
        "linking.processingIRI#14", "linking.processingIRI#15", "linking.processingIRI#16",
        "linking.processingIRI#17", "linking.processingIRI#18", "linking.processingIRI#20"],
       "Each reference site accepts only its appropriate target kinds; others are invalid."⟩,
+    ⟨``inappropriate_treated_invalid, .spec, s, a, "-", ["linking.processingIRI#2"],
+      "For every site and target: an inappropriate target is invalid, like a missing one."⟩,
+    ⟨``alt_glyph_targets, .spec, s, a, "-", ["linking.processingIRI#3"],
+      "altGlyph references are valid iff they resolve to altGlyphDef or glyph."⟩,
+    ⟨``clip_path_targets, .spec, s, a, "-", ["linking.processingIRI#4"],
+      "clip-path references are valid iff they resolve to a clipPath element."⟩,
+    ⟨``color_profile_targets, .spec, s, a, "-",
+      ["linking.processingIRI#5", "linking.processingIRI#6", "linking.processingIRI#7"],
+      "color-profile element/property/src references resolve to ICC profiles (or color-profile)."⟩,
+    ⟨``any_resource_targets, .spec, s, a, "-", ["linking.processingIRI#10", "linking.processingIRI#13"],
+      "feImage and image references are valid iff they resolve to any resource."⟩,
+    ⟨``filter_targets, .spec, s, a, "-", ["linking.processingIRI#11", "linking.processingIRI#12"],
+      "filter element/property references are valid iff they resolve to a filter element."⟩,
+    ⟨``gradient_targets, .spec, s, a, "-", ["linking.processingIRI#14", "linking.processingIRI#18"],
+      "Gradient xlink:href is valid iff it resolves to a linearGradient or radialGradient."⟩,
+    ⟨``single_kind_targets, .spec, s, a, "-",
+      ["linking.processingIRI#15", "linking.processingIRI#16", "linking.processingIRI#17",
+       "linking.processingIRI#20"],
+      "marker, mask, pattern and textPath references are valid iff they hit that element kind."⟩,
     ⟨``cursor_and_script_targets, .spec, s, a, "-",
       ["linking.processingIRI#8", "linking.processingIRI#9", "linking.processingIRI#19"],
       "cursor references must resolve to an image provider; script references to script content."⟩ ]

@@ -29,6 +29,19 @@ theorem interpreter_supports_dom_subtree : Sub domSubtree interpreter = true := 
 theorem viewer_renders : Cap.render ∈ viewer ∧ Cap.render ∉ interpreter := by decide
 theorem generator_server_distinct : generator ≠ server := by decide
 
+theorem sub_iff (a b : List Cap) : Sub a b = true ↔ ∀ c ∈ a, c ∈ b := by
+  simp [Sub]
+
+/-- Every requirement of a Conforming SVG Interpreter is a requirement of a Conforming Viewer. -/
+theorem viewer_is_interpreter : ∀ c, c ∈ interpreter → c ∈ viewer :=
+  (sub_iff _ _).mp viewer_extends_interpreter
+
+/-- Hence any program meeting the viewer requirements meets the interpreter requirements. -/
+theorem viewer_program_is_interpreter (caps : List Cap) (h : Sub viewer caps = true) :
+    Sub interpreter caps = true := by
+  rw [sub_iff] at *
+  exact fun c hc => h c (viewer_is_interpreter c hc)
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Conform"
@@ -39,6 +52,10 @@ def laws : List LawEntry :=
       "Conforming viewers satisfy all interpreter requirements."⟩,
     ⟨``interpreter_supports_dom_subtree, .spec, s, f, "-", ["conform.ConformingSVGDOMSubtree", "conform.Introduction"],
       "Interpreters support conforming DOM subtrees."⟩,
+    ⟨``viewer_is_interpreter, .spec, s, f, "-", ["conform.ConformingSVGViewers#1"],
+      "Every interpreter capability is a viewer capability."⟩,
+    ⟨``viewer_program_is_interpreter, .spec, s, f, "-", ["conform.ConformingSVGViewers#1"],
+      "Any program satisfying the viewer requirements is also a conforming interpreter."⟩,
     ⟨``viewer_renders, .spec, s, f, "-", ["conform.ConformingSVGViewers"], "Only viewers must render."⟩,
     ⟨``generator_server_distinct, .spec, s, f, "-", ["conform.ConformingSVGGenerators", "conform.ConformingSVGServers"],
       "Generators and servers are distinct conformance classes."⟩ ]

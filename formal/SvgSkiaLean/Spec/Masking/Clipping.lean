@@ -93,6 +93,48 @@ theorem clip_rect_rules (vp : Rect) (mx my w h : Rat) :
     clipRect vp (some my) (some (mx + w)) (some (my + h)) (some mx) = Rect.create mx my w h := by
   simp [clipRect, Rect.create]
 
+/-! ### Initial clipping path and the UA `overflow` rule, quantified -/
+
+def insideRect (vp : Rect) (p : Point) : Bool :=
+  decide (vp.l ≤ p.x ∧ p.x ≤ vp.r ∧ vp.t ≤ p.y ∧ p.y ≤ vp.b)
+
+/-- Initial clipping path of an SVG document fragment: established (the viewport) when the
+  `svg` is the document root or is embedded in CSS/XSL-laid-out content. -/
+def initialClip (isRoot cssOrXslEmbedded : Bool) (vp : Rect) : Option Rect :=
+  if isRoot || cssOrXslEmbedded then some vp else none
+
+/-- Whether a point of the fragment's content can be painted. -/
+def paintable (clip : Option Rect) (p : Point) : Bool :=
+  match clip with
+  | some r => insideRect r p
+  | none => true
+
+theorem initial_clipping_path_established (isRoot embedded : Bool) (vp : Rect) (p : Point)
+    (h : isRoot = true ∨ embedded = true) :
+    initialClip isRoot embedded vp = some vp ∧
+    paintable (initialClip isRoot embedded vp) p = insideRect vp p := by
+  have : (isRoot || embedded) = true := by rcases h with h | h <;> simp [h]
+  simp [initialClip, paintable, this]
+
+/-- The UA-sheet `overflow` behaviour does not depend on CSS support: an agent without CSS
+  uses the UA default directly, a CSS agent cascades it under (absent) author rules. -/
+def computedOverflow (cssSupported : Bool) (author : Option Overflow) (element : String)
+    (isRoot : Bool) : Overflow :=
+  if cssSupported then author.getD (defaultOverflow element isRoot) else defaultOverflow element isRoot
+
+theorem ua_overflow_without_css (element : String) (isRoot : Bool) :
+    computedOverflow false none element isRoot = computedOverflow true none element isRoot ∧
+    (isRoot = false → (overflowClips (computedOverflow false none element isRoot) = true ↔
+      element ∈ uaOverflowHidden)) := by
+  refine ⟨by simp [computedOverflow], fun hr => ?_⟩
+  subst hr
+  simp only [computedOverflow, Bool.false_eq_true, ite_false, defaultOverflow, Bool.not_false,
+    Bool.true_and]
+  by_cases hm : uaOverflowHidden.contains element = true
+  · simp only [hm, ite_true, overflowClips, true_iff]; simpa using hm
+  · simp only [hm, Bool.false_eq_true, ite_false, overflowClips, false_iff]
+    simpa using hm
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Masking"
@@ -111,6 +153,11 @@ def laws : List LawEntry :=
     ⟨``clip_chain, .spec, s, "spec:masking.html#ClippingPathsIntro", "-",
       ["masking.ClippingPathsIntro", "masking.ClippingPaths"],
       "Clipping is binary and nested clips intersect."⟩,
+    ⟨``initial_clipping_path_established, .spec, s, "spec:masking.html#InitialClippingPath", "-",
+      ["masking.InitialClippingPath#1", "masking.InitialClippingPath"],
+      "A root or CSS/XSL-embedded svg gets an initial clipping path equal to its viewport."⟩,
+    ⟨``ua_overflow_without_css, .spec, s, o, "-", ["styling.UAStyleSheet#2", "property.overflow"],
+      "The UA-sheet overflow behaviour holds without CSS support: exactly the listed elements clip."⟩,
     ⟨``overflow_defaults, .spec, s, o, "-",
       ["masking.InitialClippingPath#1", "styling.UAStyleSheet#1", "styling.UAStyleSheet#2", "masking.OverflowAndClipProperties", "masking.InitialClippingPath", "property.overflow"],
       "UA style sheet makes viewports, pattern and marker clip; standalone roots always clip."⟩,

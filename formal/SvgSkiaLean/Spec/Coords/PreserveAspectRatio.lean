@@ -145,11 +145,37 @@ theorem defer_semantics (own r : PAR) :
 theorem par_ignored_without_viewbox (vp : Viewport) (p q : PAR) :
     viewportTransform none vp p = viewportTransform none vp q := rfl
 
+private theorem lookup_not_defer (a : String) (al : Align) (h : alignKeywords.lookup a = some al) : a ≠ "defer" := by
+  rintro rfl
+  have : alignKeywords.lookup "defer" = none := by decide
+  simp [this] at h
+
+/-- A lone `<align>` token parses iff it is one of the ten `<align>` strings. -/
+theorem parse_par_align_one_of (a : String) :
+    (parsePAR [a]).isSome = (alignKeywords.lookup a).isSome := by
+  by_cases hd : a = "defer"
+  · subst hd; rfl
+  · simp [parsePAR, hd]
+
+/-- After a valid `<align>`, the second token is accepted iff it is `meet` or `slice`. -/
+theorem parse_par_mos_one_of (a m : String) (al : Align) (h : alignKeywords.lookup a = some al) :
+    (parsePAR [a, m]).isSome = true ↔ (m = "meet" ∨ m = "slice") := by
+  have hd := lookup_not_defer a al h
+  by_cases hm : m = "meet"
+  · subst hm; simp [parsePAR, hd, h]
+  · by_cases hs : m = "slice"
+    · subst hs; simp [parsePAR, hd, h]
+    · simp [parsePAR, hd, hm, hs]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Coords"
   let a := "spec:coords.html#PreserveAspectRatioAttribute"
-  [ ⟨``parse_par_examples, .spec, s, a, "-",
+  [ ⟨``parse_par_align_one_of, .spec, s, a, "-", ["coords.PreserveAspectRatioAttribute#4"],
+      "An <align> token is accepted iff it is one of the ten listed strings."⟩,
+    ⟨``parse_par_mos_one_of, .spec, s, a, "-", ["coords.PreserveAspectRatioAttribute#5"],
+      "A <meetOrSlice> token after <align> is accepted iff it is meet or slice."⟩,
+    ⟨``parse_par_examples, .spec, s, a, "-",
       ["coords.PreserveAspectRatioAttribute#4", "coords.PreserveAspectRatioAttribute#5", "coords.PreserveAspectRatioAttribute", "attribute.preserveAspectRatio"],
       "preserveAspectRatio grammar: [defer] <align> [meet|slice], default xMidYMid meet."⟩,
     ⟨``align_keywords_table, .spec, s, a, "-",

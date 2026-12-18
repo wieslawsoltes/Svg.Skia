@@ -97,6 +97,34 @@ def baselineKeywords : List String :=
 theorem baseline_keywords : baselineKeywords.length = 12 ∧ baselineKeywords.Nodup ∧
     baselineKeywords.head? = some "auto" := by decide
 
+/-- Initial inline-progression direction set by `writing-mode`. -/
+inductive InlineDir | ltr | rtl | ttb
+  deriving DecidableEq, Repr
+
+def initialInlineDir (wm : WritingMode) : InlineDir :=
+  if isVertical wm then .ttb else if inlineRtl wm then .rtl else .ltr
+
+/-- Unit advance vector of the current text position (SVG y axis points down). -/
+def InlineDir.vec : InlineDir → Int × Int
+  | .ltr => (1, 0) | .rtl => (-1, 0) | .ttb => (0, 1)
+
+/-- Every `writing-mode` value selects exactly one of left-to-right, right-to-left or
+  top-to-bottom, as the specification lists them. -/
+theorem writing_mode_inline_direction (wm : WritingMode) :
+    (initialInlineDir wm = .ltr ↔ wm = .lrTb ∨ wm = .lr) ∧
+    (initialInlineDir wm = .rtl ↔ wm = .rlTb ∨ wm = .rl) ∧
+    (initialInlineDir wm = .ttb ↔ wm = .tbRl ∨ wm = .tb) := by
+  cases wm <;> decide
+
+/-- The pen moves along the selected direction by the sum of the advances. -/
+def penAfter (d : InlineDir) (advs : List Int) : Int × Int :=
+  (advs.sum * d.vec.1, advs.sum * d.vec.2)
+
+theorem pen_follows_direction (wm : WritingMode) (advs : List Int) :
+    penAfter (initialInlineDir wm) advs =
+      if isVertical wm then (0, advs.sum) else if inlineRtl wm then (-advs.sum, 0) else (advs.sum, 0) := by
+  cases wm <;> simp [penAfter, initialInlineDir, isVertical, inlineRtl, InlineDir.vec]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -108,6 +136,12 @@ def laws : List LawEntry :=
       "text-anchor middle does not depend on direction."⟩,
     ⟨``writing_mode_rules, .spec, s, "spec:text.html#SettingInlineProgressionDirection", "-",
       ["text.SettingInlineProgressionDirection#1", "text.SettingInlineProgressionDirection", "property.writing-mode"],
+      "writing-mode selects horizontal/vertical and left-to-right/right-to-left progression."⟩,
+    ⟨``writing_mode_inline_direction, .spec, s, "spec:text.html#SettingInlineProgressionDirection", "-",
+      ["text.SettingInlineProgressionDirection#1", "property.writing-mode"],
+      "Every writing-mode value selects left-to-right, right-to-left or top-to-bottom progression."⟩,
+    ⟨``pen_follows_direction, .spec, s, "spec:text.html#SettingInlineProgressionDirection", "-",
+      ["text.SettingInlineProgressionDirection#1"],
       "writing-mode selects horizontal/vertical and the inline progression direction."⟩,
     ⟨``orientation_rules, .spec, s, "spec:text.html#GlyphOrientation", "-",
       ["text.GlyphOrientation", "property.glyph-orientation-horizontal",

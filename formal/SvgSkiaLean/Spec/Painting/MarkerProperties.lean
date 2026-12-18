@@ -53,6 +53,37 @@ theorem marker_reference_rules :
     markersDrawn (.valid "a") (.valid "a") (.valid "a") 2 = [(.start, "a"), (.stop, "a")] := by
   decide
 
+/-- The marker property governing vertices of kind `k`. -/
+def refFor (rs rm re : MarkerRef) : MarkerKind → MarkerRef
+  | .start => rs
+  | .mid => rm
+  | .stop => re
+
+/-- Soundness: a marker is drawn at a vertex only through a valid reference of the property
+  governing that vertex, and it is exactly the referenced `marker`; so `none` and invalid
+  references draw nothing. -/
+theorem markers_drawn_sound (rs rm re : MarkerRef) (n : Nat) (k : MarkerKind) (id : String)
+    (h : (k, id) ∈ markersDrawn rs rm re n) : refFor rs rm re k = .valid id := by
+  simp only [markersDrawn, List.mem_filterMap] at h
+  obtain ⟨k', -, hk⟩ := h
+  cases k' <;> simp only at hk <;> split at hk <;> simp only [Option.some.injEq, Prod.mk.injEq,
+    reduceCtorEq] at hk <;> obtain ⟨rfl, rfl⟩ := hk <;> simp_all [refFor]
+
+theorem markers_none_or_invalid_draw_nothing (rs rm re : MarkerRef) (n : Nat) (k : MarkerKind)
+    (h : refFor rs rm re k = .none ∨ refFor rs rm re k = .invalid) (id : String) :
+    (k, id) ∉ markersDrawn rs rm re n := by
+  intro hm
+  have := markers_drawn_sound rs rm re n k id hm
+  rcases h with h | h <;> rw [h] at this <;> cases this
+
+/-- Completeness: a valid reference draws its marker at every vertex it governs. -/
+theorem markers_valid_drawn (rs rm re : MarkerRef) (n : Nat) (k : MarkerKind) (id : String)
+    (hk : k ∈ allMarkers n) (h : refFor rs rm re k = .valid id) :
+    (k, id) ∈ markersDrawn rs rm re n := by
+  simp only [markersDrawn, List.mem_filterMap]
+  refine ⟨k, hk, ?_⟩
+  cases k <;> simp_all [refFor]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Painting"
@@ -66,6 +97,14 @@ def laws : List LawEntry :=
     ⟨``marker_reference_rules, .spec, s, p, "-",
       ["painting.MarkerProperties#1", "painting.MarkerProperties#2", "painting.MarkerProperties#3",
        "painting.MarkerProperties#4", "painting.MarkersIntroduction#1", "linking.processingIRI#15"],
-      "none and invalid marker references draw nothing; valid ones draw at their vertices."⟩ ]
+      "none and invalid marker references draw nothing; valid ones draw at their vertices."⟩,
+    ⟨``markers_drawn_sound, .spec, s, p, "-",
+      ["painting.MarkerProperties#3", "painting.MarkerProperties#2", "painting.MarkerProperties#4"],
+      "For every path: drawn markers are exactly the validly referenced marker elements."⟩,
+    ⟨``markers_none_or_invalid_draw_nothing, .spec, s, p, "-",
+      ["painting.MarkerProperties#2", "painting.MarkerProperties#4", "linking.processingIRI#15"],
+      "none or an invalid marker reference draws no marker at the governed vertices."⟩,
+    ⟨``markers_valid_drawn, .spec, s, p, "-", ["painting.MarkerProperties#3"],
+      "A valid marker reference draws that marker at every vertex it governs."⟩ ]
 
 end SvgSkiaLean.Spec.Painting.MarkerProperties

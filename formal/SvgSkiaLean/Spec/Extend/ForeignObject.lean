@@ -34,6 +34,18 @@ theorem foreign_object_size : sizeStatus (-1) 2 = none ∧ sizeStatus 0 2 = some
     sizeStatus 3 2 = some true := by
   simp only [sizeStatus]; refine ⟨?_, ?_, ?_⟩ <;> (repeat' split) <;> simp_all <;> grind
 
+/-- Size rules for every `width`/`height`: a negative value is an error, zero disables
+  rendering, positive values render. -/
+theorem foreign_object_size_iff (w h : Rat) :
+    (sizeStatus w h = none ↔ (w < 0 ∨ h < 0)) ∧
+    (sizeStatus w h = some true ↔ (0 < w ∧ 0 < h)) := by
+  unfold sizeStatus
+  by_cases hn : w < 0 ∨ h < 0
+  · simp only [hn, ite_true, reduceCtorEq, false_iff]
+    refine ⟨trivial, ?_⟩; grind
+  · simp only [hn, ite_false, reduceCtorEq, Option.some.injEq, decide_eq_true_eq]
+    exact ⟨by simp, trivial⟩
+
 /-- The usual fallback pattern: `switch` picks the `foreignObject` when the extension is
     supported, else the SVG alternative that follows. -/
 theorem switch_fallback (ext : String → Bool) (uri : String) (ul : List String) :
@@ -60,6 +72,9 @@ def laws : List LawEntry :=
       ["extend.ForeignObjectElement#1", "extend.ForeignObjectElement", "element.foreignObject",
        "extend.InterfaceSVGForeignObjectElement", "extend.DOMInterfaces"],
       "foreignObject width/height: negative error, zero disables rendering."⟩,
+    ⟨``foreign_object_size_iff, .spec, s, "spec:extend.html#ForeignObjectElement", "-",
+      ["extend.ForeignObjectElement#1", "element.foreignObject"],
+      "For all sizes: foreignObject is in error iff width or height is negative."⟩,
     ⟨``switch_fallback, .spec, s, "spec:extend.html#AnExample", "-",
       ["extend.AnExample#1", "extend.AnExample", "extend.EmbeddingForeignObjects", "attribute.requiredExtensions"],
       "switch + requiredExtensions selects foreignObject or the SVG fallback."⟩,

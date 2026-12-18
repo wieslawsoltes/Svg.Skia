@@ -3,6 +3,7 @@ import SvgSkiaLean.Spec.Implnote.ArcConversion
 import SvgSkiaLean.Spec.Implnote.ArcConversionEndpointToCenter
 import SvgSkiaLean.Spec.Implnote.ErrorProcessing
 import SvgSkiaLean.Spec.Implnote.PathElementImplementationNotes
+import SvgSkiaLean.Spec.Implnote.PathElementImplementationNotesPart2
 import SvgSkiaLean.Spec.Implnote.PrintingImplementationNotes
 import SvgSkiaLean.Spec.Implnote.ProcessingRules
 import SvgSkiaLean.Spec.Implnote.RangeClamping

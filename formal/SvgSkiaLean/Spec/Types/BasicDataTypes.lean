@@ -79,9 +79,56 @@ theorem attr_angle_examples :
     attrAngleUnit [] = some .deg ∧ attrAngleUnit "grad".toList = some .grad ∧
     attrAngleUnit "DEG".toList = none := by decide
 
+private theorem units_lower (u : List Char) (h : u ∈ units) : u.map lowerAscii = u := by
+  simp only [units, List.map_cons, List.map_nil, List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+
+/-- Presentation attribute `<length>`: the suffix is absent (user units) or one of the listed
+  unit identifiers, which are all lower case; every listed identifier is accepted. -/
+theorem attr_length_pattern (suffix : List Char) (u : LengthUnit) :
+    (attrUnit suffix = some u →
+      (suffix = [] ∧ u = .user) ∨ (suffix ∈ units ∧ u = .unit suffix ∧ suffix.map lowerAscii = suffix)) ∧
+    (suffix ∈ units → attrUnit suffix = some (.unit suffix)) := by
+  constructor
+  · intro h
+    unfold attrUnit at h
+    by_cases h0 : suffix = []
+    · simp_all
+    · right
+      by_cases hm : units.contains suffix = true
+      · simp only [h0, hm, ite_true, ite_false, Option.some.injEq] at h
+        have hm' : suffix ∈ units := by simpa using hm
+        exact ⟨hm', h.symm, units_lower _ hm'⟩
+      · have hm' : suffix ∉ units := by simpa using hm
+        simp [h0, hm'] at h
+  · intro hm
+    have h0 : suffix ≠ [] := by intro e; subst e; simp [units] at hm
+    simp [attrUnit, h0, hm]
+
+/-- Style-sheet `<length>`: a unit is required for every non-zero value; given units are matched
+  case-insensitively against the listed identifiers. -/
+theorem css_length_pattern (suffix : List Char) (isZero : Bool) (u : List Char) :
+    (cssUnit [] isZero = some .user ↔ isZero = true) ∧
+    (cssUnit suffix isZero = some (.unit u) → u ∈ units ∧ suffix.map lowerAscii = u) := by
+  refine ⟨by cases isZero <;> simp [cssUnit], fun h => ?_⟩
+  unfold cssUnit at h
+  by_cases h0 : suffix = []
+  · subst h0; cases isZero <;> simp at h
+  · by_cases hm : units.contains (suffix.map lowerAscii) = true
+    · simp only [h0, hm, ite_true, ite_false, Option.some.injEq, LengthUnit.unit.injEq] at h
+      subst h; exact ⟨by simpa using hm, rfl⟩
+    · have hm' : suffix.map lowerAscii ∉ units := by simpa using hm
+      simp [h0, hm'] at h
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
-  [ ⟨``length_syntax, .spec, "Spec/Types", "spec:types.html#BasicDataTypes", "-",
+  [ ⟨``attr_length_pattern, .spec, "Spec/Types", "spec:types.html#BasicDataTypes", "-",
+      ["types.BasicDataTypes#7", "types.BasicDataTypes#8"],
+      "For every suffix: attribute lengths take no unit (user units) or a lower-case identifier."⟩,
+    ⟨``css_length_pattern, .spec, "Spec/Types", "spec:types.html#BasicDataTypes", "-",
+      ["types.BasicDataTypes#5", "types.BasicDataTypes#6"],
+      "For every suffix: CSS lengths need a unit unless zero; units match case-insensitively."⟩,
+    ⟨``length_syntax, .spec, "Spec/Types", "spec:types.html#BasicDataTypes", "-",
       ["types.BasicDataTypes#5", "types.BasicDataTypes#6", "types.BasicDataTypes#7",
        "types.BasicDataTypes#8"],
       "Length units: lower-case in presentation attributes (none = user units); CSS needs a unit."⟩,

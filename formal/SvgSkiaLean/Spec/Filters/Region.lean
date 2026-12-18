@@ -119,6 +119,27 @@ def backgroundAvailable (chain : List Bool) : Bool := chain.any id
 theorem background_needs_new : backgroundAvailable [false, false] = false ∧
     backgroundAvailable [false, true, false] = true := by decide
 
+/-- Content must explicitly opt in: without an `enable-background: new` ancestor the background
+  image is never available, and any such ancestor makes it available. -/
+theorem background_requires_explicit_new (pre post : List Bool) :
+    ((∀ b ∈ pre, b = false) → backgroundAvailable pre = false) ∧
+    backgroundAvailable (pre ++ true :: post) = true := by
+  refine ⟨fun h => ?_, by simp [backgroundAvailable]⟩
+  simp only [backgroundAvailable, List.any_eq_false, id_eq]
+  intro b hb; simp [h b hb]
+
+/-- `BackgroundImage` input: the accumulated background if enabled, else transparent black. -/
+def backgroundInput {Img : Type} (chain : List Bool) (accumulated transparent : Img) : Img :=
+  if backgroundAvailable chain then accumulated else transparent
+
+theorem background_input_rules {Img : Type} (chain : List Bool) (acc tr : Img) :
+    ((∀ b ∈ chain, b = false) → backgroundInput chain acc tr = tr) ∧
+    (true ∈ chain → backgroundInput chain acc tr = acc) := by
+  refine ⟨fun h => ?_, fun h => ?_⟩
+  · simp [backgroundInput, (background_requires_explicit_new chain []).1 h]
+  · obtain ⟨pre, post, rfl⟩ := List.append_of_mem h
+    simp [backgroundInput, (background_requires_explicit_new pre post).2]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Filters"
@@ -149,6 +170,12 @@ def laws : List LawEntry :=
       "The default union subregion contains every referenced subregion."⟩,
     ⟨``background_needs_new, .spec, s, "spec:filters.html#AccessingBackgroundImage", "-",
       ["filters.AccessingBackgroundImage#1", "filters.AccessingBackgroundImage", "property.enable-background"],
-      "BackgroundImage is only available below enable-background:new."⟩ ]
+      "BackgroundImage is only available below enable-background:new."⟩,
+    ⟨``background_requires_explicit_new, .spec, s, "spec:filters.html#AccessingBackgroundImage", "-",
+      ["filters.AccessingBackgroundImage#1", "property.enable-background"],
+      "For every ancestor chain: background access needs an explicit enable-background:new."⟩,
+    ⟨``background_input_rules, .spec, s, "spec:filters.html#AccessingBackgroundImage", "-",
+      ["filters.AccessingBackgroundImage#1"],
+      "BackgroundImage is the accumulated background only when explicitly enabled."⟩ ]
 
 end SvgSkiaLean.Spec.Filters.Region

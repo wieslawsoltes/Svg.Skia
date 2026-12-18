@@ -5,7 +5,11 @@
 extract_spec_statements.py).
 
 Spec axis (all statements, no exceptions): every statement must be formalized by >= 1
-registered `.spec` law (build/laws-manifest.json) whose specRefs cite the statement's exact id.
+registered `.spec` law (build/laws-manifest.json) whose specRefs cite the statement's exact id,
+and at least one of those citing laws must be *quantified* (manifest field `quantified`, set by
+Audit.lean: the theorem is a pi type with an explicit/implicit binder over data, i.e. a general
+theorem rather than a closed proposition about literals). A statement cited only by closed
+examples is an error.
 
 Implementation axis: `spec_statement_dispositions.json` records, for each statement id, how the
 Svg.Skia core and rendering libraries discharge it:
@@ -55,9 +59,12 @@ def main() -> int:
     refs = {law["theorem"]: set(law.get("specRefs", [])) for law in laws}
     kinds = {law["theorem"]: law.get("kind") for law in laws}
     spec_cited: set[str] = set()
+    spec_quantified: set[str] = set()
     for law in laws:
         if law.get("kind") == "spec":
             spec_cited.update(law.get("specRefs", []))
+            if law.get("quantified") is True:
+                spec_quantified.update(law.get("specRefs", []))
     errors: list[str] = []
     counts: collections.Counter = collections.Counter()
     per_page: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
@@ -65,12 +72,17 @@ def main() -> int:
     for extra in sorted(set(dispositions) - known):
         errors.append(f"{extra}: disposition for unknown statement")
     spec_missing = 0
+    spec_closed_only = 0
     for st in statements:
         sid, page = st["id"], st["section"].split(".")[0]
         if sid not in spec_cited:
             errors.append(f"{sid}: no .spec law cites this statement id (spec axis)")
             spec_missing += 1
             per_page[page]["nospec"] += 1
+        elif sid not in spec_quantified:
+            errors.append(f"{sid}: only closed (unquantified) .spec laws cite this statement id (spec axis)")
+            spec_closed_only += 1
+            per_page[page]["closed"] += 1
         d = dispositions.get(sid)
         if d is None:
             errors.append(f"{sid}: no disposition")
@@ -106,18 +118,20 @@ def main() -> int:
         else:
             errors.append(f"{sid}: unknown disposition {kind!r}")
     if args.summary or errors:
-        print(f"{'page':12} {'impl':>6} {'scope':>6} {'unsup':>6} {'miss':>5} {'nospec':>7}")
+        print(f"{'page':12} {'impl':>6} {'scope':>6} {'unsup':>6} {'miss':>5} {'nospec':>7} {'closed':>7}")
         for page in sorted(per_page):
             c = per_page[page]
-            print(f"{page:12} {c['implemented']:6} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5} {c['nospec']:7}")
-    for e in errors[:200]:
+            print(f"{page:12} {c['implemented']:6} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5} {c['nospec']:7} {c['closed']:7}")
+    for e in errors[:1000]:
         print(f"[spec-statements] {e}")
     if args.json:
         pathlib.Path(args.json).write_text(json.dumps(
-            {"total": len(statements), "specFormalized": len(statements) - spec_missing, **counts}, indent=1))
+            {"total": len(statements), "specFormalized": len(statements) - spec_missing,
+             "specQuantified": len(statements) - spec_missing - spec_closed_only, **counts}, indent=1))
     ok = not errors
     print(f"[spec-statements] {'PASS' if ok else 'FAIL'}: {len(statements)} normative statements — "
-          f"spec axis {len(statements) - spec_missing}/{len(statements)} formalized; implementation axis "
+          f"spec axis {len(statements) - spec_missing}/{len(statements)} formalized "
+          f"({len(statements) - spec_missing - spec_closed_only} with quantified theorems); implementation axis "
           f"{counts['implemented']} implemented (proved), {counts['out-of-scope']} out of scope, "
           f"{counts['unsupported']} unsupported (tracked), {counts['missing']} missing; {len(errors)} errors")
     return 0 if ok else 1

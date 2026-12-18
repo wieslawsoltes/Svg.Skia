@@ -49,6 +49,32 @@ theorem blink_optional (ds : List Decoration) :
   refine ⟨fun d hd hb => by simp [drawnDecorations, hd, hb], by simp [drawnDecorations], ?_⟩
   simp [drawnDecorations]
 
+/-- Drawing sequence for a text run carrying decorations `ds`. -/
+def drawSequence (ds : List Decoration) : List Layer :=
+  (if Decoration.underline ∈ ds then [Layer.underline] else []) ++
+  (if Decoration.overline ∈ ds then [Layer.overline] else []) ++ [Layer.fill, Layer.stroke] ++
+  (if Decoration.lineThrough ∈ ds then [Layer.lineThrough] else [])
+
+/-- For every set of decorations: underline/overline (if any) come before the text fill and
+  stroke, line-through (if any) after them. -/
+theorem decoration_drawing_order (ds : List Decoration) :
+    ∃ pre post, drawSequence ds = pre ++ Layer.fill :: Layer.stroke :: post ∧
+      (∀ x ∈ pre, x = .underline ∨ x = .overline) ∧ (∀ x ∈ post, x = .lineThrough) ∧
+      (Decoration.underline ∈ ds → Layer.underline ∈ pre) ∧
+      (Decoration.overline ∈ ds → Layer.overline ∈ pre) ∧
+      (Decoration.lineThrough ∈ ds ↔ post = [.lineThrough]) := by
+  refine ⟨(if Decoration.underline ∈ ds then [Layer.underline] else []) ++
+    (if Decoration.overline ∈ ds then [Layer.overline] else []),
+    if Decoration.lineThrough ∈ ds then [Layer.lineThrough] else [], ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · simp [drawSequence]
+  · intro x hx
+    by_cases hu : Decoration.underline ∈ ds <;> by_cases ho : Decoration.overline ∈ ds <;>
+      simp_all
+  · intro x hx; by_cases hl : Decoration.lineThrough ∈ ds <;> simp_all
+  · intro h; simp [h]
+  · intro h; simp [h]
+  · by_cases hl : Decoration.lineThrough ∈ ds <;> simp [hl]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -59,6 +85,10 @@ def laws : List LawEntry :=
       "Underline/overline below the text fill and stroke; line-through above them."⟩,
     ⟨``line_through_drawn_last, .spec, s, a, "-", ["text.TextDecorationProperties#4"],
       "Line-through is drawn last (also in Svg.Skia's default text paint order)."⟩,
+    ⟨``decoration_drawing_order, .spec, s, a, "-",
+      ["text.TextDecorationProperties#2", "text.TextDecorationProperties#3",
+       "text.TextDecorationProperties#4"],
+      "For every decoration set: underline/overline before fill and stroke, line-through after."⟩,
     ⟨``blink_optional, .spec, "Spec/Text", "spec:text.html#TextDecorationProperties", "-",
       ["text.TextDecorationProperties#1"],
       "Viewers may omit blink; all other decorations are still drawn."⟩ ]
