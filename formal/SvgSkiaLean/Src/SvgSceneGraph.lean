@@ -13,9 +13,13 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm
 import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler
 import SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
@@ -115,6 +119,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathLengths
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSamples
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSampling
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSegments
@@ -131,6 +136,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeBoxes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeFunctions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeIntervals
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeTextAreas
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapedAdvances
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSharedClusters
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSharedLayoutCore
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSharedLineAdvances
@@ -146,6 +152,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDrawing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextMeasurement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathCursor
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathDrawing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathFlowLines
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathOffsets
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathRuns

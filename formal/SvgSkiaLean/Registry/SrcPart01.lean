@@ -205,9 +205,13 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm
 import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler
 import SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
@@ -246,10 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInlineStyle
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextLighting
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextPrimitiveParams
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -460,9 +460,13 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier.laws,
@@ -500,11 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextFeImageTransform.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInitialize.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInlineStyle.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextLighting.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextMerge.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextPrimitiveParams.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextInputs.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01
