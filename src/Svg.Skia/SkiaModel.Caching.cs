@@ -41,18 +41,132 @@ public partial class SkiaModel
         public int GetHashCode(T obj) => RuntimeHelpers.GetHashCode(obj);
     }
 
+    /// <summary>
+    /// Revision fingerprint: keyed SipHash-1-3 over the 32-bit hashes of the added values, with a per-process random
+    /// key. The former <c>(h * 397) ^ x</c> combiner admitted constructible, key-independent collisions (flipping bit 31
+    /// of two consecutive values cancels), so crafted content could validate a stale native object; with a secret key
+    /// a collision cannot be built offline and only occurs by chance (2^-32 per comparison).
+    /// </summary>
     private struct RevisionBuilder
     {
-        private int _hash;
+        private static readonly ulong s_key0;
+        private static readonly ulong s_key1;
+
+        private ulong _v0;
+        private ulong _v1;
+        private ulong _v2;
+        private ulong _v3;
+        private ulong _pending;
+        private int _words;
+        private bool _initialized;
+
+        static RevisionBuilder()
+        {
+            // Guid.NewGuid draws from the platform's secure random source on every target (desktop, mobile, WASM).
+            var key = Guid.NewGuid().ToByteArray();
+
+            s_key0 = BitConverter.ToUInt64(key, 0);
+            s_key1 = BitConverter.ToUInt64(key, 8);
+        }
 
         public void Add<T>(T value)
         {
-            _hash = unchecked((_hash * 397) ^ EqualityComparer<T>.Default.GetHashCode(value!));
+            if (value is double d)
+            {
+                var bits = BitConverter.DoubleToInt64Bits(d);
+                AddWord(unchecked((uint)bits));
+                AddWord(unchecked((uint)(bits >> 32)));
+                return;
+            }
+
+            if (value is long l)
+            {
+                AddWord(unchecked((uint)l));
+                AddWord(unchecked((uint)(l >> 32)));
+                return;
+            }
+
+            if (value is ulong u)
+            {
+                AddWord(unchecked((uint)u));
+                AddWord(unchecked((uint)(u >> 32)));
+                return;
+            }
+
+            AddWord(unchecked((uint)EqualityComparer<T>.Default.GetHashCode(value!)));
         }
 
         public int ToRevision()
         {
-            return _hash;
+            EnsureInitialized();
+            var last = ((ulong)(uint)(_words * 4) << 56) | ((_words & 1) == 1 ? _pending : 0UL);
+            var v0 = _v0;
+            var v1 = _v1;
+            var v2 = _v2;
+            var v3 = _v3 ^ last;
+            Round(ref v0, ref v1, ref v2, ref v3);
+            v0 ^= last;
+            v2 ^= 0xff;
+            Round(ref v0, ref v1, ref v2, ref v3);
+            Round(ref v0, ref v1, ref v2, ref v3);
+            Round(ref v0, ref v1, ref v2, ref v3);
+            var hash = v0 ^ v1 ^ v2 ^ v3;
+            return unchecked((int)(hash ^ (hash >> 32)));
+        }
+
+        private void AddWord(uint word)
+        {
+            EnsureInitialized();
+            if ((_words & 1) == 0)
+            {
+                _pending = word;
+            }
+            else
+            {
+                var m = _pending | ((ulong)word << 32);
+                _v3 ^= m;
+                Round(ref _v0, ref _v1, ref _v2, ref _v3);
+                _v0 ^= m;
+            }
+
+            _words++;
+        }
+
+        private void EnsureInitialized()
+        {
+            if (_initialized)
+            {
+                return;
+            }
+
+            _v0 = s_key0 ^ 0x736f6d6570736575UL;
+            _v1 = s_key1 ^ 0x646f72616e646f6dUL;
+            _v2 = s_key0 ^ 0x6c7967656e657261UL;
+            _v3 = s_key1 ^ 0x7465646279746573UL;
+            _initialized = true;
+        }
+
+        private static ulong RotateLeft(ulong value, int count) => (value << count) | (value >> (64 - count));
+
+        private static void Round(ref ulong v0, ref ulong v1, ref ulong v2, ref ulong v3)
+        {
+            unchecked
+            {
+                v0 += v1;
+                v1 = RotateLeft(v1, 13);
+                v1 ^= v0;
+                v0 = RotateLeft(v0, 32);
+                v2 += v3;
+                v3 = RotateLeft(v3, 16);
+                v3 ^= v2;
+                v0 += v3;
+                v3 = RotateLeft(v3, 21);
+                v3 ^= v0;
+                v2 += v1;
+                v1 = RotateLeft(v1, 17);
+                v1 ^= v2;
+                v2 = RotateLeft(v2, 32);
+            }
         }
     }
 

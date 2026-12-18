@@ -102,6 +102,29 @@ public class PerformanceFindingsTests
         Assert.NotSame(third, fourth);
     }
 
+    private static int Revision(params int[] values)
+    {
+        var type = typeof(SkiaModel).GetNestedType("RevisionBuilder", BindingFlags.NonPublic)!;
+        var builder = Activator.CreateInstance(type)!;
+        var add = type.GetMethod("Add")!.MakeGenericMethod(typeof(int));
+        foreach (var value in values)
+        {
+            add.Invoke(builder, new object[] { value });
+        }
+
+        return (int)type.GetMethod("ToRevision")!.Invoke(builder, null)!;
+    }
+
+    [Fact]
+    public void RevisionBuilder_ResistsTheFormerBit31Collision()
+    {
+        // The former combiner (h * 397) ^ x collided for (a, b) and (a ^ 2^31, b ^ 2^31) whatever the start state.
+        const int a = 0x1234567;
+        const int b = 0x7654321;
+        Assert.NotEqual(Revision(a, b), Revision(a ^ int.MinValue, b ^ int.MinValue));
+        Assert.Equal(Revision(a, b), Revision(a, b));
+    }
+
     private static int[] Address(SvgElement element)
     {
         var type = typeof(SvgElement).Assembly.GetType("Svg.SvgElementAddress", throwOnError: true)!;

@@ -29,6 +29,6 @@ def laws : List LawEntry :=
   let s := "Performance/ShimSkiaSharp/PathBoundsCache"
   let f := "src/ShimSkiaSharp/SKPath.cs"
   [ ⟨``cache_amortizes, .perf, s, f, "L486-L506", [], "Version-cached path bounds amortise k queries to n + k - 1 work."⟩,
-    ⟨``poly_paths_never_amortize, .perf, s, f, "L641-L657", [], "PERF: AddPoly paths disable the bounds cache (k*n work)."⟩ ]
+    ⟨``poly_paths_never_amortize, .perf, s, f, "L641-L657", [], "AddPoly paths recompute bounds: their point lists can be edited in place without a version bump, so any valid cache would read every point (RevisionHashing.in_place_detection_reads_every_byte); recomputing costs the same."⟩ ]
 
 end SvgSkiaLean.Performance.ShimSkiaSharp.PathBoundsCache

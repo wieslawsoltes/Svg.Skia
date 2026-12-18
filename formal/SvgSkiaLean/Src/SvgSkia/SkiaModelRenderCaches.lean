@@ -239,15 +239,15 @@ def laws : List LawEntry :=
     ⟨``uncacheable_picture_not_reusable, .impl, s, g, "L342-L388", [], "Uncacheable pictures are not reusable."⟩,
     ⟨``unregister_null_noop, .impl, s, g, "L414-L425", [], "Unregistering null does nothing."⟩,
     ⟨``unregister_removes, .memory, s, g, "L414-L425", [], "Unregistered pictures are dropped."⟩,
-    ⟨``triangle_fourth_zero, .impl, s, k, "L195-L208", [], "Triangle keys zero the fourth point."⟩,
-    ⟨``font_size_change_misses, .impl, s, k, "L159-L168", [], "Font signatures compare the size."⟩,
-    ⟨``other_type_not_equal, .impl, s, k, "L108-L111", [], "Keys never equal other types."⟩,
-    ⟨``signature_captures_handle, .impl, s, k, "L140-L149", [], "Font signatures capture the typeface handle."⟩,
-    ⟨``boxed_self_equal, .impl, s, k, "L170-L173", [], "Boxed signatures equal themselves."⟩,
-    ⟨``fill_type_distinguishes_polys, .impl, s, k, "L222-L235", [], "Polygon keys compare the fill type."⟩,
-    ⟨``shaped_signature_boxed_other, .impl, s, k, "L301-L304", [], "Shaped signatures never equal other types."⟩,
-    ⟨``boxed_matches_typed, .impl, s, k, "L237-L240", [], "Boxed equality agrees with typed equality."⟩,
-    ⟨``kerning_change_misses, .impl, s, k, "L293-L316", ["property.kerning"], "Shaped text signatures compare font-kerning."⟩,
-    ⟨``layout_key_text_matters, .impl, s, k, "L344-L353", [], "Layout keys compare the text."⟩ ]
+    ⟨``triangle_fourth_zero, .impl, s, k, "L309-L322", [], "Triangle keys zero the fourth point."⟩,
+    ⟨``font_size_change_misses, .impl, s, k, "L273-L282", [], "Font signatures compare the size."⟩,
+    ⟨``other_type_not_equal, .impl, s, k, "L222-L225", [], "Keys never equal other types."⟩,
+    ⟨``signature_captures_handle, .impl, s, k, "L254-L263", [], "Font signatures capture the typeface handle."⟩,
+    ⟨``boxed_self_equal, .impl, s, k, "L284-L287", [], "Boxed signatures equal themselves."⟩,
+    ⟨``fill_type_distinguishes_polys, .impl, s, k, "L336-L349", [], "Polygon keys compare the fill type."⟩,
+    ⟨``shaped_signature_boxed_other, .impl, s, k, "L415-L418", [], "Shaped signatures never equal other types."⟩,
+    ⟨``boxed_matches_typed, .impl, s, k, "L351-L354", [], "Boxed equality agrees with typed equality."⟩,
+    ⟨``kerning_change_misses, .impl, s, k, "L407-L430", ["property.kerning"], "Shaped text signatures compare font-kerning."⟩,
+    ⟨``layout_key_text_matters, .impl, s, k, "L458-L467", [], "Layout keys compare the text."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelRenderCaches

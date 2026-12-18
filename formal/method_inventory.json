@@ -32568,8 +32568,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Caching.cs": {
-      "sha256": "4998165ab1c143886885f10ce7ace2e183336fc9f47f917c438451cfc870e640",
-      "lines": 571,
+      "sha256": "a949e38fd4c86a859a1b2ab0fd42df3d22d333f6198b8c2746b8c3b5251d3571",
+      "lines": 685,
       "methods": [
         {
           "name": "SkiaModel.PictureReferenceEqualityComparer.Equals",
@@ -32596,243 +32596,273 @@
           "decisions": 0
         },
         {
-          "name": "SkiaModel.RevisionBuilder.Add",
-          "start": 48,
-          "end": 51,
+          "name": "SkiaModel.RevisionBuilder.RevisionBuilder.ctor",
+          "start": 63,
+          "end": 70,
           "decisions": 0
         },
         {
+          "name": "SkiaModel.RevisionBuilder.Add",
+          "start": 72,
+          "end": 97,
+          "decisions": 3
+        },
+        {
           "name": "SkiaModel.RevisionBuilder.ToRevision",
-          "start": 53,
-          "end": 56,
+          "start": 99,
+          "end": 115,
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.RevisionBuilder.AddWord",
+          "start": 117,
+          "end": 133,
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.RevisionBuilder.EnsureInitialized",
+          "start": 135,
+          "end": 147,
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.RevisionBuilder.RotateLeft",
+          "start": 149,
+          "end": 149,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.RevisionBuilder.Round",
+          "start": 151,
+          "end": 170,
           "decisions": 0
         },
         {
           "name": "SkiaModel.RevisionVisitedSetLease.RevisionVisitedSetLease.ctor",
-          "start": 61,
-          "end": 64,
+          "start": 175,
+          "end": 178,
           "decisions": 0
         },
         {
           "name": "SkiaModel.RevisionVisitedSetLease.Dispose",
-          "start": 68,
-          "end": 78,
+          "start": 182,
+          "end": 192,
           "decisions": 1
         },
         {
           "name": "SkiaModel.TypefaceKey.TypefaceKey.ctor",
-          "start": 83,
-          "end": 93,
+          "start": 197,
+          "end": 207,
           "decisions": 0
         },
         {
           "name": "SkiaModel.TypefaceKey.Equals",
-          "start": 100,
-          "end": 106,
+          "start": 214,
+          "end": 220,
           "decisions": 3
         },
         {
           "name": "SkiaModel.TypefaceKey.Equals",
-          "start": 108,
-          "end": 111,
+          "start": 222,
+          "end": 225,
           "decisions": 1
         },
         {
           "name": "SkiaModel.TypefaceKey.GetHashCode",
-          "start": 113,
-          "end": 123,
+          "start": 227,
+          "end": 237,
           "decisions": 1
         },
         {
           "name": "SkiaModel.TypefaceResolution.TypefaceResolution.ctor",
-          "start": 128,
-          "end": 132,
+          "start": 242,
+          "end": 246,
           "decisions": 0
         },
         {
           "name": "SkiaModel.FontSignature.FontSignature.ctor",
-          "start": 140,
-          "end": 149,
+          "start": 254,
+          "end": 263,
           "decisions": 1
         },
         {
           "name": "SkiaModel.FontSignature.Equals",
-          "start": 159,
-          "end": 168,
+          "start": 273,
+          "end": 282,
           "decisions": 6
         },
         {
           "name": "SkiaModel.FontSignature.Equals",
-          "start": 170,
-          "end": 173,
+          "start": 284,
+          "end": 287,
           "decisions": 1
         },
         {
           "name": "SkiaModel.FontSignature.GetHashCode",
-          "start": 175,
-          "end": 188,
+          "start": 289,
+          "end": 302,
           "decisions": 0
         },
         {
           "name": "SkiaModel.SmallPolyPathCacheKey.SmallPolyPathCacheKey.ctor",
-          "start": 195,
-          "end": 208,
+          "start": 309,
+          "end": 322,
           "decisions": 2
         },
         {
           "name": "SkiaModel.SmallPolyPathCacheKey.Equals",
-          "start": 222,
-          "end": 235,
+          "start": 336,
+          "end": 349,
           "decisions": 10
         },
         {
           "name": "SkiaModel.SmallPolyPathCacheKey.Equals",
-          "start": 237,
-          "end": 240,
+          "start": 351,
+          "end": 354,
           "decisions": 1
         },
         {
           "name": "SkiaModel.SmallPolyPathCacheKey.GetHashCode",
-          "start": 242,
-          "end": 259,
+          "start": 356,
+          "end": 373,
           "decisions": 0
         },
         {
           "name": "SkiaModel.PositionedTextCache.PositionedTextCache.ctor",
-          "start": 264,
-          "end": 268,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.ShapedTextSignature.ShapedTextSignature.ctor",
-          "start": 276,
-          "end": 286,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.ShapedTextSignature.Equals",
-          "start": 293,
-          "end": 299,
-          "decisions": 3
-        },
-        {
-          "name": "SkiaModel.ShapedTextSignature.Equals",
-          "start": 301,
-          "end": 304,
-          "decisions": 1
-        },
-        {
-          "name": "SkiaModel.ShapedTextSignature.GetHashCode",
-          "start": 306,
-          "end": 316,
-          "decisions": 3
-        },
-        {
-          "name": "SkiaModel.ShapedTextCache.ShapedTextCache.ctor",
-          "start": 321,
-          "end": 326,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.ShapedTextLayoutCacheKey.ShapedTextLayoutCacheKey.ctor",
-          "start": 335,
-          "end": 339,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.ShapedTextLayoutCacheKey.Equals",
-          "start": 344,
-          "end": 348,
-          "decisions": 1
-        },
-        {
-          "name": "SkiaModel.ShapedTextLayoutCacheKey.Equals",
-          "start": 350,
-          "end": 353,
-          "decisions": 1
-        },
-        {
-          "name": "SkiaModel.ShapedTextLayoutCacheKey.GetHashCode",
-          "start": 355,
-          "end": 361,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.NativePaintCacheEntry.NativePaintCacheEntry.ctor",
-          "start": 366,
-          "end": 370,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.NativePathCacheEntry.NativePathCacheEntry.ctor",
           "start": 378,
           "end": 382,
           "decisions": 0
         },
         {
-          "name": "SkiaModel.NativeImageCacheEntry.NativeImageCacheEntry.ctor",
+          "name": "SkiaModel.ShapedTextSignature.ShapedTextSignature.ctor",
           "start": 390,
-          "end": 396,
+          "end": 400,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.ShapedTextSignature.Equals",
+          "start": 407,
+          "end": 413,
+          "decisions": 3
+        },
+        {
+          "name": "SkiaModel.ShapedTextSignature.Equals",
+          "start": 415,
+          "end": 418,
           "decisions": 1
         },
         {
-          "name": "SkiaModel.NativeImageCacheEntry.Matches",
-          "start": 410,
-          "end": 418,
-          "decisions": 4
+          "name": "SkiaModel.ShapedTextSignature.GetHashCode",
+          "start": 420,
+          "end": 430,
+          "decisions": 3
         },
         {
-          "name": "SkiaModel.NativeShaderCacheEntry.NativeShaderCacheEntry.ctor",
-          "start": 423,
-          "end": 427,
-          "decisions": 0
-        },
-        {
-          "name": "SkiaModel.NativeColorFilterCacheEntry.NativeColorFilterCacheEntry.ctor",
+          "name": "SkiaModel.ShapedTextCache.ShapedTextCache.ctor",
           "start": 435,
-          "end": 439,
+          "end": 440,
           "decisions": 0
         },
         {
-          "name": "SkiaModel.NativePathEffectCacheEntry.NativePathEffectCacheEntry.ctor",
-          "start": 447,
-          "end": 451,
+          "name": "SkiaModel.ShapedTextLayoutCacheKey.ShapedTextLayoutCacheKey.ctor",
+          "start": 449,
+          "end": 453,
           "decisions": 0
         },
         {
-          "name": "SkiaModel.NativeImageFilterCacheEntry.NativeImageFilterCacheEntry.ctor",
-          "start": 459,
-          "end": 463,
-          "decisions": 0
+          "name": "SkiaModel.ShapedTextLayoutCacheKey.Equals",
+          "start": 458,
+          "end": 462,
+          "decisions": 1
         },
         {
-          "name": "SkiaModel.NativePictureCacheEntry.NativePictureCacheEntry.ctor",
-          "start": 471,
+          "name": "SkiaModel.ShapedTextLayoutCacheKey.Equals",
+          "start": 464,
+          "end": 467,
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.ShapedTextLayoutCacheKey.GetHashCode",
+          "start": 469,
           "end": 475,
           "decisions": 0
         },
         {
+          "name": "SkiaModel.NativePaintCacheEntry.NativePaintCacheEntry.ctor",
+          "start": 480,
+          "end": 484,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativePathCacheEntry.NativePathCacheEntry.ctor",
+          "start": 492,
+          "end": 496,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativeImageCacheEntry.NativeImageCacheEntry.ctor",
+          "start": 504,
+          "end": 510,
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.NativeImageCacheEntry.Matches",
+          "start": 524,
+          "end": 532,
+          "decisions": 4
+        },
+        {
+          "name": "SkiaModel.NativeShaderCacheEntry.NativeShaderCacheEntry.ctor",
+          "start": 537,
+          "end": 541,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativeColorFilterCacheEntry.NativeColorFilterCacheEntry.ctor",
+          "start": 549,
+          "end": 553,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativePathEffectCacheEntry.NativePathEffectCacheEntry.ctor",
+          "start": 561,
+          "end": 565,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativeImageFilterCacheEntry.NativeImageFilterCacheEntry.ctor",
+          "start": 573,
+          "end": 577,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.NativePictureCacheEntry.NativePictureCacheEntry.ctor",
+          "start": 585,
+          "end": 589,
+          "decisions": 0
+        },
+        {
           "name": "SkiaModel.CanCacheRenderPaint",
-          "start": 507,
-          "end": 513,
+          "start": 621,
+          "end": 627,
           "decisions": 3
         },
         {
           "name": "SkiaModel.CanCacheShapedTextLayout",
-          "start": 515,
-          "end": 518,
+          "start": 629,
+          "end": 632,
           "decisions": 0
         },
         {
           "name": "SkiaModel.TryGetCachedShapedTextLayout",
-          "start": 520,
-          "end": 542,
+          "start": 634,
+          "end": 656,
           "decisions": 2
         },
         {
           "name": "SkiaModel.CacheShapedTextLayout",
-          "start": 544,
-          "end": 569,
+          "start": 658,
+          "end": 683,
           "decisions": 3
         }
       ]

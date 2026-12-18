@@ -112,11 +112,10 @@
       "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.snapshot_validation_exact"
     },
     {
-      "id": "skia.caching.revision_combiner",
+      "id": "skia.caching.revision_siphash_absorb",
       "file": "src/Svg.Skia/SkiaModel.Caching.cs",
-      "pattern": "_hash = unchecked\\(\\(_hash \\* (\\d+)\\) \\^ ",
-      "expected": "397",
-      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.revision_collision_constructible"
+      "pattern": "_v3 \\^= m;\\s*Round\\(ref _v0, ref _v1, ref _v2, ref _v3\\);\\s*_v0 \\^= m;",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRevisionSipHash.sip24_reference_vectors"
     },
     {
       "id": "skia.caching.shaped_text_limit",
@@ -2673,6 +2672,12 @@
       "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs",
       "pattern": "var childTrimLeadingWhitespace = trimLeadingWhitespace \\|\\| previousEndedWithSpace;",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextWhitespaceBoundaries.child_trim_ignores_positioning"
+    },
+    {
+      "id": "skia.caching.keyed_siphash_revision",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "var key = Guid\\.NewGuid\\(\\)\\.ToByteArray\\(\\);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRevisionSipHash.sip24_reference_vectors"
     }
   ]
 }

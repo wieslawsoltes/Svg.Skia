@@ -111,7 +111,7 @@ theorem configured_limits :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Performance/Svg.Skia/BoundedCaches"
-  [ ⟨``insert_ge_bounded, .memory, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L546-L568", [],
+  [ ⟨``insert_ge_bounded, .memory, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L660-L682", [],
       "Clear-on-full caches never exceed their limit."⟩,
     ⟨``insert_gt_bounded, .memory, s, "src/Svg.Skia/SkiaModel.TextShaping.cs", "L202-L205", [],
       "Clear-when-over-limit caches hold at most limit+1 entries."⟩,

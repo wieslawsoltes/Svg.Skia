@@ -29,6 +29,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
 import SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText
 import SvgSkiaLean.Src.SvgSkia.SkiaModelRenderCaches
+import SvgSkiaLean.Src.SvgSkia.SkiaModelRevisionSipHash
 import SvgSkiaLean.Src.SvgSkia.SkiaModelRevisions
 import SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths

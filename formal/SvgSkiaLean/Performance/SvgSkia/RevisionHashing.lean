@@ -16,9 +16,10 @@ import SvgSkiaLean.Core.Models.Versioned
     linear read but makes it exact and cheaper: the native image cache compares version, array and
     a snapshot of the bytes (vectorized memory compare, no collisions), and revision hashing takes
     eight bytes per step;
-  * CORRECTNESS HAZARD: the combiner `h' = (h·397) ⊕ x (mod 2³²)` admits trivially constructible
-    collisions for 32-bit inputs (floats are hashed by bit pattern), so a mutated path can be
-    validated against a stale native path.
+  * Witness (fixed): the former combiner `h' = (h·397) ⊕ x (mod 2³²)` admitted trivially
+    constructible collisions for 32-bit inputs, so a mutated path could be validated against a stale
+    native path. `RevisionBuilder` is now keyed SipHash-1-3 with a per-process random key
+    (`SkiaModelRevisionSipHash`), so collisions cannot be prepared without the key.
 -/
 
 namespace SvgSkiaLean.Performance.SvgSkia.RevisionHashing
@@ -109,9 +110,9 @@ def laws : List LawEntry :=
       "Witness: before #602 every native image lookup re-hashed the encoded bytes (k draws x n bytes)."⟩,
     ⟨``snapshot_validation_exact, .impl, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L279-L301", [],
       "The native image cache is validated exactly against a byte snapshot: hits equal a fresh conversion."⟩,
-    ⟨``in_place_detection_reads_every_byte, .perf, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L390-L396", [],
+    ⟨``in_place_detection_reads_every_byte, .perf, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L504-L510", [],
       "Detecting every in-place edit needs every byte read: the linear validation is optimal."⟩,
-    ⟨``entry_matches_exact, .impl, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L410-L418", [],
+    ⟨``entry_matches_exact, .impl, s, "src/Svg.Skia/SkiaModel.Caching.cs", "L524-L532", [],
       "A native image entry matches only with the same version, array and bytes."⟩,
     ⟨``word_wise_steps, .perf, s, "src/Svg.Skia/SkiaModel.Caching.Part01.cs", "L28-L53", [],
       "Revision hashing reads eight bytes per step."⟩,
@@ -120,7 +121,7 @@ def laws : List LawEntry :=
     ⟨``version_check_constant, .perf, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L279-L301", [],
       "The version check costs O(1) per lookup."⟩,
     ⟨``revision_collision_constructible, .impl, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L314-L329", [],
-      "HAZARD: 32-bit revision hashes admit constructible collisions (stale native objects)."⟩,
+      "Witness: the former linear revision combiner admitted constructible collisions (now keyed SipHash)."⟩,
     ⟨``collision_value_fits, .impl, s, "src/Svg.Skia/SkiaModel.Caching.Part03.cs", "L314-L329", [],
       "Constructed collision values are valid 32-bit patterns (any float bit pattern)."⟩ ]
 

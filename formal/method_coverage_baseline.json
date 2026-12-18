@@ -295,7 +295,7 @@
   "src/Svg.Skia/SKSvg.ViewerRuntime.cs": 27,
   "src/Svg.Skia/SKSvgSettings.cs": 1,
   "src/Svg.Skia/SecondChanceCache.cs": 3,
-  "src/Svg.Skia/SkiaModel.Caching.cs": 52,
+  "src/Svg.Skia/SkiaModel.Caching.cs": 56,
   "src/Svg.Skia/SkiaModel.TextShaping.cs": 27,
   "src/Svg.Skia/SkiaModel.cs": 81,
   "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs": 15,

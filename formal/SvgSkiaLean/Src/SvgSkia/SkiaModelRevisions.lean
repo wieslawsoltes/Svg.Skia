@@ -194,11 +194,11 @@ def laws : List LawEntry :=
     ⟨``cycle_uncacheable, .memory, s, f, "L358-L412", ["masking.EstablishingANewClippingPath"], "Cyclic clip graphs are uncacheable."⟩,
     ⟨``self_reference_uncacheable, .memory, s, f, "L414-L448", [], "Self-referencing resources are uncacheable."⟩,
     ⟨``unknown_kind_uncacheable, .impl, s, f, "L450-L543", [], "Unknown shader kinds are uncacheable."⟩,
-    ⟨``large_set_dropped, .memory, s, g, "L68-L78", [], "Oversized visited sets are dropped."⟩,
-    ⟨``small_set_retained, .perf, s, g, "L68-L78", [], "Small visited sets are reused."⟩,
-    ⟨``key_equality_fieldwise, .impl, s, g, "L100-L106", [], "Keys compare field-wise."⟩,
-    ⟨``equal_typeface_keys_hash_equal, .impl, s, g, "L113-L123", [], "Equal keys hash equally."⟩,
-    ⟨``shader_paint_not_simple, .impl, s, g, "L507-L513", [], "Paints with shaders are not simple."⟩,
-    ⟨``long_text_not_cached, .memory, s, g, "L520-L542", [], "Long texts are not layout-cached."⟩ ]
+    ⟨``large_set_dropped, .memory, s, g, "L182-L192", [], "Oversized visited sets are dropped."⟩,
+    ⟨``small_set_retained, .perf, s, g, "L182-L192", [], "Small visited sets are reused."⟩,
+    ⟨``key_equality_fieldwise, .impl, s, g, "L214-L220", [], "Keys compare field-wise."⟩,
+    ⟨``equal_typeface_keys_hash_equal, .impl, s, g, "L227-L237", [], "Equal keys hash equally."⟩,
+    ⟨``shader_paint_not_simple, .impl, s, g, "L621-L627", [], "Paints with shaders are not simple."⟩,
+    ⟨``long_text_not_cached, .memory, s, g, "L634-L656", [], "Long texts are not layout-cached."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelRevisions
