@@ -87,11 +87,11 @@ theorem null_color_filter_default : colorFilterEmitsCreate .null = false := rfl
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.CodeGen.Skia/SkiaCSharpModelExtensions"
-  [ ⟨``color_channel_injective, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L246-L260", ["filters.feDisplacementMapElement"],
+  [ ⟨``color_channel_injective, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L254-L268", ["filters.feDisplacementMapElement"],
       "ToSKColorChannel emits distinct C# names for distinct channels."⟩,
-    ⟨``color_channel_default, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L246-L260", [],
+    ⟨``color_channel_default, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L254-L268", [],
       "Out-of-range channels are emitted as SKColorChannel.R."⟩,
-    ⟨``null_color_filter_default, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L186-L244", [],
+    ⟨``null_color_filter_default, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs", "L186-L252", [],
       "A null colour filter is declared as default(SKColorFilter)."⟩,
     ⟨``dash_needs_intervals, .backend, s, "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part02.cs", "L567-L593", ["property.stroke-dasharray"],
       "ToSKPathEffect emits CreateDash exactly for dash effects with intervals."⟩,

@@ -563,6 +563,9 @@ public partial class SkiaModel
                     break;
                 case LumaColorColorFilter:
                     break;
+                case GammaColorFilter gammaColorFilter:
+                    hash.Add(gammaColorFilter.SrgbToLinear);
+                    break;
                 case TableColorFilter tableColorFilter:
                     AddValues(ref hash, tableColorFilter.TableA);
                     AddValues(ref hash, tableColorFilter.TableR);

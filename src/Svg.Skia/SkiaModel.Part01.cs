@@ -545,6 +545,12 @@ public partial class SkiaModel
                 {
                     return SkiaSharp.SKColorFilter.CreateLumaColor();
                 }
+            case GammaColorFilter gammaColorFilter:
+                {
+                    return gammaColorFilter.SrgbToLinear
+                        ? SkiaSharp.SKColorFilter.CreateSrgbToLinearGamma()
+                        : SkiaSharp.SKColorFilter.CreateLinearToSrgbGamma();
+                }
             case TableColorFilter tableColorFilter:
                 {
                     if (tableColorFilter.TableA is null

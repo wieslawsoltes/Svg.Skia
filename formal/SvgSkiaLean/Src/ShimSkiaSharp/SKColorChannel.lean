@@ -80,8 +80,8 @@ def laws : List LawEntry := [
   ⟨``s_k_color_channel_all_exhaustive, .impl, "ShimSkiaSharp/SKColorChannel", "src/ShimSkiaSharp/SKColorChannel.cs", "L5-L11", [], "SKColorChannel constructor list is exhaustive."⟩,
   ⟨``s_k_color_channel_values_distinct, .impl, "ShimSkiaSharp/SKColorChannel", "src/ShimSkiaSharp/SKColorChannel.cs", "L5-L11", [], "SKColorChannel discriminants are pairwise distinct."⟩,
   ⟨``s_k_color_channel_of_raw_value, .impl, "ShimSkiaSharp/SKColorChannel", "src/ShimSkiaSharp/SKColorChannel.cs", "L5-L11", [], "SKColorChannel raw values round-trip."⟩,
-  ⟨``s_k_color_channel_to_native_injective, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L570-L580", [], "ToSKColorChannel is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_color_channel_to_native_name_preserving, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L570-L580", [], "ToSKColorChannel maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_color_channel_fallback_arm, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L570-L580", [], "Out-of-range raw SKColorChannel values convert to R via the fallback arm."⟩ ]
+  ⟨``s_k_color_channel_to_native_injective, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L576-L586", [], "ToSKColorChannel is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_color_channel_to_native_name_preserving, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L576-L586", [], "ToSKColorChannel maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_color_channel_fallback_arm, .impl, "ShimSkiaSharp/SKColorChannel", "src/Svg.Skia/SkiaModel.Part01.cs", "L576-L586", [], "Out-of-range raw SKColorChannel values convert to R via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKColorChannel

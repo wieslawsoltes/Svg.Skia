@@ -2611,6 +2611,20 @@
       "pattern": "IsEffectiveFlattenedTextLengthGap\\(codepoints, i\\) && !(IsFixedTextLengthGap)\\(fixedOwners, start, i\\)",
       "expected": "IsFixedTextLengthGap",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNestedTextLength.fixed_part_unchanged"
+    },
+    {
+      "id": "model.filter.float_gamma_conversion",
+      "file": "src/Svg.Model/Services/FilterEffectsService.cs",
+      "pattern": "internal static SKColorFilter SRGBToLinearGamma\\(\\)\\s*\\{\\s*return SKColorFilter\\.(CreateSrgbToLinearGamma)\\(\\);",
+      "expected": "CreateSrgbToLinearGamma",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision.conversions_use_float_transfer"
+    },
+    {
+      "id": "scenegraph.filter.displacement_input_unconverted",
+      "file": "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs",
+      "pattern": ": (ClipFilterInput)\\(input1FilterResult, skFilterPrimitiveRegion\\);",
+      "expected": "ClipFilterInput",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision.input_keeps_colour_space"
     }
   ]
 }

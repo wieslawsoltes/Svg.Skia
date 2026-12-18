@@ -231,7 +231,7 @@ def laws : List LawEntry :=
     ⟨``colourless_gradient_no_shader, .impl, s, f, "L376-L524", [], "Gradients without colours produce no shader."⟩,
     ⟨``sourceless_pattern_no_shader, .impl, s, f, "L376-L524", [], "Pictures without a source produce no shader."⟩,
     ⟨``noise_kinds_preserved, .impl, s, f, "L376-L524", ["filters.feTurbulenceElement"], "Noise shaders keep their kind."⟩,
-    ⟨``table_needs_all_channels, .impl, s, f, "L526-L568", [], "Table filters need all four tables."⟩,
-    ⟨``luma_supported, .impl, s, f, "L526-L568", [], "Luma colour filters convert."⟩ ]
+    ⟨``table_needs_all_channels, .impl, s, f, "L526-L574", [], "Table filters need all four tables."⟩,
+    ⟨``luma_supported, .impl, s, f, "L526-L574", [], "Luma colour filters convert."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders

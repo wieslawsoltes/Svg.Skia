@@ -696,8 +696,8 @@
       ]
     },
     "src/ShimSkiaSharp/SKColorFilter.cs": {
-      "sha256": "f4b332842c1991a7018b3662f8d96ac17b5af93868c95bfe7f99095182010ed2",
-      "lines": 59,
+      "sha256": "eae91f008a13f3cf811b44d943495d074a05c18057501ed70ab8c84a06ab11db",
+      "lines": 70,
       "methods": [
         {
           "name": "SKColorFilter.CreateColorMatrix",
@@ -724,16 +724,28 @@
           "decisions": 0
         },
         {
-          "name": "SKColorFilter.DeepClone",
-          "start": 21,
-          "end": 21,
+          "name": "SKColorFilter.CreateSrgbToLinearGamma",
+          "start": 22,
+          "end": 23,
+          "decisions": 0
+        },
+        {
+          "name": "SKColorFilter.CreateLinearToSrgbGamma",
+          "start": 26,
+          "end": 27,
           "decisions": 0
         },
         {
           "name": "SKColorFilter.DeepClone",
-          "start": 23,
-          "end": 49,
-          "decisions": 6
+          "start": 29,
+          "end": 29,
+          "decisions": 0
+        },
+        {
+          "name": "SKColorFilter.DeepClone",
+          "start": 31,
+          "end": 58,
+          "decisions": 7
         }
       ]
     },
@@ -4894,8 +4906,8 @@
       "methods": []
     },
     "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part01.cs": {
-      "sha256": "db87f30927a990189cea93c49e2ca5960d1076b653944c0e4346377913735ec0",
-      "lines": 262,
+      "sha256": "9d3636216969377c0a705ed973b5e0014dd9046a4f91369d7c2cff4abb8e3f14",
+      "lines": 270,
       "methods": [
         {
           "name": "SkiaCSharpModelExtensions.ToSKShader",
@@ -4906,13 +4918,13 @@
         {
           "name": "SkiaCSharpModelExtensions.ToSKColorFilter",
           "start": 186,
-          "end": 244,
-          "decisions": 9
+          "end": 252,
+          "decisions": 11
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKColorChannel",
-          "start": 246,
-          "end": 260,
+          "start": 254,
+          "end": 268,
           "decisions": 4
         }
       ]
@@ -11940,8 +11952,8 @@
       "methods": []
     },
     "src/Svg.Model/Services/FilterEffectsService.cs": {
-      "sha256": "93865ae213ffa7cc50a2d7494e21e3a2e226be731e90a266a1990b5fc4177f37",
-      "lines": 119,
+      "sha256": "4d518129532897c7eba62e9fd7a2e686dce20cf2ae7a925b437c0f259b4b025f",
+      "lines": 123,
       "methods": [
         {
           "name": "FilterEffectsService.IsNone",
@@ -11981,14 +11993,14 @@
         },
         {
           "name": "FilterEffectsService.LinearToSRGBGamma",
-          "start": 109,
-          "end": 112,
+          "start": 113,
+          "end": 116,
           "decisions": 0
         },
         {
           "name": "FilterEffectsService.SRGBToLinearGamma",
-          "start": 114,
-          "end": 117,
+          "start": 118,
+          "end": 121,
           "decisions": 0
         }
       ]
@@ -17180,91 +17192,91 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs": {
-      "sha256": "af5f167bba1592c67f8b72325289b6fd9131fd3b31c2fe146cf9a824ccad68b0",
-      "lines": 567,
+      "sha256": "4df9b6d7d6803ae0517cf1d3259cddfd030ed45b03c1b50caed3de0b023b9006",
+      "lines": 574,
       "methods": [
         {
           "name": "SvgSceneFilterContext.CreateFilterPrimitiveFilter",
           "start": 16,
-          "end": 353,
-          "decisions": 50
+          "end": 360,
+          "decisions": 53
         },
         {
           "name": "SvgSceneFilterContext.GetFilterPrimitiveRegion",
-          "start": 355,
-          "end": 366,
+          "start": 362,
+          "end": 373,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.GetFilterPrimitiveRegion",
-          "start": 368,
-          "end": 379,
+          "start": 375,
+          "end": 386,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.GetFilterPrimitiveRegion",
-          "start": 381,
-          "end": 392,
+          "start": 388,
+          "end": 399,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.GetDefaultFilterPrimitiveSubregion",
-          "start": 394,
-          "end": 395,
+          "start": 401,
+          "end": 402,
           "decisions": 0
         },
         {
           "name": "SvgSceneFilterContext.GetDefaultFilterPrimitiveSubregion",
-          "start": 397,
-          "end": 431,
+          "start": 404,
+          "end": 438,
           "decisions": 7
         },
         {
           "name": "SvgSceneFilterContext.GetFilterResultRegion",
-          "start": 433,
-          "end": 443,
+          "start": 440,
+          "end": 450,
           "decisions": 3
         },
         {
           "name": "SvgSceneFilterContext.GetColorInterpolationFilters",
-          "start": 445,
-          "end": 455,
+          "start": 452,
+          "end": 462,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.HasFilterDeclaration",
-          "start": 457,
-          "end": 472,
+          "start": 464,
+          "end": 479,
           "decisions": 3
         },
         {
           "name": "SvgSceneFilterContext.GetFilterReferenceUri",
-          "start": 474,
-          "end": 490,
+          "start": 481,
+          "end": 497,
           "decisions": 3
         },
         {
           "name": "SvgSceneFilterContext.HasFilterReference",
-          "start": 492,
-          "end": 495,
+          "start": 499,
+          "end": 502,
           "decisions": 0
         },
         {
           "name": "SvgSceneFilterContext.GetFilterReferenceUris",
-          "start": 497,
-          "end": 516,
+          "start": 504,
+          "end": 523,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.GetLegacyFilterReferenceUri",
-          "start": 518,
-          "end": 530,
+          "start": 525,
+          "end": 537,
           "decisions": 4
         },
         {
           "name": "SvgSceneFilterContext.TryGetRawFilterReferenceUri",
-          "start": 532,
-          "end": 565,
+          "start": 539,
+          "end": 572,
           "decisions": 9
         }
       ]
@@ -32244,8 +32256,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Caching.Part01.cs": {
-      "sha256": "7feb22128324e221a18638bca9792e1e0071c080340df4de26c9c32639e95c9e",
-      "lines": 586,
+      "sha256": "d31d25819f2422f23caf263586b6a44d3d61a708f82abf46e19740f3c2cb8b4a",
+      "lines": 589,
       "methods": [
         {
           "name": "SkiaModel.AddValues",
@@ -32382,8 +32394,8 @@
         {
           "name": "SkiaModel.TryGetColorFilterRevision",
           "start": 536,
-          "end": 584,
-          "decisions": 6
+          "end": 587,
+          "decisions": 7
         }
       ]
     },
@@ -32790,8 +32802,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Part01.cs": {
-      "sha256": "c4309d46ff5b50617273d7882dcf46259fc25f48f5206b11ff7a786170913d35",
-      "lines": 582,
+      "sha256": "984251f65cd92bcdd0171f3b0326ad245b46c734d50caddb73ba840a100012ef",
+      "lines": 588,
       "methods": [
         {
           "name": "SkiaModel.ResolveSKTypeface",
@@ -32928,13 +32940,13 @@
         {
           "name": "SkiaModel.ToSKColorFilter",
           "start": 526,
-          "end": 568,
-          "decisions": 9
+          "end": 574,
+          "decisions": 11
         },
         {
           "name": "SkiaModel.ToSKColorChannel",
-          "start": 570,
-          "end": 580,
+          "start": 576,
+          "end": 586,
           "decisions": 5
         }
       ]

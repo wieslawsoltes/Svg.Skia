@@ -212,7 +212,7 @@ def laws : List LawEntry :=
   let g := "src/Svg.Skia/SkiaModel.Caching.Part03.cs"
   let k := "src/Svg.Skia/SkiaModel.Caching.cs"
   let p1 := "src/Svg.Skia/SkiaModel.Caching.Part01.cs"
-  [ ⟨``uncacheable_child_propagates, .impl, s, p1, "L536-L584", [], "Uncacheable children make colour filters uncacheable."⟩,
+  [ ⟨``uncacheable_child_propagates, .impl, s, p1, "L536-L587", [], "Uncacheable children make colour filters uncacheable."⟩,
     ⟨``childless_combines, .impl, s, f, "L52-L106", [], "Leaf paints combine their own fields."⟩,
     ⟨``paint_shader_poisons, .impl, s, f, "L52-L106", [], "Uncacheable shaders make the paint uncacheable."⟩,
     ⟨``all_children_cacheable, .impl, s, f, "L108-L405", [], "Cacheable inputs give a combined revision."⟩,

@@ -154,9 +154,16 @@ internal sealed partial class SvgSceneFilterContext
                     var skFilterPrimitiveRegion = GetFilterPrimitiveRegion(primitiveContext, input1FilterResult, input2FilterResult, input1Key, input2Key);
                     var skCropRect = skFilterPrimitiveRegion;
                     var displacement = ApplyDisplacementMapInterpolationAndClip(input2FilterResult, colorInterpolationFilters, skFilterPrimitiveRegion)!;
-                    var input = ApplyColourInterpolationAndClip(input1FilterResult, colorInterpolationFilters, skFilterPrimitiveRegion);
+                    // SVG 1.1 15.15 (filters.feDisplacementMapElement#1): the 'in' image must remain
+                    // in its current colour space; only in2 (the map) is interpreted in the
+                    // primitive's color-interpolation-filters space. As in Chrome, 'in' is passed
+                    // through unconverted and the result keeps its colour space.
+                    var inputColorSpace = input1FilterResult?.ColorSpace ?? SvgColourInterpolation.SRGB;
+                    var input = input1FilterResult is null
+                        ? ApplyColourInterpolationAndClip(input1FilterResult, colorInterpolationFilters, skFilterPrimitiveRegion)
+                        : ClipFilterInput(input1FilterResult, skFilterPrimitiveRegion);
                     var skImageFilter = CreateDisplacementMap(svgDisplacementMap, displacement, input, skCropRect);
-                    _lastResult = GetFilterResult(svgFilterPrimitive, skImageFilter, colorInterpolationFilters);
+                    _lastResult = GetFilterResult(svgFilterPrimitive, skImageFilter, input1FilterResult is null ? colorInterpolationFilters : inputColorSpace);
                     if (skImageFilter is { })
                     {
                         _regions[skImageFilter] = skFilterPrimitiveRegion;

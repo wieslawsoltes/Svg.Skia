@@ -216,6 +216,14 @@ public static partial class SkiaCSharpModelExtensions
                     sb.AppendLine($"SKColorFilter.CreateLumaColor();");
                     return;
                 }
+            case GammaColorFilter gammaColorFilter:
+                {
+                    sb.Append($"{indent}var {counter.ColorFilterVarName}{counterColorFilter} = ");
+                    sb.AppendLine(gammaColorFilter.SrgbToLinear
+                        ? "SKColorFilter.CreateSrgbToLinearGamma();"
+                        : "SKColorFilter.CreateLinearToSrgbGamma();");
+                    return;
+                }
             case TableColorFilter tableColorFilter:
                 {
                     if (tableColorFilter.TableA is null

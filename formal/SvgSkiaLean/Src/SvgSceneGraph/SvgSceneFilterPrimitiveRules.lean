@@ -136,7 +136,7 @@ def laws : List LawEntry :=
     ⟨``missing_function_is_identity, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part07.cs", "L216-L258",
       ["filters.feComponentTransferElement#1"],
       "A missing feFuncX behaves as type=identity."⟩,
-    ⟨``output_limited_to_subregion, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L209-L221",
+    ⟨``output_limited_to_subregion, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.Part01.cs", "L216-L228",
       ["filters.FilterPrimitiveSubRegion#1", "filters.FilterPrimitiveSubRegion"],
       "Each primitive is created with cropRect = its subregion: no output outside it."⟩,
     ⟨``error_result_not_rendered, .impl, s, "src/Svg.SceneGraph/SvgSceneFilterContext.cs", "L376-L396",

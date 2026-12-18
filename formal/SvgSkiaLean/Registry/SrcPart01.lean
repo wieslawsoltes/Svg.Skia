@@ -208,6 +208,7 @@ import SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions
 import SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates
 import SvgSkiaLean.Src.SvgModel.GradientMesh
 import SvgSkiaLean.Src.SvgModel.MaskType
+import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision
 import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables
 import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestArcSegments
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
-import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -463,6 +463,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates.laws,
   SvgSkiaLean.Src.SvgModel.GradientMesh.laws,
   SvgSkiaLean.Src.SvgModel.MaskType.laws,
+  SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision.laws,
   SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables.laws,
   SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions.laws,
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestArcSegments.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

@@ -30,11 +30,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKColorFilter"
   [
-    ⟨``identity_matrix_is_identity, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L58", ["filters.feColorMatrixElement", "element.feColorMatrix"],
+    ⟨``identity_matrix_is_identity, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L69", ["filters.feColorMatrixElement", "element.feColorMatrix"],
       "Identity 4x5 color matrix leaves colors unchanged."⟩,
-    ⟨``table_index_in_range, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L58", ["filters.feComponentTransferElement"],
+    ⟨``table_index_in_range, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L69", ["filters.feComponentTransferElement"],
       "Byte-indexed 256-entry tables are always in range."⟩,
-    ⟨``luma_coefficients_sum, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L58", ["masking.Masking"],
+    ⟨``luma_coefficients_sum, .impl, s, "src/ShimSkiaSharp/SKColorFilter.cs", "L9-L69", ["masking.Masking"],
       "Luma coefficients (Rec.709) sum to 1."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKColorFilter

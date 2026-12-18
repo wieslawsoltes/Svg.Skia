@@ -18,6 +18,14 @@ public abstract record SKColorFilter : IDeepCloneable<SKColorFilter>
     public static SKColorFilter CreateLumaColor()
         => new LumaColorColorFilter();
 
+    /// <summary>sRGB to linear-light transfer function, evaluated in floating point by the backend.</summary>
+    public static SKColorFilter CreateSrgbToLinearGamma()
+        => new GammaColorFilter(SrgbToLinear: true);
+
+    /// <summary>Linear-light to sRGB transfer function, evaluated in floating point by the backend.</summary>
+    public static SKColorFilter CreateLinearToSrgbGamma()
+        => new GammaColorFilter(SrgbToLinear: false);
+
     public SKColorFilter DeepClone() => DeepClone(new CloneContext());
 
     internal SKColorFilter DeepClone(CloneContext context)
@@ -35,6 +43,7 @@ public abstract record SKColorFilter : IDeepCloneable<SKColorFilter>
                 BlendModeColorFilter blendModeColorFilter => new BlendModeColorFilter(blendModeColorFilter.Color, blendModeColorFilter.Mode),
                 ColorMatrixColorFilter colorMatrixColorFilter => new ColorMatrixColorFilter(CloneHelpers.CloneArray(colorMatrixColorFilter.Matrix, context)),
                 LumaColorColorFilter => new LumaColorColorFilter(),
+                GammaColorFilter gammaColorFilter => new GammaColorFilter(gammaColorFilter.SrgbToLinear),
                 TableColorFilter tableColorFilter => new TableColorFilter(CloneHelpers.CloneArray(tableColorFilter.TableA, context), CloneHelpers.CloneArray(tableColorFilter.TableR, context), CloneHelpers.CloneArray(tableColorFilter.TableG, context), CloneHelpers.CloneArray(tableColorFilter.TableB, context)),
                 _ => throw new NotSupportedException($"Unsupported {nameof(SKColorFilter)} type: {GetType().Name}.")
             };
@@ -54,5 +63,7 @@ public record BlendModeColorFilter(SKColor Color, SKBlendMode Mode) : SKColorFil
 public record ColorMatrixColorFilter(float[]? Matrix) : SKColorFilter;
 
 public record LumaColorColorFilter : SKColorFilter;
+
+public record GammaColorFilter(bool SrgbToLinear) : SKColorFilter;
 
 public record TableColorFilter(byte[]? TableA, byte[]? TableR, byte[]? TableG, byte[]? TableB) : SKColorFilter;
