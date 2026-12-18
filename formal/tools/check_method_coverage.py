@@ -16,7 +16,8 @@ Rules enforced:
 
 1. The inventory is fresh: every production file's SHA-256 matches (otherwise regenerate with
    `dotnet run --project formal/tools/dotnet/SvgSkiaLean.Cli -c Release -- inventory`).
-2. Ratchet: no file's covered-method count may fall below `method_coverage_baseline.json`.
+2. Ratchet: no file family's (`X.cs` + `X.PartNN.cs`) covered-method count may fall below
+   `method_coverage_baseline.json`.
 3. Files listed under `complete` in the baseline must have 100% of their non-trivial methods
    covered.
 
@@ -80,6 +81,25 @@ def analyse() -> tuple[dict, list[str]]:
     return result, errors
 
 
+PART_SUFFIX = re.compile(r"\.Part\d+\.cs$")
+
+
+def family_of(path: str) -> str:
+    """`X.cs` and its split parts `X.PartNN.cs` form one family; the ratchet is kept per family so
+    that splitting or re-splitting a file (formal/tools/dotnet `split`) never reads as a regression."""
+    return PART_SUFFIX.sub(".cs", path)
+
+
+def family_totals(result: dict) -> dict:
+    families: dict[str, dict] = {}
+    for f, r in result.items():
+        fam = families.setdefault(family_of(f), {"methods": 0, "covered": 0, "uncovered": []})
+        fam["methods"] += r["methods"]
+        fam["covered"] += r["covered"]
+        fam["uncovered"].extend(r["uncovered"])
+    return families
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--summary", action="store_true")
@@ -96,19 +116,21 @@ def main() -> int:
             print(f"L{m['start']}-L{m['end']}\t{m['decisions']}\t{m['name']}")
         return 0
 
+    families = family_totals(result)
+
     if args.update_baseline:
-        baseline["minimum"] = {f: r["covered"] for f, r in result.items() if r["covered"]}
+        baseline["minimum"] = {f: r["covered"] for f, r in families.items() if r["covered"]}
         baseline["complete"] = sorted(set(baseline.get("complete", [])) |
-                                      {f for f, r in result.items() if r["methods"] and r["covered"] == r["methods"]})
+                                      {f for f, r in families.items() if r["methods"] and r["covered"] == r["methods"]})
         baseline_path.write_text(json.dumps(baseline, indent=1, sort_keys=True) + "\n")
 
     for f, minimum in baseline.get("minimum", {}).items():
-        if f in result and result[f]["covered"] < minimum:
-            errors.append(f"{f}: method coverage regressed ({result[f]['covered']} < baseline {minimum})")
+        if f in families and families[f]["covered"] < minimum:
+            errors.append(f"{f}: method coverage regressed ({families[f]['covered']} < baseline {minimum})")
     for f in baseline.get("complete", []):
-        if f in result and result[f]["covered"] < result[f]["methods"]:
-            names = ", ".join(m["name"] for m in result[f]["uncovered"][:5])
-            errors.append(f"{f}: marked complete but {result[f]['methods'] - result[f]['covered']} methods uncovered ({names})")
+        if f in families and families[f]["covered"] < families[f]["methods"]:
+            names = ", ".join(m["name"] for m in families[f]["uncovered"][:5])
+            errors.append(f"{f}: marked complete but {families[f]['methods'] - families[f]['covered']} methods uncovered ({names})")
 
     total = sum(r["methods"] for r in result.values())
     covered = sum(r["covered"] for r in result.values())
