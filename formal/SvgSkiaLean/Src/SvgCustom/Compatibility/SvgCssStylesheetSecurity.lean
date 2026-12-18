@@ -14,7 +14,6 @@ import SvgSkiaLean.Core.LawEntry
 -/
 
 namespace SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
-
 /-! ## Capacity and identifiers -/
 
 def maxCapacity : Int := 2147483646
@@ -53,10 +52,9 @@ def absolutePixels (ppi : Rat) (u : Unit') (v : Rat) : Option Rat :=
   | .pc => some (v / 6 * ppi)
   | _ => none
 
-theorem absolute_units_agree :
-    absolutePixels 96 .inch 1 = some 96 ∧ absolutePixels 96 .cm (254 / 100) = some 96 ∧
-      absolutePixels 96 .mm (254 / 10) = some 96 ∧ absolutePixels 96 .pt 72 = some 96 ∧
-      absolutePixels 96 .pc 6 = some 96 := by decide +kernel
+theorem absolute_units_agree : absolutePixels 96 .inch 1 = some 96 ∧ absolutePixels 96 .cm (254 / 100) = some 96 ∧
+    absolutePixels 96 .mm (254 / 10) = some 96 ∧ absolutePixels 96 .pt 72 = some 96 ∧ absolutePixels 96 .pc 6 = some 96 := by
+  decide +kernel
 theorem pixels_unscaled (ppi v : Rat) : absolutePixels ppi .px v = some v ∧ absolutePixels ppi .user v = some v :=
   ⟨rfl, rfl⟩
 theorem relative_units_unresolved (ppi v : Rat) :
@@ -85,8 +83,7 @@ def mediaContext (ppi : Rat) (wu hu : Unit') (w h : Rat) (hasW hasH : Bool) (vbW
   let ih := if vbH > 0 then vbH else 0
   (viewportDimension ppi wu w hasW iw 480, viewportDimension ppi hu h hasH ih 360)
 
-theorem no_size_uses_harness_screen : mediaContext 96 .percent .percent 100 100 false false 0 0 = (480, 360) := by
-  decide +kernel
+theorem no_size_uses_harness_screen : mediaContext 96 .percent .percent 100 100 false false 0 0 = (480, 360) := by decide +kernel
 theorem negative_viewbox_ignored : mediaContext 96 .percent .percent 100 100 false false (-10) (-10) = (480, 360) := by
   decide +kernel
 theorem viewbox_size_used : mediaContext 96 .percent .percent 100 100 false false 200 100 = (200, 100) := by decide +kernel
