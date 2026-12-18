@@ -39,6 +39,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontFaces
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontLoading
+import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontsGeneral
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderKeys
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderMatching
