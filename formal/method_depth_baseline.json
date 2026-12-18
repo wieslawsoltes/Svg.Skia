@@ -256,7 +256,7 @@
  "src/Svg.Skia/SKSvg.Model.Part05.cs": 9,
  "src/Svg.Skia/SKSvg.Model.cs": 12,
  "src/Svg.Skia/SKSvg.NativeComposition.cs": 12,
- "src/Svg.Skia/SKSvg.SceneGraph.cs": 8,
+ "src/Svg.Skia/SKSvg.SceneGraph.cs": 22,
  "src/Svg.Skia/SKSvg.ViewerRuntime.cs": 18,
  "src/Svg.Skia/SKSvgSettings.cs": 1,
  "src/Svg.Skia/SkiaModel.Caching.Part01.cs": 11,

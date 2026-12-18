@@ -43,6 +43,7 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults
 import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton
 import SvgSkiaLean.Src.SvgSkia.SKSvgLoading
 import SvgSkiaLean.Src.SvgSkia.SKSvgModelCore
+import SvgSkiaLean.Src.SvgSkia.SKSvgRetainedSceneAccess
 import SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers
 import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
 import SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh
@@ -130,6 +131,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgLoading.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgModelCore.laws,
+  SvgSkiaLean.Src.SvgSkia.SKSvgRetainedSceneAccess.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh.laws,
