@@ -18,6 +18,8 @@
     <ProjectReference Include="..\..\src\Svg.JavaScript\Svg.JavaScript.csproj" />
     <ProjectReference Include="..\..\src\Svg.Skia\Svg.Skia.csproj" />
     <ProjectReference Include="..\..\src\Svg.Skia.JavaScript\Svg.Skia.JavaScript.csproj" />
+    <!-- Lean proof integration (vectors, LeanAssert); consumed from the submodule until LeanTesting ships on NuGet. -->
+    <ProjectReference Include="..\..\externals\LeanTesting\src\LeanTesting.Xunit\LeanTesting.Xunit.csproj" />
   </ItemGroup>
 
 </Project>

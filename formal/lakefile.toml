@@ -1,6 +1,6 @@
 name = "svgskialean"
 version = "0.1.0"
-defaultTargets = ["SvgSkiaLean"]
+defaultTargets = ["SvgSkiaLean", "Audit"]
 
 [leanOptions]
 autoImplicit = false
@@ -11,6 +11,15 @@ warn.sorry = true
 [[lean_lib]]
 name = "SvgSkiaLean"
 
+# The kernel auditor (`lake env lean --run Audit.lean write`); a library target so `lake build`
+# also builds the shared `LeanTesting.Audit` it calls.
+[[lean_lib]]
+name = "Audit"
+
 [[lean_exe]]
 name = "export_conformance"
 root = "ExportConformance"
+
+[[require]]
+name = "LeanTesting"
+path = "../externals/LeanTesting/lean"
