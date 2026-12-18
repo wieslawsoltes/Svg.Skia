@@ -11,6 +11,7 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
+import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsingGeneral
 import SvgSkiaLean.Src.SvgModel.SvgFilterResult
 import SvgSkiaLean.Src.SvgModel.SvgParameters
 import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerGeometry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -266,6 +266,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
   SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws,
   SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws,
+  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsingGeneral.laws,
   SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
   SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
   SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerGeometry.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

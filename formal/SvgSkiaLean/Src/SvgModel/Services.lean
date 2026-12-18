@@ -49,3 +49,4 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
+import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsingGeneral

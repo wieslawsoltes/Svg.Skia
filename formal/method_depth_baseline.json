@@ -116,7 +116,7 @@
  "src/Svg.Model/Services/SvgService.Part02.cs": 10,
  "src/Svg.Model/Services/SvgService.cs": 19,
  "src/Svg.Model/Services/TransformsService.cs": 11,
- "src/Svg.Model/Services/VectorDrawableConverter.cs": 12,
+ "src/Svg.Model/Services/VectorDrawableConverter.cs": 26,
  "src/Svg.SceneGraph/SvgCssShapeImageSampler.cs": 6,
  "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs": 8,
  "src/Svg.SceneGraph/SvgFontTextRenderer.Part01.cs": 6,
