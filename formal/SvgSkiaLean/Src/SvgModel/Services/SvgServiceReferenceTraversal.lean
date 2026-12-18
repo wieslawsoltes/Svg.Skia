@@ -150,20 +150,20 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgService"
   let f := "src/Svg.Model/Services/SvgService.cs"
-  [ ⟨``effective_uri_absent, .impl, s, f, "L388-L404", ["linking.xlinkRefAttrs"], "Without href the fallback URI is used."⟩,
-    ⟨``effective_uri_blank_overrides, .impl, s, f, "L388-L404", ["linking.xlinkRefAttrs"], "A blank href yields no URI."⟩,
-    ⟨``effective_uri_text_blank_fallback, .impl, s, f, "L406-L418", ["linking.xlinkRefAttrs"], "Blank or missing text yields no URI."⟩,
-    ⟨``effective_uri_text_href, .impl, s, f, "L406-L418", ["linking.xlinkRefAttrs"], "A present href is parsed."⟩,
-    ⟨``effective_href_prefers_href, .impl, s, f, "L420-L425", ["linking.xlinkRefAttrs"], "The href wins over the fallback."⟩,
-    ⟨``effective_href_fallback, .impl, s, f, "L420-L425", ["linking.xlinkRefAttrs"], "Without href the fallback is used."⟩,
-    ⟨``references_null_false, .impl, s, f, "L432-L508", ["linking.IRIReference"], "A null referenced element is no cycle."⟩,
-    ⟨``references_cycle_detected, .impl, s, f, "L432-L508", ["linking.IRIReference", "struct.UseElement"], "A reference cycle is detected."⟩,
-    ⟨``references_chain_acyclic, .impl, s, f, "L432-L508", ["linking.IRIReference"], "Acyclic chains are not cycles."⟩,
-    ⟨``references_shared_not_cycle, .impl, s, f, "L432-L508", ["linking.IRIReference"], "Shared references are not cycles."⟩,
-    ⟨``references_active_key, .impl, s, f, "L432-L508", ["linking.IRIReference"], "An active key closes a cycle."⟩,
-    ⟨``get_uri_missing, .impl, s, f, "L533-L541", ["linking.IRIReference"], "Missing attributes give no URI."⟩,
-    ⟨``get_uri_present, .impl, s, f, "L533-L541", ["linking.IRIReference"], "Present attributes become URIs."⟩,
-    ⟨``uri_reference_recursive_none, .impl, s, f, "L548-L563", ["linking.IRIReference"], "Recursive references resolve to null."⟩,
-    ⟨``uri_reference_resolves, .impl, s, f, "L548-L563", ["linking.IRIReference"], "Non-recursive references resolve."⟩ ]
+  [ ⟨``effective_uri_absent, .impl, s, f, "L398-L414", ["linking.xlinkRefAttrs"], "Without href the fallback URI is used."⟩,
+    ⟨``effective_uri_blank_overrides, .impl, s, f, "L398-L414", ["linking.xlinkRefAttrs"], "A blank href yields no URI."⟩,
+    ⟨``effective_uri_text_blank_fallback, .impl, s, f, "L416-L428", ["linking.xlinkRefAttrs"], "Blank or missing text yields no URI."⟩,
+    ⟨``effective_uri_text_href, .impl, s, f, "L416-L428", ["linking.xlinkRefAttrs"], "A present href is parsed."⟩,
+    ⟨``effective_href_prefers_href, .impl, s, f, "L430-L435", ["linking.xlinkRefAttrs"], "The href wins over the fallback."⟩,
+    ⟨``effective_href_fallback, .impl, s, f, "L430-L435", ["linking.xlinkRefAttrs"], "Without href the fallback is used."⟩,
+    ⟨``references_null_false, .impl, s, f, "L442-L518", ["linking.IRIReference"], "A null referenced element is no cycle."⟩,
+    ⟨``references_cycle_detected, .impl, s, f, "L442-L518", ["linking.IRIReference", "struct.UseElement"], "A reference cycle is detected."⟩,
+    ⟨``references_chain_acyclic, .impl, s, f, "L442-L518", ["linking.IRIReference"], "Acyclic chains are not cycles."⟩,
+    ⟨``references_shared_not_cycle, .impl, s, f, "L442-L518", ["linking.IRIReference"], "Shared references are not cycles."⟩,
+    ⟨``references_active_key, .impl, s, f, "L442-L518", ["linking.IRIReference"], "An active key closes a cycle."⟩,
+    ⟨``get_uri_missing, .impl, s, f, "L543-L551", ["linking.IRIReference"], "Missing attributes give no URI."⟩,
+    ⟨``get_uri_present, .impl, s, f, "L543-L551", ["linking.IRIReference"], "Present attributes become URIs."⟩,
+    ⟨``uri_reference_recursive_none, .impl, s, f, "L558-L573", ["linking.IRIReference"], "Recursive references resolve to null."⟩,
+    ⟨``uri_reference_resolves, .impl, s, f, "L558-L573", ["linking.IRIReference"], "Non-recursive references resolve."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal

@@ -31,7 +31,7 @@ theorem axis_aligned_arc_rewrite_exact (rx ry sx sy ct st : Rat) :
     (Mat.scale sx sy).map (ellipsePt rx ry 1 0 ct st) = ellipsePt (rx * sx) (ry * sy) 1 0 ct st := by
   simp only [Mat.map, Mat.scale, ellipsePt, Point.mk.injEq]; constructor <;> grind
 
-/-- DEFECT: take a unit circle drawn as an arc with `XAxisRotate = 90°` and transform it by
+/-- Why the scale-only rewrite is insufficient (fixed in #586 by the SVD branch): take a unit circle drawn as an arc with `XAxisRotate = 90°` and transform it by
     `scale(2,1)`. The true image is an ellipse with x-radius 2 containing `(2, 0)`, but the
     rewritten arc `(rx·2, ry·1, rotate 90°)` has x-extent 1, so `(2, 0)` is on it for no
     parameter. -/
@@ -53,9 +53,8 @@ def laws : List LawEntry :=
   let f := "src/ShimSkiaSharp/Editing/SKPathEditingExtensions.cs"
   [ ⟨``point_rewrite_composes, .impl, s, f, "L56-L110", ["coords.NestedTransformations"],
       "Point command rewrite by MapPoint composes like matrix concatenation."⟩,
-    ⟨``axis_aligned_arc_rewrite_exact, .impl, s, f, "L110-L125", ["paths.PathDataEllipticalArcCommands"],
+    ⟨``axis_aligned_arc_rewrite_exact, .impl, s, f, "L110-L132", ["paths.PathDataEllipticalArcCommands"],
       "Arc rewrite rx*|sx|, ry*|sy| is exact for XAxisRotate = 0."⟩,
-    ⟨``rotated_arc_nonuniform_scale_counterexample, .impl, s, f, "L110-L125", ["paths.PathDataEllipticalArcCommands"],
-      "DEFECT: Transform rewrites rotated arcs incorrectly under non-uniform scale."⟩ ]
+    ⟨``rotated_arc_nonuniform_scale_counterexample, .impl, s, f, "L189-L226", ["paths.PathDataEllipticalArcCommands"], "The naive rx·|sx|, ry·|sy| rewrite is wrong for rotated arcs, so rotated arcs use the SVD branch (#586)."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions

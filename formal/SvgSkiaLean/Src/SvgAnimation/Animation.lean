@@ -18,6 +18,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTransformValues
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationFrameDiff
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock

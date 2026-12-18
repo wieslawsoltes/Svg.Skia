@@ -15,6 +15,8 @@ import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
+import SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint
+import SvgSkiaLean.Src.SvgModel.Services.PathingSegments
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind
@@ -22,6 +24,7 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
 import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
+import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
@@ -35,6 +38,7 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
+import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits

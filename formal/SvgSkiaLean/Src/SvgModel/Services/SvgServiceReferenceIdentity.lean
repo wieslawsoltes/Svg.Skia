@@ -109,22 +109,25 @@ inductive Loader where
   | none
   deriving DecidableEq
 
-/-- File URIs load `.svgz` decompressed and anything else as SVG; remote documents load as SVG
-    when the MIME type is `image/svg+xml` or the path ends in `.svg`, else `.svgz` decompressed.
-    The flags are the case-insensitive suffix and MIME-prefix tests. -/
-def loaderFor (isFile svgzPath svgPath svgMime : Bool) : Loader :=
+/-- File URIs load `.svgz` decompressed and anything else as SVG. Remote documents need an SVG
+    MIME type or a `.svg`/`.svgz` path, and the payload decides: gzip data (magic `1F 8B`) is
+    decompressed, anything else is parsed as XML (fixed: the MIME type used to win). -/
+def loaderFor (isFile svgzPath svgPath svgMime gzipPayload : Bool) : Loader :=
   if isFile then (if svgzPath then .svgz else .svg)
-  else if svgMime || svgPath then .svg
-  else if svgzPath then .svgz
-  else .none
+  else if !(svgMime || svgPath || svgzPath) then .none
+  else if gzipPayload then .svgz else .svg
 
 theorem loader_examples :
-    loaderFor true true false false = .svgz ∧ loaderFor true false false false = .svg ∧
-    loaderFor false true false false = .svgz ∧ loaderFor false false false false = .none := by decide
+    loaderFor true true false false false = .svgz ∧ loaderFor true false false false false = .svg ∧
+    loaderFor false true false false true = .svgz ∧ loaderFor false false false false true = .none := by decide
 
-/-- A remote `.svgz` served as `image/svg+xml` (the usual `Content-Encoding: gzip` setup) is
-    read as plain XML without decompression, so the reference fails to load. -/
-theorem remote_svgz_with_svg_mime_not_decompressed : loaderFor false true false true = .svg := by decide
+/-- A remote `.svgz` served as `image/svg+xml` with gzip content is decompressed. -/
+theorem remote_svgz_with_svg_mime_decompressed : loaderFor false true false true true = .svgz := by decide
+
+/-- `IsGzipPayload`: the payload's first two bytes decide. -/
+def isGzip (bytes : List Nat) : Bool := match bytes with | 0x1F :: 0x8B :: _ => true | _ => false
+theorem gzip_magic_detected : isGzip [0x1F, 0x8B, 8] = true ∧ isGzip [0x3C, 0x73] = false ∧ isGzip [0x1F] = false := by
+  decide
 
 /-! ## ReferenceKey (L313-L343) -/
 
@@ -221,18 +224,19 @@ def laws : List LawEntry :=
     ⟨``same_document_without_document, .impl, s, f, "L219-L231", ["linking.IRIReference"], "No document, no element."⟩,
     ⟨``external_relative_none, .impl, s, f, "L233-L255", ["linking.IRIReference"], "Relative IRIs are not external."⟩,
     ⟨``external_disallowed_none, .impl, s, f, "L233-L255", ["linking.processingIRI"], "Disallowed documents are not loaded."⟩,
-    ⟨``loader_examples, .impl, s, f, "L257-L306", ["conform.ConformingSVGViewers"], "External document loader choice."⟩,
-    ⟨``remote_svgz_with_svg_mime_not_decompressed, .impl, s, f, "L257-L306", ["conform.ConformingSVGViewers"],
-      "DEFECT: remote .svgz served as image/svg+xml is parsed without gunzip."⟩,
-    ⟨``value_absolute, .impl, s, f, "L325-L325", ["linking.IRIReference"], "Absolute keys use AbsoluteUri."⟩,
-    ⟨``value_relative, .impl, s, f, "L325-L325", ["linking.IRIReference"], "Relative keys use OriginalString."⟩,
-    ⟨``equals_refl_symm, .impl, s, f, "L327-L331", ["linking.IRIReference"], "Key equality is reflexive and symmetric."⟩,
-    ⟨``equals_obj_other_type, .impl, s, f, "L333-L336", ["linking.IRIReference"], "Other objects are never equal."⟩,
-    ⟨``equals_obj_key, .impl, s, f, "L333-L336", ["linking.IRIReference"], "Boxed keys compare as keys."⟩,
-    ⟨``equal_keys_equal_hash, .impl, s, f, "L338-L342", ["linking.IRIReference"], "Equal keys hash equally."⟩,
-    ⟨``absolute_keys_unscoped, .impl, s, f, "L345-L375", ["linking.IRIReference"], "Absolute keys carry no scope."⟩,
-    ⟨``local_fragment_matches_absolute, .impl, s, f, "L345-L375", ["linking.IRIReference"], "#id equals the document's own IRI."⟩,
-    ⟨``unbased_fragments_scoped, .impl, s, f, "L345-L375", ["linking.IRIReference"], "Unbased fragments stay per document."⟩,
-    ⟨``reference_keys_cover, .impl, s, f, "L377-L386", ["linking.IRIReference"], "Every URI gets a key."⟩ ]
+    ⟨``loader_examples, .impl, s, f, "L264-L316", ["conform.ConformingSVGViewers"], "External document loader choice."⟩,
+    ⟨``remote_svgz_with_svg_mime_decompressed, .impl, s, f, "L264-L316", ["conform.ConformingSVGViewers"],
+      "Remote gzip payloads are decompressed whatever the MIME type (fixed)."⟩,
+    ⟨``gzip_magic_detected, .impl, s, f, "L257-L262", [], "Gzip payloads are detected by their magic bytes."⟩,
+    ⟨``value_absolute, .impl, s, f, "L335-L335", ["linking.IRIReference"], "Absolute keys use AbsoluteUri."⟩,
+    ⟨``value_relative, .impl, s, f, "L335-L335", ["linking.IRIReference"], "Relative keys use OriginalString."⟩,
+    ⟨``equals_refl_symm, .impl, s, f, "L337-L341", ["linking.IRIReference"], "Key equality is reflexive and symmetric."⟩,
+    ⟨``equals_obj_other_type, .impl, s, f, "L343-L346", ["linking.IRIReference"], "Other objects are never equal."⟩,
+    ⟨``equals_obj_key, .impl, s, f, "L343-L346", ["linking.IRIReference"], "Boxed keys compare as keys."⟩,
+    ⟨``equal_keys_equal_hash, .impl, s, f, "L348-L352", ["linking.IRIReference"], "Equal keys hash equally."⟩,
+    ⟨``absolute_keys_unscoped, .impl, s, f, "L355-L385", ["linking.IRIReference"], "Absolute keys carry no scope."⟩,
+    ⟨``local_fragment_matches_absolute, .impl, s, f, "L355-L385", ["linking.IRIReference"], "#id equals the document's own IRI."⟩,
+    ⟨``unbased_fragments_scoped, .impl, s, f, "L355-L385", ["linking.IRIReference"], "Unbased fragments stay per document."⟩,
+    ⟨``reference_keys_cover, .impl, s, f, "L387-L396", ["linking.IRIReference"], "Every URI gets a key."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity

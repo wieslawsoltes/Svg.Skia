@@ -5,6 +5,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleKeywords
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataLaws
@@ -26,6 +27,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyleTracking
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase

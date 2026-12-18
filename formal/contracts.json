@@ -71,8 +71,8 @@
     {
       "id": "shim.editing.arc_scale_rewrite",
       "file": "src/ShimSkiaSharp/Editing/SKPathEditingExtensions.cs",
-      "pattern": "var rx = arcTo\\.Rx \\* absScaleX;\\s*var ry = arcTo\\.Ry \\* absScaleY;",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions.rotated_arc_nonuniform_scale_counterexample"
+      "pattern": "if \\(Math\\.IEEERemainder\\(rotationDegrees, 180d\\) == 0d\\)",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.ShimPictureEditing.axis_aligned_arc_exact"
     },
     {
       "id": "shim.editing.replace_no_visited",
@@ -2121,6 +2121,126 @@
       "file": "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs",
       "pattern": "ReferenceEquals\\(Shader, other\\.Shader\\)",
       "law": "SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderKeys.shader_identity_matters"
+    },
+    {
+      "id": "model.vector_drawable.positive_dimension",
+      "file": "src/Svg.Model/Services/VectorDrawableConverter.cs",
+      "pattern": "if \\(value\\.Value <= 0f\\)\\s*\\{\\s*throw new FormatException\\(\\$\"<vector> tag requires \\{attributeName\\} > 0\"\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.positive_dimension_zero"
+    },
+    {
+      "id": "model.hit_test.stroke_width_guard",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.cs",
+      "pattern": "if \\(strokeWidth <= 0f \\|\\| !TryMapToLocal\\(point, transform, out var localPoint\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries.stroke_nonpositive_width_misses"
+    },
+    {
+      "id": "model.hit_test.stroke_segment_tolerance",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.cs",
+      "pattern": "if \\(DistanceToSegment\\(point, points\\[i - 1\\], points\\[i\\]\\) <= tolerance\\)",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestContours.stroke_tolerance_mono"
+    },
+    {
+      "id": "model.hit_test.flatten_skip_duplicate",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.Part01.cs",
+      "pattern": "if \\(!NearlyEquals\\(last, point\\)\\)\\s*\\{\\s*currentContour\\.Add\\(point\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestFlattening.add_point_twice"
+    },
+    {
+      "id": "model.hit_test.arc_center_sign",
+      "file": "src/Svg.Model/Services/GeometryHitTestService.Part01.cs",
+      "pattern": "var sign = \\(largeArc == SKPathArcSize\\.Large\\) == \\(sweep == SKPathDirection\\.Clockwise\\) \\? -1f : 1f;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestArcSegments.center_sign_table"
+    },
+    {
+      "id": "model.svg_service.remote_gzip_sniffed",
+      "file": "src/Svg.Model/Services/SvgService.cs",
+      "pattern": "return IsGzipPayload\\(buffer\\)\\s*\\?\\s*LoadSvgz\\(buffer",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity.remote_svgz_with_svg_mime_decompressed"
+    },
+    {
+      "id": "model.svg_service.active_reference_cycle",
+      "file": "src/Svg.Model/Services/SvgService.cs",
+      "pattern": "if \\(activeReferences\\.Contains\\(referenceKey\\)\\)\\s*\\{\\s*return true;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal.references_active_key"
+    },
+    {
+      "id": "model.svg_service.language_prefix_hyphen",
+      "file": "src/Svg.Model/Services/SvgService.Part01.cs",
+      "pattern": "systemLanguageTag\\[requestedLanguage\\.Length\\] == '-'",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.language_matches_examples"
+    },
+    {
+      "id": "model.svg_service.image_uri_truncation",
+      "file": "src/Svg.Model/Services/SvgService.Part01.cs",
+      "pattern": "var safeUriString = uriString\\.Length > 65519 \\? uriString\\.Substring\\(0, 65519\\) : uriString;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.safe_uri_bounded"
+    },
+    {
+      "id": "model.svg_service.image_mode_static",
+      "file": "src/Svg.Model/Services/SvgService.Part02.cs",
+      "pattern": "processingMode == SvgProcessingMode\\.SecureAnimated\\s*\\? SvgProcessingMode\\.SecureStatic\\s*: SvgProcessingMode\\.Static;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.image_mode_static"
+    },
+    {
+      "id": "model.geometry.path_length_specified",
+      "file": "src/Svg.Model/Services/SvgGeometryService.cs",
+      "pattern": "public bool IsSpecified => SpecifiedLength > 0f && ActualLength > 0f;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength.is_specified_needs_both"
+    },
+    {
+      "id": "model.geometry.computed_d_hides_attribute",
+      "file": "src/Svg.Model/Services/SvgGeometryService.cs",
+      "pattern": ": hasComputedPathData \\? null : svgPath\\.PathData\\?\\.ToPath\\(fillRule\\),",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths.computed_d_hides_attribute"
+    },
+    {
+      "id": "model.masking.empty_clip_path",
+      "file": "src/Svg.Model/Services/MaskingService.cs",
+      "pattern": "if \\(clipPath\\.Clips is \\{ \\} && clipPath\\.Clips\\.Count == 0 && !HasClipGeometry\\(clipPath\\.Clip\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry.empty_clip_path_clips_all"
+    },
+    {
+      "id": "model.painting.stop_offset_infinity",
+      "file": "src/Svg.Model/Services/PaintingService.cs",
+      "pattern": "if \\(float\\.IsPositiveInfinity\\(value\\)\\)\\s*\\{\\s*return 1f;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops.stop_offset_range"
+    },
+    {
+      "id": "model.painting.radial_zero_radius",
+      "file": "src/Svg.Model/Services/PaintingService.Part01.cs",
+      "pattern": "if \\(radius == 0\\.0\\)\\s*\\{\\s*return SKShader\\.CreateColor\\(",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts.radial_zero_radius_last_stop"
+    },
+    {
+      "id": "model.painting.font_size_ex_half_em",
+      "file": "src/Svg.Model/Services/PaintingService.Part02.cs",
+      "pattern": "SvgUnitType\\.Ex => ResolveParentFontSize\\(element, skBounds, depth\\) \\* 0\\.5f \\* fontSizeUnit\\.Value,",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint.font_size_relative"
+    },
+    {
+      "id": "model.pathing.zero_radius_arc_line",
+      "file": "src/Svg.Model/Services/PathingService.cs",
+      "pattern": "if \\(rx <= float\\.Epsilon \\|\\| ry <= float\\.Epsilon\\)\\s*\\{\\s*skPath\\.LineTo\\(end\\.X, end\\.Y\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PathingSegments.to_path_zero_radius_arc"
+    },
+    {
+      "id": "model.transforms.origin_keyword_swap",
+      "file": "src/Svg.Model/Services/TransformsService.cs",
+      "pattern": "if \\(IsVerticalOriginKeyword\\(xToken\\) && !IsVerticalOriginKeyword\\(yToken\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.place_tokens_examples"
+    },
+    {
+      "id": "model.pattern.overflow_clip_tile",
+      "file": "src/Svg.Model/Services/SvgPatternPaintStateResolver.cs",
+      "pattern": "var clipTile = overflow is not SvgOverflow\\.Auto and not SvgOverflow\\.Visible and not SvgOverflow\\.Inherit;",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks.clip_tile_visible"
+    },
+    {
+      "id": "model.editing.update_visual_only",
+      "file": "src/Svg.Model/Editing/SvgDocumentEditingExtensions.cs",
+      "pattern": "if \\(element is SvgVisualElement visual && predicate\\(visual\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates.update_styles_skips_non_visual"
     }
   ]
 }

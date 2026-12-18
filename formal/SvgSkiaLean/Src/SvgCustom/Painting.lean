@@ -5,6 +5,7 @@ import SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrder
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerIccFallback
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServers
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolver

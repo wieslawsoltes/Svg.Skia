@@ -52,3 +52,6 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKTextAlign
 import SvgSkiaLean.Src.ShimSkiaSharp.SKTextBlob
 import SvgSkiaLean.Src.ShimSkiaSharp.SKTextEncoding
 import SvgSkiaLean.Src.ShimSkiaSharp.SKTypeface
+import SvgSkiaLean.Src.ShimSkiaSharp.ShimCloneGeometry
+import SvgSkiaLean.Src.ShimSkiaSharp.ShimInlineStorage
+import SvgSkiaLean.Src.ShimSkiaSharp.ShimPictureEditing

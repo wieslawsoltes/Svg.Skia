@@ -111,8 +111,15 @@ public static class SKPathEditingExtensions
                 case ArcToPathCommand arcTo:
                     {
                         var end = matrix.MapPoint(new SKPoint(arcTo.X, arcTo.Y));
-                        var rx = arcTo.Rx * absScaleX;
-                        var ry = arcTo.Ry * absScaleY;
+                        TransformArcEllipse(
+                            arcTo.Rx,
+                            arcTo.Ry,
+                            arcTo.XAxisRotate,
+                            matrix.ScaleX,
+                            matrix.ScaleY,
+                            out var rx,
+                            out var ry,
+                            out var xAxisRotate);
                         var sweep = arcTo.Sweep;
                         if (flipSweep)
                         {
@@ -120,7 +127,7 @@ public static class SKPathEditingExtensions
                                 ? SKPathDirection.CounterClockwise
                                 : SKPathDirection.Clockwise;
                         }
-                        commands[i] = new ArcToPathCommand(rx, ry, arcTo.XAxisRotate, arcTo.LargeArc, sweep, end.X, end.Y);
+                        commands[i] = new ArcToPathCommand(rx, ry, xAxisRotate, arcTo.LargeArc, sweep, end.X, end.Y);
                         break;
                     }
                 case AddRectPathCommand addRect:
@@ -174,6 +181,48 @@ public static class SKPathEditingExtensions
                     }
             }
         }
+    }
+
+    // The arc ellipse is the image of the unit circle under A = S·R(θ)·diag(rx, ry), S = diag(sx, sy).
+    // Its new radii and rotation are the singular values and left rotation of A (closed-form 2×2
+    // SVD), which is exact for non-uniform and mirrored scales of rotated ellipses.
+    private static void TransformArcEllipse(
+        float radiusX,
+        float radiusY,
+        float rotationDegrees,
+        float scaleX,
+        float scaleY,
+        out float transformedRadiusX,
+        out float transformedRadiusY,
+        out float transformedRotationDegrees)
+    {
+        var absScaleX = Math.Abs(scaleX);
+        var absScaleY = Math.Abs(scaleY);
+        if (Math.IEEERemainder(rotationDegrees, 180d) == 0d)
+        {
+            transformedRadiusX = radiusX * absScaleX;
+            transformedRadiusY = radiusY * absScaleY;
+            transformedRotationDegrees = rotationDegrees;
+            return;
+        }
+
+        var theta = rotationDegrees * Math.PI / 180d;
+        var cos = Math.Cos(theta);
+        var sin = Math.Sin(theta);
+        var a = scaleX * cos * radiusX;
+        var b = -scaleX * sin * radiusY;
+        var c = scaleY * sin * radiusX;
+        var d = scaleY * cos * radiusY;
+        var e = (a + d) / 2d;
+        var f = (a - d) / 2d;
+        var g = (c + b) / 2d;
+        var h = (c - b) / 2d;
+        var q = Math.Sqrt((e * e) + (h * h));
+        var r = Math.Sqrt((f * f) + (g * g));
+        var angle = (Math.Atan2(h, e) + Math.Atan2(g, f)) / 2d;
+        transformedRadiusX = (float)(q + r);
+        transformedRadiusY = (float)Math.Abs(q - r);
+        transformedRotationDegrees = (float)(angle * 180d / Math.PI);
     }
 
     private static bool IsAxisAligned(SKMatrix matrix)

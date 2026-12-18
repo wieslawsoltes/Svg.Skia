@@ -181,8 +181,8 @@
       ]
     },
     "src/ShimSkiaSharp/Editing/SKPathEditingExtensions.cs": {
-      "sha256": "55425fed4a9bba467d42ad58a9cc972989c59268d2f1e8657f89dd174462a916",
-      "lines": 188,
+      "sha256": "57398e18c1b4820d05768ae2221213d0dd47d79a5a0040d20caf0b51cfb5336c",
+      "lines": 237,
       "methods": [
         {
           "name": "SKPathEditingExtensions.UpdateCommands",
@@ -193,13 +193,19 @@
         {
           "name": "SKPathEditingExtensions.Transform",
           "start": 56,
-          "end": 177,
+          "end": 184,
           "decisions": 19
         },
         {
+          "name": "SKPathEditingExtensions.TransformArcEllipse",
+          "start": 189,
+          "end": 226,
+          "decisions": 1
+        },
+        {
           "name": "SKPathEditingExtensions.IsAxisAligned",
-          "start": 179,
-          "end": 186,
+          "start": 228,
+          "end": 235,
           "decisions": 4
         }
       ]
@@ -13404,8 +13410,8 @@
       ]
     },
     "src/Svg.Model/Services/SvgService.cs": {
-      "sha256": "6007d64a5232ff7f8847dc260774018eeb8981ed48821493f6b194fbfa45d8c1",
-      "lines": 565,
+      "sha256": "e0e5cfbc1eb0f7758e932d43d01a7edfc6b79fc72616539d21f775b89dab323c",
+      "lines": 575,
       "methods": [
         {
           "name": "SvgService.GZipMagicHeaderBytes.get",
@@ -13462,111 +13468,117 @@
           "decisions": 5
         },
         {
-          "name": "SvgService.LoadExternalSvgReferenceDocument",
+          "name": "SvgService.IsGzipPayload",
           "start": 257,
-          "end": 306,
-          "decisions": 9
+          "end": 262,
+          "decisions": 2
+        },
+        {
+          "name": "SvgService.LoadExternalSvgReferenceDocument",
+          "start": 264,
+          "end": 316,
+          "decisions": 10
         },
         {
           "name": "SvgService.GetReferenceUri",
-          "start": 308,
-          "end": 311,
-          "decisions": 0
-        },
-        {
-          "name": "SvgService.ReferenceKey.ReferenceKey.ctor",
-          "start": 317,
+          "start": 318,
           "end": 321,
           "decisions": 0
         },
         {
-          "name": "SvgService.ReferenceKey.Value.get",
-          "start": 325,
-          "end": 325,
-          "decisions": 1
-        },
-        {
-          "name": "SvgService.ReferenceKey.Equals",
+          "name": "SvgService.ReferenceKey.ReferenceKey.ctor",
           "start": 327,
           "end": 331,
+          "decisions": 0
+        },
+        {
+          "name": "SvgService.ReferenceKey.Value.get",
+          "start": 335,
+          "end": 335,
           "decisions": 1
         },
         {
           "name": "SvgService.ReferenceKey.Equals",
-          "start": 333,
-          "end": 336,
+          "start": 337,
+          "end": 341,
+          "decisions": 1
+        },
+        {
+          "name": "SvgService.ReferenceKey.Equals",
+          "start": 343,
+          "end": 346,
           "decisions": 1
         },
         {
           "name": "SvgService.ReferenceKey.GetHashCode",
-          "start": 338,
-          "end": 342,
+          "start": 348,
+          "end": 352,
           "decisions": 1
         },
         {
           "name": "SvgService.GetReferenceKey",
-          "start": 345,
-          "end": 375,
+          "start": 355,
+          "end": 385,
           "decisions": 7
         },
         {
           "name": "SvgService.GetReferenceKeys",
-          "start": 377,
-          "end": 386,
+          "start": 387,
+          "end": 396,
           "decisions": 1
         },
         {
           "name": "SvgService.GetEffectiveReferenceUri",
-          "start": 388,
-          "end": 404,
+          "start": 398,
+          "end": 414,
           "decisions": 3
         },
         {
           "name": "SvgService.GetEffectiveReferenceUri",
-          "start": 406,
-          "end": 418,
+          "start": 416,
+          "end": 428,
           "decisions": 2
         },
         {
           "name": "SvgService.GetEffectiveHrefString",
-          "start": 420,
-          "end": 425,
+          "start": 430,
+          "end": 435,
           "decisions": 1
         },
         {
           "name": "SvgService.ElementReferencesUri",
-          "start": 427,
-          "end": 430,
+          "start": 437,
+          "end": 440,
           "decisions": 0
         },
         {
           "name": "SvgService.ElementReferencesUri",
-          "start": 432,
-          "end": 508,
+          "start": 442,
+          "end": 518,
           "decisions": 10
         },
         {
           "name": "SvgService.HasRecursiveReference",
-          "start": 510,
-          "end": 531,
+          "start": 520,
+          "end": 541,
           "decisions": 2
         },
         {
           "name": "SvgService.GetUri",
-          "start": 533,
-          "end": 541,
+          "start": 543,
+          "end": 551,
           "decisions": 1
         },
         {
           "name": "SvgService.TryGetAttribute",
-          "start": 543,
-          "end": 546,
+          "start": 553,
+          "end": 556,
           "decisions": 0
         },
         {
           "name": "SvgService.GetUriElementReference",
-          "start": 548,
-          "end": 563,
+          "start": 558,
+          "end": 573,
           "decisions": 3
         }
       ]

@@ -254,6 +254,13 @@ public static partial class SvgService
         return svgDocument?.GetElementById(fragment) as T;
     }
 
+    private static bool IsGzipPayload(System.IO.MemoryStream buffer)
+    {
+        return buffer.Length >= 2 &&
+               buffer.GetBuffer()[0] == 0x1F &&
+               buffer.GetBuffer()[1] == 0x8B;
+    }
+
     private static SvgDocument? LoadExternalSvgReferenceDocument(Uri documentUri, SvgDocumentLoadOptions? loadOptions)
     {
         try
@@ -285,16 +292,19 @@ public static partial class SvgService
             var isSvgMimeType = contentType.StartsWith(MimeTypeSvg, StringComparison.OrdinalIgnoreCase);
             var isSvg = documentUri.LocalPath.EndsWith(".svg", StringComparison.OrdinalIgnoreCase);
             var isSvgz = documentUri.LocalPath.EndsWith(".svgz", StringComparison.OrdinalIgnoreCase);
-
-            if (isSvgMimeType || isSvg)
+            if (!isSvgMimeType && !isSvg && !isSvgz)
             {
-                return LoadSvg(stream, documentUri, loadOptions, loadLinkedStylesheets: false);
+                return default;
             }
 
-            if (isSvgz)
-            {
-                return LoadSvgz(stream, documentUri, loadOptions, loadLinkedStylesheets: false);
-            }
+            // Servers commonly send .svgz as image/svg+xml with Content-Encoding: gzip, so the
+            // payload itself decides: gzip data (magic 1F 8B) is decompressed, anything else is XML.
+            using var buffer = new System.IO.MemoryStream();
+            stream.CopyTo(buffer);
+            buffer.Position = 0;
+            return IsGzipPayload(buffer)
+                ? LoadSvgz(buffer, documentUri, loadOptions, loadLinkedStylesheets: false)
+                : LoadSvg(buffer, documentUri, loadOptions, loadLinkedStylesheets: false);
         }
         catch (Exception ex) when (ex is not SvgProcessingLimitException)
         {
