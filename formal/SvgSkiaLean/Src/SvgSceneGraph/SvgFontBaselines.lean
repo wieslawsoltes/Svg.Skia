@@ -86,20 +86,20 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgFontTextRenderer"
   let f := "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs"
-  [ ⟨``own_table_uses_own_size, .impl, s, f, "L423-L441", ["text.BaselineAlignmentProperties"], "A new baseline table uses the element's size."⟩,
-    ⟨``no_change_keeps_parent_table, .impl, s, f, "L443-L453", ["text.BaselineAlignmentProperties"], "dominant-baseline:no-change keeps the parent table."⟩,
-    ⟨``root_creates_table, .impl, s, f, "L443-L453", [], "The outermost text element creates a baseline table."⟩,
-    ⟨``text_size_fallback, .impl, s, f, "L455-L474", [], "Unresolvable font sizes use the fallback."⟩,
-    ⟨``child_inherits_baseline, .impl, s, f, "L476-L504", ["text.BaselineAlignmentProperties"], "Child text inherits the dominant baseline."⟩,
-    ⟨``root_default_baseline, .impl, s, f, "L476-L504", [], "Root text uses the default baseline."⟩,
-    ⟨``alignment_baseline_wins, .impl, s, f, "L506-L531", ["text.BaselineAlignmentProperties"], "alignment-baseline overrides the dominant baseline."⟩,
-    ⟨``specified_baseline_used, .impl, s, f, "L533-L549", [], "A specified dominant-baseline is used."⟩,
-    ⟨``child_inherits_baseline_parent, .impl, s, f, "L551-L564", [], "Inherited baselines come from the nearest text ancestor."⟩,
-    ⟨``horizontal_alphabetic, .impl, s, f, "L566-L567", [], "Horizontal text defaults to the alphabetic baseline."⟩,
-    ⟨``tb_is_vertical, .impl, s, f, "L569-L581", ["text.SettingInlineProgressionDirection"], "writing-mode tb is vertical."⟩,
-    ⟨``missing_coordinate, .impl, s, f, "L588-L593", [], "Missing baseline coordinates are detected."⟩,
-    ⟨``resolve_coordinate_fallback, .impl, s, f, "L595-L598", [], "Missing coordinates use the fallback."⟩,
-    ⟨``central_between_edges, .impl, s, f, "L600-L619", ["text.BaselineAlignmentProperties"], "The central baseline lies between the edges."⟩,
-    ⟨``middle_uses_x_height, .impl, s, f, "L600-L619", [], "The middle baseline is half the x-height."⟩ ]
+  [ ⟨``own_table_uses_own_size, .impl, s, f, "L444-L462", ["text.BaselineAlignmentProperties"], "A new baseline table uses the element's size."⟩,
+    ⟨``no_change_keeps_parent_table, .impl, s, f, "L464-L474", ["text.BaselineAlignmentProperties"], "dominant-baseline:no-change keeps the parent table."⟩,
+    ⟨``root_creates_table, .impl, s, f, "L464-L474", [], "The outermost text element creates a baseline table."⟩,
+    ⟨``text_size_fallback, .impl, s, f, "L476-L495", [], "Unresolvable font sizes use the fallback."⟩,
+    ⟨``child_inherits_baseline, .impl, s, f, "L497-L525", ["text.BaselineAlignmentProperties"], "Child text inherits the dominant baseline."⟩,
+    ⟨``root_default_baseline, .impl, s, f, "L497-L525", [], "Root text uses the default baseline."⟩,
+    ⟨``alignment_baseline_wins, .impl, s, f, "L527-L552", ["text.BaselineAlignmentProperties"], "alignment-baseline overrides the dominant baseline."⟩,
+    ⟨``specified_baseline_used, .impl, s, f, "L554-L570", [], "A specified dominant-baseline is used."⟩,
+    ⟨``child_inherits_baseline_parent, .impl, s, f, "L572-L585", [], "Inherited baselines come from the nearest text ancestor."⟩,
+    ⟨``horizontal_alphabetic, .impl, s, f, "L587-L588", [], "Horizontal text defaults to the alphabetic baseline."⟩,
+    ⟨``tb_is_vertical, .impl, s, f, "L590-L602", ["text.SettingInlineProgressionDirection"], "writing-mode tb is vertical."⟩,
+    ⟨``missing_coordinate, .impl, s, f, "L609-L614", [], "Missing baseline coordinates are detected."⟩,
+    ⟨``resolve_coordinate_fallback, .impl, s, f, "L616-L619", [], "Missing coordinates use the fallback."⟩,
+    ⟨``central_between_edges, .impl, s, f, "L621-L640", ["text.BaselineAlignmentProperties"], "The central baseline lies between the edges."⟩,
+    ⟨``middle_uses_x_height, .impl, s, f, "L621-L640", [], "The middle baseline is half the x-height."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines

@@ -22,6 +22,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontWhitespaceGlyphs
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions

@@ -59,9 +59,9 @@ def laws : List LawEntry :=
       "A kern side with neither u nor g never matches."⟩,
     ⟨``incomplete_rule_never_applies, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part03.cs", "L391-L411", ["fonts.KernElements#2", "element.hkern"],
       "A kern rule missing u1/g1 or u2/g2 never applies."⟩,
-    ⟨``incomplete_rule_ignored, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L399-L410", ["fonts.KernElements#2"],
+    ⟨``incomplete_rule_ignored, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L420-L431", ["fonts.KernElements#2"],
       "Incomplete kern rules are ignored by GetKerning."⟩,
-    ⟨``no_rule_no_kerning, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L399-L410", ["fonts.KernElements"],
+    ⟨``no_rule_no_kerning, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L420-L431", ["fonts.KernElements"],
       "Without a matching kern rule there is no adjustment."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules

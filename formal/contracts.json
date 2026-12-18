@@ -2417,6 +2417,12 @@
       "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs",
       "pattern": "var imageAspectRatio = GetEffectiveImageAspectRatio\\(svgImage, image\\);.*imageAspectRatio\\.Align != SvgPreserveAspectRatio\\.none;",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer.plain_none_stretches"
+    },
+    {
+      "id": "scenegraph.svg_font.whitespace_glyph_blank",
+      "file": "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs",
+      "pattern": "svgGlyphItem\\.Definition\\.PathTemplate is \\{ IsEmpty: false \\} pathTemplate &&\\s*!IsWhitespaceGlyphText\\(svgGlyphItem\\.Text\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgFontWhitespaceGlyphs.whitespace_glyph_blank"
     }
   ]
 }

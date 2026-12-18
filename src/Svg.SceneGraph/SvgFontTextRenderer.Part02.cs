@@ -302,7 +302,10 @@ namespace Svg.Skia
                         advance = svgGlyphItem.Definition.HorizAdvX * scale;
                         var pathX = glyphOriginX - (svgGlyphItem.Definition.HorizOriginX * scale);
                         var transY = GetGlyphTransY(svgGlyphItem.BaselineText, request.StyleSource, textSize);
-                        if (svgGlyphItem.Definition.PathTemplate is { IsEmpty: false } pathTemplate)
+                        // SVG 1.1 §10.15: a glyph for a whitespace character is displayed only as a visible
+                        // but blank space, even when the font's glyph has an outline; it keeps its advance.
+                        if (svgGlyphItem.Definition.PathTemplate is { IsEmpty: false } pathTemplate &&
+                            !IsWhitespaceGlyphText(svgGlyphItem.Text))
                         {
                             relativePath = pathTemplate.DeepClone();
                             var transform = new SKMatrix
@@ -360,6 +363,24 @@ namespace Svg.Skia
                 }
 
                 return new SvgFontLayout(placements, totalAdvance, bounds, placementTexts);
+            }
+
+            internal static bool IsWhitespaceGlyphText(string? text)
+            {
+                if (string.IsNullOrEmpty(text))
+                {
+                    return false;
+                }
+
+                foreach (var c in text!)
+                {
+                    if (!char.IsWhiteSpace(c))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
             }
 
             private static SvgGlyphPlacementResult CreateFallbackPlacement(string text, float currentX, SKPaint paint, ISvgAssetLoader assetLoader)

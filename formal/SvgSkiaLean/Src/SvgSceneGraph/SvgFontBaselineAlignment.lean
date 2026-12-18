@@ -39,12 +39,12 @@ theorem same_size_dominant (s d g : Rat) : transY s d g g = d * g := by
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgFontTextRenderer"
-  [ ⟨``script_baseline_on_table, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L412-L421",
+  [ ⟨``script_baseline_on_table, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L433-L442",
       ["text.BaselineAlignmentProperties#1", "property.alignment-baseline"],
       "Each glyph's script baseline is placed on that baseline of the dominant baseline table."⟩,
-    ⟨``mixed_scripts_aligned, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L412-L421", ["text.BaselineAlignmentProperties#1"],
+    ⟨``mixed_scripts_aligned, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L433-L442", ["text.BaselineAlignmentProperties#1"],
       "Glyphs of different scripts are offset by the distance between their table baselines."⟩,
-    ⟨``same_size_dominant, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L412-L421", ["property.dominant-baseline"],
+    ⟨``same_size_dominant, .impl, s, "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs", "L433-L442", ["property.dominant-baseline"],
       "At the table size the shift is the dominant baseline coordinate."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment

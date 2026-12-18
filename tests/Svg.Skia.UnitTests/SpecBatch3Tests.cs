@@ -9,7 +9,8 @@ using SkiaColors = SkiaSharp.SKColors;
 namespace Svg.Skia.UnitTests;
 
 // Chrome-verified SVG 1.1 behaviours (fixtures served over HTTP):
-// painting.StrokeProperties#1 (#650) and coords.PreserveAspectRatioAttribute#2 (#628).
+// painting.StrokeProperties#1 (#650) and coords.PreserveAspectRatioAttribute#2 (#628); and
+// text.WhiteSpace#2 for SVG fonts (#654; Chrome has no SVG fonts to compare with).
 // Mirrored by formal/SvgSkiaLean/Src/SvgSkia/SkiaModelRoundRectStart.lean and
 // formal/SvgSkiaLean/Src/SvgSceneGraph/SvgSceneImageAspectDefer.lean.
 public class SpecBatch3Tests
@@ -38,6 +39,32 @@ public class SpecBatch3Tests
         Assert.True(Inked(bitmap.GetPixel(66, 20)));
         Assert.False(Inked(bitmap.GetPixel(75, 20)), "the dash is 20 units long");
         Assert.False(Inked(bitmap.GetPixel(20, 60)), "the left edge carries no dash");
+    }
+
+    // SVG 1.1 §10.15: a whitespace glyph is displayed as blank space even when the font's glyph has
+    // an outline, and it keeps its advance.
+    [Fact]
+    public void SvgFontWhitespaceGlyph_IsBlankButAdvances()
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg("""
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">
+              <defs>
+                <font horiz-adv-x="40">
+                  <font-face font-family="Boxy" units-per-em="40" ascent="40" descent="0"/>
+                  <missing-glyph horiz-adv-x="40" d="M0 0h40v40h-40z"/>
+                  <glyph unicode="a" horiz-adv-x="40" d="M5 0h30v30h-30z"/>
+                  <glyph unicode=" " horiz-adv-x="40" d="M0 0h40v40h-40z"/>
+                </font>
+              </defs>
+              <text x="10" y="60" font-family="Boxy" font-size="40" fill="black">a a</text>
+            </svg>
+            """);
+        using var bitmap = Render(svg, 200, 100);
+
+        Assert.True(Inked(bitmap.GetPixel(30, 45)), "first 'a'");
+        Assert.False(Inked(bitmap.GetPixel(70, 45)), "the space glyph's outline is not drawn");
+        Assert.True(Inked(bitmap.GetPixel(110, 45)), "second 'a' keeps the space's advance");
     }
 
     [Theory]

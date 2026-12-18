@@ -25,9 +25,9 @@
 | W3C + resvg corpus validation | ✅ done | 2103/2103 in-scope tests map to proved groups; invariant run over 2240 files (below) |
 | GitHub epics & issues | ✅ filed | 7 epics, 79 child issues (see "Issues"); 28 epic items checked off as fixed by this PR |
 
-**Totals:** 7106 kernel-audited laws (5835 impl, 928 spec, 105 backend, 163 perf, 75 memory),
+**Totals:** 7111 kernel-audited laws (5840 impl, 928 spec, 105 backend, 163 perf, 75 memory),
 0 `sorry`, only `propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 827 proof
-files, all ≤ 300 lines (generated tables ≤ 600); 395 source contracts; 346/346 production files and 3672/3672 methods covered.
+files, all ≤ 300 lines (generated tables ≤ 600); 395 source contracts; 346/346 production files and 3673/3673 methods covered.
 
 ## Layout recap
 
@@ -191,3 +191,4 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
 - Method coverage **3671/3671 (100%)**, 283/283 files. Svg.Custom is complete: Painting/DataTypes/Animation/SceneGraph/Svg2/Text (main session) and Compatibility (subagent: loader, element factory, ExCssQuery, dynamic styles, variables, input guards, limits). Four DEFECT/doubt reports were checked by running code; three were real and are fixed with Chrome-verified tests: `:not()` selectors dropped whole rules (#667); alternate style sheets were applied and XHTML `<style>`/`<link>` ignored (#668); legacy `Open(XmlReader)` ignored `DisableDtdProcessing` (#669). Latent notes (no visible effect): `:nth-of-type` counts unknown/foreign elements in one bucket (each known element has its own class); the unused `SvgGradientServer.LoadStops` has no cycle guard. Corpus render unchanged (0 of 2240). Two modules that had been overwritten by mistake (`SvgExternalResourcePolicy` generated enum, `SvgExternalResourceResolver`) were restored; the new resolver laws live in `SvgExternalResourceResolution`.
 - Tooling extracted to [LeanTesting](https://github.com/wieslawsoltes/LeanTesting) (submodule `externals/LeanTesting`). `SvgSkiaLean.Core.LawEntry` now re-exports `LeanTesting.LawEntry`, and `Audit.lean` calls `LeanTesting.Audit.run`; the manifest it writes is unchanged. The C# gate (`leantesting verify`) reproduces the Python method-coverage gate and baseline byte for byte. `LeanConformanceTests` now uses `[LeanVectors]`, so each of the 132 vectors is its own test case.
 - Spec batch 3, checked against Chrome over HTTP. Rounded-rect dashes now start at `(x + rx, y)` (#650; Skia's default contour started on the left edge), and `preserveAspectRatio="defer"` on SVG images uses the referenced root's value (#628). The implementation axis moves to 196 implemented and 81 unsupported. Also checked: `orient="90deg"` already matched Chrome (the #639 note for markers was stale).
+- SVG fonts: a glyph for a whitespace character keeps its advance but is drawn blank, even when the font gives it an outline (`text.WhiteSpace#2`, #654). System-font text is unchanged, because removing spaces from text commands would break text extraction, so the sentence stays tracked as unsupported. #652 (radial focal point): Chrome does not clamp the focal point (SVG 2), while Svg.Skia clamps it for `userSpaceOnUse` only. That is left as a policy question on the issue.

@@ -21,6 +21,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontWhitespaceGlyphs
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults
 import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton
 import SvgSkiaLean.Src.SvgSkia.SKSvgLoading
 import SvgSkiaLean.Src.SvgSkia.SKSvgModelCore
-import SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -276,6 +276,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontWhitespaceGlyphs.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptEventResults.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgLoading.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgModelCore.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.laws
+  SvgSkiaLean.Src.SvgSkia.SKSvgModelCore.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

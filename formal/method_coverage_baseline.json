@@ -250,7 +250,7 @@
   "src/Svg.Model/Services/VectorDrawableConverter.cs": 35,
   "src/Svg.SceneGraph/SvgCssShapeImageSampler.cs": 12,
   "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs": 10,
-  "src/Svg.SceneGraph/SvgFontTextRenderer.cs": 94,
+  "src/Svg.SceneGraph/SvgFontTextRenderer.cs": 95,
   "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": 52,
   "src/Svg.SceneGraph/SvgSceneCompiler.cs": 148,
   "src/Svg.SceneGraph/SvgSceneDocument.cs": 57,

@@ -14295,8 +14295,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs": {
-      "sha256": "61eaf955303391ed8713307b3f900d3d9cd6081c76e1a5b555aefa05002c4309",
-      "lines": 854,
+      "sha256": "03f46ae85bedbb06391140dc5196f68a8ce59099366e983d5b9276846efc8991",
+      "lines": 875,
       "methods": [
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.SvgFontEntry.ctor",
@@ -14385,181 +14385,187 @@
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreateLayout",
           "start": 260,
-          "end": 363,
-          "decisions": 12
+          "end": 366,
+          "decisions": 13
+        },
+        {
+          "name": "SvgFontTextRenderer.SvgFontEntry.IsWhitespaceGlyphText",
+          "start": 368,
+          "end": 384,
+          "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreateFallbackPlacement",
-          "start": 365,
-          "end": 397,
+          "start": 386,
+          "end": 418,
           "decisions": 6
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.GetKerning",
-          "start": 399,
-          "end": 410,
+          "start": 420,
+          "end": 431,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.GetGlyphTransY",
-          "start": 412,
-          "end": 421,
+          "start": 433,
+          "end": 442,
           "decisions": 0
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveBaselineTableTextSize",
-          "start": 423,
-          "end": 441,
+          "start": 444,
+          "end": 462,
           "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreatesOwnBaselineTable",
-          "start": 443,
-          "end": 453,
+          "start": 464,
+          "end": 474,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveTextSize",
-          "start": 455,
-          "end": 474,
+          "start": 476,
+          "end": 495,
           "decisions": 6
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveDominantBaseline",
-          "start": 476,
-          "end": 504,
+          "start": 497,
+          "end": 525,
           "decisions": 14
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.TryReadAlignmentBaseline",
-          "start": 506,
-          "end": 531,
+          "start": 527,
+          "end": 552,
           "decisions": 14
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.TryReadSpecifiedDominantBaseline",
-          "start": 533,
-          "end": 549,
+          "start": 554,
+          "end": 570,
           "decisions": 4
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveInheritedDominantBaseline",
-          "start": 551,
-          "end": 564,
+          "start": 572,
+          "end": 585,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.GetDefaultDominantBaseline",
-          "start": 566,
-          "end": 567,
+          "start": 587,
+          "end": 588,
           "decisions": 1
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.IsVerticalWritingMode",
-          "start": 569,
-          "end": 581,
+          "start": 590,
+          "end": 602,
           "decisions": 5
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveScriptBaseline",
-          "start": 583,
-          "end": 586,
+          "start": 604,
+          "end": 607,
           "decisions": 0
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.HasBaselineCoordinate",
-          "start": 588,
-          "end": 593,
+          "start": 609,
+          "end": 614,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.ResolveBaselineCoordinate",
-          "start": 595,
-          "end": 598,
+          "start": 616,
+          "end": 619,
           "decisions": 1
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.GetBaselineCoordinate",
-          "start": 600,
-          "end": 619,
+          "start": 621,
+          "end": 640,
           "decisions": 9
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.TryResolveGlyph",
-          "start": 621,
-          "end": 686,
+          "start": 642,
+          "end": 707,
           "decisions": 11
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.GetArabicForm",
-          "start": 688,
-          "end": 714,
+          "start": 709,
+          "end": 735,
           "decisions": 8
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.TryGetJoiningNeighbor",
-          "start": 716,
-          "end": 729,
+          "start": 737,
+          "end": 750,
           "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CanJoinToPrevious",
-          "start": 731,
-          "end": 732,
+          "start": 752,
+          "end": 753,
           "decisions": 0
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CanJoinToNext",
-          "start": 734,
-          "end": 735,
+          "start": 755,
+          "end": 756,
           "decisions": 0
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.LanguageMatches",
-          "start": 737,
-          "end": 745,
+          "start": 758,
+          "end": 766,
           "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CountCodepoints",
-          "start": 747,
-          "end": 760,
+          "start": 768,
+          "end": 781,
           "decisions": 4
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreateGlyphs",
-          "start": 762,
-          "end": 774,
+          "start": 783,
+          "end": 795,
           "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreateGlyphLookup",
-          "start": 776,
-          "end": 798,
+          "start": 797,
+          "end": 819,
           "decisions": 3
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.CreateResolvedGlyphText",
-          "start": 800,
-          "end": 807,
+          "start": 821,
+          "end": 828,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.SvgGlyphCandidateBucket.Add",
-          "start": 818,
-          "end": 833,
+          "start": 839,
+          "end": 854,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.SvgGlyphCandidateBucket.TryGetBest",
-          "start": 835,
-          "end": 841,
+          "start": 856,
+          "end": 862,
           "decisions": 2
         },
         {
           "name": "SvgFontTextRenderer.SvgFontEntry.SvgGlyphCandidateBucket.AddBetter",
-          "start": 843,
-          "end": 849,
+          "start": 864,
+          "end": 870,
           "decisions": 2
         }
       ]
