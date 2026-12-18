@@ -64,6 +64,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClockValueParse
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
-import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -319,6 +319,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClockValueParse.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferences.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws
+  SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

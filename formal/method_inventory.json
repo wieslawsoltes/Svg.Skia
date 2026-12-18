@@ -2990,8 +2990,8 @@
       ]
     },
     "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs": {
-      "sha256": "a6eefe3ed49bfe321ef4efe8da759f7fe2da39697e96eba42ca3be9ff1f60b69",
-      "lines": 506,
+      "sha256": "803c515ae56c43d56c5e29e85b4e25657a17f43d8697435f050c58c42204676f",
+      "lines": 541,
       "methods": [
         {
           "name": "SvgAnimationController.AddAccessKeyEventDependents",
@@ -3069,7 +3069,7 @@
           "name": "SvgAnimationController.DiscoverBindings",
           "start": 187,
           "end": 210,
-          "decisions": 4
+          "decisions": 5
         },
         {
           "name": "SvgAnimationController.ShouldIgnorePaintServerDefinitionAnimateColorBinding",
@@ -3150,21 +3150,33 @@
           "decisions": 1
         },
         {
-          "name": "SvgAnimationController.ResolveAttributeName",
-          "start": 428,
+          "name": "SvgAnimationController.IsNonAnimatableAttribute",
+          "start": 440,
           "end": 448,
           "decisions": 4
         },
         {
-          "name": "SvgAnimationController.ResolveNamespacedAnimationAttributeName",
+          "name": "SvgAnimationController.IsAsciiLowerLetters",
           "start": 450,
-          "end": 482,
+          "end": 461,
+          "decisions": 3
+        },
+        {
+          "name": "SvgAnimationController.ResolveAttributeName",
+          "start": 463,
+          "end": 483,
+          "decisions": 4
+        },
+        {
+          "name": "SvgAnimationController.ResolveNamespacedAnimationAttributeName",
+          "start": 485,
+          "end": 517,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.TryResolveNamespace",
-          "start": 484,
-          "end": 504,
+          "start": 519,
+          "end": 539,
           "decisions": 5
         }
       ]
@@ -3578,8 +3590,8 @@
       ]
     },
     "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs": {
-      "sha256": "5254d415b8fe3ca8f06f3446d466a09aed02284b86c28ce9cae5f38b1ebd2e64",
-      "lines": 547,
+      "sha256": "d5862a1bfa124a4717f0980d276fc9f5823a25968218e12e21cd83a745a3537e",
+      "lines": 573,
       "methods": [
         {
           "name": "SvgAnimationController.GetExpectedTransformValueCount",
@@ -3674,49 +3686,49 @@
         {
           "name": "SvgAnimationController.TryApplyAccumulation",
           "start": 294,
-          "end": 338,
-          "decisions": 15
+          "end": 359,
+          "decisions": 22
         },
         {
           "name": "SvgAnimationController.TryApplyTransformAccumulation",
-          "start": 340,
-          "end": 374,
-          "decisions": 9
+          "start": 361,
+          "end": 400,
+          "decisions": 12
         },
         {
           "name": "SvgAnimationController.ResolveDiscreteValue",
-          "start": 376,
-          "end": 404,
+          "start": 402,
+          "end": 430,
           "decisions": 6
         },
         {
           "name": "SvgAnimationController.ResolveInterpolatedSegment",
-          "start": 406,
-          "end": 473,
+          "start": 432,
+          "end": 499,
           "decisions": 12
         },
         {
           "name": "SvgAnimationController.ResolvePacedSegmentLengths",
-          "start": 475,
-          "end": 494,
+          "start": 501,
+          "end": 520,
           "decisions": 3
         },
         {
           "name": "SvgAnimationController.ResolveTransformPacedSegmentLengths",
-          "start": 496,
-          "end": 513,
+          "start": 522,
+          "end": 539,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.ResolvePointPacedSegmentLengths",
-          "start": 515,
-          "end": 529,
+          "start": 541,
+          "end": 555,
           "decisions": 2
         },
         {
           "name": "SvgAnimationController.ResolveScalarPacedSegmentLengths",
-          "start": 531,
-          "end": 545,
+          "start": 557,
+          "end": 571,
           "decisions": 2
         }
       ]

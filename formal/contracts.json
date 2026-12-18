@@ -2562,6 +2562,20 @@
       "pattern": "if \\(rx <= float\\.Epsilon \\|\\| ry <= float\\.Epsilon\\)\\s*\\{\\s*skPath\\.(LineTo)\\(end\\.X, end\\.Y\\);",
       "expected": "LineTo",
       "law": "SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius.zero_radius_is_line"
+    },
+    {
+      "id": "animation.accumulate.end_value",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs",
+      "pattern": "var incrementR = buildsOnBaseValue \\? endColor\\.R - startColor\\.R : endColor\\.(R);",
+      "expected": "R",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping.from_to_accumulates_end_value"
+    },
+    {
+      "id": "animation.target.non_animatable_dropped",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs",
+      "pattern": "if \\(target is null \\|\\| string\\.IsNullOrWhiteSpace\\(attributeName\\) \\|\\| (IsNonAnimatableAttribute)\\(attributeName!\\)\\)",
+      "expected": "IsNonAnimatableAttribute",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping.id_not_animated"
     }
   ]
 }

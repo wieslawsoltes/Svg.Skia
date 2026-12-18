@@ -313,16 +313,37 @@ public sealed partial class SvgAnimationController
             return true;
         }
 
+        // SMIL accumulate="sum": each iteration builds on the value at the end of the previous one,
+        // f(t) + i * f(end). For by-only animations f is the offset from the base value, so the
+        // per-iteration increment is end - start; otherwise it is the end value (Chrome-verified).
+        var buildsOnBaseValue = UsesImplicitBaseValue(binding, animation);
+
         if ((forceColorInterpolation || IsPaintServerType(binding.PropertyType) || TryGetColor(value, out _)) &&
             TryGetColor(startValue, out var startColor) &&
             TryGetColor(endValue, out var endColor) &&
             TryGetColor(value, out var currentColor))
         {
+            var incrementA = buildsOnBaseValue ? endColor.A - startColor.A : endColor.A;
+            var incrementR = buildsOnBaseValue ? endColor.R - startColor.R : endColor.R;
+            var incrementG = buildsOnBaseValue ? endColor.G - startColor.G : endColor.G;
+            var incrementB = buildsOnBaseValue ? endColor.B - startColor.B : endColor.B;
             value = FormatColor(Color.FromArgb(
-                ClampToByte(currentColor.A + ((endColor.A - startColor.A) * sample.IterationIndex)),
-                ClampToByte(currentColor.R + ((endColor.R - startColor.R) * sample.IterationIndex)),
-                ClampToByte(currentColor.G + ((endColor.G - startColor.G) * sample.IterationIndex)),
-                ClampToByte(currentColor.B + ((endColor.B - startColor.B) * sample.IterationIndex))));
+                ClampToByte(currentColor.A + (incrementA * sample.IterationIndex)),
+                ClampToByte(currentColor.R + (incrementR * sample.IterationIndex)),
+                ClampToByte(currentColor.G + (incrementG * sample.IterationIndex)),
+                ClampToByte(currentColor.B + (incrementB * sample.IterationIndex))));
+            return true;
+        }
+
+        if (!buildsOnBaseValue)
+        {
+            if (!TryScaleValue(binding, endValue, sample.IterationIndex, forceColorInterpolation, out var endAccumulation) ||
+                !TryAddValue(binding, value, endAccumulation, out var endSummedValue))
+            {
+                return false;
+            }
+
+            value = endSummedValue;
             return true;
         }
 
@@ -347,11 +368,16 @@ public sealed partial class SvgAnimationController
         var startValues = ParseTransformNumbers(animation.TransformType, values[0]);
         var endValues = ParseTransformNumbers(animation.TransformType, values[values.Count - 1]);
         var deltaValues = InterpolateTransformNumbers(animation.TransformType, startValues, endValues, 1f);
-        for (var index = 0; index < deltaValues.Length; index++)
+        // As for scalar values: build on the end value, or on the by offset for by-only animations.
+        if (UsesImplicitBaseValue(binding, animation) ||
+            (string.IsNullOrWhiteSpace(animation.Values) && string.IsNullOrWhiteSpace(animation.From)))
         {
-            deltaValues[index] -= index < startValues.Length
-                ? startValues[index]
-                : GetDefaultTransformValue(animation.TransformType, index, startValues);
+            for (var index = 0; index < deltaValues.Length; index++)
+            {
+                deltaValues[index] -= index < startValues.Length
+                    ? startValues[index]
+                    : GetDefaultTransformValue(animation.TransformType, index, startValues);
+            }
         }
 
         var originalLength = currentValues.Length;

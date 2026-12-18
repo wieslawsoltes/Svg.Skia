@@ -1,0 +1,107 @@
+using System;
+using SkiaSharp;
+using Xunit;
+
+namespace Svg.Skia.UnitTests;
+
+// animate.AnimateColorElement#1 / implnote.RangeClamping#1 (#624) and animate.TargetAttributes#2
+// (#636), compared with Chrome over HTTP (computed fill at t = 9.99 s).
+// Mirrored by formal/SvgSkiaLean/Src/SvgAnimation/Animation/SvgAnimationColourClamping.lean.
+public class SpecBatch9Tests
+{
+    private static SKColor FillAt(string body, double seconds)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"""<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">{body}</svg>""");
+        svg.SetAnimationTime(TimeSpan.FromSeconds(seconds));
+        using var bitmap = new SKBitmap(100, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        return bitmap.GetPixel(25, 25);
+    }
+
+    // Chrome: a negative colour component in by contributes nothing (rgb(200,100,0) stays).
+    [Fact]
+    public void NegativeColourContribution_IsClampedAtParse()
+    {
+        Assert.Equal(new SKColor(200, 100, 0), FillAt("""<rect width="50" height="50" fill="rgb(200,100,0)"><animate attributeName="fill" by="rgb(-150,0,0)" dur="10s" fill="freeze"/></rect>""", 9.99));
+    }
+
+    // Chrome: accumulation beyond 255 is clamped once, at presentation: rgb(255,160,0).
+    [Fact]
+    public void AccumulatedColour_IsClampedAtPresentation()
+    {
+        Assert.Equal(new SKColor(255, 160, 0), FillAt("""<rect width="50" height="50" fill="black"><animate attributeName="fill" from="rgb(0,0,0)" to="rgb(100,40,0)" dur="1s" repeatCount="4" accumulate="sum" fill="freeze"/></rect>""", 9.99));
+    }
+
+    // animate.TargetAttributes#2: Chrome ignores animations of attributes that are not animatable
+    // (id, systemLanguage); the rect stays red. (Svg.Skia deliberately keeps animating the style
+    // attribute, which Chrome ignores.)
+    [Theory]
+    [InlineData("""<style>#zz{fill:lime}</style><rect id="r" width="50" height="50" fill="red"><set attributeName="id" to="zz" dur="100s"/></rect>""")]
+    [InlineData("""<rect width="50" height="50" fill="red"/><rect width="50" height="50" fill="lime" systemLanguage="xx"><set attributeName="systemLanguage" to="en" dur="100s"/></rect>""")]
+    public void NonAnimatableAttributes_AreNotAnimated(string body)
+    {
+        Assert.Equal(SKColors.Red, FillAt(body, 1));
+    }
+
+    // class is animatable: Chrome applies <set attributeName="class">; Svg.Skia keeps doing so.
+    [Fact]
+    public void ClassAttribute_RemainsAnimatable()
+    {
+        Assert.Equal(SKColors.Lime, FillAt("""<style>.on{fill:lime}</style><rect width="50" height="50" fill="red"><set attributeName="class" to="on" dur="100s"/></rect>""", 1));
+    }
+
+    // SMIL accumulate="sum" (Chrome-verified): each iteration builds on the value at the end of the
+    // previous ones, f(t) + i * f(end): from 10 to 50 over three iterations ends at 150, and is
+    // 30 + 2 * 50 = 130 half-way through the third iteration, for colours and numbers alike.
+    [Theory]
+    [InlineData(9.0, 150)]
+    [InlineData(2.5, 130)]
+    public void ColourAccumulation_BuildsOnEndValue(double seconds, int expectedRed)
+    {
+        var color = FillAt("""<rect width="50" height="50" fill="black"><animate attributeName="fill" from="rgb(10,0,0)" to="rgb(50,0,0)" dur="1s" repeatCount="3" accumulate="sum" fill="freeze"/></rect>""", seconds);
+        Assert.InRange(color.Red, expectedRed - 1, expectedRed + 1);
+    }
+
+    private static float RectBoundsAt(string body, double seconds, bool x)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"""<svg xmlns="http://www.w3.org/2000/svg" width="400" height="100">{body}</svg>""");
+        svg.SetAnimationTime(TimeSpan.FromSeconds(seconds));
+        using var bitmap = new SKBitmap(400, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        int min = int.MaxValue, max = -1;
+        for (var i = 0; i < 400; i++)
+        {
+            if (bitmap.GetPixel(i, 5).Alpha > 128)
+            {
+                min = Math.Min(min, i);
+                max = Math.Max(max, i);
+            }
+        }
+
+        return x ? min : max - min + 1;
+    }
+
+    // Chrome: translate from 10 to 50 x3 ends at 150; width values 10;30;50 x3 ends at 150;
+    // from 10 by 40 x3 ends at 150; by 40 (base 10) x3 ends at 130.
+    [Theory]
+    [InlineData("""<rect width="10" height="10"><animateTransform attributeName="transform" type="translate" from="10" to="50" dur="1s" repeatCount="3" accumulate="sum" fill="freeze"/></rect>""", true, 150)]
+    [InlineData("""<rect width="10" height="10"><animate attributeName="width" values="10;30;50" dur="1s" repeatCount="3" accumulate="sum" fill="freeze"/></rect>""", false, 150)]
+    [InlineData("""<rect width="10" height="10"><animate attributeName="width" from="10" by="40" dur="1s" repeatCount="3" accumulate="sum" fill="freeze"/></rect>""", false, 150)]
+    [InlineData("""<rect width="10" height="10"><animate attributeName="width" by="40" dur="1s" repeatCount="3" accumulate="sum" fill="freeze"/></rect>""", false, 130)]
+    public void Accumulation_MatchesChrome(string body, bool measureX, int expected)
+    {
+        Assert.InRange(RectBoundsAt(body, 9, measureX), expected - 1, expected + 1);
+    }
+}

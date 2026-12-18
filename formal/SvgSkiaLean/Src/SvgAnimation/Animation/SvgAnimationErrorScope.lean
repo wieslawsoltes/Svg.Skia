@@ -37,9 +37,9 @@ def laws : List LawEntry :=
   let f := "src/Svg.Animation/Animation/SvgAnimationController.Part02.cs"
   [ ⟨``errors_do_not_stop_animations, .impl, s, f, "L186-L200", ["implnote.ErrorProcessing#3"],
       "Animations keep running after an element in error, as in Chrome (Chrome-aligned, #636)."⟩,
-    ⟨``animation_scope_declaration_used, .impl, s, f, "L450-L482", ["animate.TargetAttributes#1"],
+    ⟨``animation_scope_declaration_used, .impl, s, f, "L485-L517", ["animate.TargetAttributes#1"],
       "attributeName prefixes resolve in the animation element's scope, as in Chrome (Chrome-aligned, #623)."⟩,
-    ⟨``target_only_declaration_not_used, .impl, s, f, "L484-L504", ["animate.TargetAttributes#1"],
+    ⟨``target_only_declaration_not_used, .impl, s, f, "L519-L539", ["animate.TargetAttributes#1"],
       "Declarations visible only at the target are not consulted (Chrome)."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationErrorScope

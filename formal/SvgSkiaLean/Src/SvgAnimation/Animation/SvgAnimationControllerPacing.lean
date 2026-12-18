@@ -97,17 +97,17 @@ def laws : List LawEntry :=
   let s := "Svg.Animation/SvgAnimationController"
   let f6 := "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs"
   let f4 := "src/Svg.Animation/Animation/SvgAnimationController.Part04.cs"
-  [ ⟨``paced_needs_two_values, .impl, s, f6, "L475-L494", ["animate.AnimationAttributesAndProperties"],
+  [ ⟨``paced_needs_two_values, .impl, s, f6, "L501-L520", ["animate.AnimationAttributesAndProperties"],
       "Paced timing needs at least two values."⟩,
-    ⟨``paced_lengths_count, .impl, s, f6, "L475-L494", ["animate.AnimationAttributesAndProperties"],
+    ⟨``paced_lengths_count, .impl, s, f6, "L501-L520", ["animate.AnimationAttributesAndProperties"],
       "Paced timing has one segment length per adjacent value pair."⟩,
-    ⟨``total_lengths_count, .impl, s, f6, "L496-L513", ["animate.AnimationAttributesAndProperties"],
+    ⟨``total_lengths_count, .impl, s, f6, "L522-L539", ["animate.AnimationAttributesAndProperties"],
       "Transform paced lengths cover every adjacent pair."⟩,
-    ⟨``point_lengths_need_two, .impl, s, f6, "L515-L529", ["animate.AnimateMotionElement"],
+    ⟨``point_lengths_need_two, .impl, s, f6, "L541-L555", ["animate.AnimateMotionElement"],
       "Paced motion needs at least two points."⟩,
-    ⟨``scalar_lengths_example, .impl, s, f6, "L531-L545", [],
+    ⟨``scalar_lengths_example, .impl, s, f6, "L557-L571", [],
       "Scalar paced lengths are absolute differences."⟩,
-    ⟨``scalar_dist_symmetric, .impl, s, f6, "L531-L545", [],
+    ⟨``scalar_dist_symmetric, .impl, s, f6, "L557-L571", [],
       "Scalar paced distance is symmetric."⟩,
     ⟨``first_function_needs_parens, .impl, s, f6, "L142-L161", ["animate.AnimateTransformElement"],
       "Without a parenthesis no function numbers are parsed."⟩,

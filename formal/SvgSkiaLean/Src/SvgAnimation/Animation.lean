@@ -4,6 +4,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClockValueParse
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings

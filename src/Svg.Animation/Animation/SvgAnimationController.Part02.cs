@@ -193,7 +193,7 @@ public sealed partial class SvgAnimationController
             var target = animation.TargetElement;
             var attributeName = ResolveAttributeName(animation);
 
-            if (target is null || string.IsNullOrWhiteSpace(attributeName))
+            if (target is null || string.IsNullOrWhiteSpace(attributeName) || IsNonAnimatableAttribute(attributeName!))
             {
                 continue;
             }
@@ -422,6 +422,41 @@ public sealed partial class SvgAnimationController
         }
 
         spec = new TimingSpec(parsedTiming.EventAddress, parsedTiming.EventType, parsedTiming.Offset, parsedTiming.RepeatIteration);
+        return true;
+    }
+
+    // SVG 1.1 19.2.7 (animate.TargetAttributes#2): the target attribute must be animatable.
+    // These attributes are "Animatable: no" on every element; Chrome ignores animations of them
+    // too (id, systemLanguage, requiredExtensions, xml:space verified over HTTP). The style
+    // attribute is deliberately still animatable here (CreateAnimatedDocument_AppliesAnimatedInlineStyle),
+    // although Chrome ignores it.
+    private static readonly HashSet<string> s_nonAnimatableAttributes = new(StringComparer.Ordinal)
+    {
+        "id", "xml:base", "xml:lang", "xml:space", "lang",
+        "requiredFeatures", "requiredExtensions", "systemLanguage", "externalResourcesRequired",
+        "version", "baseProfile", "contentScriptType", "contentStyleType", "zoomAndPan",
+    };
+
+    internal static bool IsNonAnimatableAttribute(string attributeName)
+    {
+        // Event handler attributes (onclick, onload, ...) are not animatable either.
+        return s_nonAnimatableAttributes.Contains(attributeName) ||
+               (attributeName.Length > 2 &&
+                attributeName.StartsWith("on", StringComparison.Ordinal) &&
+                attributeName.IndexOf(':') < 0 &&
+                IsAsciiLowerLetters(attributeName));
+    }
+
+    private static bool IsAsciiLowerLetters(string value)
+    {
+        foreach (var ch in value)
+        {
+            if (ch < 'a' || ch > 'z')
+            {
+                return false;
+            }
+        }
+
         return true;
     }
 

@@ -119,9 +119,9 @@ def laws : List LawEntry :=
     ⟨``at_key_time_end, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs", "L269-L299",
       ["animate.AnimateMotionElement#1", "attribute.keyPoints"],
       "At a keyTimes entry the element is at the corresponding keyPoints fraction."⟩,
-    ⟨``at_key_time_start, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L403-L450", ["animate.AnimateMotionElement#1"],
+    ⟨``at_key_time_start, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L429-L476", ["animate.AnimateMotionElement#1"],
       "At a segment's start keyTime the element is at the segment's start key point."⟩,
-    ⟨``later_segment, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L428-L450", ["animate.AnimateMotionElement#1"],
+    ⟨``later_segment, .impl, s, "src/Svg.Animation/Animation/SvgAnimationController.Part06.cs", "L454-L476", ["animate.AnimateMotionElement#1"],
       "Progress past a keyTime moves on to the next keyTimes/keyPoints segment."⟩ ]
 
 end SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances
