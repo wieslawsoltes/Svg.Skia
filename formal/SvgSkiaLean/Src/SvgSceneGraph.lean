@@ -17,6 +17,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitionsGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayoutGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules
