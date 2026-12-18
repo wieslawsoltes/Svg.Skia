@@ -223,4 +223,64 @@ public class SpecBatch7Tests
         Assert.Equal(Hash(linear), Hash(lower));
         Assert.NotEqual(Hash(exact), Hash(linear));
     }
+
+    private static string TextHash(string attributes) => Hash(Render($"""
+        <svg xmlns="http://www.w3.org/2000/svg" width="300" height="80">
+          <text x="5" y="50" font-family="DejaVu Sans, sans-serif" font-size="23.7" {attributes}>AVAWAY fi ffl Typography 1/7</text>
+        </svg>
+        """, width: 300, height: 80));
+
+    // painting.TextRenderingProperty#2: Chrome renders text-rendering="optimizeSpeed" exactly like
+    // font-variant-ligatures:none (kerning kept); Svg.Skia does the same.
+    [Fact]
+    public void TextRenderingOptimizeSpeed_DisablesLigatures()
+    {
+        Assert.Equal(TextHash("style=\"font-variant-ligatures:none\""), TextHash("text-rendering=\"optimizeSpeed\""));
+    }
+
+    // painting.TextRenderingProperty#4 (#630): geometricPrecision and optimizeLegibility render like
+    // auto in Chrome; Svg.Skia also renders them identically.
+    [Fact]
+    public void TextRenderingQualityHints_RenderLikeAuto()
+    {
+        var auto = TextHash("");
+        Assert.Equal(auto, TextHash("text-rendering=\"geometricPrecision\""));
+        Assert.Equal(auto, TextHash("text-rendering=\"optimizeLegibility\""));
+    }
+
+    // painting.ImageRenderingProperty#6, #7 (#630): Chrome scales images smoothly for optimizeSpeed
+    // and optimizeQuality, the same as auto; so does Svg.Skia.
+    [Fact]
+    public void ImageRenderingSpeedHints_RenderLikeAuto()
+    {
+        static string Doc(string value) => $"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <image width="80" height="80" image-rendering="{value}" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4nGP4z8DwnwEIGP4z/GdgAAAkKwP9y6cWtwAAAABJRU5ErkJggg=="/>
+            </svg>
+            """;
+        using var auto = Render(Doc("auto"));
+        using var speed = Render(Doc("optimizeSpeed"));
+        using var quality = Render(Doc("optimizeQuality"));
+        Assert.Equal(Hash(auto), Hash(speed));
+        Assert.Equal(Hash(auto), Hash(quality));
+    }
+
+    // masking.EstablishingANewClippingPath#1: a use inside clipPath must reference a shape
+    // directly; Chrome treats a use of a use as contributing nothing, so the clip is empty.
+    [Fact]
+    public void ClipPathUseOfUse_ContributesNothing()
+    {
+        static string Doc(string clipChild) => $"""
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">
+              <defs><rect id="r" width="30" height="30"/><use id="u" xlink:href="#r"/>
+                <clipPath id="cp">{clipChild}</clipPath></defs>
+              <rect width="60" height="60" fill="lime" clip-path="url(#cp)"/>
+            </svg>
+            """;
+        using var indirect = Render(Doc("<use xlink:href=\"#u\"/>"));
+        using var direct = Render(Doc("<use xlink:href=\"#r\"/>"));
+        Assert.Equal(0, indirect.GetPixel(10, 10).Alpha);
+        Assert.Equal(SKColors.Lime, direct.GetPixel(10, 10));
+        Assert.Equal(0, direct.GetPixel(45, 45).Alpha);
+    }
 }

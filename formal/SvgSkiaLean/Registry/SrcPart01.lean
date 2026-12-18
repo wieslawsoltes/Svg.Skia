@@ -223,6 +223,8 @@ import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
 import SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint
+import SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints
+import SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius
 import SvgSkiaLean.Src.SvgModel.Services.PathingSegments
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
@@ -248,8 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
-import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
-import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -478,6 +478,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint.laws,
+  SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints.laws,
+  SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius.laws,
   SvgSkiaLean.Src.SvgModel.Services.PathingSegments.laws,
   SvgSkiaLean.Src.SvgModel.Services.PathingService.laws,
   SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength.laws,
@@ -502,9 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws
+  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

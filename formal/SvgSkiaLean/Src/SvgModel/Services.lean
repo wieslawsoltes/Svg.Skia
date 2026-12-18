@@ -16,6 +16,8 @@ import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
 import SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint
+import SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints
+import SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius
 import SvgSkiaLean.Src.SvgModel.Services.PathingSegments
 import SvgSkiaLean.Src.SvgModel.Services.PathingService
 import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength

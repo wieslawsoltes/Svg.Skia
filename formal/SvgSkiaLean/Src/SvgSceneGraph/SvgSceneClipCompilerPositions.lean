@@ -151,7 +151,7 @@ def laws : List LawEntry :=
     ⟨``oversized_radii_halved, .impl, s, g, "L591-L616", [], "Radii twice the box are halved."⟩,
     ⟨``slash_optional, .impl, s, g, "L591-L616", [], "Without / the vertical radii equal the horizontal ones."⟩,
     ⟨``empty_radii_rejected, .impl, s, g, "L591-L616", [], "round needs a radius."⟩,
-    ⟨``own_rule_wins, .impl, s, f, "L635-L646", ["property.clip-rule"], "A child's own clip-rule wins."⟩,
+    ⟨``own_rule_wins, .impl, s, f, "L639-L650", ["property.clip-rule"], "A child's own clip-rule wins."⟩,
     ⟨``clip_path_rule_fallback, .impl, s, m, "L29-L37", ["property.clip-rule"], "The clipPath's clip-rule applies otherwise."⟩,
     ⟨``inherited_rule_last, .impl, s, m, "L29-L37", [], "Then the inherited value applies."⟩,
     ⟨``inherit_falls_through, .impl, s, m, "L46-L54", [], "inherit is not an explicit clip-rule."⟩,

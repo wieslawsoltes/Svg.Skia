@@ -12498,8 +12498,8 @@
       ]
     },
     "src/Svg.Model/Services/PaintingService.Part02.cs": {
-      "sha256": "b175ee7a2733f520d4e11577a323ba1bc40d9a0dac8f619fdc54908e043a6604",
-      "lines": 346,
+      "sha256": "0e2f9c635df78b65d58951804adb6bba0cbb682d56cc774bdb59c84261546a85",
+      "lines": 361,
       "methods": [
         {
           "name": "PaintingService.IsVerticalWritingModeValue",
@@ -12540,79 +12540,85 @@
         {
           "name": "PaintingService.SetPaintText",
           "start": 60,
-          "end": 121,
-          "decisions": 8
+          "end": 130,
+          "decisions": 11
         },
         {
           "name": "PaintingService.ResolveInheritedTextLanguage",
-          "start": 123,
-          "end": 134,
+          "start": 132,
+          "end": 143,
           "decisions": 2
         },
         {
           "name": "PaintingService.TryGetTextLanguage",
-          "start": 136,
-          "end": 165,
+          "start": 145,
+          "end": 174,
           "decisions": 10
         },
         {
           "name": "PaintingService.ResolveSvgKerningDisablesAutoKerning",
-          "start": 171,
-          "end": 190,
+          "start": 180,
+          "end": 199,
           "decisions": 4
         },
         {
           "name": "PaintingService.IsSvgKerningLength",
-          "start": 196,
-          "end": 197,
+          "start": 205,
+          "end": 206,
           "decisions": 0
         },
         {
           "name": "PaintingService.HasInheritedTextOpenTypePaintProperty",
-          "start": 199,
-          "end": 216,
+          "start": 208,
+          "end": 225,
           "decisions": 3
         },
         {
+          "name": "PaintingService.IsOptimizeSpeedTextRendering",
+          "start": 227,
+          "end": 231,
+          "decisions": 1
+        },
+        {
           "name": "PaintingService.ResolveInheritedTextPaintProperty",
-          "start": 218,
-          "end": 248,
+          "start": 233,
+          "end": 263,
           "decisions": 7
         },
         {
           "name": "PaintingService.ResolveFontSize",
-          "start": 250,
-          "end": 251,
+          "start": 265,
+          "end": 266,
           "decisions": 0
         },
         {
           "name": "PaintingService.ResolveFontSize",
-          "start": 253,
-          "end": 289,
+          "start": 268,
+          "end": 304,
           "decisions": 12
         },
         {
           "name": "PaintingService.TryResolveSpecifiedFontSizeUnit",
-          "start": 291,
-          "end": 301,
+          "start": 306,
+          "end": 316,
           "decisions": 2
         },
         {
           "name": "PaintingService.TryParseFontSizeUnit",
-          "start": 303,
-          "end": 331,
+          "start": 318,
+          "end": 346,
           "decisions": 4
         },
         {
           "name": "PaintingService.ResolveParentFontSize",
-          "start": 333,
-          "end": 341,
+          "start": 348,
+          "end": 356,
           "decisions": 1
         },
         {
           "name": "PaintingService.IsFinite",
-          "start": 343,
-          "end": 344,
+          "start": 358,
+          "end": 359,
           "decisions": 1
         }
       ]
@@ -15057,8 +15063,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs": {
-      "sha256": "f9417241dacf819b60d1be70b6b8f6b8767cc00b4102ef230d83cf20b40abf60",
-      "lines": 659,
+      "sha256": "3436bc755469aaa98d1b98cef7f3ad138d5d25fe1d03784cfa6fec96e402b14a",
+      "lines": 663,
       "methods": [
         {
           "name": "SvgSceneClipCompiler.TryCreatePolygonClipPath",
@@ -15165,61 +15171,61 @@
         {
           "name": "SvgSceneClipCompiler.PopulateUseClip",
           "start": 487,
-          "end": 532,
-          "decisions": 12
+          "end": 536,
+          "decisions": 13
         },
         {
           "name": "SvgSceneClipCompiler.CreateUseClipTransform",
-          "start": 534,
-          "end": 541,
+          "start": 538,
+          "end": 545,
           "decisions": 0
         },
         {
           "name": "SvgSceneClipCompiler.ApplyUseClipTransform",
-          "start": 543,
-          "end": 555,
+          "start": 547,
+          "end": 559,
           "decisions": 3
         },
         {
           "name": "SvgSceneClipCompiler.WithUseInstanceStyleScope",
-          "start": 557,
-          "end": 564,
+          "start": 561,
+          "end": 568,
           "decisions": 0
         },
         {
           "name": "SvgSceneClipCompiler.AddTextClip",
-          "start": 566,
-          "end": 591,
+          "start": 570,
+          "end": 595,
           "decisions": 2
         },
         {
           "name": "SvgSceneClipCompiler.PopulateNestedClipPath",
-          "start": 593,
-          "end": 615,
+          "start": 597,
+          "end": 619,
           "decisions": 4
         },
         {
           "name": "SvgSceneClipCompiler.ToFillRule",
-          "start": 617,
-          "end": 626,
+          "start": 621,
+          "end": 630,
           "decisions": 3
         },
         {
           "name": "SvgSceneClipCompiler.GetSvgClipRule",
-          "start": 628,
-          "end": 633,
+          "start": 632,
+          "end": 637,
           "decisions": 1
         },
         {
           "name": "SvgSceneClipCompiler.TryGetOwnClipRule",
-          "start": 635,
-          "end": 646,
+          "start": 639,
+          "end": 650,
           "decisions": 2
         },
         {
           "name": "SvgSceneClipCompiler.ParseExplicitClipRule",
-          "start": 649,
-          "end": 657,
+          "start": 653,
+          "end": 661,
           "decisions": 3
         }
       ]

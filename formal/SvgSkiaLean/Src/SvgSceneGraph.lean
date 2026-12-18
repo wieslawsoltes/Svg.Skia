@@ -27,6 +27,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipUseDirectReference
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompileContext

@@ -123,9 +123,9 @@ theorem resolved_mutation_delegates {E : Type} (e : E) (f : E → Bool × Nat ×
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneCompiler"
-  [ ⟨``clip_path_rule_overrides, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L617-L626", ["property.clip-rule"],
+  [ ⟨``clip_path_rule_overrides, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L621-L630", ["property.clip-rule"],
       "Without its own clip-rule a child uses the clipPath's."⟩,
-    ⟨``element_rule_default, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L617-L626", ["property.clip-rule"],
+    ⟨``element_rule_default, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L621-L630", ["property.clip-rule"],
       "ToFillRule falls back to the child's clip-rule."⟩,
     ⟨``consume_prefers_evenodd, .impl, s, "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs", "L101-L113", ["property.clip-rule"],
       "TryConsumePathFillRule tries the evenodd prefix first."⟩,

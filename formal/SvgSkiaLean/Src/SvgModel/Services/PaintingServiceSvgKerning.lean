@@ -64,11 +64,11 @@ def laws : List LawEntry :=
       "kerning=<length> disables auto-kerning (kern feature off)."⟩,
     ⟨``auto_keeps_auto_kerning, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L81-L87", ["text.SpacingProperties#1"],
       "kerning=auto (or absent) keeps the font's auto-kerning."⟩,
-    ⟨``kerning_inherited, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L171-L196", ["text.SpacingProperties", "property.kerning"],
+    ⟨``kerning_inherited, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L180-L205", ["text.SpacingProperties", "property.kerning"],
       "The kerning property is inherited; inherit defers to the parent."⟩,
     ⟨``font_kerning_precedence, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L71-L87", ["text.SpacingProperties"],
       "An explicit CSS font-kerning takes precedence over the SVG kerning property."⟩,
-    ⟨``invalid_value_ignored, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L171-L206", ["text.SpacingProperties#1"],
+    ⟨``invalid_value_ignored, .impl, s, "src/Svg.Model/Services/PaintingService.Part02.cs", "L180-L215", ["text.SpacingProperties#1"],
       "Invalid kerning values are ignored."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning

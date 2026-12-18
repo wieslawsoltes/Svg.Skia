@@ -219,12 +219,12 @@ def laws : List LawEntry :=
     ⟨``image_no_clip, .impl, s, f, "L420-L459", cp, "Images do not contribute to clip paths."⟩,
     ⟨``group_no_clip, .impl, s, f, "L420-L459", cp, "Groups do not contribute to clip paths."⟩,
     ⟨``add_clip_none, .impl, s, f, "L461-L485", cp, "Missing shape paths add no clip."⟩,
-    ⟨``use_clip_symbol, .impl, s, f, "L487-L532", ["struct.UseElement"], "use of a symbol adds no clip."⟩,
-    ⟨``apply_from_keeps_prefix, .impl, s, f, "L543-L555", ["struct.UseElement"], "Only the use clips are transformed."⟩,
-    ⟨``text_clip_added, .impl, s, f, "L566-L591", cp, "Text adds one clip path."⟩,
-    ⟨``nested_cycle, .impl, s, f, "L593-L615", cp, "Nested clip path cycles stop."⟩,
-    ⟨``child_rule_wins, .impl, s, f, "L617-L626", ["property.clip-rule"], "A child's own clip-rule wins (fixed)."⟩,
-    ⟨``clip_path_rule_inherited, .impl, s, f, "L628-L633", ["property.clip-rule"], "Otherwise the clipPath's clip-rule is inherited."⟩,
-    ⟨``inherit_not_explicit, .impl, s, f, "L649-L657", [], "inherit is not an explicit clip-rule."⟩ ]
+    ⟨``use_clip_symbol, .impl, s, f, "L487-L536", ["struct.UseElement"], "use of a symbol adds no clip."⟩,
+    ⟨``apply_from_keeps_prefix, .impl, s, f, "L547-L559", ["struct.UseElement"], "Only the use clips are transformed."⟩,
+    ⟨``text_clip_added, .impl, s, f, "L570-L595", cp, "Text adds one clip path."⟩,
+    ⟨``nested_cycle, .impl, s, f, "L597-L619", cp, "Nested clip path cycles stop."⟩,
+    ⟨``child_rule_wins, .impl, s, f, "L621-L630", ["property.clip-rule"], "A child's own clip-rule wins (fixed)."⟩,
+    ⟨``clip_path_rule_inherited, .impl, s, f, "L632-L637", ["property.clip-rule"], "Otherwise the clipPath's clip-rule is inherited."⟩,
+    ⟨``inherit_not_explicit, .impl, s, f, "L653-L661", [], "inherit is not an explicit clip-rule."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements

@@ -88,6 +88,15 @@ internal static partial class PaintingService
             skPaint.FontKerning = "none";
         }
 
+        // SVG 1.1 11.7.6 (painting.TextRenderingProperty#2): optimizeSpeed favours speed over
+        // legibility. Chrome renders it exactly like font-variant-ligatures:none (kerning stays
+        // on); an explicit font-variant-ligatures value wins.
+        if ((skPaint.FontVariantLigatures is null || skPaint.FontVariantLigatures == "normal") &&
+            IsOptimizeSpeedTextRendering(svgText))
+        {
+            skPaint.FontVariantLigatures = "none";
+        }
+
         var isVertical = IsVerticalWritingMode(svgText);
         skPaint.TextAlign = ToTextAlign(svgText.TextAnchor, isVertical ? false : IsRightToLeft(svgText));
 
@@ -213,6 +222,12 @@ internal static partial class PaintingService
         }
 
         return false;
+    }
+
+    internal static bool IsOptimizeSpeedTextRendering(SvgElement element)
+    {
+        var value = ResolveInheritedTextPaintProperty(element, "text-rendering", "auto");
+        return value is not null && value.Trim().Equals("optimizeSpeed", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string? ResolveInheritedTextPaintProperty(

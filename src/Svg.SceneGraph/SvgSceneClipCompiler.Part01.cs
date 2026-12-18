@@ -498,8 +498,12 @@ internal static partial class SvgSceneClipCompiler
         }
 
         var referencedVisualElement = SvgService.GetReference<SvgVisualElement>(svgUse, SvgService.GetEffectiveReferenceUri(svgUse, svgUse.ReferencedElement));
+        // SVG 1.1 14.3.5 (masking.EstablishingANewClippingPath#1): a use inside clipPath must
+        // directly reference a path, text or basic shape. A use of a use contributes nothing, as
+        // in Chrome (symbols and groups were already excluded).
         if (referencedVisualElement is null ||
             referencedVisualElement is SvgSymbol ||
+            referencedVisualElement is SvgUse ||
             !referencedVisualElement.PassesConditionalProcessing(DrawAttributes.None))
         {
             return;

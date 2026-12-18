@@ -2541,6 +2541,27 @@
       "pattern": "return referencedElement is SvgSymbol or SvgFragment &&\\s*\\(\\(hasExplicitWidth && width (<=) 0f\\)",
       "expected": "<=",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize.negative_width_symbol_hidden"
+    },
+    {
+      "id": "model.text.optimize_speed_ligatures_none",
+      "file": "src/Svg.Model/Services/PaintingService.Part02.cs",
+      "pattern": "IsOptimizeSpeedTextRendering\\(svgText\\)\\)\\s*\\{\\s*skPaint\\.FontVariantLigatures = \"(none)\";",
+      "expected": "none",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints.optimize_speed_disables_ligatures"
+    },
+    {
+      "id": "scenegraph.clip.use_of_use_skipped",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
+      "pattern": "referencedVisualElement is SvgSymbol \\|\\|\\s*referencedVisualElement is (SvgUse) \\|\\|",
+      "expected": "SvgUse",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipUseDirectReference.use_of_use_contributes_nothing"
+    },
+    {
+      "id": "model.path.zero_arc_radius_line",
+      "file": "src/Svg.Model/Services/PathingService.cs",
+      "pattern": "if \\(rx <= float\\.Epsilon \\|\\| ry <= float\\.Epsilon\\)\\s*\\{\\s*skPath\\.(LineTo)\\(end\\.X, end\\.Y\\);",
+      "expected": "LineTo",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius.zero_radius_is_line"
     }
   ]
 }
