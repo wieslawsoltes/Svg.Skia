@@ -164,7 +164,7 @@
  "src/Svg.SceneGraph/SvgSceneResource.cs": 21,
  "src/Svg.SceneGraph/SvgSceneRuntime.cs": 5,
  "src/Svg.SceneGraph/SvgSceneTextCompiler.Benchmarks.cs": 5,
- "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs": 9,
+ "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs": 17,
  "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs": 11,
  "src/Svg.SceneGraph/SvgSceneTextCompiler.Part02.cs": 12,
  "src/Svg.SceneGraph/SvgSceneTextCompiler.Part03.cs": 15,

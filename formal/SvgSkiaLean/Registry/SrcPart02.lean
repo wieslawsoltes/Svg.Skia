@@ -163,6 +163,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -418,6 +418,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeOverflow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaFlow.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaRanges.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextPaintPhase.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02
