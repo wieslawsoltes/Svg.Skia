@@ -2,6 +2,7 @@
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeNames
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement

@@ -10,7 +10,11 @@ is checked by `formal/tools/check_change_proof_gate.py` in `.github/workflows/le
    `sourceFile` of at least one kernel-audited law; every law points at an existing file.
 2. **100% W3C SVG 1.1 catalog coverage** (`check_spec_coverage.py`): every section (incl. Appendix F/G),
    element, property and attribute id of `spec_manifest.json` is discharged by a law; no unknown ids.
-3. **Corpus coverage** (`check_corpus_coverage.py`): every W3C SVG 1.1 test and resvg feature group maps
+3. **Per-statement review** (`check_spec_statements.py`): spec axis — every normative SVG 1.1 sentence in
+   `spec_statements.json` is cited by exact id by a `.spec` law; implementation axis — every sentence is
+   `implemented` (an `.impl`/`.backend` law anchored to the C# code cites the id), `unsupported` (a GitHub
+   issue) or `out-of-scope` (a category and reason). Stale sentence hashes fail the gate.
+3a. **Corpus coverage** (`check_corpus_coverage.py`): every W3C SVG 1.1 test and resvg feature group maps
    to fully proved spec ids (SVG 2/CSS groups tracked separately in `corpus_overrides.json`).
 4. **Source contracts** (`check_contracts.py`): regex pins on the exact C# tokens each model encodes.
 5. **Conformance vectors**: `lake exe export_conformance` must reproduce `conformance_vectors.json`

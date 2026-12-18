@@ -70,6 +70,17 @@ theorem degenerate_subpaths (cap : LineCap) (p q : Rat × Rat) (hpq : q ≠ p) :
     subpathStroked .square p [p] = true ∧ subpathStroked cap p [q] = true := by
   refine ⟨rfl, ?_, ?_, ?_, ?_⟩ <;> simp [subpathStroked, zeroLengthPainted, hpq]
 
+/-- `stroke-miterlimit`: a number ≥ 1 is valid; any other value is an error. -/
+def miterlimitStatus (v : Rat) : Option Rat := if 1 ≤ v then some v else none
+
+theorem miterlimit_at_least_one (v : Rat) :
+    (miterlimitStatus v = some v ↔ 1 ≤ v) ∧ (v < 1 → miterlimitStatus v = none) := by
+  unfold miterlimitStatus
+  constructor
+  · split <;> simp_all
+  · intro h; have : ¬(1 ≤ v) := by grind
+    simp [this]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Painting"
@@ -83,6 +94,9 @@ def laws : List LawEntry :=
     ⟨``degenerate_subpaths, .spec, s, a, "-",
       ["painting.StrokeProperties#4", "painting.StrokeProperties#5",
        "implnote.PathElementImplementationNotes#5"],
-      "A lone moveto is never stroked; zero-length subpaths only with round/square caps."⟩ ]
+      "A lone moveto is never stroked; zero-length subpaths only with round/square caps."⟩,
+    ⟨``miterlimit_at_least_one, .spec, "Spec/Painting", "spec:painting.html#StrokeProperties", "-",
+      ["painting.StrokeProperties#7", "painting.StrokeProperties#8", "property.stroke-miterlimit"],
+      "stroke-miterlimit must be a number >= 1; any other value is an error."⟩ ]
 
 end SvgSkiaLean.Spec.Painting.StrokeProperties

@@ -90,11 +90,35 @@ theorem pattern_size_status (w h : Rat) :
   refine ⟨?_, by decide⟩
   unfold patternSizeStatus; split <;> simp_all
 
+/-- `fill`/`stroke` paint: a solid colour or a reference to a `pattern` element. -/
+inductive Paint (C : Type) | solid (c : C) | patternRef (id : String)
+
+/-- Paint applied at `(x, y)`: a referenced pattern's contents in tile-local coordinates. -/
+def paintAt {C : Type} (patterns : String → Option (Rat × Rat × Rat × Rat × (Rat → Rat → C)))
+    (fallback : C) : Paint C → Rat → Rat → C
+  | .solid c, _, _ => c
+  | .patternRef id, x, y => match patterns id with
+    | some (ox, oy, w, h, content) => content (tileLocal ox w x) (tileLocal oy h y)
+    | none => fallback
+
+/-- An element filled or stroked with a pattern shows the pattern's tile contents, repeated. -/
+theorem filled_with_referenced_pattern {C : Type}
+    (patterns : String → Option (Rat × Rat × Rat × Rat × (Rat → Rat → C))) (fallback : C) (id : String)
+    (ox oy w h : Rat) (content : Rat → Rat → C) (hp : patterns id = some (ox, oy, w, h, content))
+    (hw : 0 < w) (hh : 0 < h) (x y : Rat) :
+    paintAt patterns fallback (.patternRef id) x y = content (tileLocal ox w x) (tileLocal oy h y) ∧
+    paintAt patterns fallback (.patternRef id) (x + w) (y + h) = paintAt patterns fallback (.patternRef id) x y := by
+  simp only [paintAt, hp, tile_local_periodic ox w x hw, tile_local_periodic oy h y hh]
+  exact ⟨trivial, trivial⟩
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   ⟨``pattern_size_status, .spec, "Spec/Pservers", "spec:pservers.html#Patterns", "-",
       ["pservers.Patterns#2", "element.pattern"],
       "pattern width/height: negative is an error, zero disables the pattern."⟩ ::
+  ⟨``filled_with_referenced_pattern, .spec, "Spec/Pservers", "spec:pservers.html#Patterns", "-",
+      ["pservers.Patterns#1", "property.fill", "property.stroke"],
+      "fill/stroke referencing a pattern paint the pattern's tiled contents."⟩ ::
   let s := "Spec/Pservers"
   let a := "spec:pservers.html#Patterns"
   let ids := ["pservers.Patterns", "element.pattern", "pservers.InterfaceSVGPatternElement"]

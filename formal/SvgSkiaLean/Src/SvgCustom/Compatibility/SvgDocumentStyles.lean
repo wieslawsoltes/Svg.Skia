@@ -37,11 +37,11 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgDocumentStyles"
   [
-    ⟨``inline_beats_stylesheet, .impl, s, "src/Svg.Custom/Compatibility/SvgInlineStyleAttributeParser.cs", "L16-L100", ["styling.StyleAttribute", "attribute.style"],
+    ⟨``inline_beats_stylesheet, .impl, s, "src/Svg.Custom/Compatibility/SvgInlineStyleAttributeParser.cs", "L16-L100", ["styling.StyleAttribute", "attribute.style", "styling.StylingWithCSS#2", "styling.AlternativesForStyling#2"],
       "Inline style declarations override stylesheet rules."⟩,
-    ⟨``stylesheet_beats_presentation, .impl, s, "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs", "L1-L266", ["styling.UsingPresentationAttributes"],
+    ⟨``stylesheet_beats_presentation, .impl, s, "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs", "L1-L266", ["styling.UsingPresentationAttributes", "styling.UsingPresentationAttributes#2", "styling.AlternativesForStyling#2"],
       "Stylesheet rules override presentation attributes."⟩,
-    ⟨``inline_later_duplicate_wins, .impl, s, "src/Svg.Custom/Compatibility/SvgDocument.DynamicStyles.cs", "L1-L858", ["styling.StyleAttribute"],
+    ⟨``inline_later_duplicate_wins, .impl, s, "src/Svg.Custom/Compatibility/SvgDocument.DynamicStyles.cs", "L1-L858", ["styling.StyleAttribute", "styling.StyleAttribute#1", "styling.StylingWithCSS#3"],
       "Later duplicate inline declarations win."⟩,
     ⟨``no_fragment_no_element, .impl, s, "src/Svg.Custom/Compatibility/SvgDocument.ReferenceResolution.cs", "L1-L53", ["linking.IRIReference"],
       "Only fragment URIs resolve to elements."⟩,

@@ -1,18 +1,25 @@
 #!/usr/bin/env python3
-"""Per-statement SVG 1.1 conformance gate.
+"""Per-statement SVG 1.1 conformance gate, on two axes.
 
 `spec_statements.json` lists every normative sentence of SVG 1.1 (see
-extract_spec_statements.py). `spec_statement_dispositions.json` records, for each statement
-id, how Svg.Skia discharges it:
+extract_spec_statements.py).
 
-* `proved`       — `theorems` names >= 1 registered law (build/laws-manifest.json) whose
-                   specRefs cite the statement id or its section.
+Spec axis (all statements, no exceptions): every statement must be formalized by >= 1
+registered `.spec` law (build/laws-manifest.json) whose specRefs cite the statement's exact id.
+
+Implementation axis: `spec_statement_dispositions.json` records, for each statement id, how the
+Svg.Skia core and rendering libraries discharge it:
+
+* `implemented`  — `theorems` names >= 1 registered `.impl`/`.backend` law, anchored to a
+                   shipped source file, whose specRefs cite the statement's exact id.
 * `out-of-scope` — `category` in OUT_OF_SCOPE and a `note` saying why the statement does not
-                   constrain a static SVG renderer library (DOM API, viewer UI, ...).
-* `unsupported`  — the renderer does not implement it; `issue` names the GitHub issue.
+                   constrain the core/rendering libraries (DOM API, viewer UI, ...).
+* `unsupported`  — the libraries do not meet it; `issue` names the GitHub issue tracking it.
+                   An optional `basis` ("svg2", "css", "browser") marks a deliberate deviation.
 
 The record also stores the statement `sha`, so an edited statement invalidates its
-disposition. The gate fails on any missing, stale or malformed disposition.
+disposition. The gate fails on any missing, stale or malformed disposition, and on any
+statement without an exact-id spec law.
 
 Usage: python3 formal/tools/check_spec_statements.py [--summary] [--json PATH]
 """
@@ -46,14 +53,24 @@ def main() -> int:
     dispositions = json.loads(disp_path.read_text())["dispositions"] if disp_path.exists() else {}
     laws = json.loads((FORMAL / "build" / "laws-manifest.json").read_text())["laws"]
     refs = {law["theorem"]: set(law.get("specRefs", [])) for law in laws}
+    kinds = {law["theorem"]: law.get("kind") for law in laws}
+    spec_cited: set[str] = set()
+    for law in laws:
+        if law.get("kind") == "spec":
+            spec_cited.update(law.get("specRefs", []))
     errors: list[str] = []
     counts: collections.Counter = collections.Counter()
     per_page: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
     known = {st["id"] for st in statements}
     for extra in sorted(set(dispositions) - known):
         errors.append(f"{extra}: disposition for unknown statement")
+    spec_missing = 0
     for st in statements:
         sid, page = st["id"], st["section"].split(".")[0]
+        if sid not in spec_cited:
+            errors.append(f"{sid}: no .spec law cites this statement id (spec axis)")
+            spec_missing += 1
+            per_page[page]["nospec"] += 1
         d = dispositions.get(sid)
         if d is None:
             errors.append(f"{sid}: no disposition")
@@ -65,38 +82,44 @@ def main() -> int:
         kind = d.get("disposition")
         counts[kind] += 1
         per_page[page][kind] += 1
-        if kind == "proved":
+        if kind == "implemented":
             thms = d.get("theorems") or []
             if not thms:
-                errors.append(f"{sid}: proved without theorems")
+                errors.append(f"{sid}: implemented without theorems")
             for t in thms:
                 if t not in refs:
                     errors.append(f"{sid}: unknown or unregistered theorem {t}")
-            if thms and not any(sid in refs.get(t, ()) or st["section"] in refs.get(t, ()) for t in thms):
-                errors.append(f"{sid}: none of its theorems cite {sid} or {st['section']}")
+                elif kinds.get(t) not in ("impl", "backend"):
+                    errors.append(f"{sid}: {t} is a {kinds.get(t)} law, not an implementation law")
+                elif sid not in refs[t]:
+                    errors.append(f"{sid}: {t} does not cite {sid}")
         elif kind == "out-of-scope":
             if d.get("category") not in OUT_OF_SCOPE:
                 errors.append(f"{sid}: out-of-scope needs category in {sorted(OUT_OF_SCOPE)}")
             if not d.get("note"):
                 errors.append(f"{sid}: out-of-scope needs a note")
         elif kind == "unsupported":
-            if not str(d.get("issue", "")).isdigit():
+            if not str(d.get("issue", "")).isdigit() or int(d["issue"]) <= 0:
                 errors.append(f"{sid}: unsupported needs a GitHub issue number")
+            if d.get("basis") not in (None, "svg2", "css", "browser"):
+                errors.append(f"{sid}: unknown deviation basis {d.get('basis')!r}")
         else:
             errors.append(f"{sid}: unknown disposition {kind!r}")
     if args.summary or errors:
-        print(f"{'page':12} {'proved':>7} {'scope':>6} {'unsup':>6} {'miss':>5}")
+        print(f"{'page':12} {'impl':>6} {'scope':>6} {'unsup':>6} {'miss':>5} {'nospec':>7}")
         for page in sorted(per_page):
             c = per_page[page]
-            print(f"{page:12} {c['proved']:7} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5}")
+            print(f"{page:12} {c['implemented']:6} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5} {c['nospec']:7}")
     for e in errors[:200]:
         print(f"[spec-statements] {e}")
     if args.json:
-        pathlib.Path(args.json).write_text(json.dumps({"total": len(statements), **counts}, indent=1))
+        pathlib.Path(args.json).write_text(json.dumps(
+            {"total": len(statements), "specFormalized": len(statements) - spec_missing, **counts}, indent=1))
     ok = not errors
     print(f"[spec-statements] {'PASS' if ok else 'FAIL'}: {len(statements)} normative statements — "
-          f"{counts['proved']} proved, {counts['out-of-scope']} out of scope, "
-          f"{counts['unsupported']} unsupported (tracked), {counts['missing']} missing, {len(errors)} errors")
+          f"spec axis {len(statements) - spec_missing}/{len(statements)} formalized; implementation axis "
+          f"{counts['implemented']} implemented (proved), {counts['out-of-scope']} out of scope, "
+          f"{counts['unsupported']} unsupported (tracked), {counts['missing']} missing; {len(errors)} errors")
     return 0 if ok else 1
 
 

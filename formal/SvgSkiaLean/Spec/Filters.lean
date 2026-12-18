@@ -7,11 +7,15 @@ import SvgSkiaLean.Spec.Filters.ColorSpaces
 import SvgSkiaLean.Spec.Filters.ComponentTransfer
 import SvgSkiaLean.Spec.Filters.Convolve
 import SvgSkiaLean.Spec.Filters.FeConvolveMatrixElement
+import SvgSkiaLean.Spec.Filters.FeDiffuseLightingElement
 import SvgSkiaLean.Spec.Filters.FeDisplacementMapElement
+import SvgSkiaLean.Spec.Filters.FeGaussianBlurElement
 import SvgSkiaLean.Spec.Filters.FeImageElement
+import SvgSkiaLean.Spec.Filters.FeMorphologyElement
 import SvgSkiaLean.Spec.Filters.FeOffsetElement
 import SvgSkiaLean.Spec.Filters.FeSpotLightElement
 import SvgSkiaLean.Spec.Filters.FeTurbulenceElement
+import SvgSkiaLean.Spec.Filters.FilterEffectsRegion
 import SvgSkiaLean.Spec.Filters.FilterPrimitiveSubRegion
 import SvgSkiaLean.Spec.Filters.Lighting
 import SvgSkiaLean.Spec.Filters.Region

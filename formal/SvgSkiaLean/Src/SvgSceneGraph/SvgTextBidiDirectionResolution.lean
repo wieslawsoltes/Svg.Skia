@@ -52,7 +52,7 @@ def laws : List LawEntry :=
     ⟨``declared_direction_overrides_writing_mode, .impl, s, f, "L124-L137", ["property.direction"],
       "A declared direction takes precedence over writing-mode."⟩,
     ⟨``undeclared_follows_writing_mode, .impl, s, f, "L124-L137",
-      ["property.direction", "text.SettingInlineProgressionDirection"],
+      ["property.direction", "text.SettingInlineProgressionDirection", "text.SettingInlineProgressionDirection#1"],
       "Without direction, writing-mode decides the inline direction."⟩,
     ⟨``undeclared_unicode_bidi_normal, .impl, s, f, "L139-L148", ["property.unicode-bidi"],
       "unicode-bidi defaults to normal."⟩,

@@ -65,6 +65,17 @@ theorem appropriate_target_table :
     validReference .textPath (some .path) ∧ !validReference .textPath (some .rect) := by
   decide
 
+/-- Targets that can provide an image for a cursor graphic. -/
+def providesImage (t : Target) : Bool := t == .cursorImage || t == .rasterOrSvg
+
+theorem cursor_and_script_targets (t : Option Target) :
+    (validReference .cursorElem t = true ↔ ∃ x, t = some x ∧ providesImage x = true) ∧
+    (validReference .cursorProp t = true ↔ ∃ x, t = some x ∧ providesImage x = true) ∧
+    (validReference .script t = true ↔ t = some .scriptResource) := by
+  cases t with
+  | none => simp [validReference]
+  | some x => cases x <;> simp [validReference, appropriate, providesImage]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Linking"
@@ -78,6 +89,9 @@ def laws : List LawEntry :=
        "linking.processingIRI#11", "linking.processingIRI#12", "linking.processingIRI#13",
        "linking.processingIRI#14", "linking.processingIRI#15", "linking.processingIRI#16",
        "linking.processingIRI#17", "linking.processingIRI#18", "linking.processingIRI#20"],
-      "Each reference site accepts only its appropriate target kinds; others are invalid."⟩ ]
+      "Each reference site accepts only its appropriate target kinds; others are invalid."⟩,
+    ⟨``cursor_and_script_targets, .spec, s, a, "-",
+      ["linking.processingIRI#8", "linking.processingIRI#9", "linking.processingIRI#19"],
+      "cursor references must resolve to an image provider; script references to script content."⟩ ]
 
 end SvgSkiaLean.Spec.Linking.ProcessingIRI

@@ -75,10 +75,45 @@ theorem svg_view_parts :
     svgViewParts "viewBox(0,200,1000,1000);zoomAndPan(disable)".toList =
       ["viewBox(0,200,1000,1000)".toList, "zoomAndPan(disable)".toList] := by decide
 
+inductive Trigger | documentLoad | traversalRequest
+  deriving DecidableEq, Repr
+
+/-- Whether a link is traversed on a trigger, given its `xlink:actuate`. -/
+def traverses (actuate : String) (t : Trigger) : Bool :=
+  if actuate == "onRequest" then t == .traversalRequest else t == .documentLoad
+
+theorem actuate_on_request (t : Trigger) :
+    traverses (actuateFor "a") t = true ↔ t = .traversalRequest := by
+  cases t <;> decide
+
+inductive Context | current | newContext | parent | top | named (n : String)
+  deriving DecidableEq, Repr
+
+/-- Presentation context chosen for an `a` link among the frames of the parent document. -/
+def chooseContext (frames : List String) (target : Option String) : Context :=
+  match target with
+  | none | some "_self" | some "_replace" => .current
+  | some "_blank" => .newContext
+  | some "_parent" => .parent
+  | some "_top" => .top
+  | some n => if n ∈ frames then .named n else .newContext
+
+theorem target_selects_frame (frames : List String) (n : String) (h : n ∈ frames)
+    (hs : n ∉ ["_self", "_replace", "_blank", "_parent", "_top"]) :
+    chooseContext frames (some n) = .named n ∧ chooseContext frames none = .current := by
+  simp at hs
+  refine ⟨?_, rfl⟩
+  unfold chooseContext
+  split <;> simp_all
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Linking"
-  [ ⟨``a_element_rules, .spec, s, "spec:linking.html#Links", "-",
+  [ ⟨``actuate_on_request, .spec, s, "spec:linking.html#Links", "-", ["linking.Links#1"],
+      "xlink:actuate=onRequest links are traversed only on a traversal request, never on load."⟩,
+    ⟨``target_selects_frame, .spec, s, "spec:linking.html#Links", "-", ["linking.Links#2", "attribute.target"],
+      "target names which of several frames receives the link; without it the current one."⟩,
+    ⟨``a_element_rules, .spec, s, "spec:linking.html#Links", "-",
       ["linking.Links", "element.a", "attribute.target", "attribute.xlink:show",
        "attribute.xlink:actuate", "linking.InterfaceSVGAElement"],
       "a: target overrides xlink:show (default replace); actuate onRequest for a, onLoad else."⟩,

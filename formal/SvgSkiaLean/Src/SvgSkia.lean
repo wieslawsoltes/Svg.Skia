@@ -9,8 +9,12 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
 import SvgSkiaLean.Src.SvgSkia.SKSvgSettings
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
 import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
+import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
+import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
+import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
+import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages
 import SvgSkiaLean.Src.SvgSkia.SourceFormat
 import SvgSkiaLean.Src.SvgSkia.SvgTextSelectionDirection
 import SvgSkiaLean.Src.SvgSkia.TypefaceProviders

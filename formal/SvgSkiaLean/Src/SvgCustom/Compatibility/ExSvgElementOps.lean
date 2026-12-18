@@ -39,7 +39,7 @@ def laws : List LawEntry :=
       "DEFECT: nth-child enumeration stops at count/step and misses trailing matches."⟩,
     ⟨``negative_step_negative_range_count, .impl, s, "src/Svg.Custom/Compatibility/ExSvgElementOps.cs", "L115-L119", ["styling.StylingWithCSS"],
       "DEFECT: negative an+b steps produce a negative Range count (throws)."⟩,
-    ⟨``includes_whole_word, .impl, s, "src/Svg.Custom/Compatibility/ExSvgElementOps.cs", "L71-L75", ["styling.StylingWithCSS"],
+    ⟨``includes_whole_word, .impl, s, "src/Svg.Custom/Compatibility/ExSvgElementOps.cs", "L71-L75", ["styling.StylingWithCSS", "styling.ClassAttribute#1"],
       "~= attribute selector matches whole words."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps

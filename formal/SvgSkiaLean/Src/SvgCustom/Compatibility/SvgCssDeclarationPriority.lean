@@ -31,7 +31,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgCssDeclarationPriority"
   [
-    ⟨``important_dominates, .impl, s, "src/Svg.Custom/Compatibility/SvgCssDeclarationPriority.cs", "L7-L22", ["styling.StylingWithCSS", "styling.StyleAttribute", "attribute.style"],
+    ⟨``important_dominates, .impl, s, "src/Svg.Custom/Compatibility/SvgCssDeclarationPriority.cs", "L7-L22", ["styling.StylingWithCSS", "styling.StyleAttribute", "attribute.style", "styling.StyleAttribute#1", "styling.StylingWithCSS#3"],
       "!important declarations dominate all normal declarations."⟩,
     ⟨``later_equal_specificity_wins, .impl, s, "src/Svg.Custom/Compatibility/SvgElement.CascadeStyles.cs", "L9-L23", ["styling.StylingWithCSS"],
       "Later declarations with equal specificity win."⟩,

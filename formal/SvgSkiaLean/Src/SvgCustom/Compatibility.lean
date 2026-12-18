@@ -10,9 +10,11 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFl
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames

@@ -184,9 +184,9 @@ def laws : List LawEntry :=
       "DEFECT: unguarded picture replay lets an extra Restore pop the host canvas state."⟩,
     ⟨``inline_missing_restore_leaks_matrix, .backend, s, f, "L2785-L2830", [],
       "DEFECT: unguarded picture replay leaks unrestored matrix changes into the host."⟩,
-    ⟨``clip_monotone_step, .backend, s, f, "L2522-L2541", ["masking.EstablishingANewClippingPath"],
+    ⟨``clip_monotone_step, .backend, s, f, "L2522-L2541", ["masking.EstablishingANewClippingPath", "render.ClippingMaskingObjectOpacity#1"],
       "Clip commands only shrink the device clip."⟩,
-    ⟨``draw_event_uses_current_clip, .backend, s, f, "L2633-L2700", ["render.PaintersModel"],
+    ⟨``draw_event_uses_current_clip, .backend, s, f, "L2633-L2700", ["render.PaintersModel", "render.ClippingMaskingObjectOpacity#1"],
       "Draws are emitted in order with the clip and matrix in effect."⟩ ]
 
 end SvgSkiaLean.Backend.CanvasState

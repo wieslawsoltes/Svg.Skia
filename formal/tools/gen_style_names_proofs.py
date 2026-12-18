@@ -47,7 +47,7 @@ def laws : List LawEntry :=
   let s := "Svg.Custom/SvgStyleAttributeNames"
   let f := "src/Svg.Custom/Compatibility/SvgStyleAttributeNames.cs"
   [ ⟨``impl_names_distinct, .impl, s, f, "L{l0}-L{l1}", ["styling.UsingPresentationAttributes"], "Presentation attribute names are distinct."⟩,
-    ⟨``all_svg11_properties_recognised, .impl, s, f, "L{l0}-L{l1}", ["styling.UsingPresentationAttributes", "styling.Chapter", {refs}], "Every SVG 1.1 property is a recognised presentation attribute."⟩,
+    ⟨``all_svg11_properties_recognised, .impl, s, f, "L{l0}-L{l1}", ["styling.UsingPresentationAttributes", "styling.UsingPresentationAttributes#1", "styling.AlternativesForStyling#1", "conform.ConformingSVGViewers#24", "styling.Chapter", {refs}], "Every SVG 1.1 property is a recognised presentation attribute."⟩,
     ⟨``counts, .impl, s, f, "L{l0}-L{l1}", [], "{len(names)} presentation names cover the {len(props)} SVG 1.1 properties."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames

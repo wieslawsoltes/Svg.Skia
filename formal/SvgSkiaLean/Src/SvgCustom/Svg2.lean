@@ -2,4 +2,5 @@
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgElementHrefExtensions
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourcePolicy
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver
+import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolverXmlBase
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgProcessingMode

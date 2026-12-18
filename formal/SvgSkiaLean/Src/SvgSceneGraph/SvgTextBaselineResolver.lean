@@ -43,9 +43,9 @@ def laws : List LawEntry :=
   [
     ⟨``alphabetic_zero, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["property.dominant-baseline", "property.dominant-baseline"],
       "Alphabetic baseline is the zero reference."⟩,
-    ⟨``baseline_within_em_box, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["text.BaselineAlignmentProperties", "property.alignment-baseline"],
+    ⟨``baseline_within_em_box, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["text.BaselineAlignmentProperties", "property.alignment-baseline", "text.TextLayoutIntroduction#4"],
       "All baseline offsets lie within the font's em box."⟩,
-    ⟨``hanging_between, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["property.dominant-baseline"],
+    ⟨``hanging_between, .impl, s, "src/Svg.SceneGraph/SvgTextBaselineResolver.cs", "L49-L61", ["property.dominant-baseline", "text.TextLayoutIntroduction#4"],
       "Hanging baseline lies between alphabetic and ascent."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver

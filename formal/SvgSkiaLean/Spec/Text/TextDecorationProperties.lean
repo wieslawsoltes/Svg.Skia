@@ -36,6 +36,19 @@ theorem line_through_drawn_last :
     drawnBefore svgSkiaDefaultOrder .fill .lineThrough ∧
     drawnBefore svgSkiaDefaultOrder .stroke .lineThrough := by decide
 
+inductive Decoration | underline | overline | lineThrough | blink
+  deriving DecidableEq, Repr
+
+/-- Decorations actually drawn: `blink` may be dropped by viewers that do not support it. -/
+def drawnDecorations (supportsBlink : Bool) (ds : List Decoration) : List Decoration :=
+  ds.filter fun d => d != .blink || supportsBlink
+
+theorem blink_optional (ds : List Decoration) :
+    (∀ d ∈ ds, d ≠ .blink → d ∈ drawnDecorations false ds) ∧
+    Decoration.blink ∉ drawnDecorations false ds ∧ drawnDecorations true ds = ds := by
+  refine ⟨fun d hd hb => by simp [drawnDecorations, hd, hb], by simp [drawnDecorations], ?_⟩
+  simp [drawnDecorations]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Spec/Text"
@@ -45,6 +58,9 @@ def laws : List LawEntry :=
        "text.TextDecorationProperties#4"],
       "Underline/overline below the text fill and stroke; line-through above them."⟩,
     ⟨``line_through_drawn_last, .spec, s, a, "-", ["text.TextDecorationProperties#4"],
-      "Line-through is drawn last (also in Svg.Skia's default text paint order)."⟩ ]
+      "Line-through is drawn last (also in Svg.Skia's default text paint order)."⟩,
+    ⟨``blink_optional, .spec, "Spec/Text", "spec:text.html#TextDecorationProperties", "-",
+      ["text.TextDecorationProperties#1"],
+      "Viewers may omit blink; all other decorations are still drawn."⟩ ]
 
 end SvgSkiaLean.Spec.Text.TextDecorationProperties

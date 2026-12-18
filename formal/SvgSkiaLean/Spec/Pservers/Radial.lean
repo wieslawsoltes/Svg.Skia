@@ -104,9 +104,10 @@ def laws : List LawEntry :=
   let a := "spec:pservers.html#RadialGradients"
   let ids := ["pservers.RadialGradients", "element.radialGradient", "attribute.fx", "attribute.fy",
     "pservers.InterfaceSVGRadialGradientElement"]
-  [ ⟨``clamp_focus_on_circle, .spec, s, a, "-", ids,
+  [ ⟨``clamp_focus_on_circle, .spec, s, a, "-", ids ++ ["pservers.RadialGradients#2"],
       "A focal point outside the circle is moved onto the circle along the centre ray."⟩,
-    ⟨``clamp_focus_inside, .spec, s, a, "-", ids, "A focal point inside the circle is kept."⟩,
+    ⟨``clamp_focus_inside, .spec, s, a, "-", ids ++ ["pservers.RadialGradients#2"],
+      "A focal point inside the circle is kept."⟩,
     ⟨``radial_t_spec, .spec, s, a, "-", ids ++ ["attribute.cx", "attribute.cy", "attribute.r"],
       "The 0% stop maps to the centre/focus and the 100% stop to the circle."⟩,
     ⟨``radial_defaults_spec, .spec, s, a, "-", ids ++ ["attribute.r"],

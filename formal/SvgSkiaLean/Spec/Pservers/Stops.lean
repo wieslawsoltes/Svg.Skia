@@ -130,9 +130,10 @@ def laws : List LawEntry :=
   let a := "spec:pservers.html#GradientStops"
   let ids := ["pservers.GradientStops", "element.stop", "attribute.offset",
     "pservers.InterfaceSVGStopElement"]
-  [ ⟨``adjusted_offsets_valid, .spec, s, a, "-", ids,
+  [ ⟨``adjusted_offsets_valid, .spec, s, a, "-", ids ++ ["pservers.GradientStops#2"],
       "Stop offsets are clamped to [0,1] and raised to the largest previous offset."⟩,
-    ⟨``adjust_example, .spec, s, a, "-", ids, "Offset adjustment example."⟩,
+    ⟨``adjust_example, .spec, s, a, "-", ids ++ ["pservers.GradientStops#2"],
+      "Offset adjustment example."⟩,
     ⟨``stop_count_rules, .spec, s, a, "-", ids ++ ["pservers.GradientStops#1", "property.stop-color"],
       "No stops paints none; one stop paints a solid color."⟩,
     ⟨``color_at_stops, .spec, s, a, "-", ids ++ ["property.stop-color", "property.stop-opacity"],

@@ -94,7 +94,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/Interface"
   let f := "src/ShimSkiaSharp/ICanvasCommandVisitor.cs"
-  [ ⟨``lawful_backend_refines_reference, .backend, s, f, "L1-L22", ["render.RenderingOrder", "render.Introduction"],
+  [ ⟨``lawful_backend_refines_reference, .backend, s, f, "L1-L22", ["render.RenderingOrder", "render.Introduction", "render.Introduction#1"],
       "Any lawful backend emits exactly the reference draw events for every command stream."⟩,
     ⟨``lawful_backends_agree, .backend, s, f, "L1-L22", ["render.RenderingOrder"],
       "Any two lawful backends are observationally equivalent."⟩,
