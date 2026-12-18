@@ -208,7 +208,23 @@ internal static class SvgGeometryService
         }
     }
 
-    private static SKPath? CreateRectanglePath(SvgRectangle svgRectangle, SvgFillRule fillRule, SKRect viewport)
+    /// <summary>
+    /// The authored corner radius. The <see cref="SvgRectangle.CornerRadiusX"/>/<see cref="SvgRectangle.CornerRadiusY"/>
+    /// getters replace an explicit <c>0</c> with the other radius, so <c>rx="0" ry="5"</c> would be rounded (#596);
+    /// a missing radius is <c>auto</c> and is resolved from the other one by the caller.
+    /// </summary>
+    internal static SvgUnit GetAuthoredCornerRadius(SvgRectangle svgRectangle, string name)
+    {
+        return svgRectangle.Attributes.TryGetValue(name, out var value) && value is SvgUnit unit
+            ? unit
+            : SvgUnit.None;
+    }
+
+    /// <summary>
+    /// The rectangle outline shared by rendering and clip paths: radii are resolved once (auto, negative,
+    /// zero and clamping rules) so a clipped rectangle has the same corners as the drawn one.
+    /// </summary>
+    internal static SKPath? CreateRectanglePath(SvgRectangle svgRectangle, SvgFillRule fillRule, SKRect viewport)
     {
         var mayHaveGeometryLengthCssDeclarations = svgRectangle.MayHaveGeometryLengthCssDeclarations();
         var x = GetComputedUnit(svgRectangle, "x", svgRectangle.X, mayHaveGeometryLengthCssDeclarations);
@@ -218,14 +234,14 @@ internal static class SvgGeometryService
         var rx = GetComputedUnit(
             svgRectangle,
             "rx",
-            svgRectangle.CornerRadiusX,
+            GetAuthoredCornerRadius(svgRectangle, "rx"),
             mayHaveGeometryLengthCssDeclarations,
             out var rxAuto,
             defaultAuto: true);
         var ry = GetComputedUnit(
             svgRectangle,
             "ry",
-            svgRectangle.CornerRadiusY,
+            GetAuthoredCornerRadius(svgRectangle, "ry"),
             mayHaveGeometryLengthCssDeclarations,
             out var ryAuto,
             defaultAuto: true);

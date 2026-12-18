@@ -17,6 +17,8 @@ internal static class TransformsService
         var value = svgUnit.Value;
         float? _deviceValue;
         float points;
+        // CSS initial font-size 'medium' is 16px = 12pt at 96 ppi; owner-less em/ex resolve against it (#600).
+        const float mediumFontSizePoints = 12f;
         float? ownerFontSize = owner?.FontSize.ToDeviceValue(UnitRenderingType.Other, null, SKRect.Empty);
 
         switch (type)
@@ -28,7 +30,7 @@ internal static class TransformsService
                 }
                 else
                 {
-                    points = value * 9;
+                    points = value * mediumFontSizePoints;
                     _deviceValue = points / 72.0f * ppi;
                 }
                 break;
@@ -40,7 +42,7 @@ internal static class TransformsService
                 }
                 else
                 {
-                    points = value * 9;
+                    points = value * mediumFontSizePoints;
                     _deviceValue = points * 0.5f / 72.0f * ppi;
                 }
                 break;

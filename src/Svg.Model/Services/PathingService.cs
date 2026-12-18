@@ -560,77 +560,9 @@ internal static class PathingService
 
     internal static SKPath? ToPath(this SvgRectangle svgRectangle, SvgFillRule svgFillRule, SKRect skViewport)
     {
-        var fillType = svgFillRule == SvgFillRule.EvenOdd ? SKPathFillType.EvenOdd : SKPathFillType.Winding;
-        var skPath = new SKPath
-        {
-            FillType = fillType
-        };
-
-        var x = svgRectangle.X.ToDeviceValue(UnitRenderingType.Horizontal, svgRectangle, skViewport);
-        var y = svgRectangle.Y.ToDeviceValue(UnitRenderingType.Vertical, svgRectangle, skViewport);
-        var width = svgRectangle.Width.ToDeviceValue(UnitRenderingType.Horizontal, svgRectangle, skViewport);
-        var height = svgRectangle.Height.ToDeviceValue(UnitRenderingType.Vertical, svgRectangle, skViewport);
-        var rx = svgRectangle.CornerRadiusX.ToDeviceValue(UnitRenderingType.Horizontal, svgRectangle, skViewport);
-        var ry = svgRectangle.CornerRadiusY.ToDeviceValue(UnitRenderingType.Vertical, svgRectangle, skViewport);
-
-        if (width <= 0f || height <= 0f)
-        {
-            return default;
-        }
-
-        if (rx < 0f && ry < 0f)
-        {
-            rx = 0f;
-            ry = 0f;
-        }
-
-        if (rx == 0f || ry == 0f)
-        {
-            rx = 0f;
-            ry = 0f;
-        }
-
-        if (rx < 0f)
-        {
-            rx = Math.Abs(rx);
-        }
-
-        if (ry < 0f)
-        {
-            ry = Math.Abs(ry);
-        }
-
-        if (rx > 0f)
-        {
-            var halfWidth = width / 2f;
-            if (rx > halfWidth)
-            {
-                rx = halfWidth;
-            }
-        }
-
-        if (ry > 0f)
-        {
-            var halfHeight = height / 2f;
-            if (ry > halfHeight)
-            {
-                ry = halfHeight;
-            }
-        }
-
-        var isRound = rx > 0f && ry > 0f;
-        var skRectBounds = SKRect.Create(x, y, width, height);
-
-        if (isRound)
-        {
-            skPath.AddRoundRect(skRectBounds, rx, ry);
-        }
-        else
-        {
-            skPath.AddRect(skRectBounds);
-        }
-
-        return skPath;
+        // Clip paths use the rendering's rectangle outline, so explicit zero radii, negative radii and
+        // auto radii resolve the same way in both (#596).
+        return SvgGeometryService.CreateRectanglePath(svgRectangle, svgFillRule, skViewport);
     }
 
     internal static SKPath? ToPath(this SvgCircle svgCircle, SvgFillRule svgFillRule, SKRect skViewport)

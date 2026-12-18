@@ -91,15 +91,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService/ViewBox"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``view_box_matrix_map, .impl, s, f, "L416-L504", ["coords.ViewBoxAttribute", "attribute.viewBox"],
+  [ ⟨``view_box_matrix_map, .impl, s, f, "L418-L506", ["coords.ViewBoxAttribute", "attribute.viewBox"],
       "viewBox matrix T(x,y)·T(minXY)·S(s) maps points by the per-axis affine formula."⟩,
-    ⟨``align_edges, .impl, s, f, "L438-L490", ["coords.PreserveAspectRatioAttribute", "attribute.preserveAspectRatio"],
+    ⟨``align_edges, .impl, s, f, "L440-L492", ["coords.PreserveAspectRatioAttribute", "attribute.preserveAspectRatio"],
       "xMin/xMid/xMax align the viewBox left edge/centre/right edge with the viewport."⟩,
-    ⟨``meet_scale_fits, .impl, s, f, "L432-L436", ["coords.PreserveAspectRatioAttribute"],
+    ⟨``meet_scale_fits, .impl, s, f, "L434-L438", ["coords.PreserveAspectRatioAttribute"],
       "meet scale min(w/vbw, h/vbh) makes the viewBox fit in the viewport."⟩,
-    ⟨``slice_scale_covers, .impl, s, f, "L426-L431", ["coords.PreserveAspectRatioAttribute"],
+    ⟨``slice_scale_covers, .impl, s, f, "L428-L433", ["coords.PreserveAspectRatioAttribute"],
       "slice scale max(w/vbw, h/vbh) makes the viewBox cover the viewport."⟩,
-    ⟨``none_maps_corners, .impl, s, f, "L421-L424", ["coords.PreserveAspectRatioAttribute"],
+    ⟨``none_maps_corners, .impl, s, f, "L423-L426", ["coords.PreserveAspectRatioAttribute"],
       "preserveAspectRatio=none maps viewBox corners exactly onto the viewport."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox

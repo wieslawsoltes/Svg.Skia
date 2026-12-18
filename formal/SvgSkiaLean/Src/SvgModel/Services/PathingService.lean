@@ -7,9 +7,9 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
   * `Reflect(point, mirror)` computes the smooth-curve control point (S/T commands).
   * `ToAbsolute` resolves relative coordinates against the current point.
   * `ToPath(SvgRectangle)` (used by clip paths in `MaskingService` and `SvgSceneClipCompiler`)
-    reads radii through `SvgRectangle.CornerRadiusX/Y`, whose getters treat an explicit `0` as
-    "unset" and substitute the other radius; the rendering flow reads the same getters.
-    DEFECT: `<rect rx="0" ry="5">` is rounded `(5, 5)` instead of having square corners.
+    now returns the rendering's `CreateRectanglePath`, which reads the authored `rx`/`ry` from the
+    attribute dictionary instead of the `CornerRadiusX/Y` getters (#596). The getters treat an
+    explicit `0` as "unset" and substitute the other radius; that former behaviour stays as a witness.
 -/
 
 namespace SvgSkiaLean.Src.SvgModel.Services.PathingService
@@ -40,7 +40,7 @@ def clipPathRadii (rx ry : Rat) : Rat × Rat :=
   let (a, b) := getterRadii rx ry
   if a = 0 ∨ b = 0 then (0, 0) else (a, b)
 
-/-- DEFECT: explicit `rx="0" ry="5"` must give square corners (SVG 1.1 §9.2 / SVG 2: a zero radius
+/-- Witness (before #596): explicit `rx="0" ry="5"` must give square corners (SVG 1.1 §9.2 / SVG 2: a zero radius
     disables rounding), but the `CornerRadiusX/Y` getters substitute the other radius before both
     the clip-path flow and the rendering flow (`SvgGeometryService` reads the same getters), so the
     rectangle is drawn and clipped with `(5, 5)` rounding. Confirmed at runtime
@@ -76,6 +76,29 @@ theorem clip_rect_positive_radii_agree {x y : Rat} (hx : 0 < x) (hy : 0 < y) :
   rw [impl_radii_eq_spec]
   simp [clipPathRadii, getterRadii, specRadii, nx, ny, nx', ny']
 
+/-- `GetAuthoredCornerRadius`: the attribute value as written (`none` when absent = `auto`). -/
+def authoredRadius (attr : Option Rat) : Option Rat := attr
+
+/-- The authored radius is passed through unchanged: an explicit `0` stays `0`, absence stays `auto`. -/
+theorem authored_radius_passthrough (a : Option Rat) : authoredRadius a = a ∧ authoredRadius (some 0) = some 0 :=
+  ⟨rfl, rfl⟩
+
+/-- Fixed clip path (#596): the clip outline is the rendered outline over the authored radii. -/
+def fixedClipRadii (rx ry : Option Rat) : Rat × Rat := implRadii (authoredRadius rx) (authoredRadius ry)
+
+/-- Clip paths and rendering resolve every pair of radii identically, and both meet the spec. -/
+theorem fixed_clip_eq_render_eq_spec (rx ry : Option Rat) :
+    fixedClipRadii rx ry = implRadii (authoredRadius rx) (authoredRadius ry) ∧
+    fixedClipRadii rx ry = specRadii rx ry :=
+  ⟨rfl, impl_radii_eq_spec rx ry⟩
+
+/-- An explicit zero radius gives square corners in both flows, whatever the other radius. -/
+theorem fixed_explicit_zero_square (y : Rat) :
+    fixedClipRadii (some 0) (some y) = (0, 0) ∧ fixedClipRadii (some y) (some 0) = (0, 0) := by
+  refine ⟨zero_radius_square_corners y, ?_⟩
+  simp only [fixedClipRadii, authoredRadius]
+  rw [impl_radii_eq_spec]; unfold specRadii; by_cases h : y < 0 <;> simp [h]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/PathingService"
@@ -84,9 +107,15 @@ def laws : List LawEntry :=
       "S/T control-point reflection equals 2*current - previous control."⟩,
     ⟨``to_absolute_relative_shift, .impl, s, f, "L230-L251", ["paths.PathDataGeneralInformation", "attribute.d"],
       "Relative coordinates compose additively with the current point."⟩,
-    ⟨``explicit_zero_radius_rounded, .impl, s, f, "L561-L634", ["shapes.RectElement", "masking.EstablishingANewClippingPath"],
-      "DEFECT: rect rx=0 ry=5 is drawn and clipped rounded (explicit 0 treated as unset)."⟩,
-    ⟨``clip_rect_positive_radii_agree, .impl, s, f, "L561-L634", ["shapes.RectElement"],
+    ⟨``explicit_zero_radius_rounded, .impl, s, f, "L561-L566", ["shapes.RectElement", "masking.EstablishingANewClippingPath"],
+      "Witness: before #596 rect rx=0 ry=5 was drawn and clipped rounded."⟩,
+    ⟨``fixed_clip_eq_render_eq_spec, .impl, s, f, "L561-L566", ["shapes.RectElement", "masking.EstablishingANewClippingPath", "attribute.rx", "attribute.ry"],
+      "Clip-path rects use the rendered outline; both resolve radii per the specification."⟩,
+    ⟨``fixed_explicit_zero_square, .impl, s, "src/Svg.Model/Services/SvgGeometryService.cs", "L211-L318", ["shapes.RectElement", "attribute.rx", "attribute.ry"],
+      "An explicit zero radius gives square corners (authored radii, no getter substitution)."⟩,
+    ⟨``authored_radius_passthrough, .impl, s, "src/Svg.Model/Services/SvgGeometryService.cs", "L216-L221", ["attribute.rx", "attribute.ry"],
+      "GetAuthoredCornerRadius returns the authored radius; a missing one stays auto."⟩,
+    ⟨``clip_rect_positive_radii_agree, .impl, s, f, "L561-L566", ["shapes.RectElement"],
       "Clip-path and rendered rects agree for positive radii."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PathingService

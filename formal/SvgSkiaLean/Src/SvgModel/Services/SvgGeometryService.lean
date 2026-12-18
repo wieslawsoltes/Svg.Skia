@@ -95,21 +95,21 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/SvgGeometryService"
   let f := "src/Svg.Model/Services/SvgGeometryService.cs"
-  [ ⟨``radii_agree_nonneg, .impl, s, f, "L211-L306", ["shapes.RectElement", "element.rect", "attribute.rx", "attribute.ry"],
+  [ ⟨``radii_agree_nonneg, .impl, s, f, "L211-L322", ["shapes.RectElement", "element.rect", "attribute.rx", "attribute.ry"],
       "Rect corner radius resolution matches the spec for valid radii."⟩,
-    ⟨``impl_radii_eq_spec, .impl, s, f, "L240-L275", ["shapes.RectElement#1", "shapes.RectElement", "attribute.rx"],
+    ⟨``impl_radii_eq_spec, .impl, s, f, "L256-L291", ["shapes.RectElement#1", "shapes.RectElement", "attribute.rx"],
       "Rect corner radius resolution equals the specification for all inputs; negative radii act as auto."⟩,
-    ⟨``negative_radius_is_auto, .impl, s, f, "L244-L254", ["shapes.RectElement#1"],
+    ⟨``negative_radius_is_auto, .impl, s, f, "L260-L270", ["shapes.RectElement#1"],
       "A negative rx is ignored and behaves as auto (rx = ry)."⟩,
-    ⟨``zero_radius_square_corners, .impl, s, f, "L256-L262", ["shapes.RectElement"],
+    ⟨``zero_radius_square_corners, .impl, s, f, "L272-L278", ["shapes.RectElement"],
       "A zero rx or ry yields square corners."⟩,
-    ⟨``clamped_radius_le_half, .impl, s, f, "L272-L280", ["shapes.RectElement"],
+    ⟨``clamped_radius_le_half, .impl, s, f, "L288-L296", ["shapes.RectElement"],
       "Corner radii are clamped to half the width/height."⟩,
-    ⟨``round_rect_perimeter_zero_radii, .impl, s, f, "L625-L648", ["paths.DistanceAlongAPath"],
+    ⟨``round_rect_perimeter_zero_radii, .impl, s, f, "L641-L664", ["paths.DistanceAlongAPath"],
       "Round-rect perimeter degenerates to the rectangle perimeter for zero radii."⟩,
-    ⟨``to_actual_linear, .impl, s, f, "L501-L509", ["paths.DistanceAlongAPath", "attribute.pathLength"],
+    ⟨``to_actual_linear, .impl, s, f, "L517-L525", ["paths.DistanceAlongAPath", "attribute.pathLength"],
       "pathLength normalisation is linear in distances."⟩,
-    ⟨``to_actual_full_length, .impl, s, f, "L501-L509", ["paths.DistanceAlongAPath"],
+    ⟨``to_actual_full_length, .impl, s, f, "L517-L525", ["paths.DistanceAlongAPath"],
       "pathLength maps the author length onto the computed length."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService

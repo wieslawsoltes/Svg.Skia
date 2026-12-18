@@ -82,6 +82,28 @@ public class SpecConformanceBatch2Tests
         Assert.Equal(RenderEllipse("rx=\"0\" ry=\"0\""), RenderEllipse("rx=\"-5\" ry=\"-15\""));
     }
 
+    [Theory]
+    [InlineData("rx=\"0\" ry=\"5\"")]
+    [InlineData("rx=\"5\" ry=\"0\"")]
+    public void ExplicitZeroRectRadius_GivesSquareCorners(string radii)
+    {
+        // SVG 1.1 9.2: a zero rx or ry disables rounding (#596).
+        Assert.Equal(RenderRect(""), RenderRect(radii));
+    }
+
+    [Fact]
+    public void ClipPathRect_ResolvesRadiiLikeTheRenderedRect()
+    {
+        // Clip paths share the rendered outline: explicit zero, negative and auto radii agree (#596).
+        static byte[] Clipped(string radii) => Render(
+            $"<clipPath id=\"c\"><rect x=\"2\" y=\"2\" width=\"36\" height=\"36\" {radii}/></clipPath>" +
+            "<rect width=\"40\" height=\"40\" fill=\"black\" clip-path=\"url(#c)\"/>").Bytes;
+
+        Assert.Equal(RenderRect("rx=\"0\" ry=\"5\""), Clipped("rx=\"0\" ry=\"5\""));
+        Assert.Equal(RenderRect("rx=\"-5\" ry=\"10\""), Clipped("rx=\"-5\" ry=\"10\""));
+        Assert.Equal(RenderRect("ry=\"8\""), Clipped("ry=\"8\""));
+    }
+
     private static byte[] RenderRect(string radii)
         => Render($"<rect x=\"2\" y=\"2\" width=\"36\" height=\"36\" {radii} fill=\"black\"/>").Bytes;
 

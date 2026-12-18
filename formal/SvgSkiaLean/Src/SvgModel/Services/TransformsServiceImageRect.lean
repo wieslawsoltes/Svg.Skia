@@ -96,16 +96,16 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService"
   let file := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``meet_fits, .impl, s, file, "L560-L581",
+  [ ⟨``meet_fits, .impl, s, file, "L562-L583",
       ["coords.PreserveAspectRatioAttribute#1", "attribute.preserveAspectRatio"],
       "meet: the referenced image fits inside the image's reference rectangle."⟩,
-    ⟨``slice_covers, .impl, s, file, "L560-L581", ["coords.PreserveAspectRatioAttribute#1"],
+    ⟨``slice_covers, .impl, s, file, "L562-L583", ["coords.PreserveAspectRatioAttribute#1"],
       "slice: the referenced image covers the reference rectangle."⟩,
-    ⟨``aspect_preserved, .impl, s, file, "L560-L631", ["coords.PreserveAspectRatioAttribute#1"],
+    ⟨``aspect_preserved, .impl, s, file, "L562-L633", ["coords.PreserveAspectRatioAttribute#1"],
       "meet/slice keep the image's aspect ratio."⟩,
-    ⟨``mid_centered, .impl, s, file, "L588-L604", ["coords.PreserveAspectRatioAttribute#1"],
+    ⟨``mid_centered, .impl, s, file, "L590-L606", ["coords.PreserveAspectRatioAttribute#1"],
       "xMid alignment centres the image horizontally."⟩,
-    ⟨``defer_without_referenced_value, .impl, s, file, "L560-L631",
+    ⟨``defer_without_referenced_value, .impl, s, file, "L562-L633",
       ["coords.PreserveAspectRatioAttribute#3"],
       "Without a referenced preserveAspectRatio the image's own value is processed normally."⟩,
     ⟨``meet_or_slice_only, .impl, "Svg.Custom/SvgAspectRatioConverter",

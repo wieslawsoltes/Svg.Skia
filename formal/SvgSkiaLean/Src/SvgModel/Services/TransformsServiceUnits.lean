@@ -45,7 +45,8 @@ def ex (fontSize v : Rat) : Rat := fontSize * v * (1 / 2)
 theorem ex_is_half_em (fs v : Rat) : ex fs v = em fs v / 2 := by
   simp only [ex, em]; grind
 
-/-- Fallback `em` without owner: `9pt`, i.e. `12px` at 96ppi (CSS initial `medium` is 16px). -/
+/-- Witness (before #600): the owner-less `em` fallback was `9pt`, i.e. `12px` at 96 ppi, while the
+    CSS initial `medium` is 16px. -/
 def emFallback (ppi v : Rat) : Rat := v * 9 / 72 * ppi
 
 theorem em_fallback_at_96ppi : emFallback 96 1 = 12 := by
@@ -68,19 +69,33 @@ theorem pct_full_is_extent (w : Rat) : pctHorizontal w 100 = w := by
 theorem normalized_diagonal_squared (w h d : Rat) (hd : d * d * 2 = w * w + h * h) :
     d * d = (w * w + h * h) / 2 := by grind
 
+/-- Fallback after #600: CSS `medium` = `12pt`, i.e. `16px` at 96 ppi. -/
+def emFallbackMedium (ppi v : Rat) : Rat := v * 12 / 72 * ppi
+
+theorem em_fallback_medium_at_96ppi (v : Rat) : emFallbackMedium 96 v = 16 * v := by
+  simp only [emFallbackMedium]; grind
+
+/-- The `ex` fallback stays half of the `em` fallback. -/
+theorem ex_fallback_half_medium (ppi v : Rat) : v * 12 * (1 / 2) / 72 * ppi = emFallbackMedium ppi v / 2 := by
+  simp only [emFallbackMedium]; grind
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService/Units"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``absolute_unit_relations, .impl, s, f, "L12-L76", ["coords.Units", "types.BasicDataTypes", "types.InterfaceSVGLength"],
+  [ ⟨``absolute_unit_relations, .impl, s, f, "L12-L78", ["coords.Units", "types.BasicDataTypes", "types.InterfaceSVGLength"],
       "Absolute units satisfy 1in = 2.54cm = 25.4mm = 72pt = 6pc."⟩,
-    ⟨``to_device_linear, .impl, s, f, "L12-L76", ["coords.Units"], "Unit conversion is linear."⟩,
-    ⟨``ex_is_half_em, .impl, s, f, "L24-L46", ["coords.Units", "property.font-size"], "ex is approximated as 0.5em."⟩,
-    ⟨``em_fallback_at_96ppi, .impl, s, f, "L24-L35", ["property.font-size"],
-      "Owner-less em falls back to 9pt = 12px at 96 ppi (CSS medium is 16px)."⟩,
-    ⟨``pct_offset_shift, .impl, s, f, "L78-L95", ["coords.Units"], "Offset percentages add the bounds origin."⟩,
-    ⟨``pct_full_is_extent, .impl, s, f, "L78-L95", ["coords.Units"], "100% resolves to the full extent."⟩,
-    ⟨``normalized_diagonal_squared, .impl, s, f, "L139-L142", ["coords.Units"],
+    ⟨``to_device_linear, .impl, s, f, "L12-L78", ["coords.Units"], "Unit conversion is linear."⟩,
+    ⟨``ex_is_half_em, .impl, s, f, "L26-L48", ["coords.Units", "property.font-size"], "ex is approximated as 0.5em."⟩,
+    ⟨``em_fallback_at_96ppi, .impl, s, f, "L26-L37", ["property.font-size"],
+      "Witness: before #600 owner-less em fell back to 9pt = 12px at 96 ppi."⟩,
+    ⟨``em_fallback_medium_at_96ppi, .impl, s, f, "L26-L37", ["property.font-size", "coords.Units"],
+      "Owner-less em resolves against CSS medium: 16px at 96 ppi."⟩,
+    ⟨``ex_fallback_half_medium, .impl, s, f, "L38-L49", ["property.font-size", "coords.Units"],
+      "Owner-less ex is half the medium em."⟩,
+    ⟨``pct_offset_shift, .impl, s, f, "L80-L97", ["coords.Units"], "Offset percentages add the bounds origin."⟩,
+    ⟨``pct_full_is_extent, .impl, s, f, "L80-L97", ["coords.Units"], "100% resolves to the full extent."⟩,
+    ⟨``normalized_diagonal_squared, .impl, s, f, "L141-L144", ["coords.Units"],
       "Other-direction percentages use the normalised diagonal sqrt((w²+h²)/2)."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits

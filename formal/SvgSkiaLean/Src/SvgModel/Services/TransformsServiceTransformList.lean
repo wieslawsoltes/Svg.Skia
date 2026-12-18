@@ -66,15 +66,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService/TransformList"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``fold_list_append, .impl, s, f, "L167-L220", ["coords.TransformAttribute", "attribute.transform"],
+  [ ⟨``fold_list_append, .impl, s, f, "L169-L222", ["coords.TransformAttribute", "attribute.transform"],
       "Folding a transform list with PreConcat is a monoid homomorphism."⟩,
-    ⟨``transform_list_semantics, .impl, s, f, "L167-L220", ["coords.TransformAttribute", "coords.NestedTransformations", "coords.InterfaceSVGTransformList"],
+    ⟨``transform_list_semantics, .impl, s, f, "L169-L222", ["coords.TransformAttribute", "coords.NestedTransformations", "coords.InterfaceSVGTransformList"],
       "The folded matrix applies the rightmost transform first, as SVG requires."⟩,
-    ⟨``rotate_about_center, .impl, s, f, "L186-L191", ["coords.TransformAttribute"],
+    ⟨``rotate_about_center, .impl, s, f, "L188-L193", ["coords.TransformAttribute"],
       "rotate(a cx cy) = translate(cx,cy) rotate(a) translate(-cx,-cy)."⟩,
-    ⟨``transform_origin_fixes_origin_for_linear, .impl, s, f, "L232-L247", [],
+    ⟨``transform_origin_fixes_origin_for_linear, .impl, s, f, "L234-L249", [],
       "transform-origin conjugation keeps the origin fixed for linear transforms."⟩,
-    ⟨``transform_origin_identity, .impl, s, f, "L238-L242", [],
+    ⟨``transform_origin_identity, .impl, s, f, "L240-L244", [],
       "Identity transforms are unaffected by transform-origin (early return is sound)."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList

@@ -456,25 +456,12 @@ internal static class MaskingService
             return default;
         }
 
-        if (value.IndexOf(',') >= 0)
-        {
-            return CreateLegacyOffsetClipRect(parts, skRectBounds);
-        }
-
-        if (!TryResolveClipEdge(parts[0], 0f, out var top) ||
-            !TryResolveClipEdge(parts[1], skRectBounds.Width, out var right) ||
-            !TryResolveClipEdge(parts[2], skRectBounds.Height, out var bottom) ||
-            !TryResolveClipEdge(parts[3], 0f, out var left))
-        {
-            return default;
-        }
-
-        var width = Math.Max(0f, right - left);
-        var height = Math.Max(0f, bottom - top);
-        return SKRect.Create(skRectBounds.Left + left, skRectBounds.Top + top, width, height);
+        // SVG 1.1 (CSS 2 'clip'): each value is an offset inward from the matching side of the box, whatever
+        // the separator. Commas and whitespace mean the same thing (#597), as the W3C and resvg suites expect.
+        return CreateOffsetClipRect(parts, skRectBounds);
     }
 
-    private static SKRect? CreateLegacyOffsetClipRect(string[] parts, SKRect skRectBounds)
+    private static SKRect? CreateOffsetClipRect(string[] parts, SKRect skRectBounds)
     {
         if (!TryResolveClipEdge(parts[0], 0f, out var topOffset) ||
             !TryResolveClipEdge(parts[1], 0f, out var rightOffset) ||

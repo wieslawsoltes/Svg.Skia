@@ -1739,8 +1739,8 @@
       "methods": []
     },
     "src/ShimSkiaSharp/SKPath.cs": {
-      "sha256": "f4c5b3ffa8cfcd62823e6e0c9452ecbeddab9aebf8bfc70462c41559bea4d0ae",
-      "lines": 1012,
+      "sha256": "78b4b3f53b962a26af0c4ab269d830eae77ce86b42afa2b75ec911b814345ec8",
+      "lines": 1019,
       "methods": [
         {
           "name": "PathCommand.DeepClone",
@@ -2015,211 +2015,211 @@
         {
           "name": "SKPath.ComputeBounds",
           "start": 508,
-          "end": 667,
-          "decisions": 20
+          "end": 674,
+          "decisions": 22
         },
         {
           "name": "SKPath.Add",
-          "start": 669,
-          "end": 689,
+          "start": 676,
+          "end": 696,
           "decisions": 2
         },
         {
           "name": "SKPath.Clear",
-          "start": 691,
-          "end": 708,
+          "start": 698,
+          "end": 715,
           "decisions": 2
         },
         {
           "name": "SKPath.Contains",
-          "start": 710,
-          "end": 715,
+          "start": 717,
+          "end": 722,
           "decisions": 1
         },
         {
           "name": "SKPath.CopyTo",
-          "start": 717,
-          "end": 744,
+          "start": 724,
+          "end": 751,
           "decisions": 6
         },
         {
           "name": "SKPath.GetEnumerator",
-          "start": 746,
-          "end": 751,
-          "decisions": 1
-        },
-        {
-          "name": "SKPath.IndexOf",
           "start": 753,
           "end": 758,
           "decisions": 1
         },
         {
-          "name": "SKPath.Insert",
+          "name": "SKPath.IndexOf",
           "start": 760,
-          "end": 794,
+          "end": 765,
+          "decisions": 1
+        },
+        {
+          "name": "SKPath.Insert",
+          "start": 767,
+          "end": 801,
           "decisions": 5
         },
         {
           "name": "SKPath.Remove",
-          "start": 796,
-          "end": 817,
+          "start": 803,
+          "end": 824,
           "decisions": 3
         },
         {
           "name": "SKPath.RemoveAt",
-          "start": 819,
-          "end": 846,
+          "start": 826,
+          "end": 853,
           "decisions": 6
         },
         {
           "name": "SKPath.GetEnumerator",
-          "start": 848,
-          "end": 848,
+          "start": 855,
+          "end": 855,
           "decisions": 0
         },
         {
           "name": "SKPath.MoveTo",
-          "start": 850,
-          "end": 851,
+          "start": 857,
+          "end": 858,
           "decisions": 0
         },
         {
           "name": "SKPath.LineTo",
-          "start": 853,
-          "end": 854,
+          "start": 860,
+          "end": 861,
           "decisions": 0
         },
         {
           "name": "SKPath.ArcTo",
-          "start": 856,
-          "end": 857,
+          "start": 863,
+          "end": 864,
           "decisions": 0
         },
         {
           "name": "SKPath.QuadTo",
-          "start": 859,
-          "end": 860,
+          "start": 866,
+          "end": 867,
           "decisions": 0
         },
         {
           "name": "SKPath.CubicTo",
-          "start": 862,
-          "end": 863,
+          "start": 869,
+          "end": 870,
           "decisions": 0
         },
         {
           "name": "SKPath.Close",
-          "start": 865,
-          "end": 866,
+          "start": 872,
+          "end": 873,
           "decisions": 0
         },
         {
           "name": "SKPath.AddRect",
-          "start": 868,
-          "end": 869,
+          "start": 875,
+          "end": 876,
           "decisions": 0
         },
         {
           "name": "SKPath.AddRoundRect",
-          "start": 871,
-          "end": 872,
+          "start": 878,
+          "end": 879,
           "decisions": 0
         },
         {
           "name": "SKPath.AddOval",
-          "start": 874,
-          "end": 875,
+          "start": 881,
+          "end": 882,
           "decisions": 0
         },
         {
           "name": "SKPath.AddCircle",
-          "start": 877,
-          "end": 878,
+          "start": 884,
+          "end": 885,
           "decisions": 0
         },
         {
           "name": "SKPath.AddPoly",
-          "start": 880,
-          "end": 881,
+          "start": 887,
+          "end": 888,
           "decisions": 0
         },
         {
           "name": "SKPath.AddPoly",
-          "start": 883,
-          "end": 884,
+          "start": 890,
+          "end": 891,
           "decisions": 0
         },
         {
           "name": "SKPath.AddPoly",
-          "start": 886,
-          "end": 887,
+          "start": 893,
+          "end": 894,
           "decisions": 0
         },
         {
           "name": "SKPath.AddInitial",
-          "start": 889,
-          "end": 906,
+          "start": 896,
+          "end": 913,
           "decisions": 2
         },
         {
           "name": "SKPath.SetInline",
-          "start": 908,
-          "end": 918,
+          "start": 915,
+          "end": 925,
           "decisions": 1
         },
         {
           "name": "SKPath.ClearInline",
-          "start": 920,
-          "end": 925,
+          "start": 927,
+          "end": 932,
           "decisions": 0
         },
         {
           "name": "SKPath.IndexOfInline",
-          "start": 927,
-          "end": 941,
+          "start": 934,
+          "end": 948,
           "decisions": 4
         },
         {
           "name": "SKPath.PromoteToList",
-          "start": 943,
-          "end": 960,
+          "start": 950,
+          "end": 967,
           "decisions": 2
         },
         {
           "name": "SKPath.InlineCommandEnumerator.InlineCommandEnumerator.ctor",
-          "start": 969,
-          "end": 974,
+          "start": 976,
+          "end": 981,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Current.get",
-          "start": 978,
-          "end": 986,
+          "start": 985,
+          "end": 993,
           "decisions": 3
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Current.get",
-          "start": 989,
-          "end": 989,
+          "start": 996,
+          "end": 996,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.MoveNext",
-          "start": 991,
-          "end": 1000,
+          "start": 998,
+          "end": 1007,
           "decisions": 1
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Reset",
-          "start": 1002,
-          "end": 1005,
+          "start": 1009,
+          "end": 1012,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Dispose",
-          "start": 1007,
-          "end": 1009,
+          "start": 1014,
+          "end": 1016,
           "decisions": 0
         }
       ]
@@ -2230,8 +2230,8 @@
       "methods": []
     },
     "src/ShimSkiaSharp/SKPathBoundsHelper.cs": {
-      "sha256": "c44f85ee68c2308f06905bf3a0761d665b0b7b9f6696b4328ca5ee75e05bbe29",
-      "lines": 240,
+      "sha256": "f653c9088ab3912b5ff2ac2a80dcbb389c3809a533e3e45ba6221034bc3990df",
+      "lines": 245,
       "methods": [
         {
           "name": "SKPathBoundsHelper.ComputePointBounds",
@@ -2278,19 +2278,19 @@
         {
           "name": "SKPathBoundsHelper.AddArcBounds",
           "start": 139,
-          "end": 238,
+          "end": 243,
           "decisions": 10
         },
         {
           "name": "SKPathBoundsHelper.AddArcBounds.NormalizeAngle",
-          "start": 196,
-          "end": 203,
+          "start": 197,
+          "end": 204,
           "decisions": 1
         },
         {
           "name": "SKPathBoundsHelper.AddArcBounds.IsAngleOnArc",
-          "start": 205,
-          "end": 223,
+          "start": 206,
+          "end": 224,
           "decisions": 7
         }
       ]
@@ -12372,8 +12372,8 @@
       ]
     },
     "src/Svg.Model/Services/MaskingService.cs": {
-      "sha256": "d8e9dde9de182259f7b998b1b93f83b5db1ea07830d978b2737f32ac6c0e5f01",
-      "lines": 509,
+      "sha256": "401350a4ae45f183ff17ffbef1d029e538a40bc7b11fb15a5732af879d7626ea",
+      "lines": 496,
       "methods": [
         {
           "name": "MaskingService.CanDraw",
@@ -12456,19 +12456,19 @@
         {
           "name": "MaskingService.GetClipRect",
           "start": 435,
-          "end": 475,
-          "decisions": 10
+          "end": 462,
+          "decisions": 5
         },
         {
-          "name": "MaskingService.CreateLegacyOffsetClipRect",
-          "start": 477,
-          "end": 490,
+          "name": "MaskingService.CreateOffsetClipRect",
+          "start": 464,
+          "end": 477,
           "decisions": 4
         },
         {
           "name": "MaskingService.TryResolveClipEdge",
-          "start": 492,
-          "end": 507,
+          "start": 479,
+          "end": 494,
           "decisions": 2
         }
       ]
@@ -12780,8 +12780,8 @@
       ]
     },
     "src/Svg.Model/Services/PathingService.cs": {
-      "sha256": "485ac0d55eeb58f98777fb01c48113a331221c9f9b1211d63079560b5fa33269",
-      "lines": 690,
+      "sha256": "2ef22e240a241501ce7ee02cd4f66293682bb6010143f3da93279ed0819b875e",
+      "lines": 622,
       "methods": [
         {
           "name": "PathingService.GetPathTypes",
@@ -12852,38 +12852,38 @@
         {
           "name": "PathingService.ToPath",
           "start": 561,
-          "end": 634,
-          "decisions": 15
+          "end": 566,
+          "decisions": 0
         },
         {
           "name": "PathingService.ToPath",
-          "start": 636,
-          "end": 656,
+          "start": 568,
+          "end": 588,
           "decisions": 2
         },
         {
           "name": "PathingService.ToPath",
-          "start": 658,
-          "end": 663,
+          "start": 590,
+          "end": 595,
           "decisions": 1
         },
         {
           "name": "PathingService.ToPath",
-          "start": 665,
-          "end": 682,
+          "start": 597,
+          "end": 614,
           "decisions": 1
         },
         {
           "name": "PathingService.NearlyEqual",
-          "start": 684,
-          "end": 688,
+          "start": 616,
+          "end": 620,
           "decisions": 1
         }
       ]
     },
     "src/Svg.Model/Services/SvgGeometryService.cs": {
-      "sha256": "9750a12bee10a5f2e7d857730b5836bbbeca3a986d803dabb3223022597e1b06",
-      "lines": 856,
+      "sha256": "615b3f6c9f28a1f5155b8e9e385802f32a0befa96dd6cc3891d6bf991cfca366",
+      "lines": 872,
       "methods": [
         {
           "name": "SvgGeometryService.PathLengthNormalization.IsSpecified.get",
@@ -12970,153 +12970,159 @@
           "decisions": 11
         },
         {
+          "name": "SvgGeometryService.GetAuthoredCornerRadius",
+          "start": 216,
+          "end": 221,
+          "decisions": 2
+        },
+        {
           "name": "SvgGeometryService.CreateRectanglePath",
-          "start": 211,
-          "end": 302,
+          "start": 227,
+          "end": 318,
           "decisions": 16
         },
         {
           "name": "SvgGeometryService.CreateCirclePath",
-          "start": 304,
-          "end": 324,
+          "start": 320,
+          "end": 340,
           "decisions": 1
         },
         {
           "name": "SvgGeometryService.CreateEllipsePath",
-          "start": 326,
-          "end": 387,
+          "start": 342,
+          "end": 403,
           "decisions": 10
         },
         {
           "name": "SvgGeometryService.CreateLinePath",
-          "start": 389,
-          "end": 408,
+          "start": 405,
+          "end": 424,
           "decisions": 0
         },
         {
           "name": "SvgGeometryService.GetFillType",
-          "start": 410,
-          "end": 411,
+          "start": 426,
+          "end": 427,
           "decisions": 1
         },
         {
           "name": "SvgGeometryService.TryGetComputedPathData",
-          "start": 413,
-          "end": 457,
+          "start": 429,
+          "end": 473,
           "decisions": 6
         },
         {
           "name": "SvgGeometryService.NormalizeCssPathData",
-          "start": 459,
-          "end": 477,
+          "start": 475,
+          "end": 493,
           "decisions": 7
         },
         {
           "name": "SvgGeometryService.ComputedPathDataCacheEntry.Set",
-          "start": 487,
-          "end": 492,
+          "start": 503,
+          "end": 508,
           "decisions": 0
         },
         {
           "name": "SvgGeometryService.CreatePathLengthNormalization",
-          "start": 495,
-          "end": 498,
+          "start": 511,
+          "end": 514,
           "decisions": 1
         },
         {
           "name": "SvgGeometryService.CreatePathLengthNormalization",
-          "start": 500,
-          "end": 503,
+          "start": 516,
+          "end": 519,
           "decisions": 0
         },
         {
           "name": "SvgGeometryService.EstimatePathLength",
-          "start": 505,
-          "end": 602,
+          "start": 521,
+          "end": 618,
           "decisions": 14
         },
         {
           "name": "SvgGeometryService.GetSpecifiedPathLength",
-          "start": 604,
-          "end": 617,
+          "start": 620,
+          "end": 633,
           "decisions": 8
         },
         {
           "name": "SvgGeometryService.GetRectPerimeter",
-          "start": 619,
-          "end": 624,
+          "start": 635,
+          "end": 640,
           "decisions": 2
         },
         {
           "name": "SvgGeometryService.GetRoundRectPerimeter",
-          "start": 626,
-          "end": 642,
+          "start": 642,
+          "end": 658,
           "decisions": 4
         },
         {
           "name": "SvgGeometryService.GetPolylineLength",
-          "start": 644,
-          "end": 658,
+          "start": 660,
+          "end": 674,
           "decisions": 3
         },
         {
           "name": "SvgGeometryService.GetEllipseCircumference",
-          "start": 660,
-          "end": 671,
+          "start": 676,
+          "end": 687,
           "decisions": 2
         },
         {
           "name": "SvgGeometryService.ApproximateQuadraticLength",
-          "start": 673,
-          "end": 687,
-          "decisions": 1
-        },
-        {
-          "name": "SvgGeometryService.ApproximateCubicLength",
           "start": 689,
           "end": 703,
           "decisions": 1
         },
         {
-          "name": "SvgGeometryService.ApproximateArcLength",
+          "name": "SvgGeometryService.ApproximateCubicLength",
           "start": 705,
-          "end": 729,
+          "end": 719,
+          "decisions": 1
+        },
+        {
+          "name": "SvgGeometryService.ApproximateArcLength",
+          "start": 721,
+          "end": 745,
           "decisions": 2
         },
         {
           "name": "SvgGeometryService.TryGetArcParameters",
-          "start": 731,
-          "end": 805,
+          "start": 747,
+          "end": 821,
           "decisions": 10
         },
         {
           "name": "SvgGeometryService.EvaluateQuadratic",
-          "start": 807,
-          "end": 813,
-          "decisions": 0
-        },
-        {
-          "name": "SvgGeometryService.EvaluateCubic",
-          "start": 815,
+          "start": 823,
           "end": 829,
           "decisions": 0
         },
         {
-          "name": "SvgGeometryService.Distance",
+          "name": "SvgGeometryService.EvaluateCubic",
           "start": 831,
-          "end": 836,
+          "end": 845,
+          "decisions": 0
+        },
+        {
+          "name": "SvgGeometryService.Distance",
+          "start": 847,
+          "end": 852,
           "decisions": 0
         },
         {
           "name": "SvgGeometryService.ClampSteps",
-          "start": 838,
-          "end": 846,
+          "start": 854,
+          "end": 862,
           "decisions": 2
         },
         {
           "name": "SvgGeometryService.NearlyEquals",
-          "start": 848,
-          "end": 852,
+          "start": 864,
+          "end": 868,
           "decisions": 1
         }
       ]
@@ -13734,103 +13740,103 @@
       ]
     },
     "src/Svg.Model/Services/TransformsService.cs": {
-      "sha256": "711db9d58421893768abd34031218a0d9895445c17e68a2f1490fb284da7b493",
-      "lines": 633,
+      "sha256": "7fcbdae47326b18f48058548223e005d2c3bd3279058f55e22598579215430a1",
+      "lines": 635,
       "methods": [
         {
           "name": "TransformsService.ToDeviceValue",
           "start": 12,
-          "end": 117,
+          "end": 119,
           "decisions": 20
         },
         {
           "name": "TransformsService.GetOptionalNumbers",
-          "start": 119,
-          "end": 137,
+          "start": 121,
+          "end": 139,
           "decisions": 3
         },
         {
           "name": "TransformsService.CalculateOtherPercentageValue",
-          "start": 139,
-          "end": 142,
+          "start": 141,
+          "end": 144,
           "decisions": 0
         },
         {
           "name": "TransformsService.Normalize",
-          "start": 144,
-          "end": 149,
+          "start": 146,
+          "end": 151,
           "decisions": 2
         },
         {
           "name": "TransformsService.ToMatrix",
-          "start": 151,
-          "end": 165,
+          "start": 153,
+          "end": 167,
           "decisions": 0
         },
         {
           "name": "TransformsService.ToMatrix",
-          "start": 167,
-          "end": 220,
+          "start": 169,
+          "end": 222,
           "decisions": 7
         },
         {
           "name": "TransformsService.ToMatrix",
-          "start": 222,
-          "end": 230,
+          "start": 224,
+          "end": 232,
           "decisions": 0
         },
         {
           "name": "TransformsService.ApplyTransformOrigin",
-          "start": 232,
-          "end": 247,
+          "start": 234,
+          "end": 249,
           "decisions": 2
         },
         {
           "name": "TransformsService.TryResolveTransformOrigin",
-          "start": 249,
-          "end": 313,
+          "start": 251,
+          "end": 315,
           "decisions": 17
         },
         {
           "name": "TransformsService.ResolveTransformReferenceBox",
-          "start": 315,
-          "end": 326,
+          "start": 317,
+          "end": 328,
           "decisions": 3
         },
         {
           "name": "TransformsService.TryResolveTransformOriginComponent",
-          "start": 328,
-          "end": 367,
+          "start": 330,
+          "end": 369,
           "decisions": 6
         },
         {
           "name": "TransformsService.TryGetTransformOriginKeywordUnit",
-          "start": 369,
-          "end": 408,
+          "start": 371,
+          "end": 410,
           "decisions": 6
         },
         {
           "name": "TransformsService.IsVerticalOriginKeyword",
-          "start": 410,
-          "end": 414,
+          "start": 412,
+          "end": 416,
           "decisions": 1
         },
         {
           "name": "TransformsService.ToMatrix",
-          "start": 416,
-          "end": 504,
+          "start": 418,
+          "end": 506,
           "decisions": 12
         },
         {
           "name": "TransformsService.CalculateRect",
-          "start": 506,
-          "end": 559,
+          "start": 508,
+          "end": 561,
           "decisions": 16
         },
         {
           "name": "TransformsService.CalculateRect",
-          "start": 561,
-          "end": 631,
+          "start": 563,
+          "end": 633,
           "decisions": 11
         }
       ]
@@ -19364,8 +19370,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs": {
-      "sha256": "62f6836925f7d572579717dfd2c8a2ba7f361379943a481b9ac6bd3b497e9d6a",
-      "lines": 103,
+      "sha256": "158562330dcdea199dccaa176daa0d3f5a7e6f728960e3456a56616d4a20c3b8",
+      "lines": 131,
       "methods": [
         {
           "name": "SvgSceneNodeBoundsService.GetRenderableBounds",
@@ -19386,15 +19392,21 @@
           "decisions": 3
         },
         {
+          "name": "SvgSceneNodeBoundsService.GetStrokeOutsetFactor",
+          "start": 69,
+          "end": 88,
+          "decisions": 5
+        },
+        {
           "name": "SvgSceneNodeBoundsService.GetInflatedBounds",
-          "start": 65,
-          "end": 89,
+          "start": 93,
+          "end": 117,
           "decisions": 4
         },
         {
           "name": "SvgSceneNodeBoundsService.UnionNonEmpty",
-          "start": 91,
-          "end": 101,
+          "start": 119,
+          "end": 129,
           "decisions": 2
         }
       ]

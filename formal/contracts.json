@@ -39,22 +39,22 @@
       "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas.end_recording_keeps_open_saves"
     },
     {
-      "id": "shim.sk_path.inverted_sentinel",
+      "id": "shim.sk_path.empty_when_no_point",
       "file": "src/ShimSkiaSharp/SKPath.cs",
-      "pattern": "new SKRect\\(float\\.MaxValue, float\\.MaxValue, float\\.MinValue, float\\.MinValue\\)",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPath.no_point_path_returns_inverted_sentinel"
+      "pattern": "if \\(bounds\\.Left > bounds\\.Right \\|\\| bounds\\.Top > bounds\\.Bottom\\)\\s*\\{\\s*return SKRect\\.Empty;\\s*\\}",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPath.fixed_no_point_path_empty"
     },
     {
-      "id": "shim.sk_path_bounds.quarter_candidates",
+      "id": "shim.sk_path_bounds.stationary_candidates",
       "file": "src/ShimSkiaSharp/SKPathBoundsHelper.cs",
-      "pattern": "var candidates = new float\\[\\] \\{ 0f, \\(float\\)Math\\.PI / 2f, \\(float\\)Math\\.PI, 3f \\* \\(float\\)Math\\.PI / 2f \\};",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.arc_bounds_quarter_candidates_miss_rotated_extrema"
+      "pattern": "var thetaX = \\(float\\)Math\\.Atan2\\(-ry \\* sinPhi, rx \\* cosPhi\\);\\s*var thetaY = \\(float\\)Math\\.Atan2\\(ry \\* cosPhi, rx \\* sinPhi\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.stationary_candidates_bound_ellipse"
     },
     {
-      "id": "shim.sk_path_bounds.radius_guard_before_abs",
+      "id": "shim.sk_path_bounds.abs_before_radius_guard",
       "file": "src/ShimSkiaSharp/SKPathBoundsHelper.cs",
-      "pattern": "if \\(rx <= 0f \\|\\| ry <= 0f\\)\\s*\\{\\s*return;\\s*\\}",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.arc_bounds_negative_radius_counterexample"
+      "pattern": "rx = Math\\.Abs\\(rx\\);\\s*ry = Math\\.Abs\\(ry\\);\\s*if \\(!\\(rx > 0f\\) \\|\\| !\\(ry > 0f\\)\\)",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.fixed_arc_guard_matches_spec"
     },
     {
       "id": "shim.sk_path_bounds.quad_extremum",
@@ -173,11 +173,11 @@
       "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.absolute_unit_relations"
     },
     {
-      "id": "model.transforms.em_fallback_9pt",
+      "id": "model.transforms.em_fallback_medium",
       "file": "src/Svg.Model/Services/TransformsService.cs",
-      "pattern": "points = value \\* (\\d+);",
-      "expected": "9",
-      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.em_fallback_at_96ppi"
+      "pattern": "const float mediumFontSizePoints = (\\d+)f;",
+      "expected": "12",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.em_fallback_medium_at_96ppi"
     },
     {
       "id": "model.transforms.transform_list_preconcat",
@@ -198,10 +198,10 @@
       "law": "SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.impl_radii_eq_spec"
     },
     {
-      "id": "model.masking.legacy_comma_clip",
+      "id": "model.masking.offset_clip_any_separator",
       "file": "src/Svg.Model/Services/MaskingService.cs",
-      "pattern": "return CreateLegacyOffsetClipRect\\(parts, skRectBounds\\);",
-      "law": "SvgSkiaLean.Src.SvgModel.Services.MaskingService.clip_rect_separator_dependent"
+      "pattern": "return CreateOffsetClipRect\\(parts, skRectBounds\\);\\s*\\}",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.MaskingService.fixed_clip_separator_independent"
     },
     {
       "id": "model.hit_test.is_left",
@@ -210,10 +210,10 @@
       "law": "SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.edge_winding_abs_eq_crossing"
     },
     {
-      "id": "scene.bounds.half_width_inflation",
+      "id": "scene.bounds.stroke_outset_inflation",
       "file": "src/Svg.SceneGraph/SvgSceneNodeBoundsService.cs",
-      "pattern": "var inflation = node\\.StrokeWidth / 2f;",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.half_width_inflation_misses_miter"
+      "pattern": "var inflation = node\\.StrokeWidth / 2f \\* GetStrokeOutsetFactor\\(node\\.Stroke\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.fixed_inflation_contains_witness_tip"
     },
     {
       "id": "custom.css.specificity_packing",
@@ -2625,6 +2625,18 @@
       "pattern": ": (ClipFilterInput)\\(input1FilterResult, skFilterPrimitiveRegion\\);",
       "expected": "ClipFilterInput",
       "law": "SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision.input_keeps_colour_space"
+    },
+    {
+      "id": "model.geometry.authored_corner_radius",
+      "file": "src/Svg.Model/Services/SvgGeometryService.cs",
+      "pattern": "\"rx\",\\s*GetAuthoredCornerRadius\\(svgRectangle, \"rx\"\\),",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PathingService.fixed_explicit_zero_square"
+    },
+    {
+      "id": "model.pathing.clip_rect_shares_render_outline",
+      "file": "src/Svg.Model/Services/PathingService.cs",
+      "pattern": "return SvgGeometryService\\.CreateRectanglePath\\(svgRectangle, svgFillRule, skViewport\\);",
+      "law": "SvgSkiaLean.Src.SvgModel.Services.PathingService.fixed_clip_eq_render_eq_spec"
     }
   ]
 }

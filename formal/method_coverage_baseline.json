@@ -242,7 +242,7 @@
   "src/Svg.Model/Services/GradientMeshService.cs": 1,
   "src/Svg.Model/Services/MaskingService.cs": 14,
   "src/Svg.Model/Services/PaintingService.cs": 40,
-  "src/Svg.Model/Services/PathingService.cs": 13,
+  "src/Svg.Model/Services/PathingService.cs": 12,
   "src/Svg.Model/Services/SvgGeometryService.cs": 27,
   "src/Svg.Model/Services/SvgPatternPaintStateResolver.cs": 4,
   "src/Svg.Model/Services/SvgService.cs": 58,

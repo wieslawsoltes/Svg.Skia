@@ -141,7 +141,10 @@ internal static class SKPathBoundsHelper
         ComputePointBounds(p0.X, p0.Y, ref bounds);
         ComputePointBounds(p1.X, p1.Y, ref bounds);
 
-        if (rx <= 0f || ry <= 0f)
+        // SVG 1.1 F.6.6: negative radii mean their absolute values (#584); only a zero radius is a line.
+        rx = Math.Abs(rx);
+        ry = Math.Abs(ry);
+        if (!(rx > 0f) || !(ry > 0f))
         {
             return;
         }
@@ -156,8 +159,6 @@ internal static class SKPathBoundsHelper
         var x1p = cosPhi * dx2 + sinPhi * dy2;
         var y1p = -sinPhi * dx2 + cosPhi * dy2;
 
-        rx = Math.Abs(rx);
-        ry = Math.Abs(ry);
 
         var rxsq = rx * rx;
         var rysq = ry * ry;
@@ -222,7 +223,11 @@ internal static class SKPathBoundsHelper
             }
         }
 
-        var candidates = new float[] { 0f, (float)Math.PI / 2f, (float)Math.PI, 3f * (float)Math.PI / 2f };
+        // Extremes of the rotated ellipse (#583): dx/dθ = 0 at atan2(-ry·sinφ, rx·cosφ) and dy/dθ = 0 at
+        // atan2(ry·cosφ, rx·sinφ), each with its opposite angle. For φ = 0 these are the quarter angles.
+        var thetaX = (float)Math.Atan2(-ry * sinPhi, rx * cosPhi);
+        var thetaY = (float)Math.Atan2(ry * cosPhi, rx * sinPhi);
+        var candidates = new float[] { thetaX, thetaX + (float)Math.PI, thetaY, thetaY + (float)Math.PI };
 
         foreach (var theta in candidates)
         {

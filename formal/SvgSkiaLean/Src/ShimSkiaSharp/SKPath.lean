@@ -9,8 +9,8 @@ import SvgSkiaLean.Core.Models.Geometry
   `_version`, which every mutator increments.
 
   * Sentinel fold = exact union of contributing points whenever at least one point contributes.
-  * **DEFECT**: a non-empty path with no contributing point (`[Close]`, `AddPoly([])`) returns
-    the inverted sentinel rect instead of `SKRect.Empty` (width = MinValue − MaxValue).
+  * Fixed (#585): a path with no contributing point (`[Close]`, `AddPoly([])`) returns
+    `SKRect.Empty` instead of the inverted sentinel; the former result stays as a witness.
   * Cache coherence: with version bumps on every mutation, cached bounds always equal a fresh
     recomputation.
 -/
@@ -67,12 +67,32 @@ theorem fold_contains_all (b : Rect) (ps : List Point) :
       · exact rect_contains_mono h1 (add_point_contains b q)
       · exact h2 q hq
 
-/-- DEFECT: a path whose commands contribute no point (e.g. only `Close`, or `AddPoly` with an
-    empty list) reports the inverted sentinel as its bounds: `Left > Right`, `Top > Bottom`. -/
+/-- Witness (before #585): a path whose commands contribute no point (only `Close`, or `AddPoly`
+    with an empty list) reported the inverted sentinel: `Left > Right`, `Top > Bottom`. -/
 theorem no_point_path_returns_inverted_sentinel {M : Rat} (hM : 0 < M) :
     specBounds [] = none ∧ implBounds M [] = sentinel M ∧
     (implBounds M []).r < (implBounds M []).l := by
   simp only [specBounds, implBounds, List.foldl_nil, sentinel, true_and]; grind
+
+/-- `ComputeBounds` after #585: an inverted fold result means no point contributed → `Empty`. -/
+def fixedBounds (M : Rat) (pts : List Point) : Rect :=
+  let b := implBounds M pts
+  if b.r < b.l ∨ b.b < b.t then Rect.zero else b
+
+theorem fixed_no_point_path_empty {M : Rat} (hM : 0 < M) : fixedBounds M [] = Rect.zero := by
+  simp only [fixedBounds, implBounds, List.foldl_nil, sentinel]
+  have : -M < M := by grind
+  simp [this]
+
+/-- With a contributing point the guard never fires, so the fixed bounds are the specified box. -/
+theorem fixed_bounds_eq_spec {M : Rat} {p : Point} {ps : List Point} (h : InRange M p) :
+    specBounds (p :: ps) = some (fixedBounds M (p :: ps)) := by
+  have hc := (fold_contains_all (sentinel M) (p :: ps)).2 p (by simp)
+  have hg : ¬ ((implBounds M (p :: ps)).r < (implBounds M (p :: ps)).l ∨
+      (implBounds M (p :: ps)).b < (implBounds M (p :: ps)).t) := by
+    simp only [implBounds]; unfold Rect.containsPt at hc; grind
+  simp only [fixedBounds, hg, ↓reduceIte]
+  exact impl_bounds_eq_spec h
 
 /-- AddLineBounds(x0,y0,x1,y1) = two point updates (branching on order is an optimisation). -/
 def addLine (b : Rect) (p q : Point) : Rect :=
@@ -127,17 +147,21 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKPath"
   let f := "src/ShimSkiaSharp/SKPath.cs"
-  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L508-L667", ["coords.ObjectBoundingBoxUnits", "types.BasicDataTypes"],
+  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L508-L674", ["coords.ObjectBoundingBoxUnits", "types.BasicDataTypes"],
       "Sentinel bounds fold equals the specified bounding box when a point contributes."⟩,
-    ⟨``fold_contains_all, .impl, s, f, "L508-L667", ["coords.ObjectBoundingBoxUnits"],
+    ⟨``fold_contains_all, .impl, s, f, "L508-L674", ["coords.ObjectBoundingBoxUnits"],
       "Computed path bounds contain every contributing point."⟩,
     ⟨``no_point_path_returns_inverted_sentinel, .impl, s, f, "L508-L527", [],
-      "DEFECT: paths with no contributing points return the inverted MaxValue/MinValue sentinel."⟩,
+      "Witness: before #585 paths with no contributing points returned the inverted sentinel."⟩,
+    ⟨``fixed_no_point_path_empty, .impl, s, f, "L508-L674", ["coords.ObjectBoundingBoxUnits"],
+      "A path with no contributing point has empty bounds."⟩,
+    ⟨``fixed_bounds_eq_spec, .impl, s, f, "L508-L674", ["coords.ObjectBoundingBoxUnits"],
+      "With a contributing point the empty guard never fires; bounds equal the specified box."⟩,
     ⟨``add_line_eq_two_points, .impl, s, "src/ShimSkiaSharp/SKPathBoundsHelper.cs", "L18-L40", [],
       "AddLineBounds equals two point updates."⟩,
     ⟨``get_bounds_fresh, .impl, s, f, "L486-L506", [],
       "Version-stamped bounds cache always returns fresh bounds."⟩,
-    ⟨``mutate_coherent, .impl, s, f, "L669-L847", [],
+    ⟨``mutate_coherent, .impl, s, f, "L676-L854", [],
       "Every mutation bumps _version, invalidating cached bounds."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPath

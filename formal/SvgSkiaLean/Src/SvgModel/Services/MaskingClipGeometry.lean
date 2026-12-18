@@ -190,9 +190,9 @@ def laws : List LawEntry :=
     ⟨``has_geometry_nested, .impl, s, f, "L398-L412", ["masking.ClippingPaths"], "Referenced geometry counts."⟩,
     ⟨``visual_clip_without_reference, .impl, s, f, "L414-L433", ["property.clip-path"], "No clip-path, no clip."⟩,
     ⟨``visual_clip_recursive, .impl, s, f, "L414-L433", ["property.clip-path"], "Recursive clip-paths are ignored."⟩,
-    ⟨``legacy_zero_offsets, .impl, s, f, "L477-L490", ["property.clip"], "Zero offsets keep the bounds."⟩,
-    ⟨``legacy_size_nonneg, .impl, s, f, "L477-L490", ["property.clip"], "Clip sizes are non-negative."⟩,
-    ⟨``edge_auto, .impl, s, f, "L492-L507", ["property.clip"], "auto edges use the auto value."⟩,
-    ⟨``edge_px_stripped, .impl, s, f, "L492-L507", ["property.clip"], "px suffixes are stripped."⟩ ]
+    ⟨``legacy_zero_offsets, .impl, s, f, "L464-L477", ["property.clip"], "Zero offsets keep the bounds."⟩,
+    ⟨``legacy_size_nonneg, .impl, s, f, "L464-L477", ["property.clip"], "Clip sizes are non-negative."⟩,
+    ⟨``edge_auto, .impl, s, f, "L479-L494", ["property.clip"], "auto edges use the auto value."⟩,
+    ⟨``edge_px_stripped, .impl, s, f, "L479-L494", ["property.clip"], "px suffixes are stripped."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry

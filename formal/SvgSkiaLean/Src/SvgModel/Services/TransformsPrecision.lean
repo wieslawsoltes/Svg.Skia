@@ -37,10 +37,10 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``green_probe_within_one_pixel, .impl, s, f, "L167-L220", ["conform.ConformingSVGViewers#15", "types.Precision#1"],
+  [ ⟨``green_probe_within_one_pixel, .impl, s, f, "L169-L222", ["conform.ConformingSVGViewers#15", "types.Precision#1"],
       "Large cancelling translations stay within one device pixel, same bounds as Chrome (Chrome-aligned, #640)."⟩,
-    ⟨``blue_probe_within_one_pixel, .impl, s, f, "L167-L220", ["types.Precision#1"],
+    ⟨``blue_probe_within_one_pixel, .impl, s, f, "L169-L222", ["types.Precision#1"],
       "1e-6 x 1e6 scale pairs land on the exact pixels, as in Chrome."⟩,
-    ⟨``within_symmetric, .impl, s, f, "L167-L220", ["conform.ConformingSVGViewers#15"], "The one-pixel bound is symmetric."⟩ ]
+    ⟨``within_symmetric, .impl, s, f, "L169-L222", ["conform.ConformingSVGViewers#15"], "The one-pixel bound is symmetric."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.TransformsPrecision

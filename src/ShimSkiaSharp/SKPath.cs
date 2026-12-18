@@ -663,6 +663,13 @@ public class SKPath : ICloneable, IDeepCloneable<SKPath>, IList<PathCommand>
             }
         }
 
+        // A path whose commands contribute no point (only Close, an empty poly) is empty, as in
+        // Skia, instead of the inverted MaxValue/MinValue sentinel (#585).
+        if (bounds.Left > bounds.Right || bounds.Top > bounds.Bottom)
+        {
+            return SKRect.Empty;
+        }
+
         return bounds;
     }
 

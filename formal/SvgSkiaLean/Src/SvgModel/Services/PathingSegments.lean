@@ -239,9 +239,9 @@ def laws : List LawEntry :=
     ⟨``to_path_close_returns, .impl, s, f, "L253-L434", ["paths.PathDataClosePathCommand"], "closepath returns to the start."⟩,
     ⟨``closed_line_triangle, .impl, s, f, "L436-L497", ["paths.PathDataLinetoCommands"], "M L L Z becomes a polygon."⟩,
     ⟨``closed_line_rejects, .impl, s, f, "L436-L497", ["paths.PathDataLinetoCommands"], "Other shapes keep the general path."⟩,
-    ⟨``circle_path_nonpositive, .impl, s, f, "L636-L656", ["shapes.CircleElement"], "r ≤ 0 gives no path."⟩,
-    ⟨``ellipse_path_delegates, .impl, s, f, "L658-L663", ["shapes.EllipseElement"], "Ellipses use the equivalent path."⟩,
-    ⟨``line_path_zero_length, .impl, s, f, "L665-L682", ["shapes.LineElement"], "Lines always have a path."⟩,
-    ⟨``nearly_equal_refl, .impl, s, f, "L684-L688", ["implnote.ArcOutOfRangeParameters"], "A point equals itself."⟩ ]
+    ⟨``circle_path_nonpositive, .impl, s, f, "L568-L588", ["shapes.CircleElement"], "r ≤ 0 gives no path."⟩,
+    ⟨``ellipse_path_delegates, .impl, s, f, "L590-L595", ["shapes.EllipseElement"], "Ellipses use the equivalent path."⟩,
+    ⟨``line_path_zero_length, .impl, s, f, "L597-L614", ["shapes.LineElement"], "Lines always have a path."⟩,
+    ⟨``nearly_equal_refl, .impl, s, f, "L616-L620", ["implnote.ArcOutOfRangeParameters"], "A point equals itself."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.PathingSegments

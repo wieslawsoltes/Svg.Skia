@@ -222,11 +222,11 @@ def laws : List LawEntry :=
     ⟨``computed_unit_initial, .impl, s, f, "L146-L209", ["types.BasicDataTypes"], "initial gives no value."⟩,
     ⟨``computed_unit_inherit_missing, .impl, s, f, "L146-L209", ["types.BasicDataTypes"], "inherit without value gives none."⟩,
     ⟨``computed_unit_parse_failure, .impl, s, f, "L146-L209", ["implnote.ErrorProcessing"], "Unparsable values fall back."⟩,
-    ⟨``circle_nonpositive_radius, .impl, s, f, "L304-L324", ["shapes.CircleElement"], "r ≤ 0 disables rendering."⟩,
-    ⟨``circle_fill_type, .impl, s, f, "L304-L324", ["shapes.CircleElement", "property.fill-rule"], "Circles keep the fill type."⟩,
-    ⟨``fill_type_map, .impl, s, f, "L410-L411", ["property.fill-rule"], "evenodd maps to EvenOdd."⟩,
-    ⟨``computed_path_absent, .impl, s, f, "L413-L457", ["paths.PathElement"], "No CSS d means no computed path."⟩,
-    ⟨``computed_path_cache_stable, .impl, s, f, "L413-L457", ["paths.PathElement"], "Cached d lookups are stable."⟩,
-    ⟨``normalize_examples, .impl, s, f, "L459-L477", ["paths.PathData"], "path() wrappers and quotes are removed."⟩ ]
+    ⟨``circle_nonpositive_radius, .impl, s, f, "L320-L340", ["shapes.CircleElement"], "r ≤ 0 disables rendering."⟩,
+    ⟨``circle_fill_type, .impl, s, f, "L320-L340", ["shapes.CircleElement", "property.fill-rule"], "Circles keep the fill type."⟩,
+    ⟨``fill_type_map, .impl, s, f, "L426-L427", ["property.fill-rule"], "evenodd maps to EvenOdd."⟩,
+    ⟨``computed_path_absent, .impl, s, f, "L429-L473", ["paths.PathElement"], "No CSS d means no computed path."⟩,
+    ⟨``computed_path_cache_stable, .impl, s, f, "L429-L473", ["paths.PathElement"], "Cached d lookups are stable."⟩,
+    ⟨``normalize_examples, .impl, s, f, "L475-L493", ["paths.PathData"], "path() wrappers and quotes are removed."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths

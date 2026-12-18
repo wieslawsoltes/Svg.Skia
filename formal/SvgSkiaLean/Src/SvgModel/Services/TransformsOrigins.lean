@@ -149,21 +149,21 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Model/TransformsService"
   let f := "src/Svg.Model/Services/TransformsService.cs"
-  [ ⟨``optional_numbers_cases, .impl, s, f, "L119-L137", ["types.BasicDataTypes"], "One number is used for both values."⟩,
-    ⟨``normalize_bbox_percent, .impl, s, f, "L144-L149", ["coords.ObjectBoundingBoxUnits"], "bbox percentages become fractions."⟩,
-    ⟨``normalize_user_space, .impl, s, f, "L144-L149", ["coords.ObjectBoundingBoxUnits"], "userSpaceOnUse keeps units."⟩,
-    ⟨``raw_origin_initial, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "initial clears transform-origin."⟩,
-    ⟨``raw_origin_inherit, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "inherit uses the computed origin."⟩,
-    ⟨``raw_origin_attribute, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "Without CSS the attribute is used."⟩,
-    ⟨``place_tokens_examples, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "Vertical keywords move to y."⟩,
-    ⟨``origin_zero_none, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "A zero origin is no origin."⟩,
-    ⟨``origin_nonzero, .impl, s, f, "L249-L313", ["coords.TransformAttribute"], "Non-zero origins are kept."⟩,
-    ⟨``reference_box_cases, .impl, s, f, "L315-L326", ["coords.TransformAttribute"], "transform-box picks the box."⟩,
-    ⟨``origin_component_box_relative, .impl, s, f, "L328-L367", ["coords.TransformAttribute"], "Origins are box-relative."⟩,
-    ⟨``keyword_percent_examples, .impl, s, f, "L369-L408", ["coords.TransformAttribute"], "Keywords are per-axis percentages."⟩,
-    ⟨``vertical_keywords, .impl, s, f, "L410-L414", ["coords.TransformAttribute"], "top and bottom are vertical."⟩,
-    ⟨``calculate_rect_nonpositive, .impl, s, f, "L506-L559", ["coords.ObjectBoundingBoxUnits"], "Non-positive sizes give no rect."⟩,
-    ⟨``calculate_rect_bbox_fraction, .impl, s, f, "L506-L559", ["coords.ObjectBoundingBoxUnits"], "bbox numbers are fractions."⟩,
-    ⟨``calculate_rect_user_space, .impl, s, f, "L506-L559", ["coords.ObjectBoundingBoxUnits"], "User-space rects are kept."⟩ ]
+  [ ⟨``optional_numbers_cases, .impl, s, f, "L121-L139", ["types.BasicDataTypes"], "One number is used for both values."⟩,
+    ⟨``normalize_bbox_percent, .impl, s, f, "L146-L151", ["coords.ObjectBoundingBoxUnits"], "bbox percentages become fractions."⟩,
+    ⟨``normalize_user_space, .impl, s, f, "L146-L151", ["coords.ObjectBoundingBoxUnits"], "userSpaceOnUse keeps units."⟩,
+    ⟨``raw_origin_initial, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "initial clears transform-origin."⟩,
+    ⟨``raw_origin_inherit, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "inherit uses the computed origin."⟩,
+    ⟨``raw_origin_attribute, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "Without CSS the attribute is used."⟩,
+    ⟨``place_tokens_examples, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "Vertical keywords move to y."⟩,
+    ⟨``origin_zero_none, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "A zero origin is no origin."⟩,
+    ⟨``origin_nonzero, .impl, s, f, "L251-L315", ["coords.TransformAttribute"], "Non-zero origins are kept."⟩,
+    ⟨``reference_box_cases, .impl, s, f, "L317-L328", ["coords.TransformAttribute"], "transform-box picks the box."⟩,
+    ⟨``origin_component_box_relative, .impl, s, f, "L330-L369", ["coords.TransformAttribute"], "Origins are box-relative."⟩,
+    ⟨``keyword_percent_examples, .impl, s, f, "L371-L410", ["coords.TransformAttribute"], "Keywords are per-axis percentages."⟩,
+    ⟨``vertical_keywords, .impl, s, f, "L412-L416", ["coords.TransformAttribute"], "top and bottom are vertical."⟩,
+    ⟨``calculate_rect_nonpositive, .impl, s, f, "L508-L561", ["coords.ObjectBoundingBoxUnits"], "Non-positive sizes give no rect."⟩,
+    ⟨``calculate_rect_bbox_fraction, .impl, s, f, "L508-L561", ["coords.ObjectBoundingBoxUnits"], "bbox numbers are fractions."⟩,
+    ⟨``calculate_rect_user_space, .impl, s, f, "L508-L561", ["coords.ObjectBoundingBoxUnits"], "User-space rects are kept."⟩ ]
 
 end SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
