@@ -46,6 +46,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentDependencies
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentIndexes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentKeySets
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneDocumentPayloads
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneExternalResourcesRequired
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterBackground
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterColorInterpolation
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
@@ -106,6 +107,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererChildren
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererLayers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererPipeline
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRenderingHintsIgnored
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceModel

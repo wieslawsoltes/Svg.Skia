@@ -18,6 +18,11 @@ Svg.Skia core and rendering libraries discharge it:
                    shipped source file, whose specRefs cite the statement's exact id.
 * `out-of-scope` — `category` in OUT_OF_SCOPE and a `note` saying why the statement does not
                    constrain the core/rendering libraries (DOM API, viewer UI, ...).
+* `chrome-aligned` — the libraries deliberately follow Chrome where Chrome departs from the
+                   SVG 1.1 sentence (AGENTS.md: prefer Chrome alignment). Needs `issue`, a
+                   `chrome` field recording the behaviour verified in Chrome over HTTP, and
+                   `theorems` naming >= 1 registered `.impl`/`.backend` law citing the exact id
+                   that proves what Svg.Skia does. Reported separately; never counted as met.
 * `unsupported`  — the libraries do not meet it; `issue` names the GitHub issue tracking it.
                    An optional `basis` ("svg2", "css", "browser") marks a deliberate deviation.
 
@@ -94,10 +99,15 @@ def main() -> int:
         kind = d.get("disposition")
         counts[kind] += 1
         per_page[page][kind] += 1
-        if kind == "implemented":
+        if kind in ("implemented", "chrome-aligned"):
+            if kind == "chrome-aligned":
+                if not str(d.get("issue", "")).isdigit() or int(d["issue"]) <= 0:
+                    errors.append(f"{sid}: chrome-aligned needs a GitHub issue number")
+                if len(str(d.get("chrome", "")).strip()) < 20:
+                    errors.append(f"{sid}: chrome-aligned needs the verified Chrome behaviour in 'chrome'")
             thms = d.get("theorems") or []
             if not thms:
-                errors.append(f"{sid}: implemented without theorems")
+                errors.append(f"{sid}: {kind} without theorems")
             for t in thms:
                 if t not in refs:
                     errors.append(f"{sid}: unknown or unregistered theorem {t}")
@@ -118,10 +128,10 @@ def main() -> int:
         else:
             errors.append(f"{sid}: unknown disposition {kind!r}")
     if args.summary or errors:
-        print(f"{'page':12} {'impl':>6} {'scope':>6} {'unsup':>6} {'miss':>5} {'nospec':>7} {'closed':>7}")
+        print(f"{'page':12} {'impl':>6} {'chrome':>6} {'scope':>6} {'unsup':>6} {'miss':>5} {'nospec':>7} {'closed':>7}")
         for page in sorted(per_page):
             c = per_page[page]
-            print(f"{page:12} {c['implemented']:6} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5} {c['nospec']:7} {c['closed']:7}")
+            print(f"{page:12} {c['implemented']:6} {c['chrome-aligned']:6} {c['out-of-scope']:6} {c['unsupported']:6} {c['missing']:5} {c['nospec']:7} {c['closed']:7}")
     for e in errors[:1000]:
         print(f"[spec-statements] {e}")
     if args.json:
@@ -132,7 +142,8 @@ def main() -> int:
     print(f"[spec-statements] {'PASS' if ok else 'FAIL'}: {len(statements)} normative statements — "
           f"spec axis {len(statements) - spec_missing}/{len(statements)} formalized "
           f"({len(statements) - spec_missing - spec_closed_only} with quantified theorems); implementation axis "
-          f"{counts['implemented']} implemented (proved), {counts['out-of-scope']} out of scope, "
+          f"{counts['implemented']} implemented (proved), {counts['chrome-aligned']} Chrome-aligned deviations (proved), "
+          f"{counts['out-of-scope']} out of scope, "
           f"{counts['unsupported']} unsupported (tracked), {counts['missing']} missing; {len(errors)} errors")
     return 0 if ok else 1
 

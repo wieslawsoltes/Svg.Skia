@@ -85,6 +85,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationPathDiscreteFallback
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity
@@ -101,6 +102,7 @@ import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeNames
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeTypeIgnored
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill
@@ -129,6 +131,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleTokens
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning
@@ -247,9 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
-import SvgSkiaLean.Src.SvgModel.SvgFilterResult
-import SvgSkiaLean.Src.SvgModel.SvgParameters
-import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -340,6 +340,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationPathDiscreteFallback.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingInstances.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationTimingValidity.laws,
@@ -356,6 +357,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeNames.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType.laws,
+  SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeTypeIgnored.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill.laws,
@@ -384,6 +386,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.laws,
@@ -501,10 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
   SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws,
-  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws,
-  SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
-  SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
-  SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws
+  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

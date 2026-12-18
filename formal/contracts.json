@@ -2506,6 +2506,20 @@
       "pattern": "if \\(!TryParseMotionCoordinatePair\\(value, binding\\.SourceTarget, out var valuePoint\\)\\)\\s*\\{\\s*return new (List)<SKPoint>\\(\\);",
       "expected": "List",
       "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueLegality.malformed_pair_no_points"
+    },
+    {
+      "id": "animation.path.discrete_fallback_at_half",
+      "file": "src/Svg.Animation/Animation/SvgAnimationController.Part05.cs",
+      "pattern": "return localProgress >= (0\\.5f) \\? toValue : fromValue;",
+      "expected": "0.5f",
+      "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationPathDiscreteFallback.from_half_takes_to"
+    },
+    {
+      "id": "custom.css.untyped_style_element_is_css",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part02.cs",
+      "pattern": "if \\(!styleElement\\.TryGetAttribute\\(\"type\", out var styleType\\)\\)\\s*\\{\\s*return (true);",
+      "expected": "true",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored.untyped_is_css"
     }
   ]
 }
