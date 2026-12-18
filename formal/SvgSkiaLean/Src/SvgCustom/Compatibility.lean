@@ -5,6 +5,11 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleKeywords
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataLaws
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleResolution
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleTokens
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
