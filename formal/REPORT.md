@@ -318,7 +318,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **Line breaking (UAX #14 subset):** the break-prohibited classes with and without strict breaking; numbers and joiners never break; the parenthesis rules are exact; LB26 only joins Hangul classes and joins every listed jamo sequence; regional indicators pair up; LVT syllables are characterised; and CJK scalars default to ideographic.
   - **Code points (Part37):** the cursive and emoji code-point tests are exact and the two are disjoint. Exactly `rl` and `rl-tb` are right-to-left writing modes. White-space-only text is exactly non-empty text that is all white space.
   - **References and bidi (Part44):** absolute URIs are never same-document references, every `#fragment` is one, and a same-document reference always contains `#`. Unknown `unicode-bidi` values are `normal`. Nothing below U+0590 is right-to-left. The nearest non-blank cascaded value wins and blank chains inherit nothing. `baseline-shift` applies exactly for a non-blank value other than `baseline`.
-- #612, further batches. Overall method depth is now **2846/3686 (77.2%)**, and the ratchet baseline is raised after each batch.
+- #612, further batches. Overall method depth is now **2860/3686 (77.6%)**, and the ratchet baseline is raised after each batch.
   - **Font size (Part39):** absolute font sizes resolve and relative ones never do. The attribute wins over the cascaded value. The nearest resolved ancestor size wins, an unsupported ancestor stops the fast path, and with nothing specified the size is 12. The result is always the default or one of the resolved ancestor sizes.
   - **Computed-style cascade (`SvgComputedStyle.cs`):**
     - own feature flags are exactly the requested candidate flags; adding a flag adds exactly the declared one and never removes another, and the geometry flag is sticky;
@@ -355,3 +355,11 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
     - glyph-run paths exist exactly for aligned non-empty runs with outlines, and stable measuring fonts are used exactly for sizes strictly between 0 and the stable size;
     - memory-backed font data is wrapped without copying, and shapers exist exactly when a font stream does;
     - after a lookup the advance cache holds the returned value, and trimming keeps it within its limit.
+  - **Element factory attribute routing (`SvgElementFactory.cs`):**
+    - a document is created exactly for an `svg` root with a reader;
+    - unprefixed DOM attribute names are kept and prefixed ones (other than `xlink:href`) are joined with `:`;
+    - only foreign namespaces are unbindable, and SVG 2 geometry names are never presentation attributes;
+    - opacity, geometry and script attribute names are exactly their listed sets, and the `on` fast path never rejects a known script name;
+    - normalised percentage opacities are always in [0, 1], and only malformed percentages are ignored;
+    - kept computed-style declarations are characterised, never `filter: none` or a single `url()`;
+    - event attributes are known script names declared as events by the element type.

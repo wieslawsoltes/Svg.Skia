@@ -158,6 +158,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyleTracking
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryUnitCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
 import SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -413,6 +413,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryUnitCase.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceDimensions.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

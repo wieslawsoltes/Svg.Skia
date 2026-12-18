@@ -76,7 +76,7 @@
  "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs": 14,
  "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs": 12,
  "src/Svg.Custom/Compatibility/SvgElement.JavaScriptDomState.cs": 7,
- "src/Svg.Custom/Compatibility/SvgElementFactory.cs": 7,
+ "src/Svg.Custom/Compatibility/SvgElementFactory.cs": 21,
  "src/Svg.Custom/Compatibility/SvgInlineStyleAttributeParser.cs": 4,
  "src/Svg.Custom/Compatibility/SvgProcessingLimits.cs": 2,
  "src/Svg.Custom/DataTypes/SvgAspectRatioConverter.cs": 2,
