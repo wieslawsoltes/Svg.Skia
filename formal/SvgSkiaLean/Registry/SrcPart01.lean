@@ -61,9 +61,20 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatCountMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClockValueParse
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerIntervals
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPacing
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPrimitives
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTransformValues
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock
@@ -239,17 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKindClassification
-import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintFallback
-import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintPhase
-import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintServerUse
-import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingColorInterpolation
-import SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRuntime
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -316,9 +316,20 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.RepeatDurationMode.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClock.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationClockValueParse.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerIntervals.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPacing.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPrimitives.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTransformValues.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock.laws,
@@ -493,18 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKindClassification.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintFallback.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintPhase.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintServerUse.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingColorInterpolation.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingService.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererDisplay.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResource.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRuntime.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeKind.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01
