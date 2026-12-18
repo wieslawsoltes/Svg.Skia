@@ -17,9 +17,13 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextSelection
 import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
+import SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates
 import SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
+import SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText
+import SvgSkiaLean.Src.SvgSkia.SkiaModelRenderCaches
+import SvgSkiaLean.Src.SvgSkia.SkiaModelRevisions
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders

@@ -10,6 +10,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus
 import SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm
+import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageAlpha
 import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler
 import SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment
@@ -77,6 +78,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGradientNoStops
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGraphTextSupport
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService
@@ -192,7 +194,10 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiAlgorithm
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiClassLookup
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiControls
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiDirectionResolution
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiFormattingDepth

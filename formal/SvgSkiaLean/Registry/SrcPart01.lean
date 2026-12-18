@@ -209,6 +209,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.LineBreakClass
 import SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus
 import SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm
+import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageAlpha
 import SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler
 import SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -464,6 +464,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.MarkerPlacement.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SimpleFontSizeResolutionStatus.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgArabicForm.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageAlpha.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageSampler.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgElementAddressKeyCache.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselineAlignment.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcArith.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCalcParser.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

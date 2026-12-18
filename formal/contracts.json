@@ -1916,6 +1916,175 @@
       "file": "src/Svg.SceneGraph/SvgScenePaintingService.Part02.cs",
       "pattern": "if \\(radius == 0f\\)\\s*\\{\\s*return SKShader\\.CreateColor\\(\\(SKColor\\)skColorsF\\[skColorsF\\.Length - 1\\], skColorSpace\\);",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgScenePaintingShaders.radial_zero_radius"
+    },
+    {
+      "id": "skia.model.typeface.serif_fallback_nonblank",
+      "file": "src/Svg.Skia/SkiaModel.Part01.cs",
+      "pattern": "if \\(!string\\.IsNullOrWhiteSpace\\(fontFamily\\)\\)\\s*\\{\\s*foreach \\(var candidate in EnumerateFontFamilyCandidates\\(\\\"serif\\\"",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders.blank_family_skips_serif"
+    },
+    {
+      "id": "skia.model.typeface.weight_clamp",
+      "file": "src/Svg.Skia/SkiaModel.Part01.cs",
+      "pattern": "Math\\.Min\\(Math\\.Max\\(style\\.Weight, axis\\.Min\\), axis\\.Max\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders.weight_clamped"
+    },
+    {
+      "id": "skia.model.image_filters.merge_null_slots",
+      "file": "src/Svg.Skia/SkiaModel.Part02.cs",
+      "pattern": "if \\(skImageFilter is \\{ \\}\\)\\s*\\{\\s*skImageFilters\\[i\\] = skImageFilter;",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters.failed_input_leaves_slot"
+    },
+    {
+      "id": "skia.model.paths.conic_as_quad",
+      "file": "src/Svg.Skia/SkiaModel.Part03.cs",
+      "pattern": "case SkiaSharp\\.SKPathVerb\\.Quad:\\s*case SkiaSharp\\.SKPathVerb\\.Conic:",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths.conic_read_as_quad"
+    },
+    {
+      "id": "skia.model.positioned_text.ascii_rsxform",
+      "file": "src/Svg.Skia/SkiaModel.Part04.cs",
+      "pattern": "fragment\\.Text\\[0\\] > '\\\\u007F'",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText.rotated_unicode_per_fragment"
+    },
+    {
+      "id": "skia.model.direct_primitive.no_layers",
+      "file": "src/Svg.Skia/SkiaModel.Part05.cs",
+      "pattern": "if \\(state is null \\|\\| state\\.SaveLayerDepth > 0\\)",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText.inside_layer_not_direct"
+    },
+    {
+      "id": "skia.model.font_candidates.sans_serif_fallback",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "yielded\\.Count == 0 && genericFontFamilyMap\\.TryGetValue\\(\\\"sans-serif\\\"",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates.empty_list_sans_serif"
+    },
+    {
+      "id": "skia.model.revisions.small_poly_limit",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "public const int MaxPointCount = (\\d+);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRevisions.pentagon_not_keyed",
+      "expected": "4"
+    },
+    {
+      "id": "skia.model.render_caches.revision_and_handle",
+      "file": "src/Svg.Skia/SkiaModel.Caching.Part03.cs",
+      "pattern": "cached\\.Revision == revision &&\\s*cached\\.Shader\\.Handle != IntPtr\\.Zero",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRenderCaches.matching_live_entry_hit"
+    },
+    {
+      "id": "scenegraph.clip_compiler.shape_position_keywords",
+      "file": "src/Svg.SceneGraph/SvgSceneClipCompiler.Part01.cs",
+      "pattern": "if \\(IsVerticalPositionKeyword\\(first\\) \\|\\| IsHorizontalPositionKeyword\\(second\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerPositions.keyword_order_free"
+    },
+    {
+      "id": "scenegraph.text_layout_result.progression_sign",
+      "file": "src/Svg.SceneGraph/SvgTextLayoutResult.cs",
+      "pattern": "InlineProgression = inlineProgression < 0 \\? -1 : 1;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutResultModel.progression_sign"
+    },
+    {
+      "id": "scenegraph.resource.no_self_dependency",
+      "file": "src/Svg.SceneGraph/SvgSceneResource.cs",
+      "pattern": "!string\\.Equals\\(Key, dependencyKey, StringComparison\\.Ordinal\\)\\)\\s*\\{\\s*_dependencyKeys\\.Add\\(dependencyKey\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneResourceModel.add_dependency_self"
+    },
+    {
+      "id": "scenegraph.hit_test.pointer_events_all",
+      "file": "src/Svg.SceneGraph/SvgSceneHitTestService.cs",
+      "pattern": "SvgPointerEvents\\.All => HitTestFill\\(node, point\\) \\|\\| HitTestStroke\\(node, point\\),",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer.pointer_all_ignores_visibility"
+    },
+    {
+      "id": "scenegraph.layout_planner.forced_break_flush",
+      "file": "src/Svg.SceneGraph/SvgTextLayoutPlanner.cs",
+      "pattern": "if \\(segment\\.ForcesLineBreak\\)\\s*\\{\\s*FlushLine\\(overflows: false\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.defect_forced_break_hides_overflow"
+    },
+    {
+      "id": "scenegraph.layout_planner.rtl_run_reversal",
+      "file": "src/Svg.SceneGraph/SvgTextLayoutPlanner.Part01.cs",
+      "pattern": "if \\(run\\.Direction == SvgTextDirection\\.RightToLeft\\)\\s*\\{\\s*runClusters\\.Reverse\\(\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerGeometry.visual_order_rtl"
+    },
+    {
+      "id": "scenegraph.layout_planner.merge_contiguous_runs",
+      "file": "src/Svg.SceneGraph/SvgTextLayoutPlanner.Part02.cs",
+      "pattern": "previous\\.StartCharIndex \\+ previous\\.Length == current\\.StartCharIndex",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerRuns.merge_contiguous"
+    },
+    {
+      "id": "scenegraph.text_path_planner.open_path_clamp",
+      "file": "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs",
+      "pattern": "else if \\(distance > pathLength\\)\\s*\\{\\s*distance = pathLength;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathPlannerMapping.map_distance_clamped"
+    },
+    {
+      "id": "scenegraph.text_path_planner.projection_clamp",
+      "file": "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.Part01.cs",
+      "pattern": "var t = ClampFloat\\(",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextPathPlannerSamples.clamp_range"
+    },
+    {
+      "id": "scenegraph.line_area.interval_inside_bounds",
+      "file": "src/Svg.SceneGraph/SvgTextLineAreaProvider.cs",
+      "pattern": "var left = Math\\.Max\\(bounds\\.Left, Math\\.Min\\(rawLeft, rawRight\\) \\+ edgeInset\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineShapeIntervals.add_interval_inside"
+    },
+    {
+      "id": "scenegraph.line_area.subtract_interval",
+      "file": "src/Svg.SceneGraph/SvgTextLineAreaProvider.cs",
+      "pattern": "if \\(subtractEnd < interval\\.End - _tolerance\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextLineAreaResolution.subtract_avoids"
+    },
+    {
+      "id": "scenegraph.boundary.hangul_cjk_range",
+      "file": "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs",
+      "pattern": ">= 0xAC00 and <= 0xD7AF => true,",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses.defect_hangul_syllables_ideographic"
+    },
+    {
+      "id": "scenegraph.boundary.nbsp_not_break",
+      "file": "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs",
+      "pattern": "return codepoint is not \"\\\\u00A0\" and not \"\\\\u2007\" and not \"\\\\u202F\"",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks.nbsp_not_break"
+    },
+    {
+      "id": "scenegraph.bidi.isolate_controls",
+      "file": "src/Svg.SceneGraph/SvgTextBidiResolver.cs",
+      "pattern": "SvgUnicodeBidiMode\\.Isolate when direction == SvgTextDirection\\.RightToLeft => \"\\\\u2067\" \\+ text \\+ \"\\\\u2069\",",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiControls.controls_isolate_rtl"
+    },
+    {
+      "id": "scenegraph.bidi.reorder_min_odd_level",
+      "file": "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs",
+      "pattern": "\\.DefaultIfEmpty\\(baseDirection == SvgTextDirection\\.RightToLeft \\? 1 : 0\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiAlgorithm.defect_reorder_reverses_even_levels"
+    },
+    {
+      "id": "scenegraph.bidi.next_embedding_level",
+      "file": "src/Svg.SceneGraph/SvgTextBidiResolver.Part02.cs",
+      "pattern": "if \\(direction == SvgTextDirection\\.LeftToRight && \\(nextLevel & 1\\) == 1\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiClassLookup.next_level_vectors"
+    },
+    {
+      "id": "scenegraph.shape_image.strict_threshold",
+      "file": "src/Svg.SceneGraph/SvgCssShapeImageSampler.cs",
+      "pattern": "alpha\\[\\(y \\* width\\) \\+ x\\] > thresholdAlpha",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgCssShapeImageAlpha.included_strict"
+    },
+    {
+      "id": "scenegraph.shared_layout.trim_trailing_whitespace",
+      "file": "src/Svg.SceneGraph/SvgSharedTextLayoutEngine.cs",
+      "pattern": "while \\(lineRuns\\.Count > 0 && isWhitespaceRun\\(lineRuns\\[lineRuns\\.Count - 1\\]\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping.trim_trailing_vector"
+    },
+    {
+      "id": "scenegraph.address_key.child_separator",
+      "file": "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs",
+      "pattern": "string\\.Concat\\(parentAddressKey, \"/\", indexText\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGraphTextSupport.child_key_round_trip"
     }
   ]
 }
