@@ -142,6 +142,6 @@ def laws : List LawEntry :=
     ⟨``positive_empty, .impl, s, f, "L203-L206", [], "Degenerate rectangles have no area."⟩,
     ⟨``save_layer_unbounded_empty, .impl, s, f, "L208-L218", [], "Empty layer bounds save an unbounded layer."⟩,
     ⟨``filter_saves_local, .impl, s, f, "L220-L251", ["property.filter"], "Local filter layers push one save."⟩,
-    ⟨``restore_balances, .impl, s, f, "L253-L299", [], "Restores balance the saves of a node."⟩ ]
+    ⟨``restore_balances, .impl, s, f, "L262-L308", [], "Restores balance the saves of a node."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererLayers

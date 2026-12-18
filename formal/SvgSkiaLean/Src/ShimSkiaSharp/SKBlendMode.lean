@@ -215,7 +215,7 @@ def toNative : SKBlendMode → NativeSKBlendMode
 def convertRaw (r : Int) : NativeSKBlendMode :=
   match SKBlendMode.fromDiscr r with
   | some x => toNative x
-  | none => .clear
+  | none => .srcOver
 
 theorem s_k_blend_mode_to_native_injective : ∀ x y : SKBlendMode, toNative x = toNative y → x = y := by
   intro x y; cases x <;> cases y <;> decide
@@ -223,7 +223,7 @@ theorem s_k_blend_mode_to_native_injective : ∀ x y : SKBlendMode, toNative x =
 theorem s_k_blend_mode_to_native_name_preserving : ∀ x : SKBlendMode, (toNative x).csName = x.csName := by
   intro x; cases x <;> rfl
 
-theorem s_k_blend_mode_fallback_is_destructive : convertRaw 29 = .clear := by decide
+theorem s_k_blend_mode_fallback_arm : convertRaw 29 = .srcOver := by decide
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry := [
@@ -232,6 +232,6 @@ def laws : List LawEntry := [
   ⟨``s_k_blend_mode_of_raw_value, .impl, "ShimSkiaSharp/SKBlendMode", "src/ShimSkiaSharp/SKBlendMode.cs", "L5-L36", [], "SKBlendMode raw values round-trip."⟩,
   ⟨``s_k_blend_mode_to_native_injective, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "ToSKBlendMode is injective (no two shim values collapse)."⟩,
   ⟨``s_k_blend_mode_to_native_name_preserving, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "ToSKBlendMode maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_blend_mode_fallback_is_destructive, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "DEFECT: out-of-range raw SKBlendMode values convert to Clear (erases destination) instead of SrcOver."⟩ ]
+  ⟨``s_k_blend_mode_fallback_arm, .impl, "ShimSkiaSharp/SKBlendMode", "src/Svg.Skia/SkiaModel.Part02.cs", "L452-L487", [], "Out-of-range raw SKBlendMode values convert to SrcOver via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode

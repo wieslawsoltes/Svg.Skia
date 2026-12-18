@@ -196,7 +196,7 @@ public static partial class SvgSceneRenderer
         var enableBlendMode = node.BlendModePaint is not null;
         var enableIsolation = node.IsIsolationGroup &&
             !enableBlendMode &&
-            (node.MaskPaint is null || node.MaskNode is null || !enableMask) &&
+            !OpensMaskLayer(node, enableMask) &&
             (node.Opacity is null || !enableOpacity) &&
             (node.Filter is null || !enableFilter);
         if (IsStateFreeNode(node, enableTransform, enableClip, enableMask, enableOpacity, enableFilter, enableBlendMode, enableIsolation))
@@ -249,7 +249,7 @@ public static partial class SvgSceneRenderer
         var needsLocalLayerBounds =
             enableIsolation ||
             enableBlendMode ||
-            (node.MaskPaint is { } && node.MaskNode is not null && enableMask) ||
+            OpensMaskLayer(node, enableMask) ||
             (node.Opacity is { } && enableOpacity);
         SKRect layerBounds = default;
         var hasLayerBounds = needsLocalLayerBounds && TryGetLocalLayerBounds(node, out layerBounds);
@@ -264,9 +264,9 @@ public static partial class SvgSceneRenderer
             SaveLayerToCanvas(canvas, hasLayerBounds ? layerBounds : null, node.BlendModePaint!);
         }
 
-        if (node.MaskPaint is { } maskPaint && node.MaskNode is not null && enableMask)
+        if (OpensMaskLayer(node, enableMask))
         {
-            SaveLayerToCanvas(canvas, hasLayerBounds ? layerBounds : null, maskPaint);
+            SaveLayerToCanvas(canvas, hasLayerBounds ? layerBounds : null, node.MaskPaint!);
         }
 
         if (node.Opacity is { } opacity && enableOpacity)
@@ -286,7 +286,7 @@ public static partial class SvgSceneRenderer
             return false;
         }
 
-        if (node.MaskNode is { } maskNode && node.MaskDstIn is { } maskDstIn && enableMask)
+        if (OpensMaskLayer(node, enableMask) && node.MaskNode is { } maskNode && node.MaskDstIn is { } maskDstIn)
         {
             SaveLayerToCanvas(canvas, hasLayerBounds ? layerBounds : null, maskDstIn);
             RenderNodeToCanvasCore(sceneDocument, maskNode, canvas, ignoreAttributes, until: null);

@@ -8,9 +8,11 @@ import SvgSkiaLean.Core.LawEntry
   pictures. We model pictures as a DAG (`children : Nat → List Nat` = nested picture ids,
   `ops` = commands edited in place) and prove:
 
-  * DEFECT: a picture shared by two parents is edited twice by `ReplaceCommands`
-    (an "increment" edit is applied 2×), and traversal visits on a diamond chain of depth
-    `n` grow as `2^n` (PERF), while a memoised walk visits `n+1` pictures.
+  * Witnesses (before #590): a picture shared by two parents was edited twice by `ReplaceCommands`
+    (an "increment" edit applied 2×), and traversal visits on a diamond chain of depth `n` grew as
+    `2^n` (PERF), while a memoised walk visits `n+1` pictures.
+  * Fixed (#590): every walk keeps a visited set of pictures, so each picture is entered at most once
+    (`walk_nodup`), whatever the sharing, and cycles terminate.
 -/
 
 namespace SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions
@@ -66,17 +68,62 @@ theorem update_paints_visited_once (f : Int → Int) (n : Nat) (h : 0 < n) (v : 
     applyEditsMemo f n v = f v := by
   simp [applyEditsMemo, Nat.pos_iff_ne_zero.mp h]
 
+/-- The fixed walk: a picture is entered only if it is not yet in the visited set. -/
+def walk : Nat → (Nat → List Nat) → List Nat → List Nat → List Nat
+  | 0, _, vis, _ => vis
+  | _ + 1, _, vis, [] => vis
+  | f + 1, ch, vis, x :: xs => if x ∈ vis then walk f ch vis xs else walk f ch (vis ++ [x]) (ch x ++ xs)
+
+/-- Each picture is entered at most once, for every picture graph (shared or cyclic). -/
+theorem walk_nodup (f : Nat) (ch : Nat → List Nat) (vis todo : List Nat) (h : vis.Nodup) :
+    (walk f ch vis todo).Nodup := by
+  induction f generalizing vis todo with
+  | zero => simpa [walk] using h
+  | succ k ih =>
+    cases todo with
+    | nil => simpa [walk] using h
+    | cons x xs =>
+      simp only [walk]
+      split
+      · exact ih _ _ h
+      · rename_i hx
+        apply ih
+        rw [List.nodup_append]
+        refine ⟨h, by simp, ?_⟩
+        intro a ha b hb; simp at hb; subst hb; intro e; subst e; exact hx ha
+
+/-- Walks only ever add pictures: what was visited stays visited. -/
+theorem walk_extends (f : Nat) (ch : Nat → List Nat) (vis todo : List Nat) : vis <+: walk f ch vis todo := by
+  induction f generalizing vis todo with
+  | zero => simp [walk]
+  | succ k ih =>
+    cases todo with
+    | nil => simp [walk]
+    | cons x xs =>
+      simp only [walk]
+      split
+      · exact ih _ _
+      · exact (List.prefix_append vis [x]).trans (ih _ _)
+
+theorem walk_nodup_enumerate (f : Nat) (ch : Nat → List Nat) (vis todo : List Nat) (h : vis.Nodup) :
+    (walk f ch vis todo).Nodup := walk_nodup f ch vis todo h
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/Editing/SKPictureEditingExtensions"
   let f := "src/ShimSkiaSharp/Editing/SKPictureEditingExtensions.cs"
-  [ ⟨``replace_commands_exponential_on_shared_pictures, .perf, s, f, "L66-L80", [],
-      "PERF DEFECT: nested picture walks without a picture visited set are exponential on shared DAGs."⟩,
-    ⟨``replace_commands_double_applies_shared, .impl, s, f, "L66-L80", [],
-      "DEFECT: ReplaceCommands applies the edit once per reference to a shared nested picture."⟩,
-    ⟨``memo_edit_idempotent_in_refs, .impl, s, f, "L81-L131", [],
+  [ ⟨``replace_commands_exponential_on_shared_pictures, .perf, s, f, "L66-L81", [],
+      "Witness: before #590 walks without a picture visited set were exponential on shared DAGs."⟩,
+    ⟨``replace_commands_double_applies_shared, .impl, s, f, "L66-L81", [],
+      "Witness: before #590 ReplaceCommands applied the edit once per reference."⟩,
+    ⟨``walk_nodup, .impl, s, f, "L165-L202", [],
+      "Fixed (#590): ReplaceCommands enters each nested picture at most once."⟩,
+    ⟨``walk_nodup_enumerate, .impl, s, f, "L143-L162", [],
+      "Fixed (#590): command enumeration enters each nested picture at most once."⟩,
+    ⟨``walk_extends, .perf, s, f, "L165-L202", [], "Walks only add pictures to the visited set."⟩,
+    ⟨``memo_edit_idempotent_in_refs, .impl, s, f, "L82-L134", [],
       "With a visited set, edits are independent of the number of references."⟩,
-    ⟨``update_paints_visited_once, .impl, s, f, "L190-L250", [],
+    ⟨``update_paints_visited_once, .impl, s, f, "L204-L268", [],
       "UpdatePaints applies each paint update once thanks to its visited set."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions

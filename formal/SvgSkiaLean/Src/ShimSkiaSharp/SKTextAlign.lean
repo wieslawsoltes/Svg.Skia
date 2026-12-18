@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_text_align_all_exhaustive, .impl, "ShimSkiaSharp/SKTextAlign", "src/ShimSkiaSharp/SKTextAlign.cs", "L5-L10", [], "SKTextAlign constructor list is exhaustive."⟩,
   ⟨``s_k_text_align_values_distinct, .impl, "ShimSkiaSharp/SKTextAlign", "src/ShimSkiaSharp/SKTextAlign.cs", "L5-L10", [], "SKTextAlign discriminants are pairwise distinct."⟩,
   ⟨``s_k_text_align_of_raw_value, .impl, "ShimSkiaSharp/SKTextAlign", "src/ShimSkiaSharp/SKTextAlign.cs", "L5-L10", [], "SKTextAlign raw values round-trip."⟩,
-  ⟨``s_k_text_align_to_native_injective, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L227-L236", [], "ToSKTextAlign is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_text_align_to_native_name_preserving, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L227-L236", [], "ToSKTextAlign maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_text_align_fallback_arm, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L227-L236", [], "Out-of-range raw SKTextAlign values convert to Left via the fallback arm."⟩ ]
+  ⟨``s_k_text_align_to_native_injective, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L229-L238", [], "ToSKTextAlign is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_text_align_to_native_name_preserving, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L229-L238", [], "ToSKTextAlign maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_text_align_fallback_arm, .impl, "ShimSkiaSharp/SKTextAlign", "src/Svg.Skia/SkiaModel.cs", "L229-L238", [], "Out-of-range raw SKTextAlign values convert to Left via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKTextAlign

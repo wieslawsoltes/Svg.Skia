@@ -41,10 +41,10 @@ def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaModel"
   let f := "src/Svg.Skia/SkiaModel.cs"
   let r := ["masking.Masking#2"]
-  [ ⟨``tagged_converted, .impl, s, f, "L163-L192", r, "Images with a non-sRGB transfer curve are decoded into sRGB (Chrome)."⟩,
-    ⟨``untagged_not_converted, .impl, s, f, "L163-L192", r, "Untagged images keep their values."⟩,
-    ⟨``srgb_not_converted, .impl, s, f, "L163-L192", r, "sRGB images keep their values."⟩,
-    ⟨``chrome_probe, .impl, s, f, "L163-L192", r, "gAMA 1.0 grey 128 shows as 188, as in Chrome."⟩,
-    ⟨``mask_uses_transfer_curve, .impl, s, f, "L152-L155", r, "Mask luminance includes the transfer curve (Chrome)."⟩ ]
+  [ ⟨``tagged_converted, .impl, s, f, "L165-L194", r, "Images with a non-sRGB transfer curve are decoded into sRGB (Chrome)."⟩,
+    ⟨``untagged_not_converted, .impl, s, f, "L165-L194", r, "Untagged images keep their values."⟩,
+    ⟨``srgb_not_converted, .impl, s, f, "L165-L194", r, "sRGB images keep their values."⟩,
+    ⟨``chrome_probe, .impl, s, f, "L165-L194", r, "gAMA 1.0 grey 128 shows as 188, as in Chrome."⟩,
+    ⟨``mask_uses_transfer_curve, .impl, s, f, "L154-L157", r, "Mask luminance includes the transfer curve (Chrome)."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement

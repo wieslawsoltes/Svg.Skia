@@ -266,8 +266,13 @@ public partial class SkiaModel
                 }
             case RestoreCanvasCommand _:
                 {
-                    skCanvas.Restore();
-                    state?.Restore();
+                    // A picture may not restore past the state it was drawn with (#588).
+                    if (skCanvas.SaveCount > _pictureRestoreFloor)
+                    {
+                        skCanvas.Restore();
+                        state?.Restore();
+                    }
+
                     break;
                 }
             case SetMatrixCanvasCommand setMatrixCanvasCommand:
@@ -544,11 +549,32 @@ public partial class SkiaModel
             return;
         }
 
-        for (var i = 0; i < commands.Count; i++)
+        // Inline playback is balanced like native SKCanvas.DrawPicture (#588): the picture cannot
+        // restore past the host state, and unrestored saves or matrix changes do not leak out.
+        var restoreCount = skCanvas.Save();
+        var previousRestoreFloor = _pictureRestoreFloor;
+        _pictureRestoreFloor = skCanvas.SaveCount;
+        var stateDepth = state?.SaveDepth ?? 0;
+        try
         {
-            Draw(commands[i], skCanvas, wireframe, state);
+            for (var i = 0; i < commands.Count; i++)
+            {
+                Draw(commands[i], skCanvas, wireframe, state);
+            }
+        }
+        finally
+        {
+            _pictureRestoreFloor = previousRestoreFloor;
+            while (state is not null && state.SaveDepth > stateDepth)
+            {
+                state.Restore();
+            }
+
+            skCanvas.RestoreToCount(restoreCount);
         }
     }
+
+    private int _pictureRestoreFloor;
 
     private static void DrawPath(
         SkiaSharp.SKCanvas skCanvas,

@@ -290,7 +290,7 @@ public static partial class SvgSceneRenderer
                node.Clip is null &&
                (node.ClipPath is null || !enableClip) &&
                node.InnerClip is null &&
-               (node.MaskNode is null || !enableMask) &&
+               !OpensMaskLayer(node, enableMask) &&
                (node.Opacity is null || !enableOpacity) &&
                (node.Filter is null || !enableFilter) &&
                !enableBlendMode &&
@@ -318,7 +318,7 @@ public static partial class SvgSceneRenderer
             node.Clip is not null ||
             (node.ClipPath is not null && enableClip) ||
             node.InnerClip is not null ||
-            (node.MaskNode is not null && enableMask) ||
+            OpensMaskLayer(node, enableMask) ||
             (node.Opacity is not null && enableOpacity) ||
             (node.Filter is not null && enableFilter) ||
             enableBlendMode ||
@@ -365,7 +365,7 @@ public static partial class SvgSceneRenderer
             child.Clip is not null ||
             (child.ClipPath is not null && enableClip) ||
             child.InnerClip is not null ||
-            (child.MaskNode is not null && enableMask) ||
+            OpensMaskLayer(child, enableMask) ||
             !CanInlineSimpleLeafOpacity(child, enableOpacity) ||
             (child.Filter is not null && enableFilter) ||
             child.BlendModePaint is not null ||

@@ -29,9 +29,9 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKPictureRecorder"
   [
-    ⟨``begin_record_end, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L14-L31", [],
+    ⟨``begin_record_end, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L14-L43", [],
       "EndRecording returns exactly the commands recorded since BeginRecording."⟩,
-    ⟨``end_resets, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L23-L31", [],
+    ⟨``end_resets, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L27-L43", [],
       "EndRecording resets the recorder."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPictureRecorder

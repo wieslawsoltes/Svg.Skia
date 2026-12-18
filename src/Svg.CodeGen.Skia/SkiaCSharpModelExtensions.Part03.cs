@@ -13,13 +13,13 @@ public static partial class SkiaCSharpModelExtensions
     {
         switch (blendMode)
         {
-            default:
             case SKBlendMode.Clear:
                 return "SKBlendMode.Clear";
             case SKBlendMode.Src:
                 return "SKBlendMode.Src";
             case SKBlendMode.Dst:
                 return "SKBlendMode.Dst";
+            default:
             case SKBlendMode.SrcOver:
                 return "SKBlendMode.SrcOver";
             case SKBlendMode.DstOver:

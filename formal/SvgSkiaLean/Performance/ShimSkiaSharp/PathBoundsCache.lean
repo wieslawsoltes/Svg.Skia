@@ -28,7 +28,7 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Performance/ShimSkiaSharp/PathBoundsCache"
   let f := "src/ShimSkiaSharp/SKPath.cs"
-  [ ⟨``cache_amortizes, .perf, s, f, "L459-L479", [], "Version-cached path bounds amortise k queries to n + k - 1 work."⟩,
-    ⟨``poly_paths_never_amortize, .perf, s, f, "L614-L630", [], "PERF: AddPoly paths disable the bounds cache (k*n work)."⟩ ]
+  [ ⟨``cache_amortizes, .perf, s, f, "L486-L506", [], "Version-cached path bounds amortise k queries to n + k - 1 work."⟩,
+    ⟨``poly_paths_never_amortize, .perf, s, f, "L641-L657", [], "PERF: AddPoly paths disable the bounds cache (k*n work)."⟩ ]
 
 end SvgSkiaLean.Performance.ShimSkiaSharp.PathBoundsCache

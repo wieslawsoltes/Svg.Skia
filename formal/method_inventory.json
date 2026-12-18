@@ -211,8 +211,8 @@
       ]
     },
     "src/ShimSkiaSharp/Editing/SKPictureEditingExtensions.cs": {
-      "sha256": "cc140972492fccec7925239407d5c1aad97e045f4ba25ffe6958c505b6859a20",
-      "lines": 523,
+      "sha256": "57bb1c1b2720a4485d6f9a9a0fb385ac2662a8e71b5109e96cf1e4bd8e8b706b",
+      "lines": 545,
       "methods": [
         {
           "name": "SKPictureEditingExtensions.FindCommands",
@@ -247,115 +247,121 @@
         {
           "name": "SKPictureEditingExtensions.ReplaceCommands",
           "start": 66,
-          "end": 79,
+          "end": 80,
           "decisions": 2
         },
         {
           "name": "SKPictureEditingExtensions.UpdatePaints",
-          "start": 81,
-          "end": 105,
+          "start": 82,
+          "end": 107,
           "decisions": 4
         },
         {
           "name": "SKPictureEditingExtensions.UpdatePaths",
-          "start": 107,
-          "end": 131,
+          "start": 109,
+          "end": 134,
           "decisions": 4
         },
         {
           "name": "SKPictureEditingExtensions.EnumerateCommands",
-          "start": 133,
-          "end": 152,
-          "decisions": 4
+          "start": 136,
+          "end": 140,
+          "decisions": 0
         },
         {
-          "name": "SKPictureEditingExtensions.ReplaceCommandsRecursive",
-          "start": 154,
-          "end": 188,
+          "name": "SKPictureEditingExtensions.EnumerateCommands",
+          "start": 143,
+          "end": 162,
           "decisions": 5
         },
         {
+          "name": "SKPictureEditingExtensions.ReplaceCommandsRecursive",
+          "start": 165,
+          "end": 202,
+          "decisions": 6
+        },
+        {
           "name": "SKPictureEditingExtensions.UpdatePaintsRecursive",
-          "start": 190,
-          "end": 252,
-          "decisions": 13
+          "start": 204,
+          "end": 270,
+          "decisions": 14
         },
         {
           "name": "SKPictureEditingExtensions.UpdatePathsRecursive",
-          "start": 254,
-          "end": 339,
-          "decisions": 18
+          "start": 272,
+          "end": 361,
+          "decisions": 19
         },
         {
           "name": "SKPictureEditingExtensions.TryGetPaint",
-          "start": 341,
-          "end": 370,
+          "start": 363,
+          "end": 392,
           "decisions": 7
         },
         {
           "name": "SKPictureEditingExtensions.ReplacePaint",
-          "start": 372,
-          "end": 385,
+          "start": 394,
+          "end": 407,
           "decisions": 8
         },
         {
           "name": "SKPictureEditingExtensions.TryGetPath",
-          "start": 387,
-          "end": 401,
+          "start": 409,
+          "end": 423,
           "decisions": 2
         },
         {
           "name": "SKPictureEditingExtensions.ReplacePath",
-          "start": 403,
-          "end": 411,
+          "start": 425,
+          "end": 433,
           "decisions": 3
         },
         {
           "name": "SKPictureEditingExtensions.ClonePaint",
-          "start": 413,
-          "end": 421,
+          "start": 435,
+          "end": 443,
           "decisions": 1
         },
         {
           "name": "SKPictureEditingExtensions.ClonePath",
-          "start": 423,
-          "end": 431,
+          "start": 445,
+          "end": 453,
           "decisions": 1
         },
         {
           "name": "SKPictureEditingExtensions.CloneClipPath",
-          "start": 433,
-          "end": 441,
+          "start": 455,
+          "end": 463,
           "decisions": 1
         },
         {
           "name": "SKPictureEditingExtensions.ClonePicture",
-          "start": 443,
-          "end": 451,
+          "start": 465,
+          "end": 473,
           "decisions": 1
         },
         {
           "name": "SKPictureEditingExtensions.UpdateClipPathPaths",
-          "start": 453,
-          "end": 491,
+          "start": 475,
+          "end": 513,
           "decisions": 11
         },
         {
           "name": "SKPictureEditingExtensions.ClipPathContainsMatch",
-          "start": 493,
-          "end": 512,
+          "start": 515,
+          "end": 534,
           "decisions": 7
         },
         {
           "name": "SKPictureEditingExtensions.ReferenceEqualityComparer.Equals",
-          "start": 518,
-          "end": 518,
+          "start": 540,
+          "end": 540,
           "decisions": 0
         },
         {
           "name": "SKPictureEditingExtensions.ReferenceEqualityComparer.GetHashCode",
-          "start": 520,
-          "end": 520,
+          "start": 542,
+          "end": 542,
           "decisions": 0
         }
       ]
@@ -416,8 +422,8 @@
       "methods": []
     },
     "src/ShimSkiaSharp/SKCanvas.cs": {
-      "sha256": "cfa81e71440aca41deed76e3fc2437ba32fa8737f547dffa3c1a9cbfba5b3ccd",
-      "lines": 364,
+      "sha256": "c279c1da00371d207cdd66e6ae63e01c4179f8cc0d6c7d6e4b22ee58381359cf",
+      "lines": 371,
       "methods": [
         {
           "name": "CanvasCommand.DeepClone",
@@ -601,20 +607,26 @@
         },
         {
           "name": "SKCanvas.Restore",
-          "start": 319,
-          "end": 332,
+          "start": 323,
+          "end": 334,
           "decisions": 1
         },
         {
+          "name": "SKCanvas.OpenSaveCount.get",
+          "start": 339,
+          "end": 339,
+          "decisions": 0
+        },
+        {
           "name": "SKCanvas.AddCommand",
-          "start": 334,
-          "end": 346,
+          "start": 341,
+          "end": 353,
           "decisions": 3
         },
         {
           "name": "SKCanvas.PopCommandSource",
-          "start": 348,
-          "end": 362,
+          "start": 355,
+          "end": 369,
           "decisions": 1
         }
       ]
@@ -672,8 +684,8 @@
       "methods": []
     },
     "src/ShimSkiaSharp/SKColorF.cs": {
-      "sha256": "291313c663bef9efcd26fef9e68400b3b7de87554deb2f97126329c3f31e0661",
-      "lines": 36,
+      "sha256": "5dc970b83548c483c78fec2a8f694afda1a6bfc702a161f47187b64f9f7a791b",
+      "lines": 55,
       "methods": [
         {
           "name": "SKColorF.SKColorF.ctor",
@@ -683,14 +695,20 @@
         },
         {
           "name": "SKColorF.op_implicit",
-          "start": 24,
-          "end": 31,
+          "start": 28,
+          "end": 35,
           "decisions": 0
         },
         {
+          "name": "SKColorF.ToByte",
+          "start": 37,
+          "end": 50,
+          "decisions": 2
+        },
+        {
           "name": "SKColorF.ToString",
-          "start": 33,
-          "end": 34,
+          "start": 52,
+          "end": 53,
           "decisions": 0
         }
       ]
@@ -1182,8 +1200,8 @@
       ]
     },
     "src/ShimSkiaSharp/SKMatrix.cs": {
-      "sha256": "065d8c7af8a05e8bbba4350ecc8293ddc63f11f26da39fa70e7d737673e1c501",
-      "lines": 334,
+      "sha256": "8ed9e979b390abd091159a2733ac9b7d1801d48263125601c724e1693e8487ef",
+      "lines": 376,
       "methods": [
         {
           "name": "SKMatrix.IsIdentity.get",
@@ -1319,44 +1337,62 @@
         },
         {
           "name": "SKMatrix.Equals",
-          "start": 293,
-          "end": 303,
-          "decisions": 5
+          "start": 298,
+          "end": 309,
+          "decisions": 8
+        },
+        {
+          "name": "SKMatrix.NormalizedPersp2.get",
+          "start": 311,
+          "end": 311,
+          "decisions": 3
         },
         {
           "name": "SKMatrix.Equals",
-          "start": 305,
-          "end": 305,
+          "start": 313,
+          "end": 313,
           "decisions": 1
         },
         {
           "name": "SKMatrix.GetHashCode",
-          "start": 307,
-          "end": 312,
+          "start": 319,
+          "end": 332,
           "decisions": 0
         },
         {
+          "name": "SKMatrix.Mix",
+          "start": 336,
+          "end": 343,
+          "decisions": 0
+        },
+        {
+          "name": "SKMatrix.HashElement",
+          "start": 345,
+          "end": 354,
+          "decisions": 2
+        },
+        {
           "name": "SKMatrix.op_==",
-          "start": 314,
-          "end": 317,
+          "start": 356,
+          "end": 359,
           "decisions": 0
         },
         {
           "name": "SKMatrix.op_!=",
-          "start": 319,
-          "end": 322,
+          "start": 361,
+          "end": 364,
           "decisions": 0
         },
         {
           "name": "SKMatrix.op_*",
-          "start": 324,
-          "end": 327,
+          "start": 366,
+          "end": 369,
           "decisions": 0
         },
         {
           "name": "SKMatrix.ToString",
-          "start": 329,
-          "end": 332,
+          "start": 371,
+          "end": 374,
           "decisions": 0
         }
       ]
@@ -1703,8 +1739,8 @@
       "methods": []
     },
     "src/ShimSkiaSharp/SKPath.cs": {
-      "sha256": "ec9d33edf0ded2286b55b063f1d3d03841e26606e365b1d3b4209d9305dbe499",
-      "lines": 985,
+      "sha256": "f4c5b3ffa8cfcd62823e6e0c9452ecbeddab9aebf8bfc70462c41559bea4d0ae",
+      "lines": 1012,
       "methods": [
         {
           "name": "PathCommand.DeepClone",
@@ -1743,441 +1779,447 @@
           "decisions": 2
         },
         {
+          "name": "AddPolyPathCommand.PrintMembers",
+          "start": 93,
+          "end": 114,
+          "decisions": 4
+        },
+        {
           "name": "AddPolyPathCommand.Count.get",
-          "start": 91,
-          "end": 91,
+          "start": 118,
+          "end": 118,
           "decisions": 1
         },
         {
           "name": "AddPolyPathCommand.IsReadOnly.get",
-          "start": 93,
-          "end": 93,
+          "start": 120,
+          "end": 120,
           "decisions": 1
         },
         {
           "name": "AddPolyPathCommand.this[].get",
-          "start": 97,
-          "end": 112,
+          "start": 124,
+          "end": 139,
           "decisions": 6
         },
         {
           "name": "AddPolyPathCommand.this[].set",
-          "start": 113,
-          "end": 138,
+          "start": 140,
+          "end": 165,
           "decisions": 5
         },
         {
           "name": "AddPolyPathCommand.Add",
-          "start": 141,
-          "end": 144,
+          "start": 168,
+          "end": 171,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.Clear",
-          "start": 146,
-          "end": 159,
+          "start": 173,
+          "end": 186,
           "decisions": 1
         },
         {
           "name": "AddPolyPathCommand.Contains",
-          "start": 161,
-          "end": 161,
+          "start": 188,
+          "end": 188,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.CopyTo",
-          "start": 163,
-          "end": 185,
+          "start": 190,
+          "end": 212,
           "decisions": 5
         },
         {
           "name": "AddPolyPathCommand.GetEnumerator",
-          "start": 187,
-          "end": 192,
+          "start": 214,
+          "end": 219,
           "decisions": 1
         },
         {
           "name": "AddPolyPathCommand.IndexOf",
-          "start": 194,
-          "end": 211,
+          "start": 221,
+          "end": 238,
           "decisions": 3
         },
         {
           "name": "AddPolyPathCommand.Insert",
-          "start": 213,
-          "end": 216,
+          "start": 240,
+          "end": 243,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.Remove",
-          "start": 218,
-          "end": 233,
+          "start": 245,
+          "end": 260,
           "decisions": 2
         },
         {
           "name": "AddPolyPathCommand.RemoveAt",
-          "start": 235,
-          "end": 250,
+          "start": 262,
+          "end": 277,
           "decisions": 3
         },
         {
           "name": "AddPolyPathCommand.GetEnumerator",
-          "start": 252,
-          "end": 252,
+          "start": 279,
+          "end": 279,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.EnsurePointList",
-          "start": 254,
-          "end": 274,
+          "start": 281,
+          "end": 301,
           "decisions": 2
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.InlinePointEnumerator.ctor",
-          "start": 285,
-          "end": 292,
+          "start": 312,
+          "end": 319,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.Current.get",
-          "start": 296,
-          "end": 306,
+          "start": 323,
+          "end": 333,
           "decisions": 5
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.Current.get",
-          "start": 309,
-          "end": 309,
+          "start": 336,
+          "end": 336,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.MoveNext",
-          "start": 311,
-          "end": 320,
+          "start": 338,
+          "end": 347,
           "decisions": 1
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.Reset",
-          "start": 322,
-          "end": 325,
+          "start": 349,
+          "end": 352,
           "decisions": 0
         },
         {
           "name": "AddPolyPathCommand.InlinePointEnumerator.Dispose",
-          "start": 327,
-          "end": 329,
+          "start": 354,
+          "end": 356,
           "decisions": 0
         },
         {
           "name": "SKPath.Commands.get",
-          "start": 362,
-          "end": 362,
+          "start": 389,
+          "end": 389,
           "decisions": 0
         },
         {
           "name": "SKPath.IsEmpty.get",
-          "start": 364,
-          "end": 364,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.Bounds.get",
-          "start": 366,
-          "end": 366,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.Version.get",
-          "start": 368,
-          "end": 368,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.Count.get",
-          "start": 370,
-          "end": 370,
-          "decisions": 1
-        },
-        {
-          "name": "SKPath.IsReadOnly.get",
-          "start": 372,
-          "end": 372,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.FillType.get",
-          "start": 376,
-          "end": 376,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.FillType.set",
-          "start": 377,
-          "end": 386,
-          "decisions": 1
-        },
-        {
-          "name": "SKPath.SKPath.ctor",
-          "start": 389,
+          "start": 391,
           "end": 391,
           "decisions": 0
         },
         {
-          "name": "SKPath.this[].get",
+          "name": "SKPath.Bounds.get",
+          "start": 393,
+          "end": 393,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.Version.get",
           "start": 395,
-          "end": 408,
+          "end": 395,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.Count.get",
+          "start": 397,
+          "end": 397,
+          "decisions": 1
+        },
+        {
+          "name": "SKPath.IsReadOnly.get",
+          "start": 399,
+          "end": 399,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.FillType.get",
+          "start": 403,
+          "end": 403,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.FillType.set",
+          "start": 404,
+          "end": 413,
+          "decisions": 1
+        },
+        {
+          "name": "SKPath.SKPath.ctor",
+          "start": 416,
+          "end": 418,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.this[].get",
+          "start": 422,
+          "end": 435,
           "decisions": 4
         },
         {
           "name": "SKPath.this[].set",
-          "start": 409,
-          "end": 431,
+          "start": 436,
+          "end": 458,
           "decisions": 3
         },
         {
           "name": "SKPath.Clone",
-          "start": 434,
-          "end": 434,
+          "start": 461,
+          "end": 461,
           "decisions": 0
         },
         {
           "name": "SKPath.DeepClone",
-          "start": 436,
-          "end": 436,
+          "start": 463,
+          "end": 463,
           "decisions": 0
         },
         {
           "name": "SKPath.Clone",
-          "start": 438,
-          "end": 438,
+          "start": 465,
+          "end": 465,
           "decisions": 0
         },
         {
           "name": "SKPath.DeepClone",
-          "start": 440,
-          "end": 457,
+          "start": 467,
+          "end": 484,
           "decisions": 2
         },
         {
           "name": "SKPath.IncrementVersion",
-          "start": 459,
-          "end": 462,
+          "start": 486,
+          "end": 489,
           "decisions": 0
         },
         {
           "name": "SKPath.GetBounds",
-          "start": 464,
-          "end": 479,
+          "start": 491,
+          "end": 506,
           "decisions": 2
         },
         {
           "name": "SKPath.ComputeBounds",
-          "start": 481,
-          "end": 640,
+          "start": 508,
+          "end": 667,
           "decisions": 20
         },
         {
           "name": "SKPath.Add",
-          "start": 642,
-          "end": 662,
+          "start": 669,
+          "end": 689,
           "decisions": 2
         },
         {
           "name": "SKPath.Clear",
-          "start": 664,
-          "end": 681,
+          "start": 691,
+          "end": 708,
           "decisions": 2
         },
         {
           "name": "SKPath.Contains",
-          "start": 683,
-          "end": 688,
+          "start": 710,
+          "end": 715,
           "decisions": 1
         },
         {
           "name": "SKPath.CopyTo",
-          "start": 690,
-          "end": 717,
+          "start": 717,
+          "end": 744,
           "decisions": 6
         },
         {
           "name": "SKPath.GetEnumerator",
-          "start": 719,
-          "end": 724,
+          "start": 746,
+          "end": 751,
           "decisions": 1
         },
         {
           "name": "SKPath.IndexOf",
-          "start": 726,
-          "end": 731,
+          "start": 753,
+          "end": 758,
           "decisions": 1
         },
         {
           "name": "SKPath.Insert",
-          "start": 733,
-          "end": 767,
+          "start": 760,
+          "end": 794,
           "decisions": 5
         },
         {
           "name": "SKPath.Remove",
-          "start": 769,
-          "end": 790,
+          "start": 796,
+          "end": 817,
           "decisions": 3
         },
         {
           "name": "SKPath.RemoveAt",
-          "start": 792,
-          "end": 819,
+          "start": 819,
+          "end": 846,
           "decisions": 6
         },
         {
           "name": "SKPath.GetEnumerator",
-          "start": 821,
-          "end": 821,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.MoveTo",
-          "start": 823,
-          "end": 824,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.LineTo",
-          "start": 826,
-          "end": 827,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.ArcTo",
-          "start": 829,
-          "end": 830,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.QuadTo",
-          "start": 832,
-          "end": 833,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.CubicTo",
-          "start": 835,
-          "end": 836,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.Close",
-          "start": 838,
-          "end": 839,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.AddRect",
-          "start": 841,
-          "end": 842,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.AddRoundRect",
-          "start": 844,
-          "end": 845,
-          "decisions": 0
-        },
-        {
-          "name": "SKPath.AddOval",
-          "start": 847,
+          "start": 848,
           "end": 848,
           "decisions": 0
         },
         {
-          "name": "SKPath.AddCircle",
+          "name": "SKPath.MoveTo",
           "start": 850,
           "end": 851,
           "decisions": 0
         },
         {
-          "name": "SKPath.AddPoly",
+          "name": "SKPath.LineTo",
           "start": 853,
           "end": 854,
           "decisions": 0
         },
         {
-          "name": "SKPath.AddPoly",
+          "name": "SKPath.ArcTo",
           "start": 856,
           "end": 857,
           "decisions": 0
         },
         {
-          "name": "SKPath.AddPoly",
+          "name": "SKPath.QuadTo",
           "start": 859,
           "end": 860,
           "decisions": 0
         },
         {
-          "name": "SKPath.AddInitial",
+          "name": "SKPath.CubicTo",
           "start": 862,
-          "end": 879,
+          "end": 863,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.Close",
+          "start": 865,
+          "end": 866,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddRect",
+          "start": 868,
+          "end": 869,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddRoundRect",
+          "start": 871,
+          "end": 872,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddOval",
+          "start": 874,
+          "end": 875,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddCircle",
+          "start": 877,
+          "end": 878,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddPoly",
+          "start": 880,
+          "end": 881,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddPoly",
+          "start": 883,
+          "end": 884,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddPoly",
+          "start": 886,
+          "end": 887,
+          "decisions": 0
+        },
+        {
+          "name": "SKPath.AddInitial",
+          "start": 889,
+          "end": 906,
           "decisions": 2
         },
         {
           "name": "SKPath.SetInline",
-          "start": 881,
-          "end": 891,
+          "start": 908,
+          "end": 918,
           "decisions": 1
         },
         {
           "name": "SKPath.ClearInline",
-          "start": 893,
-          "end": 898,
+          "start": 920,
+          "end": 925,
           "decisions": 0
         },
         {
           "name": "SKPath.IndexOfInline",
-          "start": 900,
-          "end": 914,
+          "start": 927,
+          "end": 941,
           "decisions": 4
         },
         {
           "name": "SKPath.PromoteToList",
-          "start": 916,
-          "end": 933,
+          "start": 943,
+          "end": 960,
           "decisions": 2
         },
         {
           "name": "SKPath.InlineCommandEnumerator.InlineCommandEnumerator.ctor",
-          "start": 942,
-          "end": 947,
+          "start": 969,
+          "end": 974,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Current.get",
-          "start": 951,
-          "end": 959,
+          "start": 978,
+          "end": 986,
           "decisions": 3
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Current.get",
-          "start": 962,
-          "end": 962,
+          "start": 989,
+          "end": 989,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.MoveNext",
-          "start": 964,
-          "end": 973,
+          "start": 991,
+          "end": 1000,
           "decisions": 1
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Reset",
-          "start": 975,
-          "end": 978,
+          "start": 1002,
+          "end": 1005,
           "decisions": 0
         },
         {
           "name": "SKPath.InlineCommandEnumerator.Dispose",
-          "start": 980,
-          "end": 982,
+          "start": 1007,
+          "end": 1009,
           "decisions": 0
         }
       ]
@@ -2311,8 +2353,8 @@
       ]
     },
     "src/ShimSkiaSharp/SKPictureRecorder.cs": {
-      "sha256": "142acf2d705f1c4020d429a64bebeb05a92418012db2368a12ea8d066435de2b",
-      "lines": 55,
+      "sha256": "ab88aa9e93d537891a6c113e6512bc16d62e61565c1755119d4a7f7ce48aa812",
+      "lines": 67,
       "methods": [
         {
           "name": "SKPictureRecorder.BeginRecording",
@@ -2322,32 +2364,32 @@
         },
         {
           "name": "SKPictureRecorder.EndRecording",
-          "start": 23,
-          "end": 31,
-          "decisions": 0
+          "start": 27,
+          "end": 43,
+          "decisions": 2
         },
         {
           "name": "SKPictureRecorder.Clone",
-          "start": 33,
-          "end": 33,
+          "start": 45,
+          "end": 45,
           "decisions": 0
         },
         {
           "name": "SKPictureRecorder.DeepClone",
-          "start": 35,
-          "end": 35,
+          "start": 47,
+          "end": 47,
           "decisions": 0
         },
         {
           "name": "SKPictureRecorder.Clone",
-          "start": 37,
-          "end": 37,
+          "start": 49,
+          "end": 49,
           "decisions": 0
         },
         {
           "name": "SKPictureRecorder.DeepClone",
-          "start": 39,
-          "end": 53,
+          "start": 51,
+          "end": 65,
           "decisions": 1
         }
       ]
@@ -4948,7 +4990,7 @@
       ]
     },
     "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part03.cs": {
-      "sha256": "1d71477c7d0b71d15ea30667048ba5925b3fa79f66eb1b4f153dcbb796587b79",
+      "sha256": "f933559670d8acb7730219b88b70197e19011fa61801492020beda2b032bc732",
       "lines": 558,
       "methods": [
         {
@@ -19730,7 +19772,7 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneRenderer.Part01.cs": {
-      "sha256": "be283298266d19c3bb1fb39f38483e6aba4fa3427d2f9726eb18127e958129f2",
+      "sha256": "1e0c1ccd72db738384791e9ce961f3534594b29305a483831cb86a9f9fe26082",
       "lines": 553,
       "methods": [
         {
@@ -19827,19 +19869,19 @@
           "name": "SvgSceneRenderer.IsStateFreeNode",
           "start": 278,
           "end": 298,
-          "decisions": 14
+          "decisions": 13
         },
         {
           "name": "SvgSceneRenderer.TryRenderTransformOnlySimpleChildrenToCanvas",
           "start": 300,
           "end": 344,
-          "decisions": 21
+          "decisions": 20
         },
         {
           "name": "SvgSceneRenderer.CanRenderTransformedSimpleChild",
           "start": 346,
           "end": 380,
-          "decisions": 22
+          "decisions": 21
         },
         {
           "name": "SvgSceneRenderer.IsSimpleSolidFill",
@@ -19910,8 +19952,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs": {
-      "sha256": "988549425d4dc01553c60b8dca05605cf39adeb3e08c2012ce5cc3119490cb60",
-      "lines": 301,
+      "sha256": "67d273d4839d77a19787fd7301baa01bb147065ccca3b65fe27b00c9a0c51659",
+      "lines": 310,
       "methods": [
         {
           "name": "SvgSceneRenderer.CreateTransformedPolygonPath",
@@ -19974,15 +20016,21 @@
           "decisions": 4
         },
         {
+          "name": "SvgSceneRenderer.OpensMaskLayer",
+          "start": 257,
+          "end": 260,
+          "decisions": 2
+        },
+        {
           "name": "SvgSceneRenderer.RestoreNode",
-          "start": 253,
-          "end": 299,
-          "decisions": 11
+          "start": 262,
+          "end": 308,
+          "decisions": 10
         }
       ]
     },
     "src/Svg.SceneGraph/SvgSceneRenderer.cs": {
-      "sha256": "6133bdb9b7b46915331099eae9b41e46f75fdc2720f2e3015347eb9daaa948d7",
+      "sha256": "09d1912e90394a156462a08a1d4ff408c589b3536ae6439d6d2938174290f4b7",
       "lines": 591,
       "methods": [
         {
@@ -20031,7 +20079,7 @@
           "name": "SvgSceneRenderer.RenderNodeToCanvasCore",
           "start": 151,
           "end": 298,
-          "decisions": 53
+          "decisions": 47
         },
         {
           "name": "SvgSceneRenderer.RenderBackgroundToCanvas",
@@ -32940,7 +32988,7 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Part02.cs": {
-      "sha256": "f7b3650779c4ea84c8b04a009a4d0e496b40a33955be0bfcccbf828b684d9791",
+      "sha256": "644f0ff4b96617e48ff1ad0798f231e6a9595a56d4274e05f474beeb7476ad04",
       "lines": 586,
       "methods": [
         {
@@ -33120,8 +33168,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Part04.cs": {
-      "sha256": "2263d1f2679f84998f57ec6a07f8dcb0dc90b64a70ef1882c95cb59cc0c88bf0",
-      "lines": 586,
+      "sha256": "7ac3229d1226ee7ae3729e8b04f80175fe043f7b499745da97b78cdcf5007598",
+      "lines": 612,
       "methods": [
         {
           "name": "SkiaModel.ShouldCacheRepeatedPictureObjects",
@@ -33174,25 +33222,25 @@
         {
           "name": "SkiaModel.Draw",
           "start": 234,
-          "end": 502,
-          "decisions": 58
+          "end": 507,
+          "decisions": 59
         },
         {
           "name": "SkiaModel.Draw",
-          "start": 504,
-          "end": 532,
+          "start": 509,
+          "end": 537,
           "decisions": 2
         },
         {
           "name": "SkiaModel.DrawPictureCommandsCore",
-          "start": 534,
-          "end": 551,
-          "decisions": 2
+          "start": 539,
+          "end": 575,
+          "decisions": 5
         },
         {
           "name": "SkiaModel.DrawPath",
-          "start": 553,
-          "end": 584,
+          "start": 579,
+          "end": 610,
           "decisions": 4
         }
       ]
@@ -33432,8 +33480,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.cs": {
-      "sha256": "de83ddfdcdb7e7485b65bb033fd8a01d87d3d5cbb21cd0b92df6b51f5ff20720",
-      "lines": 605,
+      "sha256": "44d71789411cebb496899d206c5e8963fae49e120d0b441a9ddda25422aebfc3",
+      "lines": 607,
       "methods": [
         {
           "name": "SkiaModel.DrawPictureState.SaveLayerDepth.get",
@@ -33442,207 +33490,213 @@
           "decisions": 0
         },
         {
-          "name": "SkiaModel.DrawPictureState.Save",
+          "name": "SkiaModel.DrawPictureState.SaveDepth.get",
           "start": 27,
-          "end": 42,
+          "end": 27,
+          "decisions": 0
+        },
+        {
+          "name": "SkiaModel.DrawPictureState.Save",
+          "start": 29,
+          "end": 44,
           "decisions": 2
         },
         {
           "name": "SkiaModel.DrawPictureState.Restore",
-          "start": 44,
-          "end": 66,
+          "start": 46,
+          "end": 68,
           "decisions": 4
         },
         {
           "name": "SkiaModel.DrawPictureState.CurrentLayerSaveDepth.get",
-          "start": 68,
-          "end": 69,
+          "start": 70,
+          "end": 71,
           "decisions": 1
         },
         {
           "name": "SkiaModel.SkiaModel.ctor",
-          "start": 91,
-          "end": 94,
+          "start": 93,
+          "end": 96,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKPoint",
-          "start": 96,
-          "end": 99,
+          "start": 98,
+          "end": 101,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKPoint3",
-          "start": 101,
-          "end": 104,
+          "start": 103,
+          "end": 106,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKPoints",
-          "start": 106,
-          "end": 116,
+          "start": 108,
+          "end": 118,
           "decisions": 1
         },
         {
           "name": "SkiaModel.ToSKPointI",
-          "start": 118,
-          "end": 121,
+          "start": 120,
+          "end": 123,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKSize",
-          "start": 123,
-          "end": 126,
+          "start": 125,
+          "end": 128,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKSizeI",
-          "start": 128,
-          "end": 131,
+          "start": 130,
+          "end": 133,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKRect",
-          "start": 133,
-          "end": 136,
+          "start": 135,
+          "end": 138,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKMatrix",
-          "start": 138,
-          "end": 150,
+          "start": 140,
+          "end": 152,
           "decisions": 0
         },
         {
           "name": "SkiaModel.ToSKImage",
-          "start": 152,
-          "end": 155,
+          "start": 154,
+          "end": 157,
           "decisions": 1
         },
         {
           "name": "SkiaModel.DecodeColorManagedImage",
-          "start": 163,
-          "end": 192,
+          "start": 165,
+          "end": 194,
           "decisions": 8
         },
         {
           "name": "SkiaModel.ToSKPaintStyle",
-          "start": 194,
-          "end": 203,
+          "start": 196,
+          "end": 205,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKStrokeCap",
-          "start": 205,
-          "end": 214,
+          "start": 207,
+          "end": 216,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKStrokeJoin",
-          "start": 216,
-          "end": 225,
+          "start": 218,
+          "end": 227,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKTextAlign",
-          "start": 227,
-          "end": 236,
+          "start": 229,
+          "end": 238,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKTextEncoding",
-          "start": 238,
-          "end": 248,
+          "start": 240,
+          "end": 250,
           "decisions": 5
         },
         {
           "name": "SkiaModel.ToSKFontEdging",
-          "start": 250,
-          "end": 259,
+          "start": 252,
+          "end": 261,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKFontEdging",
-          "start": 261,
-          "end": 271,
+          "start": 263,
+          "end": 273,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ToSKFontStyleWeight",
-          "start": 273,
-          "end": 290,
+          "start": 275,
+          "end": 292,
           "decisions": 12
         },
         {
           "name": "SkiaModel.ToSKFontStyleWidth",
-          "start": 292,
-          "end": 307,
+          "start": 294,
+          "end": 309,
           "decisions": 10
         },
         {
           "name": "SkiaModel.ToSKFontStyleSlant",
-          "start": 309,
-          "end": 318,
+          "start": 311,
+          "end": 320,
           "decisions": 4
         },
         {
           "name": "SkiaModel.EnumerateFontFamilyCandidates",
-          "start": 320,
-          "end": 371,
+          "start": 322,
+          "end": 373,
           "decisions": 15
         },
         {
           "name": "SkiaModel.EnsureTypefaceProviderCaches",
-          "start": 373,
-          "end": 387,
+          "start": 375,
+          "end": 389,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ComputeTypefaceProviderHash",
-          "start": 389,
-          "end": 428,
+          "start": 391,
+          "end": 430,
           "decisions": 8
         },
         {
           "name": "SkiaModel.EnumerateEffectiveTypefaceProviders",
-          "start": 430,
-          "end": 447,
+          "start": 432,
+          "end": 449,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ClearPositionedTextCache",
-          "start": 449,
-          "end": 467,
+          "start": 451,
+          "end": 469,
           "decisions": 3
         },
         {
           "name": "SkiaModel.TrimPositionedTextCacheRefsIfNeeded",
-          "start": 469,
-          "end": 484,
+          "start": 471,
+          "end": 486,
           "decisions": 4
         },
         {
           "name": "SkiaModel.TrimTypefaceCachesIfNeeded",
-          "start": 486,
-          "end": 497,
+          "start": 488,
+          "end": 499,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ResolveTypeface",
-          "start": 499,
-          "end": 575,
+          "start": 501,
+          "end": 577,
           "decisions": 16
         },
         {
           "name": "SkiaModel.ResolveProviderTypeface",
-          "start": 577,
-          "end": 597,
+          "start": 579,
+          "end": 599,
           "decisions": 3
         },
         {
           "name": "SkiaModel.ToSKTypeface",
-          "start": 599,
-          "end": 602,
+          "start": 601,
+          "end": 604,
           "decisions": 0
         }
       ]

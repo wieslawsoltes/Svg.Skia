@@ -127,17 +127,17 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKPath"
   let f := "src/ShimSkiaSharp/SKPath.cs"
-  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBoxUnits", "types.BasicDataTypes"],
+  [ ⟨``impl_bounds_eq_spec, .impl, s, f, "L508-L667", ["coords.ObjectBoundingBoxUnits", "types.BasicDataTypes"],
       "Sentinel bounds fold equals the specified bounding box when a point contributes."⟩,
-    ⟨``fold_contains_all, .impl, s, f, "L481-L640", ["coords.ObjectBoundingBoxUnits"],
+    ⟨``fold_contains_all, .impl, s, f, "L508-L667", ["coords.ObjectBoundingBoxUnits"],
       "Computed path bounds contain every contributing point."⟩,
-    ⟨``no_point_path_returns_inverted_sentinel, .impl, s, f, "L481-L500", [],
+    ⟨``no_point_path_returns_inverted_sentinel, .impl, s, f, "L508-L527", [],
       "DEFECT: paths with no contributing points return the inverted MaxValue/MinValue sentinel."⟩,
     ⟨``add_line_eq_two_points, .impl, s, "src/ShimSkiaSharp/SKPathBoundsHelper.cs", "L18-L40", [],
       "AddLineBounds equals two point updates."⟩,
-    ⟨``get_bounds_fresh, .impl, s, f, "L459-L479", [],
+    ⟨``get_bounds_fresh, .impl, s, f, "L486-L506", [],
       "Version-stamped bounds cache always returns fresh bounds."⟩,
-    ⟨``mutate_coherent, .impl, s, f, "L642-L820", [],
+    ⟨``mutate_coherent, .impl, s, f, "L669-L847", [],
       "Every mutation bumps _version, invalidating cached bounds."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPath

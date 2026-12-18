@@ -112,7 +112,7 @@ def laws : List LawEntry :=
       "M x y Z is kept as a zero-length closed contour."⟩,
     ⟨``lines_never_dropped, .impl, s, file, "L303-L315", ["paths.PathDataGeneralInformation"],
       "Line segments are never dropped, whatever their length."⟩,
-    ⟨``cap_reaches_stroker, .impl, "Svg.Skia/SkiaModel", "src/Svg.Skia/SkiaModel.cs", "L205-L214",
+    ⟨``cap_reaches_stroker, .impl, "Svg.Skia/SkiaModel", "src/Svg.Skia/SkiaModel.cs", "L207-L216",
       ["painting.StrokeProperties#5", "implnote.PathElementImplementationNotes#5",
        "property.stroke-linecap"],
       "stroke-linecap round/square/butt reaches the Skia stroker unchanged."⟩ ]

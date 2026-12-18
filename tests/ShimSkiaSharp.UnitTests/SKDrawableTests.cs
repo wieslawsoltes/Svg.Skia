@@ -26,8 +26,10 @@ public class SKDrawableTests
         var picture = drawable.Snapshot();
         Assert.Equal(SKRect.Create(1, 2, 3, 4), picture.CullRect);
         Assert.Equal(1, drawable.DrawCalls);
-        Assert.Single(picture.Commands!);
+        // The snapshot recording closes the drawable's open save (#589).
+        Assert.Equal(2, picture.Commands!.Count);
         Assert.IsType<SaveCanvasCommand>(picture.Commands![0]);
+        Assert.IsType<RestoreCanvasCommand>(picture.Commands![1]);
     }
 
     [Fact]

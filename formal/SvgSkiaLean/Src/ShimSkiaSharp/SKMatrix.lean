@@ -76,8 +76,8 @@ structure Mat9 where
 /-- `SKMatrix.Equals` compares only the six affine fields. -/
 def shimEquals (a b : Mat9) : Bool := decide (a.m = b.m)
 
-/-- DEFECT (perspective-blind equality): `Equals`/`IsIdentity` report a matrix with a non-trivial
-    perspective row as equal to `Identity`. -/
+/-- Witness (before #592): `Equals`/`IsIdentity` reported a matrix with a non-trivial perspective
+    row as equal to `Identity`. -/
 theorem equals_ignores_perspective :
     shimEquals ⟨Mat.id, 1, 0, 1⟩ ⟨Mat.id, 0, 0, 1⟩ = true ∧
     (⟨Mat.id, 1, 0, 1⟩ : Mat9) ≠ ⟨Mat.id, 0, 0, 1⟩ := by
@@ -88,7 +88,7 @@ theorem equals_ignores_perspective :
 def hashSum (h : Rat → Int) (m : Mat) : Int :=
   h m.sx + h m.ky + h m.kx + h m.sy + h m.tx + h m.ty
 
-/-- PERF DEFECT (hash collisions): the additive hash is invariant under swapping `SkewX`/`SkewY`,
+/-- Witness (before #601): the additive hash was invariant under swapping `SkewX`/`SkewY`,
     so *every* rotation `rotate(θ)` collides with `rotate(-θ)` (and every `scale(a,b)` with
     `scale(b,a)`), for any per-field hash function. -/
 theorem hash_rotation_pair_collides (h : Rat → Int) (c s : Rat) :
@@ -100,6 +100,71 @@ theorem hash_rotation_pair_collides (h : Rat → Int) (c s : Rat) :
     itself, so it can never be found again as a dictionary/cache key. -/
 theorem equals_not_reflexive_with_nan : F.eq .nan .nan = false ∧ F.eq (.fin 1) (.fin 1) = true := by
   decide
+
+/-! ## Fixed equality and hash (#592, #601) -/
+
+/-- The perspective row of a matrix built without one (`0, 0, 0`) reads as the affine row `(0, 0, 1)`. -/
+def normP2 (a : Mat9) : Rat := if a.p0 = 0 ∧ a.p1 = 0 ∧ a.p2 = 0 then 1 else a.p2
+
+/-- `SKMatrix.Equals` (fixed #592): all nine elements, with the normalised `Persp2`. -/
+def fixedEquals (a b : Mat9) : Bool := decide (a.m = b.m ∧ a.p0 = b.p0 ∧ a.p1 = b.p1 ∧ normP2 a = normP2 b)
+
+/-- `NormalizedPersp2`: the missing row reads as `1`, any other row keeps `Persp2`. -/
+theorem norm_p2_cases (a : Mat9) :
+    (a.p0 = 0 ∧ a.p1 = 0 ∧ a.p2 = 0 → normP2 a = 1) ∧ (¬ (a.p0 = 0 ∧ a.p1 = 0 ∧ a.p2 = 0) → normP2 a = a.p2) := by
+  unfold normP2; constructor <;> intro h <;> simp [h]
+
+theorem fixed_equals_refl (a : Mat9) : fixedEquals a a = true := by simp [fixedEquals]
+
+theorem fixed_equals_symm (a b : Mat9) : fixedEquals a b = fixedEquals b a := by
+  unfold fixedEquals; congr 1; apply propext; constructor <;> (intro ⟨h1, h2, h3, h4⟩; exact ⟨h1.symm, h2.symm, h3.symm, h4.symm⟩)
+
+theorem fixed_equals_trans (a b c : Mat9) (h1 : fixedEquals a b = true) (h2 : fixedEquals b c = true) :
+    fixedEquals a c = true := by
+  simp only [fixedEquals, decide_eq_true_eq] at *
+  obtain ⟨a1, a2, a3, a4⟩ := h1; obtain ⟨b1, b2, b3, b4⟩ := h2
+  exact ⟨a1.trans b1, a2.trans b2, a3.trans b3, a4.trans b4⟩
+
+/-- A non-trivial perspective row is now seen (the former witness is no longer equal to identity). -/
+theorem fixed_equals_sees_perspective (m : Mat) (p : Rat) (hp : p ≠ 0) :
+    fixedEquals ⟨m, p, 0, 1⟩ ⟨m, 0, 0, 1⟩ = false := by
+  simp [fixedEquals, hp]
+
+/-- Affine matrices built without a perspective row still equal the identity-row form. -/
+theorem fixed_equals_affine_row (m : Mat) : fixedEquals ⟨m, 0, 0, 0⟩ ⟨m, 0, 0, 1⟩ = true := by
+  simp [fixedEquals, normP2]
+
+/-- Elements compare with `float.Equals`, which is reflexive (NaN equals NaN). -/
+def floatEquals (a b : F) : Bool := decide (a = b)
+
+theorem float_equals_reflexive (x : F) : floatEquals x x = true := by simp [floatEquals]
+
+/-- `GetHashCode` (fixed #601): rotate-xor-multiply over the ordered element hashes. -/
+def mix (hash x : UInt32) : UInt32 := (((hash <<< 5) ||| (hash >>> 27)) ^^^ x) * 0x9E3779B1
+
+def hashOf (xs : List UInt32) : UInt32 := xs.foldl mix 2166136261
+
+/-- Equal element hashes give equal matrix hashes (consistency with equality). -/
+theorem hash_consistent (xs ys : List UInt32) (h : xs = ys) : hashOf xs = hashOf ys := by rw [h]
+
+/-- The former collisions are gone: `rotate(30°)` vs `rotate(-30°)` and `scale(2,3)` vs `scale(3,2)`
+    (IEEE single bit patterns of cos 30° = 0x3F5DB3D7, ±0.5, 2, 3, 1). -/
+theorem former_collisions_separated :
+    hashOf [0x3F5DB3D7, 0xBF000000, 0, 0x3F000000, 0x3F5DB3D7, 0, 0, 0, 0x3F800000] ≠
+      hashOf [0x3F5DB3D7, 0x3F000000, 0, 0xBF000000, 0x3F5DB3D7, 0, 0, 0, 0x3F800000] ∧
+    hashOf [0x40000000, 0, 0, 0, 0x40400000, 0, 0, 0, 0x3F800000] ≠
+      hashOf [0x40400000, 0, 0, 0, 0x40000000, 0, 0, 0, 0x3F800000] := by
+  decide
+
+/-- `HashElement`: NaN hashes to a fixed value, both zeros to 0, other values by their bits. -/
+def hashElement (isNaN isZero : Bool) (bits : UInt32) : UInt32 := if isNaN then 0x80000000 else if isZero then 0 else bits
+
+theorem zeros_hash_alike (b1 b2 : UInt32) : hashElement false true b1 = hashElement false true b2 := rfl
+
+theorem nan_hash_fixed (b1 b2 : UInt32) (z1 z2 : Bool) : hashElement true z1 b1 = hashElement true z2 b2 := rfl
+
+/-- The order-sensitive mix is a function of the ordered element list. -/
+theorem mix_step (h x : UInt32) : mix h x = (((h <<< 5) ||| (h >>> 27)) ^^^ x) * 0x9E3779B1 := rfl
 
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
@@ -117,11 +182,26 @@ def laws : List LawEntry :=
       "MapRect output is normalised (Left<=Right, Top<=Bottom)."⟩,
     ⟨``try_invert_correct, .impl, s, f, "L266-L291", ["coords.TransformAttribute"],
       "TryInvert fails iff det=0 and otherwise returns a two-sided inverse."⟩,
-    ⟨``equals_ignores_perspective, .impl, s, f, "L293-L303", [],
-      "DEFECT: Equals/IsIdentity ignore Persp0..2."⟩,
-    ⟨``hash_rotation_pair_collides, .perf, s, f, "L307-L312", [],
-      "PERF DEFECT: additive GetHashCode collides for rotate(t)/rotate(-t) and scale(a,b)/scale(b,a)."⟩,
-    ⟨``equals_not_reflexive_with_nan, .impl, s, f, "L293-L303", [],
-      "Equals is not reflexive for NaN components (cache key hazard)."⟩ ]
+    ⟨``equals_ignores_perspective, .impl, s, f, "L298-L309", [],
+      "Witness: before #592 Equals/IsIdentity ignored Persp0..2."⟩,
+    ⟨``fixed_equals_sees_perspective, .impl, s, f, "L298-L309", [],
+      "Fixed (#592): Equals/IsIdentity compare the perspective row."⟩,
+    ⟨``fixed_equals_affine_row, .impl, s, f, "L298-L309", [],
+      "Affine matrices without a perspective row still equal the identity row form."⟩,
+    ⟨``fixed_equals_trans, .impl, s, f, "L298-L309", [], "Equals is an equivalence (transitive)."⟩,
+    ⟨``fixed_equals_symm, .impl, s, f, "L298-L309", [], "Equals is symmetric."⟩,
+    ⟨``fixed_equals_refl, .impl, s, f, "L298-L309", [], "Equals is reflexive."⟩,
+    ⟨``float_equals_reflexive, .impl, s, f, "L298-L309", [], "Element comparison is reflexive for NaN."⟩,
+    ⟨``hash_consistent, .impl, s, f, "L319-L332", [], "Equal element hashes give equal matrix hashes."⟩,
+    ⟨``former_collisions_separated, .perf, s, f, "L336-L343", [],
+      "Fixed (#601): rotate(t)/rotate(-t) and transposed scales no longer collide."⟩,
+    ⟨``hash_rotation_pair_collides, .perf, s, f, "L319-L332", [],
+      "Witness: before #601 the additive hash collided for rotate(t)/rotate(-t) and transposed scales."⟩,
+    ⟨``equals_not_reflexive_with_nan, .impl, s, f, "L298-L309", [],
+      "Witness: IEEE == is not reflexive for NaN, so Equals now uses float.Equals."⟩,
+    ⟨``norm_p2_cases, .impl, s, f, "L311-L311", [], "A missing perspective row reads as the affine row."⟩,
+    ⟨``mix_step, .impl, s, f, "L336-L343", [], "Each element is rotated in, xored and multiplied."⟩,
+    ⟨``zeros_hash_alike, .impl, s, f, "L345-L354", [], "0 and -0 hash alike, matching Equals."⟩,
+    ⟨``nan_hash_fixed, .impl, s, f, "L345-L354", [], "Every NaN hashes alike, matching Equals."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix

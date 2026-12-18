@@ -104,6 +104,39 @@ theorem mask_condition_mismatch_unbalances {α : Type} (pre content maskContent 
     netDepth (nodeStream ⟨false, false, false, true, false, false, false, false⟩ pre content maskContent) = -1 := by
   rw [node_net_depth _ pre content maskContent hpre hc hm]; rfl
 
+/-! ## Fixed bracketing (#620): one mask predicate (`OpensMaskLayer`) on both sides -/
+
+def restoreNodeFixed {α : Type} (f : Flags) : List (Cmd α) :=
+  (if f.filter then (if f.globalFilter then [.restore, .restore] else [.restore]) else []) ++
+  opt f.opacity .restore ++ opt (f.maskPaint && f.maskNode) .restore ++ opt f.blend .restore ++
+  opt f.isolation .restore ++ [.restore]
+
+def maskPassFixed {α : Type} (f : Flags) (maskContent : List (Cmd α)) : List (Cmd α) :=
+  if (f.maskPaint && f.maskNode) && f.maskDstIn then .saveLayer 1 :: maskContent ++ [.restore] else []
+
+def nodeStreamFixed {α : Type} (f : Flags) (pre content maskContent : List (Cmd α)) : List (Cmd α) :=
+  .save :: pre ++ opening f ++ content ++ maskPassFixed f maskContent ++ restoreNodeFixed f
+
+/-- Fixed (#620): every node is balanced for every flag combination, without relying on the scene
+    invariant `MaskNode → MaskPaint`. -/
+theorem node_stream_fixed_neutral {α : Type} (f : Flags) (pre content maskContent : List (Cmd α))
+    (hpre : ∀ c ∈ pre, c.isBracket = false) (hc : netDepth content = 0) (hm : netDepth maskContent = 0) :
+    netDepth (nodeStreamFixed f pre content maskContent) = 0 := by
+  have hmp : netDepth (maskPassFixed f maskContent) = 0 := by
+    unfold maskPassFixed; split
+    · simp [netDepth, net_depth_append, hm]
+    · rfl
+  simp only [nodeStreamFixed, opening, restoreNodeFixed, netDepth, List.cons_append, net_depth_append,
+    net_depth_plain pre hpre, hc, hmp, net_depth_opt_layer, net_depth_opt_restore]
+  cases f.filter <;> cases f.globalFilter <;> cases f.isolation <;> cases f.blend <;>
+    cases f.maskPaint <;> cases f.maskNode <;> cases f.opacity <;> simp [netDepth]
+
+/-- The former mismatch witness is balanced under the fixed predicate. -/
+theorem mask_node_without_paint_balanced {α : Type} (pre content maskContent : List (Cmd α))
+    (hpre : ∀ c ∈ pre, c.isBracket = false) (hc : netDepth content = 0) (hm : netDepth maskContent = 0) :
+    netDepth (nodeStreamFixed ⟨false, false, false, true, false, false, false, false⟩ pre content maskContent) = 0 :=
+  node_stream_fixed_neutral _ pre content maskContent hpre hc hm
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneRenderer"
@@ -116,7 +149,11 @@ def laws : List LawEntry :=
       "Per-node save depth equals the mask save/restore condition difference."⟩,
     ⟨``node_stream_depth_neutral, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.cs", "L151-L298", ["render.RenderingOrder", "render.Grouping"],
       "Every rendered node restores the canvas save stack it started with."⟩,
-    ⟨``mask_condition_mismatch_unbalances, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs", "L283-L286", ["masking.Masking"],
-      "RestoreNode's mask condition is weaker than the save condition; a mask node without paint would over-restore."⟩ ]
+    ⟨``mask_condition_mismatch_unbalances, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs", "L292-L295", ["masking.Masking"],
+      "Witness: before #620 a mask node without paint would over-restore."⟩,
+    ⟨``node_stream_fixed_neutral, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs", "L257-L260", ["render.RenderingOrder", "render.Grouping"],
+      "Fixed (#620): one mask predicate on both sides balances every node for every flag combination."⟩,
+    ⟨``mask_node_without_paint_balanced, .impl, s, "src/Svg.SceneGraph/SvgSceneRenderer.Part02.cs", "L262-L308", ["masking.Masking"],
+      "RestoreNode no longer over-restores for a mask node without paint."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneRendererBracketing

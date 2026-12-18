@@ -290,25 +290,67 @@ public struct SKMatrix : IEquatable<SKMatrix>
         return true;
     }
 
+    /// <summary>
+    /// Compares all nine elements. The perspective row of a matrix built without one
+    /// (<c>Persp0 = Persp1 = Persp2 = 0</c>) is read as the affine row <c>(0, 0, 1)</c>.
+    /// Elements compare with <see cref="float.Equals(float)"/>, so equality is reflexive for NaN.
+    /// </summary>
     public bool Equals(SKMatrix other)
     {
-        // ReSharper disable CompareOfFloatsByEqualityOperator
-        return ScaleX == other.ScaleX &&
-               SkewY == other.SkewY &&
-               SkewX == other.SkewX &&
-               ScaleY == other.ScaleY &&
-               TransX == other.TransX &&
-               TransY == other.TransY;
-        // ReSharper restore CompareOfFloatsByEqualityOperator
+        return ScaleX.Equals(other.ScaleX) &&
+               SkewY.Equals(other.SkewY) &&
+               SkewX.Equals(other.SkewX) &&
+               ScaleY.Equals(other.ScaleY) &&
+               TransX.Equals(other.TransX) &&
+               TransY.Equals(other.TransY) &&
+               Persp0.Equals(other.Persp0) &&
+               Persp1.Equals(other.Persp1) &&
+               NormalizedPersp2.Equals(other.NormalizedPersp2);
     }
+
+    private float NormalizedPersp2 => Persp0 == 0f && Persp1 == 0f && Persp2 == 0f ? 1f : Persp2;
 
     public override bool Equals(object? obj) => obj is SKMatrix other && Equals(other);
 
+    /// <summary>
+    /// Order-sensitive hash of all nine elements, consistent with <see cref="Equals(SKMatrix)"/>:
+    /// rotations by θ and −θ, and transposed scales, no longer collide.
+    /// </summary>
     public override int GetHashCode()
     {
-        return ScaleX.GetHashCode() + SkewY.GetHashCode() +
-               SkewX.GetHashCode() + ScaleY.GetHashCode() +
-               TransX.GetHashCode() + TransY.GetHashCode();
+        var hash = 2166136261u;
+        hash = Mix(hash, ScaleX);
+        hash = Mix(hash, SkewX);
+        hash = Mix(hash, TransX);
+        hash = Mix(hash, SkewY);
+        hash = Mix(hash, ScaleY);
+        hash = Mix(hash, TransY);
+        hash = Mix(hash, Persp0);
+        hash = Mix(hash, Persp1);
+        hash = Mix(hash, NormalizedPersp2);
+        return unchecked((int)hash);
+    }
+
+    // Rotate-xor-multiply: the rotation moves each element's sign bit to a different position, so
+    // values that differ only in sign and swap places (rotations by θ and −θ) do not cancel out.
+    private static uint Mix(uint hash, float value)
+    {
+        unchecked
+        {
+            hash = ((hash << 5) | (hash >> 27)) ^ (uint)HashElement(value);
+            return hash * 0x9E3779B1u;
+        }
+    }
+
+    private static int HashElement(float value)
+    {
+        if (float.IsNaN(value))
+        {
+            return int.MinValue;
+        }
+
+        // 0 and -0 are equal, so they must hash alike.
+        return value == 0f ? 0 : value.GetHashCode();
     }
 
     public static bool operator ==(SKMatrix value1, SKMatrix value2)

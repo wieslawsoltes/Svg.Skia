@@ -136,7 +136,7 @@ theorem inline_eq_guarded_of_balanced {α : Type} {cs : List (Cmd α)} (h : Bala
     step s (.inlinePicture cs) = step s (.picture cs) := by
   simp only [step]; rw [balanced_run_frame_local h, hcur]
 
-/-- DEFECT witness (unguarded playback, `SkiaModel.Draw(SKPicture, SKCanvas)` and the uncached
+/-- Witness (unguarded playback before #588, `SkiaModel.Draw(SKPicture, SKCanvas)` and the uncached
     `DrawPictureCanvasCommand` path): an unbalanced picture `[restore]` replayed inline pops the
     HOST canvas' saved frame, while guarded `DrawPicture` replay leaves it untouched. -/
 theorem inline_unbalanced_corrupts_host :
@@ -148,13 +148,24 @@ theorem inline_unbalanced_corrupts_host :
     (step s (.picture [.restore])).cur.mat = Mat.id := by
   simp [step, runList]
 
-/-- DEFECT witness (leak): a picture that saves and concatenates but never restores leaks its
+/-- Witness (leak before #588): a picture that saves and concatenates but never restores leaks its
     matrix into everything the host draws afterwards when replayed inline. -/
 theorem inline_missing_restore_leaks_matrix :
     let s : St Unit := ⟨Frame.init, [], []⟩
     (step s (.inlinePicture [.save, .setMatrix (Mat.scale 2 2) (Mat.scale 2 2)])).cur.mat = Mat.scale 2 2 ∧
     (step s (.picture [.save, .setMatrix (Mat.scale 2 2) (Mat.scale 2 2)])).cur.mat = Mat.id := by
   simp [step, runList, Frame.init, concat_id_left]
+
+/-- Fixed (#588): inline playback is now guarded like `DrawPicture`, so for every picture —
+    balanced or not — the host's current frame and save stack are unchanged afterwards. -/
+theorem guarded_playback_preserves_host {α : Type} (cs : List (Cmd α)) (s : St α) :
+    (step s (.picture cs)).cur = s.cur ∧ (step s (.picture cs)).stack = s.stack := by
+  simp [step]
+
+/-- Guarded playback still draws everything the picture draws, after what the host drew. -/
+theorem guarded_playback_keeps_output {α : Type} (cs : List (Cmd α)) (s : St α) :
+    ∃ r, (step s (.picture cs)).out = s.out ++ r := by
+  exact ⟨_, rfl⟩
 
 /-- Clips only shrink while no restore is executed. -/
 theorem clip_monotone_step {α : Type} (s : St α) (shape : Region) (op : ClipOp) :
@@ -171,21 +182,25 @@ theorem draw_event_uses_current_clip {α : Type} (s : St α) (shape : Region) (a
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Backend/CanvasState"
-  [ ⟨``balanced_run_frame_local, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L289", ["render.RenderingOrder"],
+  [ ⟨``balanced_run_frame_local, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L294", ["render.RenderingOrder"],
       "Well-bracketed streams are context independent: they only read the current frame."⟩,
-    ⟨``balanced_preserves_stack, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L289", ["render.RenderingOrder"],
+    ⟨``balanced_preserves_stack, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L250-L294", ["render.RenderingOrder"],
       "Well-bracketed streams preserve the save stack."⟩,
-    ⟨``save_restore_neutral, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L261-L272", ["render.RenderingOrder"],
+    ⟨``save_restore_neutral, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L261-L277", ["render.RenderingOrder"],
       "save; body; restore restores matrix, clip and alpha."⟩,
-    ⟨``inline_eq_guarded_of_balanced, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L334-L351", ["struct.UseElement"],
+    ⟨``inline_eq_guarded_of_balanced, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L339-L356", ["struct.UseElement"],
       "Inline and guarded picture replay coincide for well-bracketed, state-neutral pictures."⟩,
-    ⟨``inline_unbalanced_corrupts_host, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L504-L549", [],
-      "DEFECT: unguarded picture replay lets an extra Restore pop the host canvas state."⟩,
-    ⟨``inline_missing_restore_leaks_matrix, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L504-L549", [],
-      "DEFECT: unguarded picture replay leaks unrestored matrix changes into the host."⟩,
+    ⟨``inline_unbalanced_corrupts_host, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L509-L573", [],
+      "Witness: before #588 an extra Restore in inline replay popped the host canvas state."⟩,
+    ⟨``guarded_playback_preserves_host, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L539-L575", ["render.RenderingOrder"],
+      "Fixed (#588): inline playback leaves the host frame and save stack unchanged for every picture."⟩,
+    ⟨``guarded_playback_keeps_output, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L539-L575", [],
+      "Guarded playback keeps everything the picture draws."⟩,
+    ⟨``inline_missing_restore_leaks_matrix, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L509-L573", [],
+      "Witness: before #588 inline replay leaked unrestored matrix changes into the host."⟩,
     ⟨``clip_monotone_step, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L241-L260", ["masking.EstablishingANewClippingPath", "render.ClippingMaskingObjectOpacity#1"],
       "Clip commands only shrink the device clip."⟩,
-    ⟨``draw_event_uses_current_clip, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L352-L419", ["render.PaintersModel", "render.ClippingMaskingObjectOpacity#1"],
+    ⟨``draw_event_uses_current_clip, .backend, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L357-L424", ["render.PaintersModel", "render.ClippingMaskingObjectOpacity#1"],
       "Draws are emitted in order with the clip and matrix in effect."⟩ ]
 
 end SvgSkiaLean.Backend.CanvasState

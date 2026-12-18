@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_stroke_cap_all_exhaustive, .impl, "ShimSkiaSharp/SKStrokeCap", "src/ShimSkiaSharp/SKStrokeCap.cs", "L5-L10", [], "SKStrokeCap constructor list is exhaustive."⟩,
   ⟨``s_k_stroke_cap_values_distinct, .impl, "ShimSkiaSharp/SKStrokeCap", "src/ShimSkiaSharp/SKStrokeCap.cs", "L5-L10", [], "SKStrokeCap discriminants are pairwise distinct."⟩,
   ⟨``s_k_stroke_cap_of_raw_value, .impl, "ShimSkiaSharp/SKStrokeCap", "src/ShimSkiaSharp/SKStrokeCap.cs", "L5-L10", [], "SKStrokeCap raw values round-trip."⟩,
-  ⟨``s_k_stroke_cap_to_native_injective, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L205-L214", [], "ToSKStrokeCap is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_stroke_cap_to_native_name_preserving, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L205-L214", [], "ToSKStrokeCap maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_stroke_cap_fallback_arm, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L205-L214", [], "Out-of-range raw SKStrokeCap values convert to Butt via the fallback arm."⟩ ]
+  ⟨``s_k_stroke_cap_to_native_injective, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L207-L216", [], "ToSKStrokeCap is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_stroke_cap_to_native_name_preserving, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L207-L216", [], "ToSKStrokeCap maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_stroke_cap_fallback_arm, .impl, "ShimSkiaSharp/SKStrokeCap", "src/Svg.Skia/SkiaModel.cs", "L207-L216", [], "Out-of-range raw SKStrokeCap values convert to Butt via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKStrokeCap

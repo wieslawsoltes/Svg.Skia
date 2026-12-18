@@ -9,16 +9,16 @@
       "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.concat_monoid"
     },
     {
-      "id": "shim.sk_matrix.equals_six_fields",
+      "id": "shim.sk_matrix.equals_nine_fields",
       "file": "src/ShimSkiaSharp/SKMatrix.cs",
-      "pattern": "return ScaleX == other\\.ScaleX &&\\s*SkewY == other\\.SkewY &&\\s*SkewX == other\\.SkewX &&\\s*ScaleY == other\\.ScaleY &&\\s*TransX == other\\.TransX &&\\s*TransY == other\\.TransY;",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.equals_ignores_perspective"
+      "pattern": "NormalizedPersp2\\.Equals\\(other\\.NormalizedPersp2\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.fixed_equals_sees_perspective"
     },
     {
-      "id": "shim.sk_matrix.additive_hash",
+      "id": "shim.sk_matrix.mixed_hash",
       "file": "src/ShimSkiaSharp/SKMatrix.cs",
-      "pattern": "return ScaleX\\.GetHashCode\\(\\) \\+ SkewY\\.GetHashCode\\(\\) \\+",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.hash_rotation_pair_collides"
+      "pattern": "return hash \\* 0x9E3779B1u;",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKMatrix.former_collisions_separated"
     },
     {
       "id": "shim.sk_matrix.invert_det_zero",
@@ -63,10 +63,10 @@
       "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.add_quad_bounds_sound_convex"
     },
     {
-      "id": "shim.sk_color_f.truncating_cast",
+      "id": "shim.sk_color_f.rounding_cast",
       "file": "src/ShimSkiaSharp/SKColorF.cs",
-      "pattern": "\\(byte\\)\\(color\\.Red \\* 255\\.0f\\)",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKColorF.trunc_vs_round_counterexample"
+      "pattern": "return \\(byte\\)\\(int\\)Math\\.Floor\\(channel \\* 255f \\+ 0\\.5f\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKColorF.to_byte_range"
     },
     {
       "id": "shim.editing.arc_scale_rewrite",
@@ -75,17 +75,17 @@
       "law": "SvgSkiaLean.Src.ShimSkiaSharp.ShimPictureEditing.axis_aligned_arc_exact"
     },
     {
-      "id": "shim.editing.replace_no_visited",
+      "id": "shim.editing.replace_visited_pictures",
       "file": "src/ShimSkiaSharp/Editing/SKPictureEditingExtensions.cs",
-      "pattern": "count \\+= ReplaceCommandsRecursive\\(nestedPicture, replace\\);",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions.replace_commands_double_applies_shared"
+      "pattern": "visitedPictures\\.Add\\(nestedPicture\\)\\)\\s*\\{\\s*count \\+= ReplaceCommandsRecursive\\(nestedPicture, replace, visitedPictures\\);",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions.walk_nodup"
     },
     {
-      "id": "skia.skia_model.blend_fallback_clear",
+      "id": "skia.skia_model.blend_fallback_src_over",
       "file": "src/Svg.Skia/SkiaModel.Part02.cs",
       "pattern": "SKBlendMode\\.Luminosity => SkiaSharp\\.SKBlendMode\\.Luminosity,\\s*_ => SkiaSharp\\.SKBlendMode\\.(\\w+)",
-      "expected": "Clear",
-      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode.s_k_blend_mode_fallback_is_destructive"
+      "expected": "SrcOver",
+      "law": "SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode.s_k_blend_mode_fallback_arm"
     },
     {
       "id": "skia.skia_model.set_matrix_concat_delta",

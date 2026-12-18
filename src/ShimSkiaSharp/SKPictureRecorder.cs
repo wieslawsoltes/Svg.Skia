@@ -20,8 +20,20 @@ public sealed class SKPictureRecorder : ICloneable, IDeepCloneable<SKPictureReco
         return RecordingCanvas;
     }
 
+    /// <summary>
+    /// Ends the recording. Saves that are still open are closed, so every recorded picture is
+    /// balanced, as Skia's recorder guarantees (#589).
+    /// </summary>
     public SKPicture EndRecording()
     {
+        if (RecordingCanvas is { } canvas)
+        {
+            while (canvas.OpenSaveCount > 0)
+            {
+                canvas.Restore();
+            }
+        }
+
         var picture = new SKPicture(CullRect, RecordingCanvas?.Commands);
 
         CullRect = SKRect.Empty;

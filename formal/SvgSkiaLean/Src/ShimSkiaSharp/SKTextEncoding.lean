@@ -80,8 +80,8 @@ def laws : List LawEntry := [
   ⟨``s_k_text_encoding_all_exhaustive, .impl, "ShimSkiaSharp/SKTextEncoding", "src/ShimSkiaSharp/SKTextEncoding.cs", "L5-L11", [], "SKTextEncoding constructor list is exhaustive."⟩,
   ⟨``s_k_text_encoding_values_distinct, .impl, "ShimSkiaSharp/SKTextEncoding", "src/ShimSkiaSharp/SKTextEncoding.cs", "L5-L11", [], "SKTextEncoding discriminants are pairwise distinct."⟩,
   ⟨``s_k_text_encoding_of_raw_value, .impl, "ShimSkiaSharp/SKTextEncoding", "src/ShimSkiaSharp/SKTextEncoding.cs", "L5-L11", [], "SKTextEncoding raw values round-trip."⟩,
-  ⟨``s_k_text_encoding_to_native_injective, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L238-L248", [], "ToSKTextEncoding is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_text_encoding_to_native_name_preserving, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L238-L248", [], "ToSKTextEncoding maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_text_encoding_fallback_arm, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L238-L248", [], "Out-of-range raw SKTextEncoding values convert to Utf8 via the fallback arm."⟩ ]
+  ⟨``s_k_text_encoding_to_native_injective, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L240-L250", [], "ToSKTextEncoding is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_text_encoding_to_native_name_preserving, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L240-L250", [], "ToSKTextEncoding maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_text_encoding_fallback_arm, .impl, "ShimSkiaSharp/SKTextEncoding", "src/Svg.Skia/SkiaModel.cs", "L240-L250", [], "Out-of-range raw SKTextEncoding values convert to Utf8 via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKTextEncoding

@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_stroke_join_all_exhaustive, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/ShimSkiaSharp/SKStrokeJoin.cs", "L5-L10", [], "SKStrokeJoin constructor list is exhaustive."⟩,
   ⟨``s_k_stroke_join_values_distinct, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/ShimSkiaSharp/SKStrokeJoin.cs", "L5-L10", [], "SKStrokeJoin discriminants are pairwise distinct."⟩,
   ⟨``s_k_stroke_join_of_raw_value, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/ShimSkiaSharp/SKStrokeJoin.cs", "L5-L10", [], "SKStrokeJoin raw values round-trip."⟩,
-  ⟨``s_k_stroke_join_to_native_injective, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L216-L225", [], "ToSKStrokeJoin is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_stroke_join_to_native_name_preserving, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L216-L225", [], "ToSKStrokeJoin maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_stroke_join_fallback_arm, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L216-L225", [], "Out-of-range raw SKStrokeJoin values convert to Miter via the fallback arm."⟩ ]
+  ⟨``s_k_stroke_join_to_native_injective, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L218-L227", [], "ToSKStrokeJoin is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_stroke_join_to_native_name_preserving, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L218-L227", [], "ToSKStrokeJoin maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_stroke_join_fallback_arm, .impl, "ShimSkiaSharp/SKStrokeJoin", "src/Svg.Skia/SkiaModel.cs", "L218-L227", [], "Out-of-range raw SKStrokeJoin values convert to Miter via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKStrokeJoin

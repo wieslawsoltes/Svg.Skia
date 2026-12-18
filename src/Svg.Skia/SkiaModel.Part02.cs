@@ -482,7 +482,7 @@ public partial class SkiaModel
             SKBlendMode.Saturation => SkiaSharp.SKBlendMode.Saturation,
             SKBlendMode.Color => SkiaSharp.SKBlendMode.Color,
             SKBlendMode.Luminosity => SkiaSharp.SKBlendMode.Luminosity,
-            _ => SkiaSharp.SKBlendMode.Clear
+            _ => SkiaSharp.SKBlendMode.SrcOver
         };
     }
 

@@ -24,6 +24,8 @@ public partial class SkiaModel
 
         public int SaveLayerDepth => _saveLayerDepth;
 
+        public int SaveDepth => _saveDepth;
+
         public void Save(bool isLayer)
         {
             _saveDepth++;

@@ -250,6 +250,15 @@ public static partial class SvgSceneRenderer
         return false;
     }
 
+    /// <summary>
+    /// The single predicate for the mask layer, used both to open it and to restore it (#620), so the
+    /// save/restore stream stays balanced even for a mask node without a mask paint.
+    /// </summary>
+    internal static bool OpensMaskLayer(SvgSceneNode node, bool enableMask)
+    {
+        return enableMask && node.MaskPaint is not null && node.MaskNode is not null;
+    }
+
     private static void RestoreNode(
         SKCanvas canvas,
         SvgSceneNode node,
@@ -280,7 +289,7 @@ public static partial class SvgSceneRenderer
             canvas.Restore();
         }
 
-        if (node.MaskNode is not null && enableMask)
+        if (OpensMaskLayer(node, enableMask))
         {
             canvas.Restore();
         }

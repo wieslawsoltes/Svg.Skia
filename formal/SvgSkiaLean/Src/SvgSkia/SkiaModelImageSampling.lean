@@ -92,7 +92,7 @@ def laws : List LawEntry :=
       ["painting.ImageRenderingProperty#4", "painting.ImageRenderingProperty#8",
        "conform.ConformingSVGViewers#8", "property.image-rendering", "filters.feImageElement#1"],
       "Raster images are always resampled with the Mitchell bicubic filter (quality over speed)."⟩,
-    ⟨``image_sampling_at_least_bilinear, .impl, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L325-L330",
+    ⟨``image_sampling_at_least_bilinear, .impl, s, "src/Svg.Skia/SkiaModel.Part04.cs", "L330-L335",
       ["painting.ImageRenderingProperty#1", "painting.ImageRenderingProperty#2",
        "painting.ImageRenderingProperty#3", "painting.ImageRenderingProperty#5",
        "conform.ConformingSVGViewers#21", "render.PaintingRasterImages#1"],

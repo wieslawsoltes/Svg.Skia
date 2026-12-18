@@ -8,7 +8,8 @@ import SvgSkiaLean.Backend.CanvasState
   `_saveCount`, `Restore` pops (ignored on an empty stack but still emitted).
 
   We prove the recorder's annotations agree with the reference replay semantics for *every*
-  call sequence (balanced or not), and that `EndRecording` does not close open saves.
+  call sequence (balanced or not). Fixed (#589): a restore without a save is ignored (as in Skia)
+  and `EndRecording` closes every open save, so every recorded picture is balanced.
 -/
 
 namespace SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas
@@ -40,7 +41,7 @@ def record {α : Type} (r : Rec α) : Api α → Rec α
   | .saveLayer o => ⟨r.total, r.total :: r.stack, r.saveCount + 1, r.cmds ++ [.saveLayer o]⟩
   | .restore =>
       match r.stack with
-      | [] => { r with cmds := r.cmds ++ [.restore] }
+      | [] => r
       | m :: ms => ⟨m, ms, r.saveCount - 1, r.cmds ++ [.restore]⟩
   | .setMatrix d =>
       let t := r.total.concat d
@@ -64,7 +65,7 @@ theorem inv_step {α : Type} (r : Rec α) (s : St α) (c : Api α) (h : Inv r s)
       cases hs : s.stack with
       | nil =>
           have : r.stack = [] := by simp [h2, hs]
-          simp [record, this, runList, step, hs, Inv, h1, h3]
+          simp [record, this, runList, hs, Inv, h1, h3]
       | cons f fs =>
           have : r.stack = f.mat :: fs.map Frame.mat := by simp [h2, hs]
           simp [record, this, runList, step, hs, Inv, h3]
@@ -101,9 +102,8 @@ theorem set_matrix_total_is_replayed_total {α : Type} (r : Rec α) (s : St α) 
     (record r (.setMatrix d)).total = (step s (.setMatrix d (r.total.concat d))).cur.mat := by
   simp [record, step, h.1]
 
-/-- `EndRecording` keeps commands verbatim: an unclosed `Save` yields an unbalanced picture
-    (Skia's native recorder would auto-restore). Combined with unguarded replay
-    (`Backend.CanvasState.inline_missing_restore_leaks_matrix`) this leaks state. -/
+/-- Witness: the recorded commands alone (before `EndRecording` closes them) leave one save open,
+    which before #589 ended up in the picture. -/
 theorem end_recording_keeps_open_saves :
     (recordAll (α := Unit) Rec.init [.save, .setMatrix (Mat.scale 2 2)]).cmds =
       [.save, .setMatrix (Mat.scale 2 2) (Mat.id.concat (Mat.scale 2 2))] ∧
@@ -115,20 +115,73 @@ theorem balanced_api_records_balanced_save {α : Type} (r : Rec α) :
     (recordAll r [.save, .restore]).cmds = r.cmds ++ [.save, .restore] := by
   simp [recordAll, record]
 
+/-- The command depth of a recording equals its open saves. -/
+theorem record_depth {α : Type} (r : Rec α) (c : Api α) (h : netDepth r.cmds = r.stack.length) :
+    netDepth (record r c).cmds = (record r c).stack.length := by
+  cases c with
+  | save => simp [record, net_depth_append, netDepth, h]
+  | saveLayer o => simp [record, net_depth_append, netDepth, h]
+  | restore =>
+      cases hs : r.stack with
+      | nil => simp [record, hs]; simpa [hs] using h
+      | cons m ms => simp [record, hs, net_depth_append, netDepth]; rw [hs] at h; simp at h; omega
+  | setMatrix d => simp [record, net_depth_append, netDepth, h]
+  | clip sh op => simp [record, net_depth_append, netDepth, h]
+  | draw sh a => simp [record, net_depth_append, netDepth, h]
+
+theorem record_all_depth {α : Type} (calls : List (Api α)) (r : Rec α) (h : netDepth r.cmds = r.stack.length) :
+    netDepth (recordAll r calls).cmds = (recordAll r calls).stack.length := by
+  induction calls generalizing r with
+  | nil => simpa [recordAll] using h
+  | cons c cs ih => exact ih (record r c) (record_depth r c h)
+
+/-- `EndRecording` (fixed #589): restore every open save. -/
+def endRecording {α : Type} (r : Rec α) : Rec α := recordAll r (List.replicate r.stack.length .restore)
+
+theorem close_all_empties {α : Type} (n : Nat) (r : Rec α) (h : r.stack.length = n) :
+    (recordAll r (List.replicate n .restore)).stack = [] := by
+  induction n generalizing r with
+  | zero => simpa [recordAll] using List.eq_nil_of_length_eq_zero h
+  | succ k ih =>
+    cases hs : r.stack with
+    | nil => rw [hs] at h; simp at h
+    | cons m ms =>
+      rw [List.replicate_succ]
+      simp only [recordAll, List.foldl_cons]
+      apply ih
+      simp [record, hs]; rw [hs] at h; simpa using h
+
+/-- Every picture the recorder returns is balanced, for every call sequence. -/
+theorem end_recording_balanced {α : Type} (calls : List (Api α)) :
+    netDepth (endRecording (recordAll Rec.init calls)).cmds = 0 := by
+  have h0 := record_all_depth calls Rec.init (by simp [Rec.init, netDepth])
+  have h1 := record_all_depth (List.replicate (recordAll Rec.init calls).stack.length .restore) _ h0
+  unfold endRecording
+  rw [h1, close_all_empties _ _ rfl]
+  rfl
+
+/-- A restore without a save records nothing. -/
+theorem unmatched_restore_ignored {α : Type} (r : Rec α) (h : r.stack = []) : record r .restore = r := by
+  simp [record, h]
+
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "ShimSkiaSharp/SKCanvas"
   let f := "src/ShimSkiaSharp/SKCanvas.cs"
-  [ ⟨``recorder_matches_replay, .impl, s, f, "L289-L346", ["render.RenderingOrder", "coords.NestedTransformations"],
+  [ ⟨``recorder_matches_replay, .impl, s, f, "L289-L353", ["render.RenderingOrder", "coords.NestedTransformations"],
       "Recorded TotalMatrix/stack/_saveCount agree with reference replay for every call sequence."⟩,
-    ⟨``inv_step, .impl, s, f, "L289-L346", ["render.RenderingOrder"],
+    ⟨``inv_step, .impl, s, f, "L289-L353", ["render.RenderingOrder"],
       "Single-call preservation of the recorder/replay simulation invariant."⟩,
-    ⟨``record_cmds_prefix, .impl, s, f, "L333-L346", [], "Recording only appends commands."⟩,
+    ⟨``record_cmds_prefix, .impl, s, f, "L335-L353", [], "Recording only appends commands."⟩,
     ⟨``set_matrix_total_is_replayed_total, .impl, s, f, "L289-L293", ["coords.EstablishingANewUserSpace"],
       "SetMatrixCanvasCommand.TotalMatrix equals the replayed total matrix."⟩,
-    ⟨``end_recording_keeps_open_saves, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L23-L31", [],
-      "DEFECT: EndRecording does not auto-close open saves (unbalanced pictures possible)."⟩,
-    ⟨``balanced_api_records_balanced_save, .impl, s, f, "L295-L331", [],
+    ⟨``end_recording_keeps_open_saves, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L27-L43", [],
+      "Witness: the recorded commands alone leave a save open (EndRecording kept it before #589)."⟩,
+    ⟨``end_recording_balanced, .impl, s, "src/ShimSkiaSharp/SKPictureRecorder.cs", "L27-L43", [],
+      "Fixed (#589): every recorded picture is balanced."⟩,
+    ⟨``unmatched_restore_ignored, .impl, s, f, "L319-L336", [],
+      "A restore without a save records nothing, as in Skia."⟩,
+    ⟨``balanced_api_records_balanced_save, .impl, s, f, "L295-L333", [],
       "Matched Save/Restore calls record a matched command pair."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas

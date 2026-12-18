@@ -18,8 +18,10 @@ public class SKPictureRecorderTests
         var picture = recorder.EndRecording();
         Assert.Equal(rect, picture.CullRect);
         Assert.NotNull(picture.Commands);
-        Assert.Single(picture.Commands);
+        // EndRecording closes the open save, so the picture is balanced (#589).
+        Assert.Equal(2, picture.Commands!.Count);
         Assert.IsType<SaveCanvasCommand>(picture.Commands![0]);
+        Assert.IsType<RestoreCanvasCommand>(picture.Commands![1]);
         Assert.Equal(SKRect.Empty, recorder.CullRect);
         Assert.Null(recorder.RecordingCanvas);
     }

@@ -59,18 +59,18 @@ re-run here.
 
 | # | Area | Finding | Lean law | Kind |
 |---|---|---|---|---|
-| F1 ✔ [#592](https://github.com/wieslawsoltes/Svg.Skia/issues/592) | ShimSkiaSharp/SKMatrix | `Equals`/`IsIdentity` ignore `Persp0..2` | `SKMatrix.equals_ignores_perspective` | bug |
-| F2 ✔ [#601](https://github.com/wieslawsoltes/Svg.Skia/issues/601) | ShimSkiaSharp/SKMatrix | additive `GetHashCode` collides for `rotate(θ)`/`rotate(-θ)`, `scale(a,b)`/`scale(b,a)` | `SKMatrix.hash_rotation_pair_collides` | perf |
-| F3 ✔ | ShimSkiaSharp/SKMatrix | `Equals` not reflexive for NaN components | `SKMatrix.equals_not_reflexive_with_nan` | bug |
-| F4 ✔ [#588](https://github.com/wieslawsoltes/Svg.Skia/issues/588) | Svg.Skia/SkiaModel | `Draw(SKPicture, SKCanvas)` / uncached nested `DrawPicture` replay without save/restoreToCount: extra `Restore` pops the host's save, open saves leak matrices; cached path is guarded | `CanvasState.inline_unbalanced_corrupts_host`, `…leaks_matrix` | bug |
-| F5 ✔ [#589](https://github.com/wieslawsoltes/Svg.Skia/issues/589) | ShimSkiaSharp/SKPictureRecorder | `EndRecording` keeps unclosed `Save`s | `SKCanvas.end_recording_keeps_open_saves` | bug |
+| F1 ✔ [#592](https://github.com/wieslawsoltes/Svg.Skia/issues/592) *fixed in this PR* | ShimSkiaSharp/SKMatrix | `Equals`/`IsIdentity` ignore `Persp0..2` | `SKMatrix.equals_ignores_perspective` | bug |
+| F2 ✔ [#601](https://github.com/wieslawsoltes/Svg.Skia/issues/601) *fixed in this PR* | ShimSkiaSharp/SKMatrix | additive `GetHashCode` collides for `rotate(θ)`/`rotate(-θ)`, `scale(a,b)`/`scale(b,a)` | `SKMatrix.hash_rotation_pair_collides` | perf |
+| F3 ✔ *fixed in this PR* | ShimSkiaSharp/SKMatrix | `Equals` not reflexive for NaN components | `SKMatrix.equals_not_reflexive_with_nan` | bug |
+| F4 ✔ [#588](https://github.com/wieslawsoltes/Svg.Skia/issues/588) *fixed in this PR* | Svg.Skia/SkiaModel | `Draw(SKPicture, SKCanvas)` / uncached nested `DrawPicture` replay without save/restoreToCount: extra `Restore` pops the host's save, open saves leak matrices; cached path is guarded | `CanvasState.inline_unbalanced_corrupts_host`, `…leaks_matrix` | bug |
+| F5 ✔ [#589](https://github.com/wieslawsoltes/Svg.Skia/issues/589) *fixed in this PR* | ShimSkiaSharp/SKPictureRecorder | `EndRecording` keeps unclosed `Save`s | `SKCanvas.end_recording_keeps_open_saves` | bug |
 | F6 ✔ [#583](https://github.com/wieslawsoltes/Svg.Skia/issues/583) | ShimSkiaSharp/SKPathBoundsHelper | rotated elliptical arc bounds wrong (only quarter angles tested) | `…arc_bounds_quarter_candidates_miss_rotated_extrema` | bug |
 | F7 ✔ [#584](https://github.com/wieslawsoltes/Svg.Skia/issues/584) | ShimSkiaSharp/SKPathBoundsHelper | negative arc radii bounded as a chord | `…arc_bounds_negative_radius_counterexample` | bug |
 | F8 ✔ [#585](https://github.com/wieslawsoltes/Svg.Skia/issues/585) | ShimSkiaSharp/SKPath | no-point paths return inverted `MaxValue/MinValue` bounds | `SKPath.no_point_path_returns_inverted_sentinel` | bug |
-| F9 ✔ [#593](https://github.com/wieslawsoltes/Svg.Skia/issues/593) | Svg.Skia/SkiaModel | out-of-range `SKBlendMode` → `Clear` | `SKBlendMode.s_k_blend_mode_fallback_is_destructive` | bug |
+| F9 ✔ [#593](https://github.com/wieslawsoltes/Svg.Skia/issues/593) *fixed in this PR* | Svg.Skia/SkiaModel | out-of-range `SKBlendMode` → `Clear` | `SKBlendMode.s_k_blend_mode_fallback_is_destructive` | bug |
 | F10 ✔ [#586](https://github.com/wieslawsoltes/Svg.Skia/issues/586) | ShimSkiaSharp/Editing | `SKPath.Transform` mangles rotated arcs under non-uniform scale (width 1.34 vs 20) | `…rotated_arc_nonuniform_scale_counterexample` | bug |
-| F11 ✔ [#590](https://github.com/wieslawsoltes/Svg.Skia/issues/590) | ShimSkiaSharp/Editing | `ReplaceCommands` visits shared nested pictures once per reference; exponential on DAGs | `…replace_commands_double_applies_shared`, `…exponential_on_shared_pictures` | bug + perf |
-| F12 ✔ [#594](https://github.com/wieslawsoltes/Svg.Skia/issues/594) | ShimSkiaSharp/SKColorF | `SKColorF → SKColor` truncates (0.5 → 127), no clamping | `SKColorF.trunc_vs_round_counterexample` | bug |
+| F11 ✔ [#590](https://github.com/wieslawsoltes/Svg.Skia/issues/590) *fixed in this PR* | ShimSkiaSharp/Editing | `ReplaceCommands` visits shared nested pictures once per reference; exponential on DAGs | `…replace_commands_double_applies_shared`, `…exponential_on_shared_pictures` | bug + perf |
+| F12 ✔ [#594](https://github.com/wieslawsoltes/Svg.Skia/issues/594) *fixed in this PR* | ShimSkiaSharp/SKColorF | `SKColorF → SKColor` truncates (0.5 → 127), no clamping | `SKColorF.trunc_vs_round_counterexample` | bug |
 | F13 ✔ [#595](https://github.com/wieslawsoltes/Svg.Skia/issues/595) *fixed in this PR* | Svg.Model/SvgGeometryService | negative `rx`/`ry` become positive (`Math.Abs`) instead of `auto` | `SvgGeometryService.negative_radius_counterexample` | bug |
 | F14 ✔ [#597](https://github.com/wieslawsoltes/Svg.Skia/issues/597) | Svg.Model/MaskingService | `clip: rect(10, 90, 90, 10)` → 0×0 but `rect(10 90 90 10)` → 80×80 | `MaskingService.clip_rect_separator_dependent` | bug |
 | F15 ✔ [#596](https://github.com/wieslawsoltes/Svg.Skia/issues/596) | Svg.Model/PathingService + SVG lib | `<rect rx="0" ry="5">` rounded (5,5) instead of square | `PathingService.explicit_zero_radius_rounded` | bug |
@@ -82,14 +82,14 @@ re-run here.
 | F21 [#608](https://github.com/wieslawsoltes/Svg.Skia/issues/608) | Svg.Skia/SKPictureExtensions | `ToBitmap`/`ToImage` upscales bypass the raster budget | `SKPictureExtensions.upscale_raster_unbounded` | memory |
 | F22 ✔ [#598](https://github.com/wieslawsoltes/Svg.Skia/issues/598) *fixed in this PR* | Svg.Custom/ExCssQuery | 4-bit specificity packing: 16 classes beat an id | `ExCssQuery.specificity_class_overflow_equals_id` | bug |
 | F23 ✔ [#599](https://github.com/wieslawsoltes/Svg.Skia/issues/599) *fixed in this PR* | Svg.Custom/ExSvgElementOps | `:nth-child`: `2n` → child 1 only, `2n+1` → children 2,4, `-n+2` → none | `ExSvgElementOps.nth_child_misses_tail` | bug |
-| F24 ✔ [#591](https://github.com/wieslawsoltes/Svg.Skia/issues/591) | ShimSkiaSharp/SKPath | `AddPolyPathCommand.ToString()` stack overflow (`Points => this`) | `SKPathPolyCommand.inline_poly_tostring_never_terminates` | bug (crash) |
+| F24 ✔ [#591](https://github.com/wieslawsoltes/Svg.Skia/issues/591) *fixed in this PR* | ShimSkiaSharp/SKPath | `AddPolyPathCommand.ToString()` stack overflow (`Points => this`) | `SKPathPolyCommand.inline_poly_tostring_never_terminates` | bug (crash) |
 | F25 [#602](https://github.com/wieslawsoltes/Svg.Skia/issues/602) | Svg.Skia/SkiaModel.Caching | every native-cache lookup re-hashes full content; 32-bit revisions admit constructed collisions | `RevisionHashing.repeated_lookup_cost`, `…revision_collision_constructible` | perf |
 | F26 [#587](https://github.com/wieslawsoltes/Svg.Skia/issues/587) | Svg.SceneGraph/SvgSceneNodeBoundsService | paint bounds inflated by w/2 miss miter tips | `…half_width_inflation_misses_miter` | bug |
 | F27 [#603](https://github.com/wieslawsoltes/Svg.Skia/issues/603) | Svg.Skia caches | clear-all eviction discards the hot set | `BoundedCaches.overflow_discards_working_set` | perf |
 | F28 [#609](https://github.com/wieslawsoltes/Svg.Skia/issues/609) | Svg.Custom/SvgDocumentLoadOptions | external resources enabled by default (non-secure mode) | `SvgExternalResourceResolver.default_options_allow_everything` | security posture |
 | F29 [#604](https://github.com/wieslawsoltes/Svg.Skia/issues/604) | Svg.Custom/SvgElementAddress | address creation via `IndexOf` is quadratic in sibling count | `SvgElementAddress.create_all_children_quadratic` | perf |
 | F30 [#605](https://github.com/wieslawsoltes/Svg.Skia/issues/605) | Svg.Skia/AnimationLayers | depth sort recomputes O(depth) walks per comparison | `SKSvgAnimationLayers.depth_comparator_cost` | perf |
-| F31 [#620](https://github.com/wieslawsoltes/Svg.Skia/issues/620) | Svg.SceneGraph/SvgSceneRenderer | `RestoreNode` pops the mask layer under a weaker condition than the save uses; balance relies on an unstated `MaskNode → MaskPaint` invariant | `SvgSceneRendererBracketing.mask_condition_mismatch_unbalances` | hardening |
+| F31 [#620](https://github.com/wieslawsoltes/Svg.Skia/issues/620) *fixed in this PR* | Svg.SceneGraph/SvgSceneRenderer | `RestoreNode` pops the mask layer under a weaker condition than the save uses; balance relies on an unstated `MaskNode → MaskPaint` invariant | `SvgSceneRendererBracketing.mask_condition_mismatch_unbalances` | hardening |
 
 ### Statement-level findings (reproduced at runtime, all under epic #642; rows marked *fixed* are resolved by this PR)
 
@@ -415,3 +415,12 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - #607: WOFF decoding sums the declared table lengths in `long` and rejects fonts above `MaxWoffSfntLength` (64 MiB) before inflating anything; inflation reads exactly the declared length. `checked_size_bound` and `checked_size_fits_int` prove the cap and that every accepted size fits an `int`.
   - #608: `ToBitmap`/`ToImage` reject rasters above `MaxRasterPixels` (2²⁸ pixels, 1 GiB of RGBA8) for every scale (`accepted_raster_within_budget`).
   - #609: a document with a non-file base URI never reads local `file:` resources, under any policy (`remote_document_never_reads_files`); `SvgDocumentLoadOptions.ForUntrustedContent()` gives secure static processing with only same-document and `data:` resources. The default stays `Enabled` for compatibility and is documented.
+- **Canvas state and core types (#614, #615, #616).**
+  - #588: picture playback in `SkiaModel` wraps the recorded commands in a save and restores to that floor, so an extra `Restore` or a leaked matrix in a picture can no longer change the host canvas (`guarded_playback_preserves_host`).
+  - #589: `SKPictureRecorder.EndRecording` closes every open save, and `SKCanvas.Restore` on an empty stack records nothing (`end_recording_balanced`, `unmatched_restore_ignored`).
+  - #590: picture editing visits each shared picture once, so shared sub-pictures are edited once and enumeration is linear (`walk_nodup`).
+  - #591: `AddPolyPathCommand.ToString` prints its points by value instead of recursing (`fixed_print_terminates`).
+  - #592, #601: `SKMatrix.Equals` compares all nine elements (perspective included) and `GetHashCode` mixes every element with a rotate-xor-multiply step, so the old sign-flip collisions are separated (`fixed_equals_sees_perspective`, `former_collisions_separated`, `hash_consistent`).
+  - #593: an unknown blend mode maps to `SrcOver`, not a destructive mode (`s_k_blend_mode_fallback_arm`).
+  - #594: `SKColorF` → `SKColor` rounds to nearest (`to_byte_nearest`), so 0.5 maps to 128.
+  - #620: a mask node without a mask paint no longer restores a layer it never opened (`mask_node_without_paint_balanced`).
