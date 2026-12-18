@@ -265,13 +265,14 @@ internal sealed partial class SvgComputedStyleMetadata
         {
             value = value.Substring(0, value.Length - 3);
         }
+        else if (value.EndsWith("grad", StringComparison.OrdinalIgnoreCase))
+        {
+            // "grad" must be tested before "rad": "10grad" also ends with "rad".
+            value = value.Substring(0, value.Length - 4);
+        }
         else if (value.EndsWith("rad", StringComparison.OrdinalIgnoreCase))
         {
             value = value.Substring(0, value.Length - 3);
-        }
-        else if (value.EndsWith("grad", StringComparison.OrdinalIgnoreCase))
-        {
-            value = value.Substring(0, value.Length - 4);
         }
         else if (value.EndsWith("turn", StringComparison.OrdinalIgnoreCase))
         {

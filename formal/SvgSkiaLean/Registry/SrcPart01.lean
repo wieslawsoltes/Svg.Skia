@@ -107,6 +107,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -362,6 +362,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCascadedStyleFeatureFlags.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

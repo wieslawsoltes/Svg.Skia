@@ -6327,8 +6327,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/SvgComputedStyle.Part01.cs": {
-      "sha256": "3eac178bdd97ae2343a1e849434d3f4e715e235d28a2a6fe7b87edfd39705df0",
-      "lines": 578,
+      "sha256": "11ecdf1d2970327ce6f3a6960d704d6e93fd399585942037fd12809cd01cb9e5",
+      "lines": 579,
       "methods": [
         {
           "name": "SvgComputedStyleMetadata.IsValidSvgUnit",
@@ -6399,73 +6399,73 @@
         {
           "name": "SvgComputedStyleMetadata.IsValidCssFilterAngleArgument",
           "start": 251,
-          "end": 283,
+          "end": 284,
           "decisions": 8
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssDropShadowFilter",
-          "start": 285,
-          "end": 318,
+          "start": 286,
+          "end": 319,
           "decisions": 6
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssFilterColorArgument",
-          "start": 320,
-          "end": 339,
+          "start": 321,
+          "end": 340,
           "decisions": 3
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssHexColorWithAlpha",
-          "start": 341,
-          "end": 362,
+          "start": 342,
+          "end": 363,
           "decisions": 5
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssFunctionalColorArgument",
-          "start": 364,
-          "end": 368,
+          "start": 365,
+          "end": 369,
           "decisions": 1
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssRgbColorFunction",
-          "start": 370,
-          "end": 383,
+          "start": 371,
+          "end": 384,
           "decisions": 6
         },
         {
           "name": "SvgComputedStyleMetadata.IsValidCssHslColorFunction",
-          "start": 385,
-          "end": 398,
+          "start": 386,
+          "end": 399,
           "decisions": 6
         },
         {
           "name": "SvgComputedStyleMetadata.TryGetCssFunctionContent",
-          "start": 400,
-          "end": 420,
+          "start": 401,
+          "end": 421,
           "decisions": 5
         },
         {
           "name": "SvgComputedStyleMetadata.TryFindCssFunctionEnd",
-          "start": 422,
-          "end": 478,
+          "start": 423,
+          "end": 479,
           "decisions": 11
         },
         {
           "name": "SvgComputedStyleMetadata.TrySplitCssColorComponents",
-          "start": 480,
-          "end": 521,
+          "start": 481,
+          "end": 522,
           "decisions": 9
         },
         {
           "name": "SvgComputedStyleMetadata.AddFirstThree",
-          "start": 523,
-          "end": 528,
+          "start": 524,
+          "end": 529,
           "decisions": 0
         },
         {
           "name": "SvgComputedStyleMetadata.SplitTopLevelCssArguments",
-          "start": 530,
-          "end": 576,
+          "start": 531,
+          "end": 577,
           "decisions": 10
         }
       ]
