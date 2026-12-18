@@ -78,6 +78,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTransformValues
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationErrorScope
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationFrameDiff
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect
-import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -333,6 +333,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTiming.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerTransformValues.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationErrorScope.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationFrameDiff.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceRequiredExtensions.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceResourceOrigins.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsOrigins.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws,
-  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws
+  SvgSkiaLean.Src.SvgModel.Services.TransformsServiceImageRect.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

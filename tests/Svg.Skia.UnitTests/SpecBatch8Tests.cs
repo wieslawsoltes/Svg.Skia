@@ -113,4 +113,53 @@ public class SpecBatch8Tests
         Assert.InRange(maxX, chromeGreenBounds[2] - 1, chromeGreenBounds[2] + 1);
         Assert.InRange(maxY, chromeGreenBounds[3] - 1, chromeGreenBounds[3] + 1);
     }
+
+    // implnote.ErrorProcessing#3 (#636): Chrome keeps animations running after an element in
+    // error (the set still turns the rect green); so does Svg.Skia.
+    [Fact]
+    public void AnimationsKeepRunningAfterAnErroneousElement()
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg("""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <rect width="-10" height="10" fill="red"/>
+              <rect width="50" height="50" fill="red"><set attributeName="fill" to="lime" dur="100s"/></rect>
+            </svg>
+            """);
+        svg.SetAnimationTime(TimeSpan.FromSeconds(1));
+        using var bitmap = new SKBitmap(100, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        Assert.Equal(SKColors.Lime, bitmap.GetPixel(25, 25));
+    }
+
+    // animate.TargetAttributes#1 (#623): Chrome resolves a prefixed attributeName against the
+    // namespace declarations in scope of the animation element (bar: declared only there), and the
+    // set applies; Svg.Skia does the same.
+    [Fact]
+    public void PrefixedAttributeName_ResolvesInAnimationScope()
+    {
+        const string lime = "data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22>&lt;rect width=%2210%22 height=%2210%22 fill=%22lime%22/>&lt;/svg>";
+        const string red = "data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2210%22 height=%2210%22>&lt;rect width=%2210%22 height=%2210%22 fill=%22red%22/>&lt;/svg>";
+        using var svg = new SKSvg();
+        svg.FromSvg($"""
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">
+              <g xmlns:foo="http://www.w3.org/1999/xlink"><image id="i" width="50" height="50" xlink:href="{red}"/></g>
+              <set xmlns:bar="http://www.w3.org/1999/xlink" xlink:href="#i" attributeName="bar:href" to="{lime}" dur="100s"/>
+            </svg>
+            """);
+        svg.SetAnimationTime(TimeSpan.FromSeconds(1));
+        using var bitmap = new SKBitmap(100, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        Assert.Equal(SKColors.Lime, bitmap.GetPixel(25, 25));
+    }
 }
