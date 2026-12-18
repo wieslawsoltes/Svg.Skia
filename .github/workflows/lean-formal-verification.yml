@@ -14,7 +14,7 @@ on:
       - 'src/Svg.Skia/**'
       - 'src/Svg.CodeGen.Skia/**'
       - 'tests/Svg.Skia.UnitTests/Formal/**'
-      - 'externals/LeanTesting'
+      - '.config/dotnet-tools.json'
       - 'leantesting.json'
       - '.github/workflows/lean-formal-verification.yml'
   push:
@@ -22,7 +22,7 @@ on:
     paths:
       - 'formal/**'
       - 'src/**'
-      - 'externals/LeanTesting'
+      - '.config/dotnet-tools.json'
       - 'leantesting.json'
       - '.github/workflows/lean-formal-verification.yml'
 
@@ -82,9 +82,10 @@ jobs:
           dotnet-version: 10.0.x
       - name: C# <-> Lean conformance replay
         run: dotnet test tests/Svg.Skia.UnitTests/Svg.Skia.UnitTests.csproj -c Release -f net10.0 --filter "FullyQualifiedName~LeanConformance"
-      - name: LeanTesting gate (shared Roslyn tooling from externals/LeanTesting)
+      - name: LeanTesting gate (Soltes.LeanTesting.Tool from NuGet)
         run: |
-          LT="dotnet run --project externals/LeanTesting/src/LeanTesting.Tool -c Release -f net10.0 --"
+          dotnet tool restore
+          LT="dotnet leantesting"
           $LT inventory
           git diff --exit-code -- formal/method_inventory.json
           $LT verify --github

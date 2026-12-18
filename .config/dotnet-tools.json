@@ -8,6 +8,13 @@
         "lunet"
       ],
       "rollForward": false
+    },
+    "soltes.leantesting.tool": {
+      "version": "0.1.0",
+      "commands": [
+        "leantesting"
+      ],
+      "rollForward": false
     }
   }
 }
