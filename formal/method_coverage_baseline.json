@@ -22,6 +22,7 @@
   "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs",
   "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs",
   "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.cs",
+  "src/Svg.Skia/SKSvg.Model.cs",
   "src/Svg.Skia/SKSvgSettings.cs"
  ],
  "minimum": {
@@ -102,7 +103,7 @@
   "src/Svg.SceneGraph/SvgSceneTextCompiler.PreparedText.cs": 15,
   "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs": 48,
   "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.cs": 68,
-  "src/Svg.SceneGraph/SvgSceneTextCompiler.cs": 594,
+  "src/Svg.SceneGraph/SvgSceneTextCompiler.cs": 645,
   "src/Svg.SceneGraph/SvgSharedTextLayoutEngine.cs": 1,
   "src/Svg.SceneGraph/SvgTextBaselineResolver.cs": 1,
   "src/Svg.SceneGraph/SvgTextBidiResolver.cs": 7,
@@ -115,7 +116,7 @@
   "src/Svg.Skia/SKPictureExtensions.cs": 4,
   "src/Svg.Skia/SKSvg.AnimationLayers.cs": 6,
   "src/Svg.Skia/SKSvg.Interaction.cs": 1,
-  "src/Svg.Skia/SKSvg.Model.cs": 11,
+  "src/Svg.Skia/SKSvg.Model.cs": 104,
   "src/Svg.Skia/SKSvg.NativeComposition.cs": 2,
   "src/Svg.Skia/SKSvg.SceneGraph.cs": 1,
   "src/Svg.Skia/SKSvg.ViewerRuntime.cs": 4,
