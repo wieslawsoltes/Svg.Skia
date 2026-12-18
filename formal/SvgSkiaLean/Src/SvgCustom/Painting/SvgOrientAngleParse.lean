@@ -68,19 +68,19 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/SvgOrientConverter"
   let file := "src/Svg.Custom/Painting/SvgOrientConverter.cs"
-  [ ⟨``grad_suffix, .impl, s, file, "L43-L68", ["types.BasicDataTypes#3", "types.BasicDataTypes#4"],
+  [ ⟨``grad_suffix, .impl, s, file, "L43-L79", ["types.BasicDataTypes#3", "types.BasicDataTypes#4"],
       "TryParseAngle tests grad before rad, so gradians are never misread as radians."⟩,
-    ⟨``deg_suffix, .impl, s, file, "L43-L68", ["types.BasicDataTypes#3"],
+    ⟨``deg_suffix, .impl, s, file, "L43-L79", ["types.BasicDataTypes#3"],
       "A deg suffix is stripped and the number is read in degrees."⟩,
-    ⟨``turn_suffix, .impl, s, file, "L43-L68", ["types.BasicDataTypes"],
+    ⟨``turn_suffix, .impl, s, file, "L43-L79", ["types.BasicDataTypes"],
       "A turn suffix is stripped (CSS Values 3 extension)."⟩,
-    ⟨``unitless_is_degrees, .impl, s, file, "L68-L76", ["types.BasicDataTypes#4"],
+    ⟨``unitless_is_degrees, .impl, s, file, "L79-L87", ["types.BasicDataTypes#4"],
       "A unit-less angle is in degrees."⟩,
-    ⟨``unit_conversions, .impl, s, file, "L43-L76", ["types.BasicDataTypes#3", "attribute.orient"],
+    ⟨``unit_conversions, .impl, s, file, "L43-L87", ["types.BasicDataTypes#3", "attribute.orient"],
       "Angle units convert to degrees: 100grad = 0.25turn = 90deg."⟩,
-    ⟨``to_degrees_linear, .impl, s, file, "L68-L76", ["types.BasicDataTypes"],
+    ⟨``to_degrees_linear, .impl, s, file, "L79-L87", ["types.BasicDataTypes"],
       "Unit conversion to degrees is linear."⟩,
-    ⟨``upper_case_unit_not_recognised, .impl, s, file, "L43-L68", ["types.BasicDataTypes#4"],
+    ⟨``upper_case_unit_not_recognised, .impl, s, file, "L43-L79", ["types.BasicDataTypes#4"],
       "Unit identifiers must be lower case; 45DEG is rejected."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse

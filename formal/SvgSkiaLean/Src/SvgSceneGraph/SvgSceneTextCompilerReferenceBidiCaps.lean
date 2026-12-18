@@ -205,16 +205,16 @@ def laws : List LawEntry :=
     ⟨``resolve_neutral_rules, .impl, s, f, "L227-L276", bidi ++ ["text.RelationshipWithBiDirectionality"], "Neutrals take the surrounding or base direction."⟩,
     ⟨``rtl_hebrew_arabic, .impl, s, f, "L283-L294", bidi, "Hebrew and Arabic code points are right-to-left."⟩,
     ⟨``ltr_ascii, .impl, s, f, "L296-L305", bidi, "ASCII letters and digits are left-to-right."⟩,
-    ⟨``inherited_css_first, .impl, s, f, "L307-L325", [], "Inherited text attributes prefer the cascaded value."⟩,
-    ⟨``stable_upper_length, .impl, s, f, "L327-L333", ["property.font-variant"], "Small-caps upper-casing keeps code point counts."⟩,
-    ⟨``transform_null, .impl, s, f, "L335-L349", [], "ApplyTransformation keeps null."⟩,
-    ⟨``small_caps_upper_text, .impl, s, f, "L351-L368", ["property.font-variant"], "Upper-case text needs no synthetic small caps."⟩,
-    ⟨``fallback_size_reduced, .impl, s, f, "L370-L399", ["property.font-variant"], "Synthetic small caps use 0.75 of the size."⟩,
-    ⟨``caps_draw_end_anchor, .impl, s, f, "L401-L428", ["property.text-anchor", "property.font-variant"], "End-anchored small caps end at the anchor."⟩,
-    ⟨``caps_cursor_total, .impl, s, f, "L430-L444", ["property.font-variant"], "The small-caps advance is the sum of the code point advances."⟩,
-    ⟨``caps_bounds_start, .impl, s, f, "L446-L475", ["property.font-variant"], "Start-anchored small-caps bounds start at the anchor."⟩,
-    ⟨``non_baseline_shift_vectors, .impl, s, f, "L482-L487", ["property.baseline-shift"], "baseline-shift: baseline is no shift."⟩,
-    ⟨``dominant_offset_alphabetic, .impl, s, f, "L494-L518", ["property.dominant-baseline"], "The alphabetic baseline has offset 0."⟩,
-    ⟨``baseline_id_alignment, .impl, s, f, "L520-L541", ["property.alignment-baseline"], "alignment-baseline wins over dominant-baseline."⟩ ]
+    ⟨``inherited_css_first, .impl, s, f, "L307-L340", [], "Inherited text attributes prefer the cascaded value."⟩,
+    ⟨``stable_upper_length, .impl, s, f, "L342-L348", ["property.font-variant"], "Small-caps upper-casing keeps code point counts."⟩,
+    ⟨``transform_null, .impl, s, f, "L350-L364", [], "ApplyTransformation keeps null."⟩,
+    ⟨``small_caps_upper_text, .impl, s, f, "L366-L383", ["property.font-variant"], "Upper-case text needs no synthetic small caps."⟩,
+    ⟨``fallback_size_reduced, .impl, s, f, "L385-L414", ["property.font-variant"], "Synthetic small caps use 0.75 of the size."⟩,
+    ⟨``caps_draw_end_anchor, .impl, s, f, "L416-L443", ["property.text-anchor", "property.font-variant"], "End-anchored small caps end at the anchor."⟩,
+    ⟨``caps_cursor_total, .impl, s, f, "L445-L459", ["property.font-variant"], "The small-caps advance is the sum of the code point advances."⟩,
+    ⟨``caps_bounds_start, .impl, s, f, "L461-L490", ["property.font-variant"], "Start-anchored small-caps bounds start at the anchor."⟩,
+    ⟨``non_baseline_shift_vectors, .impl, s, f, "L497-L502", ["property.baseline-shift"], "baseline-shift: baseline is no shift."⟩,
+    ⟨``dominant_offset_alphabetic, .impl, s, f, "L509-L533", ["property.dominant-baseline"], "The alphabetic baseline has offset 0."⟩,
+    ⟨``baseline_id_alignment, .impl, s, f, "L535-L556", ["property.alignment-baseline"], "alignment-baseline wins over dominant-baseline."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceBidiCaps

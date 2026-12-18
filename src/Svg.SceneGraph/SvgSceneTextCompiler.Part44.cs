@@ -306,21 +306,36 @@ internal static partial class SvgSceneTextCompiler
 
     private static string? GetInheritedTextAttribute(SvgTextBase svgTextBase, string attributeName)
     {
+        return GetInheritedTextAttribute(svgTextBase, attributeName, out _);
+    }
+
+    /// <summary>
+    /// Returns the nearest cascaded or presentation-attribute value; <paramref name="fromStyleSheet"/>
+    /// is true when it comes from a style sheet or 'style' attribute, whose CSS syntax rules differ
+    /// from attribute syntax (for example case-insensitive units).
+    /// </summary>
+    private static string? GetInheritedTextAttribute(SvgTextBase svgTextBase, string attributeName, out bool fromStyleSheet)
+    {
         for (SvgElement? current = svgTextBase; current is not null; current = current.Parent)
         {
             if (current.TryGetOwnCascadedStyleValue(attributeName, out var cascadedValue) &&
                 !string.IsNullOrWhiteSpace(cascadedValue))
             {
+                // The highest cascaded value is a CSS declaration whenever one exists.
+                fromStyleSheet = current.TryGetOwnCascadedCssDeclarationValue(attributeName, out var cssValue) &&
+                                 string.Equals(cssValue, cascadedValue, StringComparison.Ordinal);
                 return cascadedValue;
             }
 
             if (current.TryGetAttribute(attributeName, out var value) &&
                 !string.IsNullOrWhiteSpace(value))
             {
+                fromStyleSheet = false;
                 return value;
             }
         }
 
+        fromStyleSheet = false;
         return null;
     }
 

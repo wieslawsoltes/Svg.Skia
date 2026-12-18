@@ -42,24 +42,35 @@ namespace Svg.DataTypes
         /// </summary>
         internal static bool TryParseAngle(string text, out float degrees)
         {
+            return TryParseAngle(text, ignoreUnitCase: false, out degrees);
+        }
+
+        /// <summary>
+        /// Parses an SVG &lt;angle&gt; to degrees. SVG 1.1 4.2 (types.BasicDataTypes#1): in a style
+        /// sheet or a 'style' attribute the unit identifiers are case-insensitive (CSS2); in an
+        /// attribute they are lower-case only (types.BasicDataTypes#4).
+        /// </summary>
+        internal static bool TryParseAngle(string text, bool ignoreUnitCase, out float degrees)
+        {
             degrees = 0f;
+            var comparison = ignoreUnitCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
             var unitScale = 1d;
             var number = text;
-            if (text.EndsWith("grad", StringComparison.Ordinal))
+            if (text.EndsWith("grad", comparison))
             {
                 unitScale = 0.9d;
                 number = text.Substring(0, text.Length - 4);
             }
-            else if (text.EndsWith("deg", StringComparison.Ordinal))
+            else if (text.EndsWith("deg", comparison))
             {
                 number = text.Substring(0, text.Length - 3);
             }
-            else if (text.EndsWith("rad", StringComparison.Ordinal))
+            else if (text.EndsWith("rad", comparison))
             {
                 unitScale = 180d / Math.PI;
                 number = text.Substring(0, text.Length - 3);
             }
-            else if (text.EndsWith("turn", StringComparison.Ordinal))
+            else if (text.EndsWith("turn", comparison))
             {
                 unitScale = 360d;
                 number = text.Substring(0, text.Length - 4);

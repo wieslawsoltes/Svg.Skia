@@ -147,19 +147,19 @@ def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
   let f := "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs"
   let go := ["property.glyph-orientation-vertical", "text.GlyphOrientation"]
-  [ ⟨``vertical_rotation_offset, .impl, s, f, "L21-L42", go, "Sideways vertical glyphs are rotated 90° further than upright ones."⟩,
-    ⟨``latin_not_upright, .impl, s, f, "L55-L82", go, "Latin code points are set sideways in vertical text by default."⟩,
-    ⟨``segs_text, .impl, s, f, "L89-L210", ["property.writing-mode"], "Vertical run segmentation keeps every code point in order."⟩,
-    ⟨``flush_empty, .impl, s, f, "L123-L132", [], "Flushing an empty segment emits nothing."⟩,
-    ⟨``total_advance_cons, .impl, s, f, "L212-L266", ["property.writing-mode"], "Drawing vertical placements returns the summed advance."⟩,
-    ⟨``total_advance_path, .impl, s, f, "L268-L316", ["property.writing-mode"], "Vertical placement paths return the summed advance."⟩,
-    ⟨``positioned_advance_priority, .impl, s, f, "L330-L381", [], "Positioned runs prefer SVG font, then typeface spans, then measurement."⟩,
-    ⟨``svg_font_layouts_need_entries, .impl, s, f, "L383-L406", ["element.font"], "Without SVG font entries no positioned layout exists."⟩,
-    ⟨``fallback_draws_each, .impl, s, f, "L408-L428", [], "The positioned fallback draws each code point."⟩,
-    ⟨``cluster_groups_sum, .impl, s, f, "L430-L483", ["attribute.rotate"], "Rotated shaped runs draw every glyph exactly once, by cluster."⟩,
-    ⟨``directed_rejects_mixed_cursive, .impl, s, f, "L485-L537", ["property.direction"], "Mixed-direction cursive text is not shaped as one directed run."⟩,
-    ⟨``placements_advance_simple, .impl, s, f, "L539-L591", [], "DrawCodepointPlacements prefers the simple ASCII path."⟩,
-    ⟨``upright_vectors, .impl, s, f, "L55-L82", go, "CJK and full-width code points are upright."⟩,
-    ⟨``last_advance_append, .impl, s, f, "L330-L381", [], "Positioned runs report the last code point's advance."⟩ ]
+  [ ⟨``vertical_rotation_offset, .impl, s, f, "L21-L43", go, "Sideways vertical glyphs are rotated 90° further than upright ones."⟩,
+    ⟨``latin_not_upright, .impl, s, f, "L56-L83", go, "Latin code points are set sideways in vertical text by default."⟩,
+    ⟨``segs_text, .impl, s, f, "L90-L211", ["property.writing-mode"], "Vertical run segmentation keeps every code point in order."⟩,
+    ⟨``flush_empty, .impl, s, f, "L124-L133", [], "Flushing an empty segment emits nothing."⟩,
+    ⟨``total_advance_cons, .impl, s, f, "L213-L267", ["property.writing-mode"], "Drawing vertical placements returns the summed advance."⟩,
+    ⟨``total_advance_path, .impl, s, f, "L269-L317", ["property.writing-mode"], "Vertical placement paths return the summed advance."⟩,
+    ⟨``positioned_advance_priority, .impl, s, f, "L331-L382", [], "Positioned runs prefer SVG font, then typeface spans, then measurement."⟩,
+    ⟨``svg_font_layouts_need_entries, .impl, s, f, "L384-L407", ["element.font"], "Without SVG font entries no positioned layout exists."⟩,
+    ⟨``fallback_draws_each, .impl, s, f, "L409-L429", [], "The positioned fallback draws each code point."⟩,
+    ⟨``cluster_groups_sum, .impl, s, f, "L431-L484", ["attribute.rotate"], "Rotated shaped runs draw every glyph exactly once, by cluster."⟩,
+    ⟨``directed_rejects_mixed_cursive, .impl, s, f, "L486-L538", ["property.direction"], "Mixed-direction cursive text is not shaped as one directed run."⟩,
+    ⟨``placements_advance_simple, .impl, s, f, "L540-L592", [], "DrawCodepointPlacements prefers the simple ASCII path."⟩,
+    ⟨``upright_vectors, .impl, s, f, "L56-L83", go, "CJK and full-width code points are upright."⟩,
+    ⟨``last_advance_append, .impl, s, f, "L331-L382", [], "Positioned runs report the last code point's advance."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerVerticalRuns

@@ -10190,8 +10190,8 @@
       ]
     },
     "src/Svg.Custom/Painting/SvgOrientConverter.cs": {
-      "sha256": "a563b0e618a6619891df8585239fd3df2e458c96c777f8c328f8ae56cff45b34",
-      "lines": 101,
+      "sha256": "6ad771503219317068b9ef86d0118aab1ed71b7934d91593b32a76d260139de6",
+      "lines": 112,
       "methods": [
         {
           "name": "SvgOrientConverter.ConvertFrom",
@@ -10202,25 +10202,31 @@
         {
           "name": "SvgOrientConverter.TryParseAngle",
           "start": 43,
-          "end": 77,
-          "decisions": 9
+          "end": 46,
+          "decisions": 0
+        },
+        {
+          "name": "SvgOrientConverter.TryParseAngle",
+          "start": 53,
+          "end": 88,
+          "decisions": 10
         },
         {
           "name": "SvgOrientConverter.CanConvertFrom",
-          "start": 79,
-          "end": 85,
+          "start": 90,
+          "end": 96,
           "decisions": 1
         },
         {
           "name": "SvgOrientConverter.CanConvertTo",
-          "start": 87,
-          "end": 93,
+          "start": 98,
+          "end": 104,
           "decisions": 1
         },
         {
           "name": "SvgOrientConverter.ConvertTo",
-          "start": 95,
-          "end": 98,
+          "start": 106,
+          "end": 109,
           "decisions": 0
         }
       ]
@@ -21469,97 +21475,97 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs": {
-      "sha256": "aff9f6f2be941e237be7043a96da48549ef21a41b204cd472b02a0dc95fd6a4c",
-      "lines": 593,
+      "sha256": "3a927f6ff2b809a2d784aeee2481b402ec79c74697fa4269d7193eaebf3e6ba0",
+      "lines": 594,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.GetVerticalGlyphRotationDegrees",
           "start": 21,
-          "end": 42,
+          "end": 43,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.RoundGlyphOrientation",
-          "start": 48,
-          "end": 53,
+          "start": 49,
+          "end": 54,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.IsUprightVerticalCodepoint",
-          "start": 55,
-          "end": 82,
+          "start": 56,
+          "end": 83,
           "decisions": 17
         },
         {
           "name": "SvgSceneTextCompiler.NearlyEquals",
-          "start": 84,
-          "end": 87,
+          "start": 85,
+          "end": 88,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateVerticalTextRunPlacements",
-          "start": 89,
-          "end": 210,
+          "start": 90,
+          "end": 211,
           "decisions": 16
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateVerticalTextRunPlacements.FlushSegment",
-          "start": 123,
-          "end": 132,
+          "start": 124,
+          "end": 133,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.DrawVerticalTextRunPlacements",
-          "start": 212,
-          "end": 266,
+          "start": 213,
+          "end": 267,
           "decisions": 6
         },
         {
           "name": "SvgSceneTextCompiler.AppendVerticalTextRunPlacementsPath",
-          "start": 268,
-          "end": 316,
+          "start": 269,
+          "end": 317,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.MeasureVerticalTextRunPlacementsBounds",
-          "start": 318,
-          "end": 328,
+          "start": 319,
+          "end": 329,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.DrawPositionedTextRuns",
-          "start": 330,
-          "end": 381,
+          "start": 331,
+          "end": 382,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.HasPositionedSvgFontLayouts",
-          "start": 383,
-          "end": 406,
+          "start": 384,
+          "end": 407,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.DrawPositionedTextRunsFallback",
-          "start": 408,
-          "end": 428,
+          "start": 409,
+          "end": 429,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.TryDrawRotatedShapedGlyphRun",
-          "start": 430,
-          "end": 483,
+          "start": 431,
+          "end": 484,
           "decisions": 6
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateDirectedShapedGlyphRun",
-          "start": 485,
-          "end": 537,
+          "start": 486,
+          "end": 538,
           "decisions": 12
         },
         {
           "name": "SvgSceneTextCompiler.DrawCodepointPlacements",
-          "start": 539,
-          "end": 591,
+          "start": 540,
+          "end": 592,
           "decisions": 6
         }
       ]
@@ -25669,8 +25675,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part44.cs": {
-      "sha256": "8baa967702208d7dbdef70a2e15d1516f47d5e877dc0e7e3130ba90c283b8860",
-      "lines": 543,
+      "sha256": "cae4ed3ebd882e9305c98828ea3efac756281ec48e7baaf5ebcab825789816ab",
+      "lines": 558,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryResolveTextReferenceContent",
@@ -25789,79 +25795,85 @@
         {
           "name": "SvgSceneTextCompiler.GetInheritedTextAttribute",
           "start": 307,
-          "end": 325,
-          "decisions": 5
+          "end": 310,
+          "decisions": 0
+        },
+        {
+          "name": "SvgSceneTextCompiler.GetInheritedTextAttribute",
+          "start": 317,
+          "end": 340,
+          "decisions": 6
         },
         {
           "name": "SvgSceneTextCompiler.GetCodepointStableUpperInvariant",
-          "start": 327,
-          "end": 333,
+          "start": 342,
+          "end": 348,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.ApplyTransformation",
-          "start": 335,
-          "end": 349,
+          "start": 350,
+          "end": 364,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.RequiresSyntheticSmallCaps",
-          "start": 351,
-          "end": 368,
+          "start": 366,
+          "end": 383,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.ResolveFallbackCodepoint",
-          "start": 370,
-          "end": 399,
+          "start": 385,
+          "end": 414,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.DrawSyntheticSmallCapsRuns",
-          "start": 401,
-          "end": 428,
+          "start": 416,
+          "end": 443,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.MeasureSyntheticSmallCapsAdvance",
-          "start": 430,
-          "end": 444,
+          "start": 445,
+          "end": 459,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.MeasureSyntheticSmallCapsBounds",
-          "start": 446,
-          "end": 475,
+          "start": 461,
+          "end": 490,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.HasRotateValues",
-          "start": 477,
-          "end": 480,
+          "start": 492,
+          "end": 495,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.HasNonBaselineShift",
-          "start": 482,
-          "end": 487,
+          "start": 497,
+          "end": 502,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.GetBaselineOffset",
-          "start": 489,
-          "end": 492,
+          "start": 504,
+          "end": 507,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.GetDominantBaselineOffset",
-          "start": 494,
-          "end": 518,
+          "start": 509,
+          "end": 533,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.ResolveBaselineIdentifier",
-          "start": 520,
-          "end": 541,
+          "start": 535,
+          "end": 556,
           "decisions": 5
         }
       ]

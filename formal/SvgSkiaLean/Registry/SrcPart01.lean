@@ -158,6 +158,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames
 import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverter
 import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox
 import SvgSkiaLean.Src.SvgCustom.Interaction.SvgPointerEvents
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgContextPaintKind
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgIsolation
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.SvgFilterResult
 import SvgSkiaLean.Src.SvgModel.SvgParameters
 import SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit
 import SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType
-import SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -413,6 +413,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverter.laws,
   SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox.laws,
   SvgSkiaLean.Src.SvgCustom.Interaction.SvgPointerEvents.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgContextPaintKind.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgIsolation.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.SvgFilterResult.laws,
   SvgSkiaLean.Src.SvgModel.SvgParameters.laws,
   SvgSkiaLean.Src.SvgModel.System.Runtime.CompilerServices.IsExternalInit.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.BasicShapeRadiusMode.laws
+  SvgSkiaLean.Src.SvgSceneGraph.ArabicJoiningType.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

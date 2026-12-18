@@ -318,7 +318,7 @@
     {
       "id": "custom.orient.angle_units_invariant",
       "file": "src/Svg.Custom/Painting/SvgOrientConverter.cs",
-      "pattern": "if \\(text\\.EndsWith\\(\"grad\", StringComparison\\.Ordinal\\)\\)\\s*\\{\\s*unitScale = 0\\.9d;",
+      "pattern": "if \\(text\\.EndsWith\\(\"grad\", comparison\\)\\)\\s*\\{\\s*unitScale = 0\\.9d;",
       "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse.grad_suffix"
     },
     {
@@ -2450,6 +2450,27 @@
       "pattern": "if \\(AnimationController is \\{ \\} controller\\)\\s*\\{\\s*(?://[^\\n]*\\s*)*controller\\.(RefreshBindings)\\(\\);",
       "expected": "RefreshBindings",
       "law": "SvgSkiaLean.Src.SvgSkia.SKSvgScriptBaseValueRefresh.mutated_handler_reads_new_base"
+    },
+    {
+      "id": "custom.orient_converter.angle_unit_case_option",
+      "file": "src/Svg.Custom/Painting/SvgOrientConverter.cs",
+      "pattern": "var comparison = ignoreUnitCase \\? StringComparison\\.(OrdinalIgnoreCase) : StringComparison\\.Ordinal;",
+      "expected": "OrdinalIgnoreCase",
+      "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase.css_upper_deg"
+    },
+    {
+      "id": "scenegraph.text.glyph_orientation_css_units_case_insensitive",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs",
+      "pattern": "TryParseAngle\\(glyphOrientation, ignoreUnitCase: (fromStyleSheet), out var angle\\)",
+      "expected": "fromStyleSheet",
+      "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase.attribute_upper_not_recognised"
+    },
+    {
+      "id": "custom.orient.attribute_units_lower_case",
+      "file": "src/Svg.Custom/Painting/SvgOrientConverter.cs",
+      "pattern": "internal static bool TryParseAngle\\(string text, out float degrees\\)\\s*\\{\\s*return TryParseAngle\\(text, ignoreUnitCase: (false), out degrees\\);",
+      "expected": "false",
+      "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse.upper_case_unit_not_recognised"
     }
   ]
 }

@@ -20,15 +20,16 @@ internal static partial class SvgSceneTextCompiler
 
     private static float GetVerticalGlyphRotationDegrees(SvgTextBase svgTextBase, string codepoint)
     {
-        var glyphOrientation = GetInheritedTextAttribute(svgTextBase, "glyph-orientation-vertical");
+        var glyphOrientation = GetInheritedTextAttribute(svgTextBase, "glyph-orientation-vertical", out var fromStyleSheet);
         if (!string.IsNullOrWhiteSpace(glyphOrientation))
         {
             glyphOrientation = glyphOrientation!.Trim();
             if (!glyphOrientation.Equals("auto", StringComparison.OrdinalIgnoreCase))
             {
                 // SVG 1.1 10.7.3 (text.GlyphOrientation#4) and 4.2 <angle>: the angle is restricted to
-                // 0, 90, 180 and 270 degrees and is rounded to the closest permitted value.
-                if (Svg.DataTypes.SvgOrientConverter.TryParseAngle(glyphOrientation, out var angle))
+                // 0, 90, 180 and 270 degrees and is rounded to the closest permitted value. Units are
+                // case-insensitive in a style sheet or 'style' attribute (types.BasicDataTypes#1).
+                if (Svg.DataTypes.SvgOrientConverter.TryParseAngle(glyphOrientation, ignoreUnitCase: fromStyleSheet, out var angle))
                 {
                     var explicitRotation = RoundGlyphOrientation(angle);
                     return IsUprightVerticalCodepoint(codepoint)
