@@ -244,7 +244,7 @@
  "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs": 7,
  "src/Svg.Skia/Interaction/SvgInteractionDispatcher.Part01.cs": 10,
  "src/Svg.Skia/Interaction/SvgInteractionDispatcher.cs": 14,
- "src/Svg.Skia/SKPictureExtensions.cs": 4,
+ "src/Svg.Skia/SKPictureExtensions.cs": 17,
  "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs": 8,
  "src/Svg.Skia/SKSvg.AnimationLayers.cs": 3,
  "src/Svg.Skia/SKSvg.HitTest.cs": 6,

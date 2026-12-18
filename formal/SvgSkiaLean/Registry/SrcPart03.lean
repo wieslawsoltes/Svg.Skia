@@ -35,6 +35,7 @@ import SvgSkiaLean.Src.SvgSkia.Interaction.SvgMouseButton
 import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType
 import SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase
 import SvgSkiaLean.Src.SvgSkia.SKPictureExtensions
+import SvgSkiaLean.Src.SvgSkia.SKPictureExtensionsGeneral
 import SvgSkiaLean.Src.SvgSkia.SKSvgAnimationComposition
 import SvgSkiaLean.Src.SvgSkia.SKSvgAnimationFrames
 import SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers
@@ -125,6 +126,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerDeviceType.laws,
   SvgSkiaLean.Src.SvgSkia.Interaction.SvgPointerEventRoutePhase.laws,
   SvgSkiaLean.Src.SvgSkia.SKPictureExtensions.laws,
+  SvgSkiaLean.Src.SvgSkia.SKPictureExtensionsGeneral.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgAnimationComposition.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgAnimationFrames.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers.laws,
