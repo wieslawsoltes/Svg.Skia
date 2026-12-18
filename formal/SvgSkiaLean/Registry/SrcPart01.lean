@@ -150,6 +150,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssProcessorPredicates
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectorsGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks
 import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
 import SvgSkiaLean.Src.SvgModel.Services.SvgService
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -405,6 +405,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssProcessorPredicates.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectorsGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceDecoding.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceConditionalProcessing.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

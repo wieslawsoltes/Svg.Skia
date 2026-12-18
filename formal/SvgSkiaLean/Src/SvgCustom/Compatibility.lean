@@ -36,6 +36,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssProcessorPredicates
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectors
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRootSelectorsGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssRuleApplication
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStyleElementType
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
