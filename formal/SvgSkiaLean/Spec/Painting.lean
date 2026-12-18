@@ -3,6 +3,7 @@ import SvgSkiaLean.Spec.Painting.ColorInterpolationProperties
 import SvgSkiaLean.Spec.Painting.ColorRenderingProperty
 import SvgSkiaLean.Spec.Painting.Dashes
 import SvgSkiaLean.Spec.Painting.FillRule
+import SvgSkiaLean.Spec.Painting.FillRuleGeneral
 import SvgSkiaLean.Spec.Painting.ImageRenderingProperty
 import SvgSkiaLean.Spec.Painting.InterfaceSVGPaint
 import SvgSkiaLean.Spec.Painting.MarkerProperties

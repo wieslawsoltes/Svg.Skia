@@ -3,6 +3,7 @@ import SvgSkiaLean.Core.LawEntry
 import SvgSkiaLean.Spec.Animate.AnimateColorElement
 import SvgSkiaLean.Spec.Animate.AnimateMotionElement
 import SvgSkiaLean.Spec.Animate.ClockValues
+import SvgSkiaLean.Spec.Animate.ClockValuesGeneral
 import SvgSkiaLean.Spec.Animate.ComplexDistances
 import SvgSkiaLean.Spec.Animate.Composition
 import SvgSkiaLean.Spec.Animate.DOMAnimationExample
@@ -114,6 +115,7 @@ import SvgSkiaLean.Spec.Painting.ColorInterpolationProperties
 import SvgSkiaLean.Spec.Painting.ColorRenderingProperty
 import SvgSkiaLean.Spec.Painting.Dashes
 import SvgSkiaLean.Spec.Painting.FillRule
+import SvgSkiaLean.Spec.Painting.FillRuleGeneral
 import SvgSkiaLean.Spec.Painting.ImageRenderingProperty
 import SvgSkiaLean.Spec.Painting.InterfaceSVGPaint
 import SvgSkiaLean.Spec.Painting.MarkerProperties
@@ -191,6 +193,7 @@ import SvgSkiaLean.Spec.Text.TextPath
 import SvgSkiaLean.Spec.Text.TextPathElement
 import SvgSkiaLean.Spec.Text.TextSelection
 import SvgSkiaLean.Spec.Text.WhiteSpace
+import SvgSkiaLean.Spec.Text.WhiteSpaceGeneral
 import SvgSkiaLean.Spec.Types.Angles
 import SvgSkiaLean.Spec.Types.BasicDataTypes
 import SvgSkiaLean.Spec.Types.ColorKeywords
@@ -216,6 +219,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Animate.AnimateColorElement.laws,
   SvgSkiaLean.Spec.Animate.AnimateMotionElement.laws,
   SvgSkiaLean.Spec.Animate.ClockValues.laws,
+  SvgSkiaLean.Spec.Animate.ClockValuesGeneral.laws,
   SvgSkiaLean.Spec.Animate.ComplexDistances.laws,
   SvgSkiaLean.Spec.Animate.Composition.laws,
   SvgSkiaLean.Spec.Animate.DOMAnimationExample.laws,
@@ -327,6 +331,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Painting.ColorRenderingProperty.laws,
   SvgSkiaLean.Spec.Painting.Dashes.laws,
   SvgSkiaLean.Spec.Painting.FillRule.laws,
+  SvgSkiaLean.Spec.Painting.FillRuleGeneral.laws,
   SvgSkiaLean.Spec.Painting.ImageRenderingProperty.laws,
   SvgSkiaLean.Spec.Painting.InterfaceSVGPaint.laws,
   SvgSkiaLean.Spec.Painting.MarkerProperties.laws,
@@ -404,6 +409,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Spec.Text.TextPathElement.laws,
   SvgSkiaLean.Spec.Text.TextSelection.laws,
   SvgSkiaLean.Spec.Text.WhiteSpace.laws,
+  SvgSkiaLean.Spec.Text.WhiteSpaceGeneral.laws,
   SvgSkiaLean.Spec.Types.Angles.laws,
   SvgSkiaLean.Spec.Types.BasicDataTypes.laws,
   SvgSkiaLean.Spec.Types.ColorKeywords.laws,

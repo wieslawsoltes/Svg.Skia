@@ -21,3 +21,4 @@ import SvgSkiaLean.Spec.Text.TextPath
 import SvgSkiaLean.Spec.Text.TextPathElement
 import SvgSkiaLean.Spec.Text.TextSelection
 import SvgSkiaLean.Spec.Text.WhiteSpace
+import SvgSkiaLean.Spec.Text.WhiteSpaceGeneral

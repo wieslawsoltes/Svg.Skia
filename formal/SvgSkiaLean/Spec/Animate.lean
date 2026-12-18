@@ -2,6 +2,7 @@
 import SvgSkiaLean.Spec.Animate.AnimateColorElement
 import SvgSkiaLean.Spec.Animate.AnimateMotionElement
 import SvgSkiaLean.Spec.Animate.ClockValues
+import SvgSkiaLean.Spec.Animate.ClockValuesGeneral
 import SvgSkiaLean.Spec.Animate.ComplexDistances
 import SvgSkiaLean.Spec.Animate.Composition
 import SvgSkiaLean.Spec.Animate.DOMAnimationExample
