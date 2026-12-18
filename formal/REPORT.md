@@ -318,7 +318,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **Line breaking (UAX #14 subset):** the break-prohibited classes with and without strict breaking; numbers and joiners never break; the parenthesis rules are exact; LB26 only joins Hangul classes and joins every listed jamo sequence; regional indicators pair up; LVT syllables are characterised; and CJK scalars default to ideographic.
   - **Code points (Part37):** the cursive and emoji code-point tests are exact and the two are disjoint. Exactly `rl` and `rl-tb` are right-to-left writing modes. White-space-only text is exactly non-empty text that is all white space.
   - **References and bidi (Part44):** absolute URIs are never same-document references, every `#fragment` is one, and a same-document reference always contains `#`. Unknown `unicode-bidi` values are `normal`. Nothing below U+0590 is right-to-left. The nearest non-blank cascaded value wins and blank chains inherit nothing. `baseline-shift` applies exactly for a non-blank value other than `baseline`.
-- #612, further batches. Overall method depth is now **2812/3686 (76.3%)**, and the ratchet baseline is raised after each batch.
+- #612, further batches. Overall method depth is now **2830/3686 (76.8%)**, and the ratchet baseline is raised after each batch.
   - **Font size (Part39):** absolute font sizes resolve and relative ones never do. The attribute wins over the cascaded value. The nearest resolved ancestor size wins, an unsupported ancestor stops the fast path, and with nothing specified the size is 12. The result is always the default or one of the resolved ancestor sizes.
   - **Computed-style cascade (`SvgComputedStyle.cs`):**
     - own feature flags are exactly the requested candidate flags; adding a flag adds exactly the declared one and never removes another, and the geometry flag is sticky;
@@ -340,3 +340,10 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
     - a non-joining letter is always isolated;
     - a language matches itself and its `-` subtags;
     - the candidate bucket keeps a longest candidate (proved for every candidate list), and the chosen glyph is always one of the candidates.
+  - **C# code generator (`SkiaCSharpModelExtensions.cs`):**
+    - every enum emitter writes `Type.Member` for each declared member, falls back to the first member otherwise, and is injective on declared members (weights, widths, slants, paint styles, caps, joins, alignments, encodings, edgings, tile modes);
+    - array literals declare their item count, every item ends with a separator, and the body length is the item lengths plus two per item;
+    - verbatim string escaping adds exactly one character per quote, leaves quote-free text unchanged and distributes over concatenation;
+    - gradient positions are a float array exactly when every value is finite, and `null` otherwise;
+    - point and colour arrays separate consecutive items with one separator and no trailing one;
+    - a typeface lookup is emitted exactly when a non-empty family list exists.

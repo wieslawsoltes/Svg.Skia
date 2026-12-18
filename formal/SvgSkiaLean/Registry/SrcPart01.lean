@@ -96,6 +96,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationValueValidation
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType
 import SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversions
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversionsGeneral
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris
 import SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize
 import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity
-import SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -351,6 +351,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgPointerEventType.laws,
   SvgSkiaLean.Src.SvgAnimation.SvgAnimationInvalidation.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversions.laws,
+  SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversionsGeneral.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageUris.laws,
   SvgSkiaLean.Src.SvgModel.Services.SvgServicePixelSize.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceTraversal.laws
+  SvgSkiaLean.Src.SvgModel.Services.SvgServiceReferenceIdentity.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

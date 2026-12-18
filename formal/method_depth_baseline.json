@@ -49,7 +49,7 @@
  "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part02.cs": 2,
  "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part03.cs": 7,
  "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part04.cs": 1,
- "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs": 3,
+ "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.cs": 21,
  "src/Svg.Custom/Animation/SvgAnimationElement.cs": 1,
  "src/Svg.Custom/Animation/SvgDocument.Animation.cs": 4,
  "src/Svg.Custom/Animation/SvgElement.AnimationRuntime.cs": 7,
