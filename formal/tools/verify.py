@@ -77,6 +77,7 @@ def main() -> int:
         run("spec coverage", [PY, str(TOOLS / "check_spec_coverage.py"), "--json", str(FORMAL / "build" / "spec-coverage.json"), *gaps])
         run("spec statements", [PY, str(TOOLS / "check_spec_statements.py"), "--json", str(FORMAL / "build" / "spec-statements.json")])
         run("method coverage", [PY, str(TOOLS / "check_method_coverage.py"), "--json", str(FORMAL / "build" / "method-coverage.json")])
+        run("method depth", [PY, str(TOOLS / "check_method_depth.py"), "--json", str(FORMAL / "build" / "method-depth.json")])
         run("corpus coverage", [PY, str(TOOLS / "check_corpus_coverage.py"), *gaps])
         run("naming & organisation", [PY, str(TOOLS / "check_naming_and_organization.py")])
     if a.base_ref:

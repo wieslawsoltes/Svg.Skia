@@ -301,3 +301,14 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **`Spec/Painting/FillRuleGeneral.lean`:** for every integer polygon, a point strictly below or at/above every vertex has winding number 0 and is outside under both rules. Reversing an edge negates its crossing. Translating the polygon and the point together preserves the winding number and both fill-rule results.
 
   Class lists were already covered for every input by `class_names_white_space_separated`. Audit: 7275 laws, 0 sorry. All gates pass.
+- #612, part 2 (started): deepening the large files.
+  - **New gate, method depth** (`tools/check_method_depth.py`, run by `verify.py`). A method with branches counts as *deep* when a quantified law (one that holds for every input, not a worked example) is anchored over it. `method_depth_baseline.json` records the deep count per file, and the gate fails if a file drops. `--file PATH` lists the next candidates, most branches first.
+  - **Baseline:** 2745 of 3686 methods with branches (74.5%) are deep. The largest remaining gaps are the computed-style cascade, the VectorDrawable converter, the SVG-font text renderer, the C# code generator and text shaping.
+  - **Paint-server factory** (`SvgPaintServerColorValuesGeneral.lean`), 13 → 21 deep methods:
+    - every hex digit and byte round-trips, and `TryParseHexColor` reads back exactly what `FormatHexColor` writes for every colour, so paint serialisation is lossless;
+    - every parsed channel is a byte;
+    - `rgb()`, alpha and percentage values stay in range for every finite input, and non-finite numbers are rejected;
+    - hue units are linear and agree on a full turn.
+  - **Filter context** (`SvgSceneFilterContextTransferGeneral.lean`):
+    - `Discrete` always reads inside the table and writes a byte, and a one-entry table is constant;
+    - `Linear` with slope 1 and intercept 0 is the identity on bytes.

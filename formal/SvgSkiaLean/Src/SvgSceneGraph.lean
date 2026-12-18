@@ -78,6 +78,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextReferences
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextRegion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextResults
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextSubregion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransferGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextTransparentBlack
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterPrimitiveRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterResult
