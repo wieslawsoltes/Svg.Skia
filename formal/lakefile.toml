@@ -20,9 +20,9 @@ name = "Audit"
 name = "export_conformance"
 root = "ExportConformance"
 
-# LeanTesting 0.1.0 (the release commit, tagged v0.1.0).
+# LeanTesting 0.2.0 (the release commit, tagged v0.2.0).
 [[require]]
 name = "LeanTesting"
 git = "https://github.com/wieslawsoltes/LeanTesting"
-rev = "ce89706ed2613217f4d8967fe286357eb8f6c7f4"
+rev = "d920414c036145de7ae30ad4df749e0832c2e616"
 subDir = "lean"
