@@ -51,7 +51,7 @@ def laws : List LawEntry :=
     ⟨``fill_vectors, .impl, s, file, "L172-L190", ["styling.CaseSensitivity#2"],
       "fill is a presentation attribute; Fill and FILL are not."⟩,
     ⟨``css_property_case_insensitive, .impl, "Svg.Custom/SvgDocument",
-      "src/Svg.Custom/Compatibility/SvgDocument.cs", "L400-L410", ["styling.CaseSensitivity#5"],
+      "src/Svg.Custom/Compatibility/SvgDocument.cs", "L408-L418", ["styling.CaseSensitivity#5"],
       "CSS property names are applied after the parser's case normalisation."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase

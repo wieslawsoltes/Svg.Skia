@@ -33,7 +33,7 @@ def laws : List LawEntry :=
       "Unknown elements retain their local name."⟩,
     ⟨``style_tokens_distinct, .impl, s, "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs", "L29-L31", ["styling.StyleElement"],
       "Stylesheet detection tokens are distinct."⟩,
-    ⟨``token_scan_linear, .perf, s, "src/Svg.Custom/Compatibility/SvgDocument.cs", "L1-L640", [],
+    ⟨``token_scan_linear, .perf, s, "src/Svg.Custom/Compatibility/SvgDocument.cs", "L1-L648", [],
       "Stylesheet pre-scan is linear in document size."⟩,
     ⟨``factory_total, .impl, s, "src/Svg.Custom/Compatibility/SvgElementFactory.cs", "L70-L122", ["extend.Chapter"],
       "Element factory preserves unknown elements."⟩ ]

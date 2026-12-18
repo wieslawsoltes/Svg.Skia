@@ -6027,8 +6027,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/ExCssQuery.cs": {
-      "sha256": "1f431d3341926fc8fbb47842a00ae779b235f421f792c600e876d861a034afe0",
-      "lines": 464,
+      "sha256": "f7ba88be66a60dd489345852ca81db2d777679064711875116f2fca2e27580b7",
+      "lines": 498,
       "methods": [
         {
           "name": "ExCssQuery.QuerySelectorAll",
@@ -6087,55 +6087,61 @@
         {
           "name": "ExCssQuery.GetFunc",
           "start": 292,
-          "end": 336,
-          "decisions": 29
+          "end": 337,
+          "decisions": 30
+        },
+        {
+          "name": "ExCssQuery.GetNotFunc",
+          "start": 345,
+          "end": 370,
+          "decisions": 3
         },
         {
           "name": "ExCssQuery.NoMatches",
-          "start": 338,
-          "end": 341,
+          "start": 372,
+          "end": 375,
           "decisions": 0
         },
         {
           "name": "ExCssQuery.IsLinkAnchor",
-          "start": 343,
-          "end": 346,
+          "start": 377,
+          "end": 380,
           "decisions": 1
         },
         {
           "name": "ExCssQuery.TryGetPseudoArgument",
-          "start": 348,
-          "end": 360,
-          "decisions": 2
-        },
-        {
-          "name": "ExCssQuery.MatchesLanguage",
-          "start": 362,
-          "end": 381,
-          "decisions": 3
-        },
-        {
-          "name": "ExCssQuery.GetEffectiveLanguage",
-          "start": 383,
+          "start": 382,
           "end": 394,
           "decisions": 2
         },
         {
-          "name": "ExCssQuery.TryGetLanguage",
+          "name": "ExCssQuery.MatchesLanguage",
           "start": 396,
-          "end": 429,
+          "end": 415,
+          "decisions": 3
+        },
+        {
+          "name": "ExCssQuery.GetEffectiveLanguage",
+          "start": 417,
+          "end": 428,
+          "decisions": 2
+        },
+        {
+          "name": "ExCssQuery.TryGetLanguage",
+          "start": 430,
+          "end": 463,
           "decisions": 9
         },
         {
           "name": "ExCssQuery.GetSpecificity",
-          "start": 444,
-          "end": 448,
+          "start": 478,
+          "end": 482,
           "decisions": 0
         },
         {
           "name": "ExCssQuery.EncodeSpecificity",
-          "start": 455,
-          "end": 461,
+          "start": 489,
+          "end": 495,
           "decisions": 0
         }
       ]
@@ -8475,8 +8481,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/SvgDocument.cs": {
-      "sha256": "238abefbff8de01c6f9448fea176280a56c2b232a08f5f4c87d5f6a7dfd7c400",
-      "lines": 641,
+      "sha256": "35b9d4de07a1908506442d319b3e36b681fffe224dbe5071177e38486b08a7d5",
+      "lines": 649,
       "methods": [
         {
           "name": "SvgDocument.PointsPerInch.get",
@@ -8649,62 +8655,62 @@
         {
           "name": "SvgDocument.Open",
           "start": 359,
-          "end": 374,
-          "decisions": 1
+          "end": 382,
+          "decisions": 4
         },
         {
           "name": "SvgDocument.Create",
-          "start": 376,
-          "end": 431,
+          "start": 384,
+          "end": 439,
           "decisions": 6
         },
         {
           "name": "SvgDocument.Create",
-          "start": 439,
-          "end": 543,
+          "start": 447,
+          "end": 551,
           "decisions": 17
         },
         {
           "name": "SvgDocument.Open",
-          "start": 550,
-          "end": 559,
+          "start": 558,
+          "end": 567,
           "decisions": 1
         },
         {
           "name": "SvgDocument.RasterizeDimensions",
-          "start": 568,
-          "end": 587,
+          "start": 576,
+          "end": 595,
           "decisions": 7
         },
         {
           "name": "SvgDocument.Write",
-          "start": 589,
-          "end": 604,
+          "start": 597,
+          "end": 612,
           "decisions": 0
         },
         {
           "name": "SvgDocument.Write",
-          "start": 606,
-          "end": 624,
+          "start": 614,
+          "end": 632,
           "decisions": 2
         },
         {
           "name": "SvgDocument.Write",
-          "start": 626,
-          "end": 632,
+          "start": 634,
+          "end": 640,
           "decisions": 0
         },
         {
           "name": "SvgDocument.WriteAttributes",
-          "start": 634,
-          "end": 638,
+          "start": 642,
+          "end": 646,
           "decisions": 0
         }
       ]
     },
     "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs": {
-      "sha256": "ab236347ce41bbf721850c690cf93205b07dbbceb4d0abd3323964ad1dae1186",
-      "lines": 827,
+      "sha256": "4d74f7517bfeca299619d7c508c9fdc71ce030c88f547273b446a1d6ecff0b19",
+      "lines": 855,
       "methods": [
         {
           "name": "SvgDocumentCompatibilityLoader.Open",
@@ -8853,79 +8859,85 @@
         {
           "name": "SvgDocumentCompatibilityLoader.Create",
           "start": 399,
-          "end": 550,
-          "decisions": 34
+          "end": 548,
+          "decisions": 32
         },
         {
           "name": "SvgDocumentCompatibilityLoader.AddPendingXmlStylesheetStyleSources",
-          "start": 552,
-          "end": 568,
+          "start": 550,
+          "end": 566,
           "decisions": 2
         },
         {
           "name": "SvgDocumentCompatibilityLoader.AddXmlStylesheetStyleSource",
-          "start": 570,
-          "end": 582,
+          "start": 568,
+          "end": 580,
           "decisions": 3
         },
         {
+          "name": "SvgDocumentCompatibilityLoader.IsStyleSheetElement",
+          "start": 586,
+          "end": 596,
+          "decisions": 5
+        },
+        {
           "name": "SvgDocumentCompatibilityLoader.TryGetLinkedStylesheetHref",
-          "start": 584,
-          "end": 608,
+          "start": 598,
+          "end": 622,
           "decisions": 7
         },
         {
           "name": "SvgDocumentCompatibilityLoader.TryGetXmlStylesheetHref",
-          "start": 610,
-          "end": 635,
-          "decisions": 6
+          "start": 624,
+          "end": 657,
+          "decisions": 8
         },
         {
           "name": "SvgDocumentCompatibilityLoader.TryGetAttributeIgnoreCase",
-          "start": 637,
-          "end": 656,
+          "start": 659,
+          "end": 678,
           "decisions": 5
         },
         {
           "name": "SvgDocumentCompatibilityLoader.ContainsStylesheetRel",
-          "start": 658,
-          "end": 669,
-          "decisions": 2
+          "start": 680,
+          "end": 697,
+          "decisions": 3
         },
         {
           "name": "SvgDocumentCompatibilityLoader.IsCssStylesheetType",
-          "start": 671,
-          "end": 675,
+          "start": 699,
+          "end": 703,
           "decisions": 1
         },
         {
           "name": "SvgDocumentCompatibilityLoader.ParsePseudoAttributes",
-          "start": 677,
-          "end": 729,
+          "start": 705,
+          "end": 757,
           "decisions": 12
         },
         {
           "name": "SvgDocumentCompatibilityLoader.SkipWhitespace",
-          "start": 731,
-          "end": 737,
+          "start": 759,
+          "end": 765,
           "decisions": 2
         },
         {
           "name": "SvgDocumentCompatibilityLoader.ShouldPreserveWhitespaceNode",
-          "start": 739,
-          "end": 742,
+          "start": 767,
+          "end": 770,
           "decisions": 1
         },
         {
           "name": "SvgDocumentCompatibilityLoader.TryAggregateNodeContent",
-          "start": 744,
-          "end": 809,
+          "start": 772,
+          "end": 837,
           "decisions": 12
         },
         {
           "name": "SvgDocumentCompatibilityLoader.TryGetAbsoluteBaseUri",
-          "start": 811,
-          "end": 824,
+          "start": 839,
+          "end": 852,
           "decisions": 2
         }
       ]

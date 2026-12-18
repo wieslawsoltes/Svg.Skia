@@ -88,6 +88,42 @@ public class SvgDocumentCompatibilityLoaderTests
     }
 
     [Fact]
+    public void LegacyOpenXmlReader_HonorsDisableDtdProcessing()
+    {
+        const string svg = """
+            <!DOCTYPE svg [
+              <!ENTITY greet "HELLO">
+            ]>
+            <svg xmlns="http://www.w3.org/2000/svg">
+              <text id="target">&greet;</text>
+            </svg>
+            """;
+
+        var originalDisableDtdProcessing = SvgDocument.DisableDtdProcessing;
+        try
+        {
+            SvgDocument.DisableDtdProcessing = true;
+
+            var load = CaptureLoad(() =>
+            {
+                using var stringReader = new StringReader(svg);
+                using var xmlReader = XmlReader.Create(stringReader, new XmlReaderSettings
+                {
+                    DtdProcessing = DtdProcessing.Parse
+                });
+                return SvgDocument.Open<SvgDocument>(xmlReader);
+            });
+
+            Assert.False(load.Succeeded);
+            Assert.Equal(typeof(InvalidOperationException).FullName, load.ExceptionType);
+        }
+        finally
+        {
+            SvgDocument.DisableDtdProcessing = originalDisableDtdProcessing;
+        }
+    }
+
+    [Fact]
     public void OpenPath_AppliesImportedStylesheets()
     {
         var tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
@@ -1574,6 +1610,45 @@ public class SvgDocumentCompatibilityLoaderTests
         catch (Exception ex)
         {
             return new LoadResult(false, null, ex.GetType().FullName);
+        }
+    }
+
+    // Chrome (served over HTTP) applies the first three and ignores alternate style sheets.
+    [Theory]
+    [InlineData("""<?xml-stylesheet type="text/css" href="styles.css" title="alt" alternate="yes"?>""", "", false)]
+    [InlineData("", """<link rel="alternate stylesheet" title="alt" href="styles.css" />""", false)]
+    [InlineData("", """<h:link xmlns:h="http://www.w3.org/1999/xhtml" rel="stylesheet" href="styles.css" />""", true)]
+    [InlineData("", """<h:link xmlns:h="http://www.w3.org/1999/xhtml" rel="Alternate StyleSheet" title="alt" href="styles.css" />""", false)]
+    [InlineData("", """<h:style xmlns:h="http://www.w3.org/1999/xhtml">#target { fill: green; }</h:style>""", true)]
+    [InlineData("", """<h:style xmlns:h="urn:not-xhtml">#target { fill: green; }</h:style>""", false)]
+    public void OpenPath_DiscoversStylesheetsLikeBrowsers(string prolog, string styleMarkup, bool shouldApply)
+    {
+        var tempDirectory = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+        Directory.CreateDirectory(tempDirectory);
+
+        try
+        {
+            var cssPath = Path.Combine(tempDirectory, "styles.css");
+            var svgPath = Path.Combine(tempDirectory, "test.svg");
+
+            File.WriteAllText(cssPath, "#target { fill: green; }");
+            File.WriteAllText(svgPath, $$"""
+                {{prolog}}
+                <svg xmlns="http://www.w3.org/2000/svg">
+                  {{styleMarkup}}
+                  <rect id="target" width="10" height="10" fill="red" />
+                </svg>
+                """);
+
+            var document = SvgDocumentCompatibilityLoader.Open<SvgDocument>(svgPath, new SvgOptions());
+            var rect = document.Descendants().OfType<SvgRectangle>().Single(static element => element.ID == "target");
+            var fill = Assert.IsType<SvgColourServer>(rect.Fill);
+
+            Assert.Equal((shouldApply ? Color.Green : Color.Red).ToArgb(), fill.Colour.ToArgb());
+        }
+        finally
+        {
+            Directory.Delete(tempDirectory, recursive: true);
         }
     }
 

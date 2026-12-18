@@ -3,3 +3,4 @@ import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilder
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefix
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefixMonotone
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderNumberScan
+import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderParsing

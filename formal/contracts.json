@@ -2241,6 +2241,150 @@
       "file": "src/Svg.Model/Editing/SvgDocumentEditingExtensions.cs",
       "pattern": "if \\(element is SvgVisualElement visual && predicate\\(visual\\)\\)",
       "law": "SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates.update_styles_skips_non_visual"
+    },
+    {
+      "id": "custom.snapshot.first_presentation_value",
+      "file": "src/Svg.Custom/Compatibility/SvgDocument.DynamicStyles.cs",
+      "pattern": "if \\(string\\.Equals\\(_presentationAttributeName, name, StringComparison\\.OrdinalIgnoreCase\\)\\)\\s*\\{\\s*return;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStore.add_if_absent_first_wins"
+    },
+    {
+      "id": "custom.dynamic_styles.untracked_application",
+      "file": "src/Svg.Custom/Compatibility/SvgDocument.DynamicStyles.cs",
+      "pattern": "if \\(!_compatibilityStyleStateTrackingEnabled\\)\\s*\\{\\s*return;\\s*\\}\\s*if \\(GetOrCreateCompatibilityRawStyleState\\(element\\)\\.MarkRestoreCandidate\\(\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyleTracking.track_application_disabled"
+    },
+    {
+      "id": "custom.loader.scan_tail_size",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "CompatibilityStyleSourceTokenTailSize = 15;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan.update_tail_examples"
+    },
+    {
+      "id": "custom.loader.css_stylesheet_type",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "type\\.Trim\\(\\)\\.Equals\\(\"text/css\", StringComparison\\.OrdinalIgnoreCase\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets.css_type_examples"
+    },
+    {
+      "id": "custom.loader.blank_css_ignored",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "var normalizedCss = string\\.IsNullOrWhiteSpace\\(css\\) \\? null : css;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLoaderEntryPoints.supplied_blank_css_ignored"
+    },
+    {
+      "id": "custom.factory.marker_attribute_ignored",
+      "file": "src/Svg.Custom/Compatibility/SvgElementFactory.cs",
+      "pattern": "else if \\(prefix\\.Length == 0 && localName\\.Equals\\(\"marker\"\\)\\)\\s*\\{",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting.route_marker_ignored"
+    },
+    {
+      "id": "custom.factory.opacity_undefined",
+      "file": "src/Svg.Custom/Compatibility/SvgElementFactory.cs",
+      "pattern": "if \\(attributeName == \"opacity\" && attributeValue == \"undefined\"\\)\\s*\\{\\s*attributeValue = \"1\";",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues.opacity_undefined"
+    },
+    {
+      "id": "custom.selector_ops.prefix_empty_value",
+      "file": "src/Svg.Custom/Compatibility/ExSvgElementOps.cs",
+      "pattern": "return string\\.IsNullOrEmpty\\(value\\)\\s*\\? nodes => Enumerable\\.Empty<SvgElement>\\(\\)\\s*: nodes => nodes\\.Where\\(n => n\\.TryGetAttribute\\(name, out var val\\) && val\\.StartsWith\\(value\\)\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementSelectorOps.attr_ops_empty_value"
+    },
+    {
+      "id": "custom.css_variables.inherit_defers",
+      "file": "src/Svg.Custom/Compatibility/SvgCssVariableResolver.cs",
+      "pattern": "case CustomPropertyValueKind\\.Inherit:\\s*continue;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableLookup.lookup_inherit_defers"
+    },
+    {
+      "id": "custom.document.absolute_base_uri",
+      "file": "src/Svg.Custom/Compatibility/SvgDocument.cs",
+      "pattern": "if \\(value != null && !value\\.IsAbsoluteUri\\)\\s*throw new ArgumentException\\(\"BaseUri is not absolute\\.\"\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentLoadingCore.base_uri_relative_rejected"
+    },
+    {
+      "id": "custom.element_styles.important_suffix",
+      "file": "src/Svg.Custom/Compatibility/SvgElement.DynamicStyles.cs",
+      "pattern": "builder\\.Append\\(\" !important\"\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots.append_rule_examples"
+    },
+    {
+      "id": "custom.css_guard.declaration_at_rules",
+      "file": "src/Svg.Custom/Compatibility/SvgCssInputGuard.cs",
+      "pattern": "return !name\\.Equals\\(\"font-face\"\\.AsSpan\\(\\), StringComparison\\.OrdinalIgnoreCase\\) &&",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardLimits.grouping_examples"
+    },
+    {
+      "id": "custom.inline_style.top_level_semicolon",
+      "file": "src/Svg.Custom/Compatibility/SvgInlineStyleAttributeParser.cs",
+      "pattern": "case ';' when parentheses == 0:",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleDeclarations.find_end_examples"
+    },
+    {
+      "id": "custom.css_query.unsupported_selector_throws",
+      "file": "src/Svg.Custom/Compatibility/ExCssQuery.cs",
+      "pattern": "PageSelector => throw new NotImplementedException\\(\\),\\s*_ => throw new NotImplementedException\\(\\),",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors.dispatch_unsupported"
+    },
+    {
+      "id": "custom.css_priority.escaped_bang",
+      "file": "src/Svg.Custom/Compatibility/SvgCssDeclarationPriority.cs",
+      "pattern": "return backslashCount % 2 != 0;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityElementState.is_escaped_examples"
+    },
+    {
+      "id": "custom.limits.outermost_scope_resets",
+      "file": "src/Svg.Custom/Compatibility/SvgProcessingLimits.cs",
+      "pattern": "if \\(previousDepth == 0\\)\\s*\\{\\s*s_referenceResolutions = 0;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLimitsAndNames.enter_outermost_resets"
+    },
+    {
+      "id": "custom.paint.slash_alpha_position",
+      "file": "src/Svg.Custom/Painting/SvgPaintServerFactory.cs",
+      "pattern": "if \\(slashIndex != 3 \\|\\|\\s*tokens\\.Count != 5",
+      "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax.split_components_examples"
+    },
+    {
+      "id": "custom.paint.hex_alpha_format",
+      "file": "src/Svg.Custom/Painting/SvgPaintServerFactory.cs",
+      "pattern": "color\\.A == byte\\.MaxValue \\? \"#\\{0:X2\\}\\{1:X2\\}\\{2:X2\\}\" : \"#\\{0:X2\\}\\{1:X2\\}\\{2:X2\\}\\{3:X2\\}\"",
+      "law": "SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorValues.format_hex_examples"
+    },
+    {
+      "id": "custom.css_query.not_selector_filters",
+      "file": "src/Svg.Custom/Compatibility/ExCssQuery.cs",
+      "pattern": "NotSelector notSelector => GetNotFunc\\(notSelector\\.Inner, ops\\),",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors.not_selector_rule_kept"
+    },
+    {
+      "id": "custom.css_query.not_excludes_inner_matches",
+      "file": "src/Svg.Custom/Compatibility/ExCssQuery.cs",
+      "pattern": "return !innerMatches\\.Contains\\(element\\);",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors.not_excludes_inner"
+    },
+    {
+      "id": "custom.loader.alternate_rel_skipped",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "token\\.Equals\\(\"alternate\", StringComparison\\.OrdinalIgnoreCase\\)\\)\\s*\\{[^}]*return false;",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets.alternate_stylesheet_skipped"
+    },
+    {
+      "id": "custom.loader.alternate_pi_skipped",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "attributes\\.TryGetValue\\(\"alternate\", out var alternate\\) &&\\s*alternate\\.Trim\\(\\)\\.Equals\\(\"yes\", StringComparison\\.Ordinal\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets.alternate_pi_skipped"
+    },
+    {
+      "id": "custom.loader.xhtml_style_link",
+      "file": "src/Svg.Custom/Compatibility/SvgDocumentCompatibilityLoader.cs",
+      "pattern": "string\\.Equals\\(foreign\\.ElementNamespace, XhtmlNamespace, StringComparison\\.Ordinal\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityLinkedStylesheets.xhtml_link_recognised"
+    },
+    {
+      "id": "custom.document.legacy_reader_dtd_guard",
+      "file": "src/Svg.Custom/Compatibility/SvgDocument.cs",
+      "pattern": "if \\(DisableDtdProcessing &&\\s*reader\\.Settings\\?\\.DtdProcessing == DtdProcessing\\.Parse\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentLoadingCore.legacy_reader_honours_dtd_flag"
     }
   ]
 }

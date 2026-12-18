@@ -31,6 +31,27 @@ public class CssSelectorConformanceTests
         Assert.Equal(expected, string.Join(",", red));
     }
 
+    // Selectors Level 3 §6.6.7 negation (and the Level 4 selector-list form); expected sets match Chrome.
+    [Theory]
+    [InlineData("rect:not(.a)", "r3,r4")]
+    [InlineData("rect:not([class])", "r3,r4")]
+    [InlineData("rect:not(g rect)", "r3,r4")]
+    [InlineData("rect:not(.a):not(#r4)", "r3")]
+    [InlineData("rect:not(.a, #r3)", "r4")]
+    [InlineData("g > :not(.b)", "r1")]
+    public void NotSelectors_MatchCssSemantics(string selector, string expected)
+    {
+        var document = SvgDocument.FromSvg<SvgDocument>(
+            "<svg xmlns=\"http://www.w3.org/2000/svg\"><style>" + selector + "{fill:red}</style>" +
+            "<g><rect id=\"r1\" class=\"a\"/><rect id=\"r2\" class=\"a b\"/></g><rect id=\"r3\"/><rect id=\"r4\"/></svg>");
+
+        var red = Enumerable.Range(1, 4)
+            .Where(i => document.GetElementById<SvgRectangle>($"r{i}").Fill is SvgColourServer { Colour.R: 255 })
+            .Select(i => $"r{i}");
+
+        Assert.Equal(expected, string.Join(",", red));
+    }
+
     [Fact]
     public void IdSelector_OutranksSixteenClasses()
     {

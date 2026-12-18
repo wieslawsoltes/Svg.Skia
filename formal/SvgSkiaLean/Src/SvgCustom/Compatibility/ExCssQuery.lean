@@ -45,15 +45,15 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Custom/ExCssQuery"
   let f := "src/Svg.Custom/Compatibility/ExCssQuery.cs"
-  [ ⟨``encode_below_inline, .impl, s, f, "L438-L465", ["styling.StylingWithCSS", "styling.StyleAttribute"],
+  [ ⟨``encode_below_inline, .impl, s, f, "L472-L499", ["styling.StylingWithCSS", "styling.StyleAttribute"],
       "Selector specificities stay below the inline-style specificity."⟩,
-    ⟨``id_outranks_classes, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1", "conform.ConformingSVGViewers#25"],
+    ⟨``id_outranks_classes, .impl, s, f, "L472-L499", ["styling.SVGUseOfCSS#1", "conform.ConformingSVGViewers#25"],
       "An extra id selector always outranks any number of classes (no field overflow)."⟩,
-    ⟨``ids_dominate, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1", "styling.StylingWithCSS"],
+    ⟨``ids_dominate, .impl, s, f, "L472-L499", ["styling.SVGUseOfCSS#1", "styling.StylingWithCSS"],
       "More id selectors always outrank fewer, whatever the class and tag counts."⟩,
-    ⟨``encode_faithful, .impl, s, f, "L438-L465", ["styling.StylingWithCSS"],
+    ⟨``encode_faithful, .impl, s, f, "L472-L499", ["styling.StylingWithCSS"],
       "Below 16 per component, packing is exactly the CSS order."⟩,
-    ⟨``sixteen_classes_below_id, .impl, s, f, "L438-L465", ["styling.SVGUseOfCSS#1"],
+    ⟨``sixteen_classes_below_id, .impl, s, f, "L472-L499", ["styling.SVGUseOfCSS#1"],
       "Vector: #id beats a selector with 16 classes."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery

@@ -318,6 +318,7 @@ namespace Svg.Css
                 ChildSelector => ops.Child(),
                 ListSelector listSelector => GetFunc(listSelector, ops, inFunc),
                 NamespaceSelector => throw new NotImplementedException(),
+                NotSelector notSelector => GetNotFunc(notSelector.Inner, ops),
                 PseudoClassSelector pseudoClassSelector => GetFunc(pseudoClassSelector, ops, inFunc),
                 PseudoElementSelector => throw new NotImplementedException(),
                 TypeSelector typeSelector => ops.Type(typeSelector.Name),
@@ -333,6 +334,39 @@ namespace Svg.Css
             }
 
             return f => func(inFunc(f));
+        }
+
+        /// <summary>
+        /// Selectors Level 3 §6.6.7 / Level 4 §4.3: <c>:not(X)</c> matches every candidate that
+        /// <c>X</c> does not match. ExCSS parses it into a <see cref="NotSelector"/>, so the inner
+        /// selector is evaluated over the candidate's whole tree (root included) once per tree and
+        /// the candidates it matched are removed.
+        /// </summary>
+        private static Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> GetNotFunc(ISelector inner, ExSvgElementOps ops)
+        {
+            SvgCssInputGuard.ValidateSelector(inner);
+            var innerFunc = GetFunc(inner, ops, ops.Universal());
+            var descendants = ops.Descendant();
+            SvgElement cachedRoot = null;
+            HashSet<SvgElement> innerMatches = null;
+
+            return nodes => nodes.Where(element =>
+            {
+                var root = element;
+                while (root.Parent is SvgElement parent)
+                {
+                    root = parent;
+                }
+
+                if (innerMatches is null || !ReferenceEquals(root, cachedRoot))
+                {
+                    var tree = Enumerable.Repeat(root, 1).Concat(descendants(Enumerable.Repeat(root, 1)));
+                    innerMatches = new HashSet<SvgElement>(innerFunc(tree));
+                    cachedRoot = root;
+                }
+
+                return !innerMatches.Contains(element);
+            });
         }
 
         private static Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> NoMatches()
