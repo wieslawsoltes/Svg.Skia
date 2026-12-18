@@ -247,8 +247,8 @@ def laws : List LawEntry :=
     ⟨``direction_emitted, .backend, s, p3, "L334-L344", [], "Path directions keep their names."⟩,
     ⟨``path_op_emitted, .backend, s, p3, "L346-L362", [], "Path ops keep their names."⟩,
     ⟨``path_enums_distinct, .backend, s, p3, "L346-L362", [], "Path enum emitters are injective."⟩,
-    ⟨``empty_path_declaration_only, .backend, s, p3, "L364-L476", [], "Empty paths emit only a declaration."⟩,
-    ⟨``emit_enum_default, .backend, s, p3, "L478-L555", [], "Undeclared enum values fall back to the first member."⟩,
+    ⟨``empty_path_declaration_only, .backend, s, p3, "L364-L477", [], "Empty paths emit only a declaration."⟩,
+    ⟨``emit_enum_default, .backend, s, p3, "L479-L556", [], "Undeclared enum values fall back to the first member."⟩,
     ⟨``every_command_kind_emitted, .backend, s, p4, "L12-L518", [], "Every canvas command kind is emitted."⟩ ]
 
 end SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversions

@@ -68,8 +68,8 @@ def laws : List LawEntry := [
   ⟨``s_k_clip_operation_all_exhaustive, .impl, "ShimSkiaSharp/SKClipOperation", "src/ShimSkiaSharp/SKClipOperation.cs", "L5-L9", [], "SKClipOperation constructor list is exhaustive."⟩,
   ⟨``s_k_clip_operation_values_distinct, .impl, "ShimSkiaSharp/SKClipOperation", "src/ShimSkiaSharp/SKClipOperation.cs", "L5-L9", [], "SKClipOperation discriminants are pairwise distinct."⟩,
   ⟨``s_k_clip_operation_of_raw_value, .impl, "ShimSkiaSharp/SKClipOperation", "src/ShimSkiaSharp/SKClipOperation.cs", "L5-L9", [], "SKClipOperation raw values round-trip."⟩,
-  ⟨``s_k_clip_operation_to_native_injective, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L293-L301", [], "ToSKClipOperation is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_clip_operation_to_native_name_preserving, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L293-L301", [], "ToSKClipOperation maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_clip_operation_fallback_arm, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L293-L301", [], "Out-of-range raw SKClipOperation values convert to Difference via the fallback arm."⟩ ]
+  ⟨``s_k_clip_operation_to_native_injective, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L299-L307", [], "ToSKClipOperation is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_clip_operation_to_native_name_preserving, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L299-L307", [], "ToSKClipOperation maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_clip_operation_fallback_arm, .impl, "ShimSkiaSharp/SKClipOperation", "src/Svg.Skia/SkiaModel.Part03.cs", "L299-L307", [], "Out-of-range raw SKClipOperation values convert to Difference via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKClipOperation

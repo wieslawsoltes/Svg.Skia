@@ -81,6 +81,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGraphTextSupport
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMarkers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton
 import SvgSkiaLean.Src.SvgSkia.SKSvgLoading
 import SvgSkiaLean.Src.SvgSkia.SKSvgModelCore
 import SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers
-import SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -336,6 +336,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestClipping.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestPointer.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneHitTestService.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMarkers.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SKSvgJavaScriptMouseButton.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgLoading.laws,
   SvgSkiaLean.Src.SvgSkia.SKSvgModelCore.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.laws,
-  SvgSkiaLean.Src.SvgSkia.SKSvgSceneGraph.laws
+  SvgSkiaLean.Src.SvgSkia.SKSvgRuntimeHelpers.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

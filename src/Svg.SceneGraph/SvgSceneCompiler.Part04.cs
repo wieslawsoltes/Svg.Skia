@@ -238,11 +238,12 @@ public static partial class SvgSceneCompiler
         }
 
         var destClip = SKRect.Create(x, y, width, height);
-        var destRect = TransformsService.CalculateRect(svgImage.AspectRatio, srcRect, destClip);
+        var imageAspectRatio = GetEffectiveImageAspectRatio(svgImage, image);
+        var destRect = TransformsService.CalculateRect(imageAspectRatio, srcRect, destClip);
         var usesReferencedSvgViewport =
             image is SvgDocument svgDocumentImage &&
             ShouldUseReferencedSvgViewport(svgDocumentImage, uri) &&
-            svgImage.AspectRatio.Align != SvgPreserveAspectRatio.none;
+            imageAspectRatio.Align != SvgPreserveAspectRatio.none;
         var geometryBounds = usesReferencedSvgViewport ? destClip : destRect;
         node.GeometryBounds = geometryBounds;
         node.Transform = TransformsService.ToMatrix(svgImage.Transforms, svgImage, geometryBounds, viewport);
@@ -576,4 +577,15 @@ public static partial class SvgSceneCompiler
                Math.Abs(imageDocument.Width.Value - 100f) <= float.Epsilon &&
                Math.Abs(imageDocument.Height.Value - 100f) <= float.Epsilon;
     }
+
+    /// <summary>
+    /// SVG 1.1 §7.8: when an image's <c>preserveAspectRatio</c> starts with <c>defer</c> and the image
+    /// references SVG content, the referenced root's own <c>preserveAspectRatio</c> is used instead;
+    /// for raster images <c>defer</c> is ignored.
+    /// </summary>
+    internal static SvgAspectRatio GetEffectiveImageAspectRatio(SvgImage svgImage, object? image)
+        => svgImage.AspectRatio is { Defer: true } && image is SvgDocument referenced && referenced.AspectRatio is not null
+            ? referenced.AspectRatio
+            : svgImage.AspectRatio;
+
 }

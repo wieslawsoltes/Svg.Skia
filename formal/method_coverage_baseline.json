@@ -252,7 +252,7 @@
   "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs": 10,
   "src/Svg.SceneGraph/SvgFontTextRenderer.cs": 94,
   "src/Svg.SceneGraph/SvgSceneClipCompiler.cs": 52,
-  "src/Svg.SceneGraph/SvgSceneCompiler.cs": 147,
+  "src/Svg.SceneGraph/SvgSceneCompiler.cs": 148,
   "src/Svg.SceneGraph/SvgSceneDocument.cs": 57,
   "src/Svg.SceneGraph/SvgSceneFilterContext.cs": 165,
   "src/Svg.SceneGraph/SvgSceneFilterSource.cs": 5,

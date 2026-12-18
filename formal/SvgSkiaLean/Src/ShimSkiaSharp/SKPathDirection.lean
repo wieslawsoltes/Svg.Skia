@@ -68,8 +68,8 @@ def laws : List LawEntry := [
   ⟨``s_k_path_direction_all_exhaustive, .impl, "ShimSkiaSharp/SKPathDirection", "src/ShimSkiaSharp/SKPathDirection.cs", "L5-L9", [], "SKPathDirection constructor list is exhaustive."⟩,
   ⟨``s_k_path_direction_values_distinct, .impl, "ShimSkiaSharp/SKPathDirection", "src/ShimSkiaSharp/SKPathDirection.cs", "L5-L9", [], "SKPathDirection discriminants are pairwise distinct."⟩,
   ⟨``s_k_path_direction_of_raw_value, .impl, "ShimSkiaSharp/SKPathDirection", "src/ShimSkiaSharp/SKPathDirection.cs", "L5-L9", [], "SKPathDirection raw values round-trip."⟩,
-  ⟨``s_k_path_direction_to_native_injective, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L332-L340", [], "ToSKPathDirection is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_path_direction_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L332-L340", [], "ToSKPathDirection maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_path_direction_fallback_arm, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L332-L340", [], "Out-of-range raw SKPathDirection values convert to Clockwise via the fallback arm."⟩ ]
+  ⟨``s_k_path_direction_to_native_injective, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L338-L346", [], "ToSKPathDirection is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_path_direction_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L338-L346", [], "ToSKPathDirection maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_path_direction_fallback_arm, .impl, "ShimSkiaSharp/SKPathDirection", "src/Svg.Skia/SkiaModel.Part03.cs", "L338-L346", [], "Out-of-range raw SKPathDirection values convert to Clockwise via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection

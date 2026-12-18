@@ -8,6 +8,12 @@ namespace Svg.Skia;
 
 public partial class SkiaModel
 {
+    /// <summary>
+    /// Skia's rounded-rectangle point index for (left + rx, top) when added clockwise; the shim's
+    /// <see cref="AddRoundRectPathCommand"/> starts there (SVG 1.1 rect outline, §9.2).
+    /// </summary>
+    internal const uint RoundRectStartIndex = 0;
+
 
     private void ApplyTypefaceAdjustments(SKTypeface? sourceTypeface, SkiaSharp.SKFont targetFont, bool suppressSyntheticBold)
     {
@@ -405,7 +411,9 @@ public partial class SkiaModel
                     var rect = ToSKRect(addRoundRectPathCommand.Rect);
                     var rx = addRoundRectPathCommand.Rx;
                     var ry = addRoundRectPathCommand.Ry;
-                    skPath.AddRoundRect(rect, rx, ry);
+                    // SVG 1.1 §9.2 / §11.4: a rounded rect's outline starts at (x + rx, y) and runs clockwise,
+                    // so dashes start there. SkiaSharp's default start (index 6) is on the left edge.
+                    skPath.AddRoundRect(new SkiaSharp.SKRoundRect(rect, rx, ry), SkiaSharp.SKPathDirection.Clockwise, RoundRectStartIndex);
                     break;
                 }
             case AddOvalPathCommand addOvalPathCommand:

@@ -4870,8 +4870,8 @@
       ]
     },
     "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part03.cs": {
-      "sha256": "7e0d9501e631ca9bea8f8c2d2abdf433ab08bd9c235a95a74c218a65e305e8ad",
-      "lines": 557,
+      "sha256": "1d71477c7d0b71d15ea30667048ba5925b3fa79f66eb1b4f153dcbb796587b79",
+      "lines": 558,
       "methods": [
         {
           "name": "SkiaCSharpModelExtensions.ToSKBlendMode",
@@ -4960,13 +4960,13 @@
         {
           "name": "SkiaCSharpModelExtensions.ToSKPath",
           "start": 364,
-          "end": 476,
+          "end": 477,
           "decisions": 15
         },
         {
           "name": "SkiaCSharpModelExtensions.ToSKPath",
-          "start": 478,
-          "end": 555,
+          "start": 479,
+          "end": 556,
           "decisions": 13
         }
       ]
@@ -15620,8 +15620,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs": {
-      "sha256": "bbb1c73fdc2f62cf18c89b087b94d58299aaf4dfb0b3242704d8cdf5dff05233",
-      "lines": 580,
+      "sha256": "340fa6988d00a08ed80388f08d3ce03d5c4f38a3656aea722bfa0454c223741f",
+      "lines": 592,
       "methods": [
         {
           "name": "SvgSceneCompiler.TryGetElementGeometryBounds",
@@ -15644,49 +15644,55 @@
         {
           "name": "SvgSceneCompiler.TryCompileDirectImageNode",
           "start": 101,
-          "end": 311,
+          "end": 312,
           "decisions": 31
         },
         {
           "name": "SvgSceneCompiler.CompileDirectSymbolReferenceNode",
-          "start": 313,
-          "end": 406,
+          "start": 314,
+          "end": 407,
           "decisions": 7
         },
         {
           "name": "SvgSceneCompiler.GetSymbolChildViewport",
-          "start": 408,
-          "end": 424,
+          "start": 409,
+          "end": 425,
           "decisions": 5
         },
         {
           "name": "SvgSceneCompiler.ApplySymbolReferencePoint",
-          "start": 426,
-          "end": 464,
+          "start": 427,
+          "end": 465,
           "decisions": 6
         },
         {
           "name": "SvgSceneCompiler.CompileEmbeddedImageSceneNode",
-          "start": 466,
-          "end": 512,
+          "start": 467,
+          "end": 513,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.CompileEmbeddedSvgDocumentImageSceneNode",
-          "start": 514,
-          "end": 560,
+          "start": 515,
+          "end": 561,
           "decisions": 3
         },
         {
           "name": "SvgSceneCompiler.ShouldUseReferencedSvgViewport",
-          "start": 562,
-          "end": 570,
+          "start": 563,
+          "end": 571,
           "decisions": 1
         },
         {
           "name": "SvgSceneCompiler.HasImplicitDocumentSize",
-          "start": 572,
-          "end": 578,
+          "start": 573,
+          "end": 579,
+          "decisions": 3
+        },
+        {
+          "name": "SvgSceneCompiler.GetEffectiveImageAspectRatio",
+          "start": 586,
+          "end": 589,
           "decisions": 3
         }
       ]
@@ -32868,115 +32874,115 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.Part03.cs": {
-      "sha256": "e36aa431b7f358173e30330c357f983d13ff6031cc51376b314194b8475576dd",
-      "lines": 594,
+      "sha256": "c5472aaa6d7444345331ba14a13e63e80f868a1aa7415e841f5417ce5a0cd307",
+      "lines": 602,
       "methods": [
         {
           "name": "SkiaModel.ApplyTypefaceAdjustments",
-          "start": 12,
-          "end": 28,
+          "start": 18,
+          "end": 34,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ShouldEmboldenTypeface",
-          "start": 30,
-          "end": 45,
+          "start": 36,
+          "end": 51,
           "decisions": 4
         },
         {
           "name": "SkiaModel.GetCachedPositionedTextBlob",
-          "start": 47,
-          "end": 112,
+          "start": 53,
+          "end": 118,
           "decisions": 9
         },
         {
           "name": "SkiaModel.TryGetOrCreateShapedTextBlob",
-          "start": 114,
-          "end": 206,
+          "start": 120,
+          "end": 212,
           "decisions": 8
         },
         {
           "name": "SkiaModel.TryCreateShapedTextBlob",
-          "start": 208,
-          "end": 248,
+          "start": 214,
+          "end": 254,
           "decisions": 6
         },
         {
           "name": "SkiaModel.TryCreatePositionedShapedTextBlob",
-          "start": 250,
-          "end": 272,
+          "start": 256,
+          "end": 278,
           "decisions": 3
         },
         {
           "name": "SkiaModel.OffsetShapedTextPoints",
-          "start": 274,
-          "end": 283,
+          "start": 280,
+          "end": 289,
           "decisions": 1
         },
         {
           "name": "SkiaModel.DisposeCachedTextBlob",
-          "start": 285,
-          "end": 291,
+          "start": 291,
+          "end": 297,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ToSKClipOperation",
-          "start": 293,
-          "end": 301,
+          "start": 299,
+          "end": 307,
           "decisions": 3
         },
         {
           "name": "SkiaModel.ToSKPathFillType",
-          "start": 303,
-          "end": 311,
+          "start": 309,
+          "end": 317,
           "decisions": 3
         },
         {
           "name": "SkiaModel.FromSKPathFillType",
-          "start": 313,
-          "end": 320,
+          "start": 319,
+          "end": 326,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ToSKPathArcSize",
-          "start": 322,
-          "end": 330,
+          "start": 328,
+          "end": 336,
           "decisions": 3
         },
         {
           "name": "SkiaModel.ToSKPathDirection",
-          "start": 332,
-          "end": 340,
+          "start": 338,
+          "end": 346,
           "decisions": 3
         },
         {
           "name": "SkiaModel.ToSKPath",
-          "start": 342,
-          "end": 436,
+          "start": 348,
+          "end": 444,
           "decisions": 12
         },
         {
           "name": "SkiaModel.ToSKPath",
-          "start": 438,
-          "end": 456,
+          "start": 446,
+          "end": 464,
           "decisions": 2
         },
         {
           "name": "SkiaModel.FromSKPath",
-          "start": 458,
-          "end": 492,
+          "start": 466,
+          "end": 500,
           "decisions": 8
         },
         {
           "name": "SkiaModel.ToSKPath",
-          "start": 494,
-          "end": 554,
+          "start": 502,
+          "end": 562,
           "decisions": 13
         },
         {
           "name": "SkiaModel.ToSKPicture",
-          "start": 556,
-          "end": 592,
+          "start": 564,
+          "end": 600,
           "decisions": 2
         }
       ]

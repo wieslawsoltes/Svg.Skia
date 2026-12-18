@@ -442,7 +442,8 @@ public static partial class SkiaCSharpModelExtensions
                         var rect = addRoundRectPathCommand.Rect.ToSKRect();
                         var rx = addRoundRectPathCommand.Rx;
                         var ry = addRoundRectPathCommand.Ry;
-                        sb.AppendLine($"{indent}{counter.PathVarName}{counterPath}.AddRoundRect({rect}, {rx.ToFloatString()}, {ry.ToFloatString()});");
+                        // Same start point as the runtime renderer: (x + rx, y), clockwise (SVG 1.1 §9.2), so dashes match.
+                        sb.AppendLine($"{indent}{counter.PathVarName}{counterPath}.AddRoundRect(new SKRoundRect({rect}, {rx.ToFloatString()}, {ry.ToFloatString()}), SKPathDirection.Clockwise, 0);");
                     }
                     break;
                 case AddOvalPathCommand addOvalPathCommand:

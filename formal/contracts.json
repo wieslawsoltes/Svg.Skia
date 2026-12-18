@@ -2385,6 +2385,38 @@
       "file": "src/Svg.Custom/Compatibility/SvgDocument.cs",
       "pattern": "if \\(DisableDtdProcessing &&\\s*reader\\.Settings\\?\\.DtdProcessing == DtdProcessing\\.Parse\\)",
       "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentLoadingCore.legacy_reader_honours_dtd_flag"
+    },
+    {
+      "id": "skia.model.round_rect_start_index",
+      "file": "src/Svg.Skia/SkiaModel.Part03.cs",
+      "pattern": "internal const uint RoundRectStartIndex = (\\d+);",
+      "expected": "0",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart.replay_starts_at_svg_start"
+    },
+    {
+      "id": "skia.model.round_rect_clockwise_replay",
+      "file": "src/Svg.Skia/SkiaModel.Part03.cs",
+      "pattern": "skPath\\.AddRoundRect\\(new SkiaSharp\\.SKRoundRect\\(rect, rx, ry\\), SkiaSharp\\.SKPathDirection\\.Clockwise, RoundRectStartIndex\\);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart.first_segment_runs_right"
+    },
+    {
+      "id": "codegen.round_rect_start_index",
+      "file": "src/Svg.CodeGen.Skia/SkiaCSharpModelExtensions.Part03.cs",
+      "pattern": "AddRoundRect\\(new SKRoundRect\\(\\{rect\\}, \\{rx\\.ToFloatString\\(\\)\\}, \\{ry\\.ToFloatString\\(\\)\\}\\), SKPathDirection\\.Clockwise, (\\d+)\\);",
+      "expected": "0",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelRoundRectStart.default_start_differs"
+    },
+    {
+      "id": "scenegraph.image.defer_uses_referenced_root",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs",
+      "pattern": "svgImage\\.AspectRatio is \\{ Defer: true \\} && image is SvgDocument referenced && referenced\\.AspectRatio is not null\\s*\\?\\s*referenced\\.AspectRatio\\s*:\\s*svgImage\\.AspectRatio;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer.defer_uses_referenced"
+    },
+    {
+      "id": "scenegraph.image.effective_aspect_ratio_layout",
+      "file": "src/Svg.SceneGraph/SvgSceneCompiler.Part04.cs",
+      "pattern": "var imageAspectRatio = GetEffectiveImageAspectRatio\\(svgImage, image\\);.*imageAspectRatio\\.Align != SvgPreserveAspectRatio\\.none;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer.plain_none_stretches"
     }
   ]
 }

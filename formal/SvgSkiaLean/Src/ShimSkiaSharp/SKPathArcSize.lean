@@ -68,8 +68,8 @@ def laws : List LawEntry := [
   ⟨``s_k_path_arc_size_all_exhaustive, .impl, "ShimSkiaSharp/SKPathArcSize", "src/ShimSkiaSharp/SKPathArcSize.cs", "L5-L9", [], "SKPathArcSize constructor list is exhaustive."⟩,
   ⟨``s_k_path_arc_size_values_distinct, .impl, "ShimSkiaSharp/SKPathArcSize", "src/ShimSkiaSharp/SKPathArcSize.cs", "L5-L9", [], "SKPathArcSize discriminants are pairwise distinct."⟩,
   ⟨``s_k_path_arc_size_of_raw_value, .impl, "ShimSkiaSharp/SKPathArcSize", "src/ShimSkiaSharp/SKPathArcSize.cs", "L5-L9", [], "SKPathArcSize raw values round-trip."⟩,
-  ⟨``s_k_path_arc_size_to_native_injective, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L322-L330", [], "ToSKPathArcSize is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_path_arc_size_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L322-L330", [], "ToSKPathArcSize maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_path_arc_size_fallback_arm, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L322-L330", [], "Out-of-range raw SKPathArcSize values convert to Small via the fallback arm."⟩ ]
+  ⟨``s_k_path_arc_size_to_native_injective, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L328-L336", [], "ToSKPathArcSize is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_path_arc_size_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L328-L336", [], "ToSKPathArcSize maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_path_arc_size_fallback_arm, .impl, "ShimSkiaSharp/SKPathArcSize", "src/Svg.Skia/SkiaModel.Part03.cs", "L328-L336", [], "Out-of-range raw SKPathArcSize values convert to Small via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPathArcSize

@@ -68,8 +68,8 @@ def laws : List LawEntry := [
   ⟨``s_k_path_fill_type_all_exhaustive, .impl, "ShimSkiaSharp/SKPathFillType", "src/ShimSkiaSharp/SKPathFillType.cs", "L5-L9", [], "SKPathFillType constructor list is exhaustive."⟩,
   ⟨``s_k_path_fill_type_values_distinct, .impl, "ShimSkiaSharp/SKPathFillType", "src/ShimSkiaSharp/SKPathFillType.cs", "L5-L9", [], "SKPathFillType discriminants are pairwise distinct."⟩,
   ⟨``s_k_path_fill_type_of_raw_value, .impl, "ShimSkiaSharp/SKPathFillType", "src/ShimSkiaSharp/SKPathFillType.cs", "L5-L9", [], "SKPathFillType raw values round-trip."⟩,
-  ⟨``s_k_path_fill_type_to_native_injective, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L303-L311", [], "ToSKPathFillType is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_path_fill_type_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L303-L311", [], "ToSKPathFillType maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_path_fill_type_fallback_arm, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L303-L311", [], "Out-of-range raw SKPathFillType values convert to Winding via the fallback arm."⟩ ]
+  ⟨``s_k_path_fill_type_to_native_injective, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L309-L317", [], "ToSKPathFillType is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_path_fill_type_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L309-L317", [], "ToSKPathFillType maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_path_fill_type_fallback_arm, .impl, "ShimSkiaSharp/SKPathFillType", "src/Svg.Skia/SkiaModel.Part03.cs", "L309-L317", [], "Out-of-range raw SKPathFillType values convert to Winding via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType
