@@ -2597,6 +2597,20 @@
       "pattern": "if \\(owner is SvgAltGlyph && referencedElement is not \\((SvgGlyph) or SvgAltGlyphDef\\)\\)",
       "expected": "SvgGlyph",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules.glyph_ref_target_invalid"
+    },
+    {
+      "id": "scenegraph.text.nested_textlength_routes_flattened",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part35.cs",
+      "pattern": "HasPositionedDescendantTextChunk\\(svgTextBase\\) \\|\\|\\s*(HasDescendantWithOwnTextLength)\\(svgTextBase\\)",
+      "expected": "HasDescendantWithOwnTextLength",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNestedTextLength.descendant_length_routes"
+    },
+    {
+      "id": "scenegraph.text.nested_textlength_fixed_gaps",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part42.cs",
+      "pattern": "IsEffectiveFlattenedTextLengthGap\\(codepoints, i\\) && !(IsFixedTextLengthGap)\\(fixedOwners, start, i\\)",
+      "expected": "IsFixedTextLengthGap",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNestedTextLength.fixed_part_unchanged"
     }
   ]
 }

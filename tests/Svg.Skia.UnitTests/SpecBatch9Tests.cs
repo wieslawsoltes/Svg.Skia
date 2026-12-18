@@ -199,4 +199,55 @@ public class SpecBatch9Tests
         Assert.True(toGlyph.Max > plain.Max, "a glyph target is used (wide glyph)");
         Assert.Equal(plain, toGlyphRef);
     }
+
+    private static System.Collections.Generic.List<int> GlyphLeftEdges(string body)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="100">{body}</svg>""");
+        using var bitmap = new SKBitmap(1200, 100);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        var edges = new System.Collections.Generic.List<int>();
+        var inside = false;
+        for (var x = 0; x < 1200; x++)
+        {
+            var ink = false;
+            for (var y = 20; y < 80 && !ink; y++)
+            {
+                ink = bitmap.GetPixel(x, y).Alpha > 128;
+            }
+
+            if (ink && !inside)
+            {
+                edges.Add(x);
+            }
+
+            inside = ink;
+        }
+
+        return edges;
+    }
+
+    // text.TSpanElement#3 (#653): a tspan with its own textLength keeps that advance when its
+    // ancestor also has textLength; the ancestor's textLength covers the whole text, and its
+    // adjustment goes to the other content only.
+    [Theory]
+    [InlineData("spacing")]
+    [InlineData("spacingAndGlyphs")]
+    public void NestedTextLength_DescendantAdvanceIsFixed(string lengthAdjust)
+    {
+        const string Font = "font-family=\"DejaVu Sans Mono, monospace\" font-size=\"40\"";
+        var alone = GlyphLeftEdges($"""<text x="10" y="60" {Font}>II<tspan textLength="300" lengthAdjust="spacing">II</tspan>II</text>""");
+        var nested = GlyphLeftEdges($"""<text x="10" y="60" {Font} textLength="900" lengthAdjust="{lengthAdjust}">II<tspan textLength="300" lengthAdjust="spacing">II</tspan>II</text>""");
+        var info = $"alone=[{string.Join(",", alone)}] nested=[{string.Join(",", nested)}]";
+        Assert.True(alone.Count == 6 && nested.Count == 6, info);
+        // the tspan's two glyphs keep the spacing its own textLength gave them
+        Assert.True(Math.Abs((nested[3] - nested[2]) - (alone[3] - alone[2])) <= 2, info);
+        // the whole text ends within its textLength (x = 10 .. 910)
+        Assert.True(nested[5] < 910 && nested[5] > 700, info);
+    }
 }

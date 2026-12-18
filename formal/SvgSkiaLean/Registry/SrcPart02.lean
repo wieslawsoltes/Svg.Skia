@@ -101,6 +101,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageAspectDefer
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMarkers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNestedTextLength
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeChildren
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceCollapseMode
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceTrimMode
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -356,6 +356,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneImageRendering.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMarkers.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneMaskRegion.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNestedTextLength.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNode.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeBoundsService.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneNodeChildren.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextRenderCommandKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextShapeSourceKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceCollapseMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceTrimMode.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextWhiteSpaceTrimMode.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

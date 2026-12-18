@@ -152,14 +152,14 @@ def laws : List LawEntry :=
   let f := "src/Svg.SceneGraph/SvgSceneTextCompiler.Part42.cs"
   let g := "src/Svg.SceneGraph/SvgSceneTextCompiler.Part43.cs"
   let tl := ["attribute.textLength", "attribute.lengthAdjust"]
-  [ ⟨``unit_glyph_scales, .impl, s, f, "L174-L183", tl, "CreateUnitGlyphScales gives scale 1 for every glyph."⟩,
-    ⟨``single_style_all, .impl, s, f, "L185-L207", tl, "A single-style flattened run has one style for every code point."⟩,
-    ⟨``groups_le_length, .impl, s, f, "L209-L227", tl, "There are at most as many style groups as code points."⟩,
-    ⟨``groups_single_style, .impl, s, f, "L209-L227", tl, "A single style forms one group."⟩,
-    ⟨``base_step_nonneg, .impl, s, f, "L353-L385", tl ++ ["property.letter-spacing"], "Base step advances are non-negative; non-gaps are 0."⟩,
-    ⟨``chunk_breaks_first_ignored, .impl, s, f, "L559-L570", tl ++ ["attribute.x"], "An absolute position on the first code point is no chunk break."⟩,
-    ⟨``chunk_ranges_vector, .impl, s, f, "L572-L591", tl ++ ["attribute.x"], "Chunk ranges split at absolute positions."⟩,
-    ⟨``chunk_ranges_single, .impl, s, f, "L572-L591", tl, "Without absolute positions there is one chunk."⟩,
+  [ ⟨``unit_glyph_scales, .impl, s, f, "L178-L187", tl, "CreateUnitGlyphScales gives scale 1 for every glyph."⟩,
+    ⟨``single_style_all, .impl, s, f, "L189-L211", tl, "A single-style flattened run has one style for every code point."⟩,
+    ⟨``groups_le_length, .impl, s, f, "L213-L231", tl, "There are at most as many style groups as code points."⟩,
+    ⟨``groups_single_style, .impl, s, f, "L213-L231", tl, "A single style forms one group."⟩,
+    ⟨``base_step_nonneg, .impl, s, f, "L357-L389", tl ++ ["property.letter-spacing"], "Base step advances are non-negative; non-gaps are 0."⟩,
+    ⟨``chunk_breaks_first_ignored, .impl, s, f, "L670-L681", tl ++ ["attribute.x"], "An absolute position on the first code point is no chunk break."⟩,
+    ⟨``chunk_ranges_vector, .impl, s, f, "L683-L702", tl ++ ["attribute.x"], "Chunk ranges split at absolute positions."⟩,
+    ⟨``chunk_ranges_single, .impl, s, f, "L683-L702", tl, "Without absolute positions there is one chunk."⟩,
     ⟨``range_advance_nonneg, .impl, s, g, "L21-L49", tl, "Range advances are non-negative."⟩,
     ⟨``add_gap_sum, .impl, s, g, "L69-L84", tl, "Adding to every gap adds gaps · extra to the advance."⟩,
     ⟨``text_length_hits_target, .impl, s, g, "L51-L67", tl, "Distributing over the counted gaps reaches textLength exactly."⟩,

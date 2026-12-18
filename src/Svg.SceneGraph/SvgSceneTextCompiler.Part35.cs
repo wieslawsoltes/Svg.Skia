@@ -572,7 +572,28 @@ internal static partial class SvgSceneTextCompiler
                !HasNonBaselineShift(svgTextBase) &&
                !PreservesInlineLineBreaksInTextSubtree(svgTextBase) &&
                (HasPositionedDescendantTextChunk(svgTextBase) ||
+                HasDescendantWithOwnTextLength(svgTextBase) ||
                 (HasExplicitInlineSizeLayout(svgTextBase) && !HasActiveShapeTextLayout(svgTextBase))) &&
                !ContainsUnsupportedFlattenedTextLengthContent(svgTextBase);
+    }
+
+    /// <summary>
+    /// SVG 1.1 10.9.1 (text.TSpanElement#3): when a descendant has its own textLength, the
+    /// ancestor's textLength applies to the whole subtree with that descendant's advance fixed,
+    /// which needs the flattened layout (the per-run layout would stretch each run on its own).
+    /// </summary>
+    private static bool HasDescendantWithOwnTextLength(SvgTextBase svgTextBase)
+    {
+        foreach (var child in svgTextBase.Children)
+        {
+            if (child is SvgTextBase textChild &&
+                child is not SvgTextPath &&
+                (HasOwnTextLengthAdjustment(textChild) || HasDescendantWithOwnTextLength(textChild)))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -102,6 +102,10 @@ internal static partial class SvgSceneTextCompiler
 
         totalAdvance = specifiedLength;
 
+        // With descendants that keep their own textLength, glyph scales differ along the text and
+        // the step advances already carry the scaling, so each glyph scales around its own origin.
+        var scalesGlyphsIndividually = HasDescendantWithOwnTextLength(svgTextBase);
+
         var defaultX = ApplyTextAnchor(svgTextBase, currentX, geometryBounds, totalAdvance);
         var activeY = currentY;
         var placements = new PositionedCodepointPlacement[flattenedCodepoints.Count];
@@ -128,7 +132,7 @@ internal static partial class SvgSceneTextCompiler
                 new SKPoint(placementX, placementY),
                 0f,
                 glyphScales[i],
-                glyphScales[i] != 1f ? currentX : placementX);
+                glyphScales[i] != 1f && !scalesGlyphsIndividually ? currentX : placementX);
 
             if (i >= flattenedCodepoints.Count - 1)
             {
@@ -444,19 +448,73 @@ internal static partial class SvgSceneTextCompiler
             return false;
         }
 
+        // SVG 1.1 10.9.1 (text.TSpanElement#3): content inside a descendant with its own
+        // textLength keeps the advance that descendant fixed; the ancestor's adjustment is spread
+        // over the other content only.
+        var fixedOwners = GetFixedTextLengthDescendants(lengthSource, codepoints, start, count);
+
         if (GetOwnLengthAdjust(lengthSource) == SvgTextLengthAdjust.Spacing)
         {
-            var gapCount = CountFlattenedTextLengthGaps(codepoints, start, count);
-            if (gapCount == 0)
+            if (fixedOwners is null)
+            {
+                var gapCount = CountFlattenedTextLengthGaps(codepoints, start, count);
+                if (gapCount == 0)
+                {
+                    return false;
+                }
+
+                AddFlattenedTextLengthGapAdvance(codepoints, stepAdvances, start, count, (specifiedLength - naturalLength) / gapCount);
+                return true;
+            }
+
+            var end = Math.Min(codepoints.Count, start + count);
+            var adjustableGaps = 0;
+            for (var i = start; i < end - 1; i++)
+            {
+                if (IsEffectiveFlattenedTextLengthGap(codepoints, i) && !IsFixedTextLengthGap(fixedOwners, start, i))
+                {
+                    adjustableGaps++;
+                }
+            }
+
+            if (adjustableGaps == 0)
             {
                 return false;
             }
 
-            AddFlattenedTextLengthGapAdvance(codepoints, stepAdvances, start, count, (specifiedLength - naturalLength) / gapCount);
+            var extraGapAdvance = (specifiedLength - naturalLength) / adjustableGaps;
+            for (var i = start; i < end - 1; i++)
+            {
+                if (IsEffectiveFlattenedTextLengthGap(codepoints, i) && !IsFixedTextLengthGap(fixedOwners, start, i))
+                {
+                    stepAdvances[i] += extraGapAdvance;
+                }
+            }
+
             return true;
         }
 
-        var glyphScale = specifiedLength / naturalLength;
+        var fixedAdvance = 0f;
+        if (fixedOwners is not null)
+        {
+            for (var i = start; i < start + count; i++)
+            {
+                if (fixedOwners[i - start] is not null)
+                {
+                    fixedAdvance += i < start + count - 1
+                        ? (i < stepAdvances.Length ? stepAdvances[i] : 0f)
+                        : naturalAdvances[i] * glyphScales[i];
+                }
+            }
+        }
+
+        var adjustableLength = naturalLength - fixedAdvance;
+        if (adjustableLength <= TextLengthTolerance)
+        {
+            return false;
+        }
+
+        var glyphScale = (specifiedLength - fixedAdvance) / adjustableLength;
         if (glyphScale <= 0f)
         {
             return false;
@@ -464,6 +522,11 @@ internal static partial class SvgSceneTextCompiler
 
         for (var i = start; i < start + count; i++)
         {
+            if (fixedOwners is not null && fixedOwners[i - start] is not null)
+            {
+                continue;
+            }
+
             glyphScales[i] *= glyphScale;
             if (i < start + count - 1 && i < stepAdvances.Length)
             {
@@ -471,6 +534,54 @@ internal static partial class SvgSceneTextCompiler
             }
         }
         return true;
+    }
+
+    /// <summary>
+    /// For each codepoint in the range, the outermost descendant of <paramref name="lengthSource"/>
+    /// (excluding it) that has its own textLength and contains the codepoint, or null; null overall
+    /// when no codepoint is inside such a descendant.
+    /// </summary>
+    private static SvgTextBase?[]? GetFixedTextLengthDescendants(
+        SvgTextBase lengthSource,
+        IReadOnlyList<FlattenedTextCodepoint> codepoints,
+        int start,
+        int count)
+    {
+        SvgTextBase?[]? owners = null;
+        var end = Math.Min(codepoints.Count, start + count);
+        for (var i = start; i < end; i++)
+        {
+            SvgTextBase? outermost = null;
+            for (SvgElement? current = codepoints[i].StyleSource; current is not null && !ReferenceEquals(current, lengthSource); current = current.Parent)
+            {
+                if (current is SvgTextBase textBase && HasOwnTextLengthAdjustment(textBase))
+                {
+                    outermost = textBase;
+                }
+            }
+
+            if (outermost is not null)
+            {
+                owners ??= new SvgTextBase?[end - start];
+                owners[i - start] = outermost;
+            }
+        }
+
+        return owners;
+    }
+
+    private static bool IsFixedTextLengthGap(SvgTextBase?[]? fixedOwners, int start, int stepIndex)
+    {
+        if (fixedOwners is null)
+        {
+            return false;
+        }
+
+        var left = stepIndex - start;
+        var right = left + 1;
+        return right < fixedOwners.Length &&
+               fixedOwners[left] is { } owner &&
+               ReferenceEquals(owner, fixedOwners[right]);
     }
 
     private static bool TryApplyAncestorTextLengthToNestedChunks(

@@ -24541,8 +24541,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part35.cs": {
-      "sha256": "17877efa61a4556e8b4e8c5396fbd51997f38242f644b0b8cfcd13a83131aa0b",
-      "lines": 579,
+      "sha256": "aa07257b1b29a05927727061990310061448f5d544b331e461acb3136e3c4d11",
+      "lines": 600,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.ScalePathSampleDistances",
@@ -24733,8 +24733,14 @@
         {
           "name": "SvgSceneTextCompiler.CanUseFlattenedTextLengthLayout",
           "start": 567,
-          "end": 577,
-          "decisions": 8
+          "end": 578,
+          "decisions": 9
+        },
+        {
+          "name": "SvgSceneTextCompiler.HasDescendantWithOwnTextLength",
+          "start": 585,
+          "end": 598,
+          "decisions": 5
         }
       ]
     },
@@ -25573,91 +25579,103 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part42.cs": {
-      "sha256": "ac7b9f65991238bb4a8215c2313aa5605de0b9e139bb0d5a2862086bd9100070",
-      "lines": 593,
+      "sha256": "9f0e6b17eac1a88cdee9f03f22d168f09077e218278688061d9efe37089af880",
+      "lines": 704,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.TryCreateFlattenedTextLengthRuns",
           "start": 21,
-          "end": 172,
-          "decisions": 19
+          "end": 176,
+          "decisions": 20
         },
         {
           "name": "SvgSceneTextCompiler.CreateUnitGlyphScales",
-          "start": 174,
-          "end": 183,
+          "start": 178,
+          "end": 187,
           "decisions": 1
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateSingleStyleFlattenedTextLengthRun",
-          "start": 185,
-          "end": 207,
+          "start": 189,
+          "end": 211,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.CountFlattenedStyleGroups",
-          "start": 209,
-          "end": 227,
+          "start": 213,
+          "end": 231,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.CreateFlattenedPositionedRun",
-          "start": 229,
-          "end": 239,
+          "start": 233,
+          "end": 243,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.CreateFlattenedText",
-          "start": 241,
-          "end": 286,
+          "start": 245,
+          "end": 290,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.MeasureFlattenedNaturalAdvances",
-          "start": 288,
-          "end": 316,
+          "start": 292,
+          "end": 320,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.MeasureFlattenedNaturalAdvancesRange",
-          "start": 318,
-          "end": 351,
+          "start": 322,
+          "end": 355,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.CreateFlattenedBaseStepAdvances",
-          "start": 353,
-          "end": 385,
+          "start": 357,
+          "end": 389,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.ApplyDescendantFlattenedTextLengthAdjustments",
-          "start": 387,
-          "end": 424,
+          "start": 391,
+          "end": 428,
           "decisions": 7
         },
         {
           "name": "SvgSceneTextCompiler.ApplyFlattenedTextLengthAdjustment",
-          "start": 426,
-          "end": 474,
-          "decisions": 10
+          "start": 430,
+          "end": 537,
+          "decisions": 26
+        },
+        {
+          "name": "SvgSceneTextCompiler.GetFixedTextLengthDescendants",
+          "start": 544,
+          "end": 571,
+          "decisions": 6
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsFixedTextLengthGap",
+          "start": 573,
+          "end": 585,
+          "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.TryApplyAncestorTextLengthToNestedChunks",
-          "start": 476,
-          "end": 557,
+          "start": 587,
+          "end": 668,
           "decisions": 19
         },
         {
           "name": "SvgSceneTextCompiler.HasFlattenedTextLengthChunkBreaks",
-          "start": 559,
-          "end": 570,
+          "start": 670,
+          "end": 681,
           "decisions": 3
         },
         {
           "name": "SvgSceneTextCompiler.GetFlattenedTextLengthChunkRanges",
-          "start": 572,
-          "end": 591,
+          "start": 683,
+          "end": 702,
           "decisions": 4
         }
       ]
