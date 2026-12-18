@@ -227,6 +227,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClassesGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection

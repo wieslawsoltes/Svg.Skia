@@ -229,7 +229,7 @@
  "src/Svg.SceneGraph/SvgTextBidiResolver.Part01.cs": 7,
  "src/Svg.SceneGraph/SvgTextBidiResolver.Part02.cs": 18,
  "src/Svg.SceneGraph/SvgTextBidiResolver.cs": 13,
- "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs": 10,
+ "src/Svg.SceneGraph/SvgTextBoundaryResolver.Part01.cs": 24,
  "src/Svg.SceneGraph/SvgTextBoundaryResolver.cs": 9,
  "src/Svg.SceneGraph/SvgTextLayoutEngine.cs": 1,
  "src/Svg.SceneGraph/SvgTextLayoutPlanner.Part01.cs": 17,

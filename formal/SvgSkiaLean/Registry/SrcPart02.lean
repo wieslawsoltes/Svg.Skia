@@ -246,10 +246,10 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiResolverSearchGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses
+import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClassesGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -501,10 +501,10 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBidiSpans.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryBreaks.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClasses.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextBoundaryClassesGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakOpportunityKind.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextBreakPriority.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutFlow.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextDirection.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02

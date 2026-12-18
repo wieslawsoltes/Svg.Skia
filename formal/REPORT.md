@@ -318,7 +318,7 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
   - **Line breaking (UAX #14 subset):** the break-prohibited classes with and without strict breaking; numbers and joiners never break; the parenthesis rules are exact; LB26 only joins Hangul classes and joins every listed jamo sequence; regional indicators pair up; LVT syllables are characterised; and CJK scalars default to ideographic.
   - **Code points (Part37):** the cursive and emoji code-point tests are exact and the two are disjoint. Exactly `rl` and `rl-tb` are right-to-left writing modes. White-space-only text is exactly non-empty text that is all white space.
   - **References and bidi (Part44):** absolute URIs are never same-document references, every `#fragment` is one, and a same-document reference always contains `#`. Unknown `unicode-bidi` values are `normal`. Nothing below U+0590 is right-to-left. The nearest non-blank cascaded value wins and blank chains inherit nothing. `baseline-shift` applies exactly for a non-blank value other than `baseline`.
-- #612, further batches. Overall method depth is now **2888/3686 (78.4%)**, and the ratchet baseline is raised after each batch.
+- #612, further batches. Overall method depth is now **2902/3686 (78.7%)**, and the ratchet baseline is raised after each batch.
   - **Font size (Part39):** absolute font sizes resolve and relative ones never do. The attribute wins over the cascaded value. The nearest resolved ancestor size wins, an unsupported ancestor stops the fast path, and with nothing specified the size is 12. The result is always the default or one of the resolved ancestor sizes.
   - **Computed-style cascade (`SvgComputedStyle.cs`):**
     - own feature flags are exactly the requested candidate flags; adding a flag adds exactly the declared one and never removes another, and the geometry flag is sticky;
@@ -375,3 +375,9 @@ Spec-text findings and 30 implementation questions from the spec formalisation: 
     - every class search returns a class from the requested isolate depth, strong searches return only L or R, and removed (BN) classes are never returned;
     - isolates without strong text take the fallback direction;
     - the next embedding level is one or two above with the requested parity, and its strong class recovers the direction.
+  - **Line break classes (`SvgTextBoundaryResolver.Part01.cs`):**
+    - every unified ideograph is a CJK break code point and classifies as ideographic, the full twelve-range CJK table extends the BMP model, and nothing below Hiragana is CJK;
+    - strictly prohibited code points all lie in the kana and half-width blocks, and every small katakana extension and half-width small kana is prohibited (a nonstarter);
+    - combining code points are ZWJ or combining marks, LV syllables are exactly every 28th Hangul syllable and classify as LV, and Thai and Lao are complex-context scripts;
+    - the alphabetic, keep-all, word-initial hyphen, numeric, apostrophe and bracket pair rules are characterised;
+    - regional indicators alternate along a run, so flags pair up.
