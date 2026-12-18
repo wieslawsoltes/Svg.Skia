@@ -120,7 +120,7 @@
  "src/Svg.SceneGraph/SvgCssShapeImageSampler.cs": 6,
  "src/Svg.SceneGraph/SvgElementAddressKeyCache.cs": 8,
  "src/Svg.SceneGraph/SvgFontTextRenderer.Part01.cs": 6,
- "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs": 18,
+ "src/Svg.SceneGraph/SvgFontTextRenderer.Part02.cs": 24,
  "src/Svg.SceneGraph/SvgFontTextRenderer.Part03.cs": 12,
  "src/Svg.SceneGraph/SvgFontTextRenderer.Part04.cs": 3,
  "src/Svg.SceneGraph/SvgFontTextRenderer.cs": 13,

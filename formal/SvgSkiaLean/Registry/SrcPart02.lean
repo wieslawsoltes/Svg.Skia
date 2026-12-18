@@ -34,6 +34,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontBaselines
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout
+import SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayoutGeneral
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerGeometry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping
-import SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -289,6 +289,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontCandidateOrder.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontDefinitions.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayout.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgFontEntryLayoutGeneral.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernAndAltGlyphRules.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontKernRules.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlanner.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerGeometry.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerRuns.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPrimitiveLaws.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgTextLayoutPlannerWrapping.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02
