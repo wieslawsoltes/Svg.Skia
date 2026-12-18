@@ -136,6 +136,7 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardLimits
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits
 import SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox
 import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter
-import SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -391,6 +391,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardLimits.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaQueries.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssPaintDeclarationValidator.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceTransformList.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceUnits.laws,
   SvgSkiaLean.Src.SvgModel.Services.TransformsServiceViewBox.laws,
-  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws,
-  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableParsing.laws
+  SvgSkiaLean.Src.SvgModel.Services.VectorDrawableConverter.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

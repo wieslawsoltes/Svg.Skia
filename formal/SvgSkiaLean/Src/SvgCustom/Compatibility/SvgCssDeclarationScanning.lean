@@ -203,12 +203,12 @@ def laws : List LawEntry :=
       "Latent quirk: back-to-back leading comments keep the first (ExCSS strips comments earlier, so unreachable)."⟩,
     ⟨``blank_segment_rejected, .impl, s, f, "L268-L303", [], "Blank segments are rejected."⟩,
     ⟨``segment_trimmed, .impl, s, f, "L268-L303", [], "Segments are trimmed on both sides."⟩,
-    ⟨``custom_properties_kept, .impl, s, g, "L425-L458", [], "Only custom properties are collected."⟩,
-    ⟨``collect_sublist, .memory, s, g, "L460-L493", [], "Collected declarations never outnumber the input."⟩,
-    ⟨``geometry_names_raw, .impl, s, g, "L495-L513", ["styling.SVGStylingProperties"], "Geometry properties are raw static properties."⟩,
-    ⟨``paint_not_raw, .impl, s, g, "L495-L513", [], "Paint properties are not raw static properties."⟩,
-    ⟨``raw_name_count, .impl, s, g, "L495-L513", [], "There are sixteen raw static property names."⟩,
-    ⟨``declaration_read, .impl, s, g, "L515-L535", [], "A declaration is read as trimmed name and value."⟩,
-    ⟨``nameless_declaration_rejected, .impl, s, g, "L515-L535", [], "Declarations without a name are rejected."⟩ ]
+    ⟨``custom_properties_kept, .impl, s, g, "L447-L480", [], "Only custom properties are collected."⟩,
+    ⟨``collect_sublist, .memory, s, g, "L482-L515", [], "Collected declarations never outnumber the input."⟩,
+    ⟨``geometry_names_raw, .impl, s, g, "L517-L535", ["styling.SVGStylingProperties"], "Geometry properties are raw static properties."⟩,
+    ⟨``paint_not_raw, .impl, s, g, "L517-L535", [], "Paint properties are not raw static properties."⟩,
+    ⟨``raw_name_count, .impl, s, g, "L517-L535", [], "There are sixteen raw static property names."⟩,
+    ⟨``declaration_read, .impl, s, g, "L537-L557", [], "A declaration is read as trimmed name and value."⟩,
+    ⟨``nameless_declaration_rejected, .impl, s, g, "L537-L557", [], "Declarations without a name are rejected."⟩ ]
 
 end SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning

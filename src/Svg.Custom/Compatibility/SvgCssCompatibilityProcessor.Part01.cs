@@ -283,12 +283,34 @@ internal static partial class SvgCssCompatibilityProcessor
             return;
         }
 
-        if (SvgComputedStyleMetadata.ShouldIgnoreInvalidDeclaration(declaration.Name, value))
+        if (SvgComputedStyleMetadata.ShouldIgnoreInvalidDeclaration(declaration.Name, value) ||
+            IsUnitlessCss2Length(declaration.Name, value))
         {
             return;
         }
 
         element.AddCompatibilityStyle(declaration.Name, NormalizeReferenceUrl(declaration.Name, value), effectiveSpecificity);
+    }
+
+    /// <summary>
+    /// SVG 1.1 4.2 (types.BasicDataTypes#5, #6): in a style sheet, a length for a property defined
+    /// in CSS2 needs a unit identifier unless it is zero, so <c>font-size: 13</c> is an invalid
+    /// declaration and is dropped. SVG-specific properties (stroke-width, baseline-shift, ...) take
+    /// unitless lengths. Chrome behaves the same in style sheets; in a 'style' attribute it accepts
+    /// unitless values, and so does SvgInlineStyleAttributeParser.
+    /// </summary>
+    internal static bool IsUnitlessCss2Length(string propertyName, string value)
+    {
+        if (!propertyName.Equals("font-size", StringComparison.OrdinalIgnoreCase) &&
+            !propertyName.Equals("letter-spacing", StringComparison.OrdinalIgnoreCase) &&
+            !propertyName.Equals("word-spacing", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var trimmed = value.Trim();
+        return double.TryParse(trimmed, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) &&
+               number != 0d;
     }
 
     private static string NormalizeReferenceUrl(string name, string value)

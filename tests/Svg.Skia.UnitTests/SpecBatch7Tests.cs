@@ -137,4 +137,90 @@ public class SpecBatch7Tests
         Assert.Equal(Hash(auto), Hash(speed));
         Assert.Equal(Hash(auto), Hash(pixelated));
     }
+
+    private static int InkHeight(SKBitmap bitmap)
+    {
+        int top = -1, bottom = -1;
+        for (var y = 0; y < bitmap.Height; y++)
+        {
+            for (var x = 0; x < bitmap.Width; x++)
+            {
+                if (bitmap.GetPixel(x, y).Alpha > 128)
+                {
+                    top = top < 0 ? y : top;
+                    bottom = y;
+                    break;
+                }
+            }
+        }
+
+        return top < 0 ? 0 : bottom - top + 1;
+    }
+
+    private static int TextInkHeight(string styleSheet, string textAttributes) =>
+        InkHeight(Render($"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100">
+              <style>{styleSheet}</style>
+              <text x="10" y="80" font-size="10" {textAttributes}>H</text>
+            </svg>
+            """, width: 200, height: 100));
+
+    // types.BasicDataTypes#5, #6: in a style sheet a CSS2 length needs a unit (Chrome drops
+    // font-size: 40); zero and SVG-specific properties are fine.
+    [Fact]
+    public void StyleSheet_UnitlessCss2Length_IsDropped()
+    {
+        var baseline = TextInkHeight("", "");
+        Assert.Equal(baseline, TextInkHeight("text { font-size: 40 }", ""));
+        Assert.True(TextInkHeight("text { font-size: 40px }", "") > baseline * 2);
+    }
+
+    [Fact]
+    public void StyleSheet_UnitlessSvgPropertyLength_IsKept()
+    {
+        using var bitmap = Render("""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <style>line { stroke-width: 20 }</style>
+              <line x1="0" y1="50" x2="100" y2="50" stroke="lime"/>
+            </svg>
+            """);
+        Assert.Equal(SKColors.Lime, bitmap.GetPixel(50, 42));
+    }
+
+    // styling.StyleAttribute#2 (#637): Chrome accepts a unitless font-size inside a style
+    // attribute of an SVG element; Svg.Skia does too.
+    [Fact]
+    public void StyleAttribute_UnitlessFontSize_IsAccepted()
+    {
+        Assert.Equal(TextInkHeight("", "style=\"font-size:40px\""), TextInkHeight("", "style=\"font-size:40\""));
+    }
+
+    // styling.CaseSensitivity#3, #4 (#637): Chrome matches keyword values case-insensitively
+    // (fill-rule="EVENODD", color-interpolation-filters="SRGB").
+    [Fact]
+    public void KeywordValues_AreCaseInsensitive()
+    {
+        static string Ring(string rule) => $"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <path fill="lime" fill-rule="{rule}" d="M0 0h100v100h-100z M25 25h50v50h-50z"/>
+            </svg>
+            """;
+        using var upper = Render(Ring("EVENODD"));
+        Assert.Equal(0, upper.GetPixel(50, 50).Alpha);
+        Assert.Equal(SKColors.Lime, upper.GetPixel(10, 10));
+
+        static string Filter(string space) => $"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <filter id="f" color-interpolation-filters="{space}"><feGaussianBlur stdDeviation="4"/></filter>
+              <rect x="20" y="20" width="60" height="60" fill="#3080c0" filter="url(#f)"/>
+            </svg>
+            """;
+        using var exact = Render(Filter("sRGB"));
+        using var shouty = Render(Filter("SRGB"));
+        using var linear = Render(Filter("linearRGB"));
+        using var lower = Render(Filter("linearrgb"));
+        Assert.Equal(Hash(exact), Hash(shouty));
+        Assert.Equal(Hash(linear), Hash(lower));
+        Assert.NotEqual(Hash(exact), Hash(linear));
+    }
 }

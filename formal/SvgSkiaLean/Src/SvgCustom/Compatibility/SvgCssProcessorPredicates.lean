@@ -112,7 +112,7 @@ def laws : List LawEntry :=
       [], "AddMissing ensures the phase is present."⟩,
     ⟨``ident_char_punctuation, .impl, "Svg.Custom/SvgCssCompatibilityProcessor", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs", "L176-L180",
       ["styling.StylingWithCSS"], "Selector identifier characters include _ and -."⟩,
-    ⟨``reference_properties_iff, .impl, "Svg.Custom/SvgCssCompatibilityProcessor", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs", "L318-L327",
+    ⟨``reference_properties_iff, .impl, "Svg.Custom/SvgCssCompatibilityProcessor", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs", "L340-L349",
       ["linking.processingIRI"], "IsReferenceStyleProperty holds exactly for the url()-valued properties."⟩,
     ⟨``matches_exact_symmetric, .impl, "Svg.Custom/SvgCssCompatibilityProcessor", "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part03.cs", "L342-L346",
       [], "MatchesExactDimension is symmetric (0.001 tolerance)."⟩,

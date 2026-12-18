@@ -7311,8 +7311,8 @@
       ]
     },
     "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs": {
-      "sha256": "30543217fe4408d38ac369e981cc1cf69104046cb31b3553df0d2defa686188b",
-      "lines": 537,
+      "sha256": "901aefefd2e870a3306a80b833aba09ff4c623b41bb3802a0fbbf06359218ab1",
+      "lines": 559,
       "methods": [
         {
           "name": "SvgCssCompatibilityProcessor.TryGetSvgRootSelectorSuffix",
@@ -7371,61 +7371,67 @@
         {
           "name": "SvgCssCompatibilityProcessor.ApplyDeclaration",
           "start": 266,
-          "end": 292,
-          "decisions": 3
+          "end": 293,
+          "decisions": 4
+        },
+        {
+          "name": "SvgCssCompatibilityProcessor.IsUnitlessCss2Length",
+          "start": 302,
+          "end": 314,
+          "decisions": 4
         },
         {
           "name": "SvgCssCompatibilityProcessor.NormalizeReferenceUrl",
-          "start": 294,
-          "end": 316,
+          "start": 316,
+          "end": 338,
           "decisions": 9
         },
         {
           "name": "SvgCssCompatibilityProcessor.IsReferenceStyleProperty",
-          "start": 318,
-          "end": 327,
+          "start": 340,
+          "end": 349,
           "decisions": 6
         },
         {
           "name": "SvgCssCompatibilityProcessor.TryGetStyleRuleParts",
-          "start": 329,
-          "end": 352,
+          "start": 351,
+          "end": 374,
           "decisions": 3
         },
         {
           "name": "SvgCssCompatibilityProcessor.TryGetMediaRuleParts",
-          "start": 354,
-          "end": 378,
+          "start": 376,
+          "end": 400,
           "decisions": 3
         },
         {
           "name": "SvgCssCompatibilityProcessor.TryFindTopLevelBlockOpen",
-          "start": 380,
-          "end": 423,
+          "start": 402,
+          "end": 445,
           "decisions": 7
         },
         {
           "name": "SvgCssCompatibilityProcessor.CreateCustomPropertyDeclarations",
-          "start": 425,
-          "end": 458,
+          "start": 447,
+          "end": 480,
           "decisions": 6
         },
         {
           "name": "SvgCssCompatibilityProcessor.CreateRawSvgStaticPropertyDeclarations",
-          "start": 460,
-          "end": 493,
+          "start": 482,
+          "end": 515,
           "decisions": 6
         },
         {
           "name": "SvgCssCompatibilityProcessor.IsRawSvgStaticPropertyName",
-          "start": 495,
-          "end": 513,
+          "start": 517,
+          "end": 535,
           "decisions": 15
         },
         {
           "name": "SvgCssCompatibilityProcessor.TryReadDeclaration",
-          "start": 515,
-          "end": 535,
+          "start": 537,
+          "end": 557,
           "decisions": 3
         }
       ]

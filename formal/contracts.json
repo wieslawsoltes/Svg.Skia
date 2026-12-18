@@ -2520,6 +2520,13 @@
       "pattern": "if \\(!styleElement\\.TryGetAttribute\\(\"type\", out var styleType\\)\\)\\s*\\{\\s*return (true);",
       "expected": "true",
       "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored.untyped_is_css"
+    },
+    {
+      "id": "custom.css.unitless_css2_length_dropped",
+      "file": "src/Svg.Custom/Compatibility/SvgCssCompatibilityProcessor.Part01.cs",
+      "pattern": "ShouldIgnoreInvalidDeclaration\\(declaration\\.Name, value\\) \\|\\|\\s*(IsUnitlessCss2Length)\\(declaration\\.Name, value\\)",
+      "expected": "IsUnitlessCss2Length",
+      "law": "SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase.sheet_drops_unitless_font_size"
     }
   ]
 }
