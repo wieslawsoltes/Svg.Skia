@@ -1532,6 +1532,240 @@
       "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs",
       "pattern": "return metricsPaint\\.TextSize > 0f\\s*\\? metricsPaint\\.TextSize \\* 1\\.5f",
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSpacingPredicates.percent_basis_nonneg"
+    },
+    {
+      "id": "scenegraph.text_compiler.aligned_left.vertical_placements_first",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part40.cs",
+      "pattern": "if \\(isVertical &&\\s*TryCreateVerticalTextRunPlacements\\(",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedLeft.runs_path_vertical_first"
+    },
+    {
+      "id": "scenegraph.text_compiler.compile_entry.planner_sample_cache_validated",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part02.cs",
+      "pattern": "cached\\.Count == sampleList\\.Count &&\\s*cached\\.FirstDistance == firstDistance &&\\s*cached\\.LastDistance == lastDistance",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompileEntry.cache_invalid_on_growth"
+    },
+    {
+      "id": "scenegraph.text_compiler.compiled_runs.positive_total_required",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part04.cs",
+      "pattern": "return resolvedRuns\\.Count > 0 && totalAdvance > 0f;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCompiledRuns.resolve_total_positive"
+    },
+    {
+      "id": "scenegraph.text_compiler.document_white_space.tabs_become_spaces",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part41.cs",
+      "pattern": "builder\\.Replace\\('\\\\t', ' '\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDocumentWhiteSpace.normalize_no_tab"
+    },
+    {
+      "id": "scenegraph.text_compiler.fallback_cache.geometry_key_fields",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part01.cs",
+      "pattern": "_geometrySignature == other\\._geometrySignature &&\\s*SvgSceneTextCompiler\\.MatrixEquals\\(_transform, other\\._transform\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFallbackCache.geo_equals_iff"
+    },
+    {
+      "id": "scenegraph.text_compiler.filtered_text_path.first_defined_children",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part29.cs",
+      "pattern": "if \\(firstChildren is null && filter\\.Children\\.Count > 0\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFilteredTextPath.first_defined_skips"
+    },
+    {
+      "id": "scenegraph.text_compiler.geometry_signature.path_length_mixed",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part34.cs",
+      "pattern": "SvgPath svgPath => svgPath\\.PathLength,",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerGeometrySignature.path_based_length"
+    },
+    {
+      "id": "scenegraph.text_compiler.inline_advance.reset_x_from_first_value",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part07.cs",
+      "pattern": "var x = resetX \\? xs\\[0\\] : currentX;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineAdvance.invisible_advance_first"
+    },
+    {
+      "id": "scenegraph.text_compiler.inline_size_runs.single_text_path",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part19.cs",
+      "pattern": "if \\(!CanRenderTextSubtree\\(candidate\\) \\|\\|\\s*textPath is not null\\)\\s*\\{\\s*return false;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeRuns.single_rejects_two"
+    },
+    {
+      "id": "scenegraph.text_compiler.line_break_classes.zwj_class",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.LineBreaking.cs",
+      "pattern": "return scalar == 0x200D\\s*\\? InlineSizeLineBreakClass\\.ZeroWidthJoiner",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineBreakClasses.lb_class_vectors"
+    },
+    {
+      "id": "scenegraph.text_compiler.line_metrics.bounds_key_text",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part12.cs",
+      "pattern": "return new RenderedTextLocalBoundsCacheKey\\(\\s*RuntimeHelpers\\.GetHashCode\\(assetLoader\\),\\s*text,",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerLineMetrics.bounds_key_text"
+    },
+    {
+      "id": "scenegraph.text_compiler.natural_advances.vertical_start_mirror",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs",
+      "pattern": "SKTextAlign\\.Left => anchorY \\+ totalAdvance,",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNaturalAdvances.vertical_start_mirror"
+    },
+    {
+      "id": "scenegraph.text_compiler.prepared_runs.boundary_in_total",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.PreparedText.cs",
+      "pattern": "advance \\+= GetSequentialRunBoundaryAdvance\\(runs, i, geometryBounds\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPreparedRuns.prepare_total"
+    },
+    {
+      "id": "scenegraph.text_compiler.reference_bidi_caps.vertical_no_bidi",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part44.cs",
+      "pattern": "!SvgTextBidiResolver\\.NeedsVisualOrdering\\(svgTextBase, text\\) \\|\\|\\s*IsVerticalWritingMode\\(svgTextBase\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerReferenceBidiCaps.can_bidi_vertical"
+    },
+    {
+      "id": "scenegraph.text_compiler.rotation_state.invalid_tokens_skipped",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part14.cs",
+      "pattern": "if \\(TryParseRotateToken\\(tokens\\[i\\], out var rotation\\)\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerRotationState.parse_rotate_skips"
+    },
+    {
+      "id": "scenegraph.text_compiler.shape_intervals.interval_inset",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.cs",
+      "pattern": "var left = Math\\.Max\\(bounds\\.Left, Math\\.Min\\(rawLeft, rawRight\\) \\+ edgeInset\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeIntervals.add_interval_inside"
+    },
+    {
+      "id": "scenegraph.text_compiler.stretch_clusters.slice_bounds",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part31.cs",
+      "pattern": "glyphStart \\+ glyphCount > shapedRun\\.Glyphs\\.Length \\|\\|",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerStretchClusters.slice_ok_bounds"
+    },
+    {
+      "id": "scenegraph.text_compiler.stretched_paths.scale_to_length",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part30.cs",
+      "pattern": "ScalePathX\\(adjustedGlyphPath, new SKPoint\\(0f, 0f\\), specifiedLength / naturalAdvance\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerStretchedPaths.scaled_extent"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_content_metrics.caret_after_last",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.cs",
+      "pattern": "if \\(charnum == NumberOfChars\\)\\s*\\{\\s*var lastCluster = GetCluster\\(NumberOfChars - 1\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextContentMetrics.caret_after_last"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_dom_builders.zero_length_clusters_skipped",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.TextDom.Part01.cs",
+      "pattern": "if \\(runClusters\\[i\\]\\.CharLength <= 0\\)",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDomBuilders.char_count_ignores_zero"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_drawing.finite_coordinates",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part06.cs",
+      "pattern": "=> !float\\.IsNaN\\(value\\) && !float\\.IsInfinity\\(value\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextDrawing.finite_nan"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_measurement.flattened_end",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part13.cs",
+      "pattern": "currentX = ApplyTextAnchor\\(svgTextBase, currentX, viewport, totalAdvance\\) \\+ totalAdvance;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextMeasurement.flattened_end_start"
+    },
+    {
+      "id": "scenegraph.text_compiler.vertical_runs.orientation_rounded",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part10.cs",
+      "pattern": "var explicitRotation = RoundGlyphOrientation\\(angle\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerVerticalRuns.vertical_rotation_offset"
+    },
+    {
+      "id": "scenegraph.text_compiler.shared_layout_core.cluster_validity",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.SharedLayout.cs",
+      "pattern": "CodepointCount > 0 && Advance >= 0f",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSharedLayoutCore.cluster_valid_empty"
+    },
+    {
+      "id": "scenegraph.text_compiler.flattened_collection.chunk_extra_split",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part42.cs",
+      "pattern": "var extraChunkAdvance = \\(specifiedLength - naturalLength\\) / eligibleChunkCount;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerFlattenedCollection.chunk_extra_total"
+    },
+    {
+      "id": "scenegraph.text_compiler.aligned_sequential.anchored_start",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part03.cs",
+      "pattern": "var inlineOrigin = GetAlignedStartCoordinate\\(currentX, totalAdvance, textAlign\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerAlignedSequential.aligned_right_ends_at_anchor"
+    },
+    {
+      "id": "scenegraph.text_compiler.wrap_segments.flush_on_kind_change",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part21.cs",
+      "pattern": "if \\(segmentIsWhitespace\\.HasValue && segmentIsWhitespace\\.Value != isWhitespace\\)\\s*\\{\\s*FlushSegment\\(\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerWrapSegments.merge_total"
+    },
+    {
+      "id": "scenegraph.text_compiler.path_samples.cumulative_distance",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part33.cs",
+      "pattern": "totalDistance \\+= Distance\\(current, next\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathSamples.cumulative_monotone"
+    },
+    {
+      "id": "scenegraph.text_compiler.sequential_barriers.cursive_suppression",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part36.cs",
+      "pattern": "var suppressesLetterSpacing = hasCursiveCodepoint && !hasSupportedNonWhitespaceCodepoint;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialBarriers.by_scalar_cursive"
+    },
+    {
+      "id": "scenegraph.text_compiler.decoration_drawing.numeric_enum_rejected",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part15.cs",
+      "pattern": "char\\.IsDigit\\(value!\\[0\\]\\) \\|\\|\\s*value\\[0\\] == '\\+' \\|\\|\\s*value\\[0\\] == '-'",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerDecorationDrawing.enum_rejects_numeric"
+    },
+    {
+      "id": "scenegraph.text_compiler.css_shape_parsing.polygon_three_points",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part24.cs",
+      "pattern": "return resolvedPoints\\.Count >= 3;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeParsing.polygon_two_points"
+    },
+    {
+      "id": "scenegraph.text_compiler.shape_text_areas.provider_alpha_coverage",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part22.cs",
+      "pattern": "alpha\\.Length >= width \\* height",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapeTextAreas.alpha_short_buffer"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_path_drawing.dx_clamped",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part28.cs",
+      "pattern": "totalAdvance = Math\\.Max\\(0f, totalAdvance \\+ run\\.Dx\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathDrawing.measure_plain"
+    },
+    {
+      "id": "scenegraph.text_compiler.path_lengths.counter_clockwise_sweep",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part35.cs",
+      "pattern": "deltaAngle -= FullCircleRadians;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerPathLengths.adjust_delta_counter"
+    },
+    {
+      "id": "scenegraph.text_compiler.shaped_advances.prefix_equivalent",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part38.cs",
+      "pattern": "var prefixEquivalentAdvance = isolatedAdvance \\+ previousRunDelta;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerShapedAdvances.prefix_eq_sum"
+    },
+    {
+      "id": "scenegraph.text_compiler.css_shape_references.far_edge_offset",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part25.cs",
+      "pattern": "coordinate = farSide - resolvedOffset;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeReferences.position_pair_far"
+    },
+    {
+      "id": "scenegraph.text_compiler.inline_size_flows.root_length_remainder",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part18.cs",
+      "pattern": "\\? Math\\.Max\\(0f, specifiedLength - assignedAdvance\\)\\s*: specifiedLength \\* \\(run\\.Advance / naturalAdvance\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerInlineSizeFlows.dist_reaches"
+    },
+    {
+      "id": "scenegraph.text_compiler.sequential_pipelines.mixed_script_suffix",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part27.cs",
+      "pattern": "var suffixX = x \\+ layout\\.PrefixAdvance \\+ layout\\.BoundaryAdvance;",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialPipelines.trailing_after_all"
+    },
+    {
+      "id": "scenegraph.text_compiler.text_metrics_caches.round_rect_capacity",
+      "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part32.cs",
+      "pattern": "AddCapacity\\(6 \\+ \\(4 \\* arcSteps\\)\\);",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextMetricsCaches.round_rect_capacity_exact"
     }
   ]
 }
