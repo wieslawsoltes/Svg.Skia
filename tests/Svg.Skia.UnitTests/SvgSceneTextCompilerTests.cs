@@ -2078,6 +2078,37 @@ public class SvgSceneTextCompilerTests
         Assert.True(metrics.FirstStartPosition.Y < -70f, $"Expected farthest-side radius to use the off-center distance to the far side, but Y was {metrics.FirstStartPosition.Y}.");
     }
 
+    [Theory]
+    [InlineData("top right", "right top")]
+    [InlineData("bottom left", "left bottom")]
+    [InlineData("top center", "center top")]
+    public void TryCreateTextContentMetrics_CircleCenterKeywordsAreOrderIndependent(string verticalFirst, string horizontalFirst)
+    {
+        var expected = CreateCircleCenterMetrics(horizontalFirst);
+        var actual = CreateCircleCenterMetrics(verticalFirst);
+
+        Assert.Equal(expected.NumberOfChars, actual.NumberOfChars);
+        Assert.Equal(expected.FirstStartPosition.X, actual.FirstStartPosition.X, 3);
+        Assert.Equal(expected.FirstStartPosition.Y, actual.FirstStartPosition.Y, 3);
+    }
+
+    private static TextContentMetricsSnapshot CreateCircleCenterMetrics(string position)
+    {
+        var document = SvgDocumentCompatibilityLoader.FromSvg<SvgDocument>(
+            $"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100">
+              <text id="label" font-family="sans-serif" font-size="10" shape-inside="circle(60px at {position})">A B</text>
+            </svg>
+            """);
+        var svgText = document.Descendants().OfType<SvgText>().Single(static element => element.ID == "label");
+        var viewport = GetDocumentViewport(document);
+        var assetLoader = new FixedAdvanceAssetLoader(10f);
+
+        Assert.True(InvokeTryCreateTextContentMetrics(svgText, viewport, assetLoader, out var metrics));
+        Assert.NotNull(metrics);
+        return metrics!;
+    }
+
     [Fact]
     public void TryCreateTextContentMetrics_BasicPolygonAcceptsFillRulePrefix()
     {

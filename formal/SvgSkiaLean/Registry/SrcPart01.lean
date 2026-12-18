@@ -221,6 +221,8 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgFontRegistry
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection
 import SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompileContext
@@ -248,8 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -476,6 +476,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontSelection.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgFontTextRendererJoining.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipAndBounds.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerElements.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipCompilerShapes.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneClipValueClassifier.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilationStrategy.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompileContext.laws,
@@ -502,9 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextColorMatrix.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColor.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssColorMath.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssLexing.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssList.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneFilterContextCssFunctions.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

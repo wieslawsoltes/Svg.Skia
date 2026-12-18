@@ -160,18 +160,32 @@ theorem position_pair_far (o n f : Rat) : positionPair .right o n f = some (f - 
 
 theorem position_pair_bad_side (o n f : Rat) : positionPair .center o n f = none := rfl
 
-/-- `TryResolveCssShapeCenter` with two tokens: the first is always resolved horizontally and the
-    second vertically. -/
+/-- `IsCssVerticalFirstKeywordPair`: a vertical keyword first, or a horizontal keyword second. -/
+def isVertical : Tok → Bool | .top | .bottom => true | _ => false
+def isHorizontal : Tok → Bool | .left | .right => true | _ => false
+def isKeyword : Tok → Bool | .center => true | t => isVertical t || isHorizontal t
+
+def swapPair (a b : Tok) : Bool := (isVertical a && isKeyword b) || (isHorizontal b && isKeyword a)
+
+/-- `TryResolveCssShapeCenter` with two tokens: keyword pairs written vertical-first are swapped
+    (CSS Values 4 `<position>`), then the first is horizontal and the second vertical. -/
 def center2 (left top w h : Rat) (a b : Tok) : Rat × Rat :=
-  (left + shapeLength w h .horizontal a, top + shapeLength w h .vertical b)
+  let (x, y) := if swapPair a b then (b, a) else (a, b)
+  (left + shapeLength w h .horizontal x, top + shapeLength w h .vertical y)
 
-theorem center_two_lengths (l t w h x y : Rat) : center2 l t w h (.length x) (.length y) = (l + x, t + y) := rfl
+theorem center_two_lengths (l t w h x y : Rat) : center2 l t w h (.length x) (.length y) = (l + x, t + y) := by
+  simp [center2, swapPair, isVertical, isHorizontal, isKeyword, shapeLength]
 
-/-- DEFECT: keyword order is not normalised, so `at top right` resolves to the left edge and a
-    vertical offset of the viewport width, whereas CSS `<position>` puts the centre at the top-right
-    corner (x = right, y = top). -/
-theorem defect_center_top_right (l t w h : Rat) : center2 l t w h .top .right = (l, t + w) := by
-  simp [center2, shapeLength]; grind
+theorem vertical_first_pair_swapped : swapPair .top .right = true ∧ swapPair .bottom .center = true := by decide
+theorem horizontal_first_pair_kept : swapPair .right .top = false ∧ swapPair .center .top = false := by decide
+theorem vertical_keywords : isVertical .top = true ∧ isVertical .left = false := by decide
+theorem horizontal_keywords : isHorizontal .right = true ∧ isHorizontal .bottom = false := by decide
+theorem center_is_keyword : isKeyword .center = true := rfl
+
+/-- Fixed (was DEFECT): `at top right` resolves to the top-right corner, like `at right top`. -/
+theorem center_keyword_order_independent (l t w h : Rat) :
+    center2 l t w h .top .right = center2 l t w h .right .top := by
+  simp [center2, swapPair, isVertical, isHorizontal, isKeyword]
 
 /-- `TryCreateCssReferenceUris`: quotes around a url are removed. -/
 def stripQuotes (s : List Char) : List Char :=
@@ -203,13 +217,18 @@ def laws : List LawEntry :=
     ⟨``split_keeps_function, .impl, s, f5, "L54-L132", [], "Shape lists split only at the top level."⟩,
     ⟨``add_part_joins, .impl, s, f5, "L61-L90", [], "Box keywords join their shape."⟩,
     ⟨``add_part_length, .impl, s, f5, "L61-L90", [], "Adding a part adds at most one entry."⟩,
-    ⟨``center_two_lengths, .impl, s, f5, "L151-L223", [], "Two lengths position the shape centre."⟩,
-    ⟨``defect_center_top_right, .impl, s, f5, "L151-L223", [], "DEFECT: `at top right` is not reordered, so the centre lands at the left edge."⟩,
-    ⟨``position_pair_far, .impl, s, f5, "L225-L257", [], "Far edge offsets are subtracted."⟩,
-    ⟨``position_pair_bad_side, .impl, s, f5, "L225-L257", [], "Only edge keywords take offsets."⟩,
-    ⟨``shape_length_full_percent, .impl, s, f5, "L259-L325", [], "100% spans the reference width."⟩,
-    ⟨``shape_length_other_basis, .impl, s, f5, "L259-L325", [], "Radii percentages use the smaller side."⟩,
-    ⟨``strip_quotes_single, .impl, s, f5, "L327-L367", [], "Quoted url references are unquoted."⟩,
-    ⟨``strip_quotes_unquoted, .impl, s, f5, "L327-L367", [], "Unquoted url references are kept."⟩ ]
+    ⟨``center_two_lengths, .impl, s, f5, "L151-L232", [], "Two lengths position the shape centre."⟩,
+    ⟨``vertical_first_pair_swapped, .impl, s, f5, "L236-L240", [], "Vertical-first keyword pairs are swapped."⟩,
+    ⟨``horizontal_first_pair_kept, .impl, s, f5, "L236-L240", [], "Horizontal-first keyword pairs are kept."⟩,
+    ⟨``vertical_keywords, .impl, s, f5, "L242-L246", [], "top and bottom are vertical keywords."⟩,
+    ⟨``horizontal_keywords, .impl, s, f5, "L248-L252", [], "left and right are horizontal keywords."⟩,
+    ⟨``center_is_keyword, .impl, s, f5, "L254-L259", [], "center is a position keyword."⟩,
+    ⟨``center_keyword_order_independent, .spec, s, f5, "L151-L232", [], "`at top right` equals `at right top` (CSS <position>)."⟩,
+    ⟨``position_pair_far, .impl, s, f5, "L261-L293", [], "Far edge offsets are subtracted."⟩,
+    ⟨``position_pair_bad_side, .impl, s, f5, "L261-L293", [], "Only edge keywords take offsets."⟩,
+    ⟨``shape_length_full_percent, .impl, s, f5, "L295-L361", [], "100% spans the reference width."⟩,
+    ⟨``shape_length_other_basis, .impl, s, f5, "L295-L361", [], "Radii percentages use the smaller side."⟩,
+    ⟨``strip_quotes_single, .impl, s, f5, "L363-L403", [], "Quoted url references are unquoted."⟩,
+    ⟨``strip_quotes_unquoted, .impl, s, f5, "L363-L403", [], "Unquoted url references are kept."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerCssShapeReferences

@@ -204,6 +204,15 @@ internal static partial class SvgSceneTextCompiler
             return true;
         }
 
+        if (tokens.Count == 2 && IsCssVerticalFirstKeywordPair(tokens[0], tokens[1]))
+        {
+            (tokens[0], tokens[1]) = (tokens[1], tokens[0]);
+        }
+        else if (tokens.Count == 4 && IsCssVerticalPositionKeyword(tokens[0]) && IsCssHorizontalPositionKeyword(tokens[2]))
+        {
+            (tokens[0], tokens[1], tokens[2], tokens[3]) = (tokens[2], tokens[3], tokens[0], tokens[1]);
+        }
+
         if (tokens.Count != 2)
         {
             return tokens.Count == 4 &&
@@ -220,6 +229,33 @@ internal static partial class SvgSceneTextCompiler
         centerX = viewport.Left + x;
         centerY = viewport.Top + y;
         return true;
+    }
+
+    // CSS Values 4 <position>: two keywords may be given in either order ("top right" means
+    // right/top), so a vertical keyword first or a horizontal keyword second is swapped.
+    private static bool IsCssVerticalFirstKeywordPair(string first, string second)
+    {
+        return (IsCssVerticalPositionKeyword(first) && IsCssPositionKeyword(second)) ||
+               (IsCssHorizontalPositionKeyword(second) && IsCssPositionKeyword(first));
+    }
+
+    private static bool IsCssVerticalPositionKeyword(string token)
+    {
+        return token.Equals("top", StringComparison.OrdinalIgnoreCase) ||
+               token.Equals("bottom", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsCssHorizontalPositionKeyword(string token)
+    {
+        return token.Equals("left", StringComparison.OrdinalIgnoreCase) ||
+               token.Equals("right", StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsCssPositionKeyword(string token)
+    {
+        return IsCssVerticalPositionKeyword(token) ||
+               IsCssHorizontalPositionKeyword(token) ||
+               token.Equals("center", StringComparison.OrdinalIgnoreCase);
     }
 
     private static bool TryResolveCssPositionPair(

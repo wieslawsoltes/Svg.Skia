@@ -153,13 +153,13 @@ def laws : List LawEntry :=
   [ ⟨``split_at_vector, .impl, s, f, "L21-L34", [], "SplitShapeAtKeyword splits around the first spaced keyword."⟩,
     ⟨``basic_image_exclusive, .impl, s, f, "L134-L142", [], "Basic shapes and url() image shapes are exclusive."⟩,
     ⟨``image_shape_vector, .impl, s, f, "L144-L149", [], "IsCssImageShapeFunction recognises url( … )."⟩,
-    ⟨``reference_text_vectors, .impl, s, f, "L374-L405", ["attribute.xlink:href"], "TryCreateCssReferenceUriText strips url() and quotes."⟩,
-    ⟨``inline_size_nonneg, .impl, s, f, "L407-L433", [], "TryGetInlineSize rejects negative inline sizes."⟩,
-    ⟨``marker_vectors, .impl, s, f, "L435-L453", [], "text-overflow: clip has no marker, ellipsis is U+2026, strings are unquoted."⟩,
-    ⟨``unquote_round_trip, .impl, s, f, "L455-L471", [], "TryUnquoteCssString inverts double quoting."⟩,
-    ⟨``inline_runs_nonempty, .impl, s, f, "L473-L485", [], "CreateInlineSizeTextRuns drops empty runs."⟩,
-    ⟨``ellipsize_fits, .impl, s, f, "L487-L529", [], "Ellipsized runs never exceed the advance left for them."⟩,
-    ⟨``ellipsized_text_fits, .impl, s, f, "L547-L589", [], "The ellipsis marker's advance is reserved from the inline size."⟩,
-    ⟨``inline_size_auto, .impl, s, f, "L407-L433", [], "inline-size: auto disables the inline-size layout."⟩ ]
+    ⟨``reference_text_vectors, .impl, s, f, "L410-L441", ["attribute.xlink:href"], "TryCreateCssReferenceUriText strips url() and quotes."⟩,
+    ⟨``inline_size_nonneg, .impl, s, f, "L443-L469", [], "TryGetInlineSize rejects negative inline sizes."⟩,
+    ⟨``marker_vectors, .impl, s, f, "L471-L489", [], "text-overflow: clip has no marker, ellipsis is U+2026, strings are unquoted."⟩,
+    ⟨``unquote_round_trip, .impl, s, f, "L491-L507", [], "TryUnquoteCssString inverts double quoting."⟩,
+    ⟨``inline_runs_nonempty, .impl, s, f, "L509-L521", [], "CreateInlineSizeTextRuns drops empty runs."⟩,
+    ⟨``ellipsize_fits, .impl, s, f, "L523-L565", [], "Ellipsized runs never exceed the advance left for them."⟩,
+    ⟨``ellipsized_text_fits, .impl, s, f, "L583-L625", [], "The ellipsis marker's advance is reserved from the inline size."⟩,
+    ⟨``inline_size_auto, .impl, s, f, "L443-L469", [], "inline-size: auto disables the inline-size layout."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextOverflow

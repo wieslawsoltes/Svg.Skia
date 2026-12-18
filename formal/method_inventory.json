@@ -23131,8 +23131,8 @@
       ]
     },
     "src/Svg.SceneGraph/SvgSceneTextCompiler.Part25.cs": {
-      "sha256": "11f0adf4d913c495ddf4df65c89b6e364d9a1394f8f8fd5368a37595b04cc340",
-      "lines": 591,
+      "sha256": "52b915fb199c14fb0695aaca9c3ed09e47ea035c5e9750142f7c5bacea1aed10",
+      "lines": 627,
       "methods": [
         {
           "name": "SvgSceneTextCompiler.SplitShapeAtKeyword",
@@ -23179,79 +23179,103 @@
         {
           "name": "SvgSceneTextCompiler.TryResolveCssShapeCenter",
           "start": 151,
-          "end": 223,
-          "decisions": 15
+          "end": 232,
+          "decisions": 20
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsCssVerticalFirstKeywordPair",
+          "start": 236,
+          "end": 240,
+          "decisions": 3
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsCssVerticalPositionKeyword",
+          "start": 242,
+          "end": 246,
+          "decisions": 1
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsCssHorizontalPositionKeyword",
+          "start": 248,
+          "end": 252,
+          "decisions": 1
+        },
+        {
+          "name": "SvgSceneTextCompiler.IsCssPositionKeyword",
+          "start": 254,
+          "end": 259,
+          "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.TryResolveCssPositionPair",
-          "start": 225,
-          "end": 257,
+          "start": 261,
+          "end": 293,
           "decisions": 5
         },
         {
           "name": "SvgSceneTextCompiler.TryResolveCssShapeLength",
-          "start": 259,
-          "end": 325,
+          "start": 295,
+          "end": 361,
           "decisions": 12
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateCssReferenceUris",
-          "start": 327,
-          "end": 367,
+          "start": 363,
+          "end": 403,
           "decisions": 11
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateCssReferenceUri",
-          "start": 369,
-          "end": 372,
+          "start": 405,
+          "end": 408,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.TryCreateCssReferenceUriText",
-          "start": 374,
-          "end": 405,
+          "start": 410,
+          "end": 441,
           "decisions": 10
         },
         {
           "name": "SvgSceneTextCompiler.TryGetInlineSize",
-          "start": 407,
-          "end": 433,
+          "start": 443,
+          "end": 469,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.ResolveTextOverflowMarker",
-          "start": 435,
-          "end": 453,
+          "start": 471,
+          "end": 489,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.TryUnquoteCssString",
-          "start": 455,
-          "end": 471,
+          "start": 491,
+          "end": 507,
           "decisions": 4
         },
         {
           "name": "SvgSceneTextCompiler.CreateInlineSizeTextRuns",
-          "start": 473,
-          "end": 485,
+          "start": 509,
+          "end": 521,
           "decisions": 2
         },
         {
           "name": "SvgSceneTextCompiler.CreateEllipsizedInlineSizeTextRuns",
-          "start": 487,
-          "end": 529,
+          "start": 523,
+          "end": 565,
           "decisions": 6
         },
         {
           "name": "SvgSceneTextCompiler.CreateEllipsizedInlineSizeTextRuns",
-          "start": 531,
-          "end": 545,
+          "start": 567,
+          "end": 581,
           "decisions": 0
         },
         {
           "name": "SvgSceneTextCompiler.CreateEllipsizedInlineSizeTextRuns",
-          "start": 547,
-          "end": 589,
+          "start": 583,
+          "end": 625,
           "decisions": 6
         }
       ]
