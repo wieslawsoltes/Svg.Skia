@@ -83,4 +83,34 @@ public class SpecBatch10Tests
         Assert.Equal((11, 10, 40, 40), Bounds(bitmap, c => c.Green > 200));
         Assert.Equal((50, 50, 89, 89), Bounds(bitmap, c => c.Blue > 200));
     }
+
+    // text.WhiteSpace#2 (#654): with a web font whose space glyph has ink, Chrome draws the space
+    // glyph (ink runs at x = 7, 17, 27 for "A A"); Svg.Skia does too. SVG fonts blank whitespace
+    // glyphs as the spec suggests (SpecBatch3Tests.SvgFontWhitespaceGlyph_IsBlankButAdvances).
+    private const string InkSpaceFont = "AAEAAAAKAIAAAwAgT1MvMkT/RJkAAAEoAAAAYGNtYXAAdABcAAABkAAAADxnbHlmEGMcFgAAAdQAAABMaGVhZC+gSiQAAACsAAAANmhoZWEFFgEuAAAA5AAAACRobXR4AlgAZAAAAYgAAAAIbG9jYQAZADIAAAHMAAAACG1heHAABQAGAAABCAAAACBuYW1laqWe4AAAAiAAAABjcG9zdAAIACQAAAKEAAAAKAABAAAAAQAAtjgEGF8PPPUAAwPoAAAAAOdLA0QAAAAA50sDRAAAAAAB9AK8AAAAAwACAAAAAAAAAAEAAAMg/zgAAAH0AAAAAAH0AAEAAAAAAAAAAAAAAAAAAAABAAEAAAADAAQAAQAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAwH0AZAABQAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAPz8/PwAAACAAQQMgAAAAAAMgAMgAAAAAAAAAAAAAAAAAAAAgAAAB9AAAAGQAZAAAAAIAAAADAAAAFAADAAEAAAAUAAQAKAAAAAYABAABAAIAIABB//8AAAAgAEH////h/8EAAQAAAAAAAAAAAAwAGQAmAAEAAAAAAfQCvAADAAAxESERAfQCvP1EAAEAZAAAAZACvAADAAAzESERZAEsArz9RAAAAQBkAAABkAK8AAMAADMRIRFkASwCvP1EAAAAAAQANgABAAAAAAABAAgAAAABAAAAAAACAAcACAADAAEECQABABAADwADAAEECQACAA4AH0lua1NwYWNlUmVndWxhcgBJAG4AawBTAHAAYQBjAGUAUgBlAGcAdQBsAGEAcgAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADAAAAAwAk";
+
+    [Fact]
+    public void WebFontInkedSpaceGlyph_IsDrawnLikeChrome()
+    {
+        using var bitmap = Render($$"""<style>@font-face { font-family: InkSpace; src: url(data:font/ttf;base64,{{InkSpaceFont}}); }</style><text x="5" y="60" font-family="InkSpace" font-size="20" fill="#00ff00">A A</text>""");
+        var runs = new System.Collections.Generic.List<int>();
+        var inside = false;
+        for (var x = 0; x < 100; x++)
+        {
+            var ink = false;
+            for (var y = 30; y < 70 && !ink; y++)
+            {
+                ink = bitmap.GetPixel(x, y).Alpha > 128;
+            }
+
+            if (ink && !inside)
+            {
+                runs.Add(x);
+            }
+
+            inside = ink;
+        }
+
+        Assert.Equal(new[] { 7, 17, 27 }, runs);
+    }
 }

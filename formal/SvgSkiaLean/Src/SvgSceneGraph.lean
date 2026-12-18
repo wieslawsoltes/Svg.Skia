@@ -204,6 +204,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneWhitespaceGlyphDrawing
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping
 import SvgSkiaLean.Src.SvgSceneGraph.SvgTextBaselineResolver
