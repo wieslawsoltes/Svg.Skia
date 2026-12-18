@@ -72,6 +72,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontFaces
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontLoading
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontsGeneral
+import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderGeneral
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderKeys
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderMatching
@@ -158,6 +159,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontFaces.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontLoading.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontsGeneral.laws,
+  SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderGeneral.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderImages.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderKeys.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderMatching.laws,

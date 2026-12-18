@@ -272,7 +272,7 @@
  "src/Svg.Skia/SkiaModel.cs": 21,
  "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs": 13,
  "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": 31,
- "src/Svg.Skia/SkiaSvgAssetLoader.cs": 17,
+ "src/Svg.Skia/SkiaSvgAssetLoader.cs": 32,
  "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs": 5,
  "src/Svg.Skia/TypefaceProviders/DocumentFontTypefaceProvider.cs": 2,
  "src/Svg.Skia/TypefaceProviders/FontManagerTypefaceProvider.cs": 3,
