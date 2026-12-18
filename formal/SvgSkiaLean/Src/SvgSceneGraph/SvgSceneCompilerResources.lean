@@ -286,13 +286,13 @@ def laws : List LawEntry :=
       "Negative enable-background sizes are invalid."⟩,
     ⟨``nan_not_finite, .impl, s, f, "L531-L532", [],
       "Non-finite numbers are rejected."⟩,
-    ⟨``nested_root_pruned, .perf, s, f, "L534-L573", [],
+    ⟨``nested_root_pruned, .perf, s, f, "L534-L590", [],
       "Compilation roots nested in a selected root are pruned."⟩,
-    ⟨``sibling_roots_kept, .impl, s, f, "L534-L573", [],
+    ⟨``sibling_roots_kept, .impl, s, f, "L534-L590", [],
       "Sibling compilation roots are kept."⟩,
-    ⟨``duplicate_root_pruned, .perf, s, f, "L534-L573", [],
+    ⟨``duplicate_root_pruned, .perf, s, f, "L534-L590", [],
       "Duplicate compilation roots are compiled once."⟩,
-    ⟨``root_depth_zero, .impl, s, f, "L575-L584", [],
+    ⟨``root_depth_zero, .impl, s, f, "L592-L601", [],
       "A root node has depth 0."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources

@@ -433,10 +433,7 @@ public partial class SkiaSvgAssetLoader : Model.ISvgAssetLoader, Model.ISvgImage
 
     private void TrimTypefaceSpanCacheIfNeeded()
     {
-        if (_typefaceSpanCache.Count > TypefaceSpanCacheLimit)
-        {
-            _typefaceSpanCache.Clear();
-        }
+        _typefaceSpanCache.TrimIfOver(TypefaceSpanCacheLimit);
     }
 
     private static int ComputeTypefaceProviderHash(params IList<ITypefaceProvider>?[] providerLists)
@@ -547,15 +544,9 @@ public partial class SkiaSvgAssetLoader : Model.ISvgAssetLoader, Model.ISvgImage
 
     private void TrimCachesIfNeeded()
     {
-        if (_matchCharacterCache.Count > MatchCharacterCacheLimit)
-        {
-            _matchCharacterCache.Clear();
-        }
-
-        if (_providerTypefaceCache.Count > ProviderTypefaceCacheLimit)
-        {
-            _providerTypefaceCache.Clear();
-        }
+        // Second-chance eviction keeps the typefaces in use (#603).
+        _matchCharacterCache.TrimIfOver(MatchCharacterCacheLimit);
+        _providerTypefaceCache.TrimIfOver(ProviderTypefaceCacheLimit);
     }
 
     private SkiaSharp.SKTypeface? MatchCharacter(

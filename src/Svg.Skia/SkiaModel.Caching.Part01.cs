@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using ShimSkiaSharp;
 using Svg.Skia.TypefaceProviders;
 
@@ -25,6 +26,10 @@ public partial class SkiaModel
         }
     }
 
+    /// <summary>
+    /// Hashes encoded bytes eight at a time (#602). Images may be edited in place (a supported use), so every byte is
+    /// still read, but in a word-wise pass instead of one generic hash step per byte.
+    /// </summary>
     private static void AddBytes(ref RevisionBuilder hash, byte[]? bytes)
     {
         if (bytes is null)
@@ -34,9 +39,16 @@ public partial class SkiaModel
         }
 
         hash.Add(bytes.Length);
-        for (var i = 0; i < bytes.Length; i++)
+        var span = bytes.AsSpan();
+        var words = MemoryMarshal.Cast<byte, ulong>(span);
+        for (var i = 0; i < words.Length; i++)
         {
-            hash.Add(bytes[i]);
+            hash.Add(words[i]);
+        }
+
+        for (var i = words.Length * sizeof(ulong); i < span.Length; i++)
+        {
+            hash.Add(span[i]);
         }
     }
 
@@ -195,11 +207,8 @@ public partial class SkiaModel
 
     private void CacheSmallPolyRenderPath(SmallPolyPathCacheKey key, SkiaSharp.SKPath path)
     {
-        if (_smallPolyNativePathCache.Count >= NativePathValueCacheLimit)
-        {
-            _smallPolyNativePathCache.Clear();
-        }
-
+        // Second-chance eviction keeps the paths in use (#603).
+        _smallPolyNativePathCache.TrimIfOver(NativePathValueCacheLimit - 1);
         _smallPolyNativePathCache[key] = path;
     }
 

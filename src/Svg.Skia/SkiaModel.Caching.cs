@@ -387,14 +387,35 @@ public partial class SkiaModel
 
     private sealed class NativeImageCacheEntry
     {
-        public NativeImageCacheEntry(int revision, SkiaSharp.SKImage image)
+        public NativeImageCacheEntry(ShimSkiaSharp.SKImage source, SkiaSharp.SKImage image)
         {
-            Revision = revision;
+            Version = source.Version;
+            Data = source.Data;
+            Snapshot = source.Data is { } data ? (byte[])data.Clone() : null;
             Image = image;
         }
 
-        public int Revision { get; }
+        public int Version { get; }
+        public byte[]? Data { get; }
+
+        /// <summary>A copy of the encoded bytes the native image was made from (small next to the decoded image).</summary>
+        public byte[]? Snapshot { get; }
         public SkiaSharp.SKImage Image { get; }
+
+        /// <summary>
+        /// Exact validation (#602): same version, same array and the same bytes, compared with a vectorized memory
+        /// compare instead of a 32-bit hash, so a collision can never return a stale image. In-place edits of the
+        /// encoded bytes are detected.
+        /// </summary>
+        public bool Matches(ShimSkiaSharp.SKImage source)
+        {
+            if (Version != source.Version || !ReferenceEquals(Data, source.Data))
+            {
+                return false;
+            }
+
+            return Data is null || Snapshot is not null && Data.AsSpan().SequenceEqual(Snapshot);
+        }
     }
 
     private sealed class NativeShaderCacheEntry
@@ -457,14 +478,14 @@ public partial class SkiaModel
         public SkiaSharp.SKPicture Picture { get; }
     }
 
-    private readonly ConcurrentDictionary<TypefaceKey, TypefaceResolution> _typefaceCache = new();
-    private readonly ConcurrentDictionary<TypefaceKey, SkiaSharp.SKTypeface?> _resolvedTypefaceCache = new();
+    private readonly SecondChanceCache<TypefaceKey, TypefaceResolution> _typefaceCache = new();
+    private readonly SecondChanceCache<TypefaceKey, SkiaSharp.SKTypeface?> _resolvedTypefaceCache = new();
     private readonly object _positionedTextCacheLock = new();
     private readonly object _pictureCacheLock = new();
     private readonly object _nativeObjectCacheLock = new();
     private ConditionalWeakTable<DrawTextBlobCanvasCommand, PositionedTextCache> _positionedTextCache = new();
     private ConditionalWeakTable<DrawTextCanvasCommand, ShapedTextCache>? _shapedTextCache;
-    private readonly Dictionary<ShapedTextLayoutCacheKey, ShapedTextResult> _shapedTextLayoutCache = new();
+    private readonly SecondChanceCache<ShapedTextLayoutCacheKey, ShapedTextResult> _shapedTextLayoutCache = new();
     private ConditionalWeakTable<ShimSkiaSharp.SKPaint, NativePaintCacheEntry> _nativePaintCache = new();
     private ConditionalWeakTable<ShimSkiaSharp.SKPath, NativePathCacheEntry> _nativePathCache = new();
     private ConditionalWeakTable<ShimSkiaSharp.SKImage, NativeImageCacheEntry> _nativeImageCache = new();
@@ -474,7 +495,7 @@ public partial class SkiaModel
     private ConditionalWeakTable<ShimSkiaSharp.SKImageFilter, NativeImageFilterCacheEntry> _nativeImageFilterCache = new();
     private ConditionalWeakTable<ShimSkiaSharp.SKPicture, NativePictureCacheEntry> _nativePictureCache = new();
     private readonly List<WeakReference<SkiaSharp.SKTextBlob>> _positionedTextCacheRefs = new();
-    private readonly Dictionary<SmallPolyPathCacheKey, SkiaSharp.SKPath> _smallPolyNativePathCache = new();
+    private readonly SecondChanceCache<SmallPolyPathCacheKey, SkiaSharp.SKPath> _smallPolyNativePathCache = new();
     private readonly Dictionary<ShimSkiaSharp.SKPicture, SkiaSharp.SKPicture> _pictureCache = new(PictureReferenceEqualityComparer.Instance);
     private IList<ITypefaceProvider>? _providerStateList;
     private int _providerStateHash;
@@ -537,9 +558,10 @@ public partial class SkiaModel
             {
                 _ = _shapedTextLayoutCache.Remove(key);
             }
-            else if (_shapedTextLayoutCache.Count >= ShapedTextLayoutCacheLimit)
+            else
             {
-                _shapedTextLayoutCache.Clear();
+                // Keep the layouts used since the last sweep instead of clearing everything (#603).
+                _shapedTextLayoutCache.TrimIfOver(ShapedTextLayoutCacheLimit - 1);
             }
 
             _shapedTextLayoutCache[key] = result;

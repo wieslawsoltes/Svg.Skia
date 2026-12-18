@@ -542,7 +542,24 @@ public static partial class SvgSceneCompiler
             }
         }
 
-        nodes.Sort(static (left, right) => GetDepth(left).CompareTo(GetDepth(right)));
+        // Depths are computed once per node (#605): the comparator used to walk to the root on every call.
+        // The stable index keeps equal-depth roots in their original order, like the former sort's inputs.
+        var depthOrder = new (int Depth, int Index, SvgSceneNode Node)[nodes.Count];
+        for (var i = 0; i < nodes.Count; i++)
+        {
+            depthOrder[i] = (GetDepth(nodes[i]), i, nodes[i]);
+        }
+
+        Array.Sort(depthOrder, static (left, right) =>
+        {
+            var byDepth = left.Depth.CompareTo(right.Depth);
+            return byDepth != 0 ? byDepth : left.Index.CompareTo(right.Index);
+        });
+
+        for (var i = 0; i < depthOrder.Length; i++)
+        {
+            nodes[i] = depthOrder[i].Node;
+        }
 
         var result = new List<string>(nodes.Count);
         var selected = new HashSet<string>(StringComparer.Ordinal);

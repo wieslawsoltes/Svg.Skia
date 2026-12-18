@@ -384,9 +384,9 @@ public partial class SkiaSvgAssetLoader
     private const int TypefaceSpanCacheLimit = 1024;
     private const int TypefaceSpanCacheMaxTextLength = 256;
     private const int PaintCacheRefTrimThreshold = 1024;
-    private readonly ConcurrentDictionary<MatchCharacterKey, SkiaSharp.SKTypeface?> _matchCharacterCache = new();
-    private readonly ConcurrentDictionary<ProviderTypefaceKey, SkiaSharp.SKTypeface?> _providerTypefaceCache = new();
-    private readonly ConcurrentDictionary<TypefaceSpanCacheKey, Svg.Model.TypefaceSpan[]> _typefaceSpanCache = new();
+    private readonly SecondChanceCache<MatchCharacterKey, SkiaSharp.SKTypeface?> _matchCharacterCache = new();
+    private readonly SecondChanceCache<ProviderTypefaceKey, SkiaSharp.SKTypeface?> _providerTypefaceCache = new();
+    private readonly SecondChanceCache<TypefaceSpanCacheKey, Svg.Model.TypefaceSpan[]> _typefaceSpanCache = new();
     private readonly object _paintCacheLock = new();
     private ConditionalWeakTable<ShimSkiaSharp.SKPaint, CachedSkPaint> _paintCache = new();
     private readonly List<WeakReference<SkiaSharp.SKPaint>> _paintCacheRefs = new();

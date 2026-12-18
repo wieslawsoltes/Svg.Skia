@@ -106,10 +106,10 @@
       "law": "SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend.non_scaling_rewrite_sound"
     },
     {
-      "id": "skia.caching.image_revision_hashes_bytes",
-      "file": "src/Svg.Skia/SkiaModel.Caching.Part01.cs",
-      "pattern": "AddBytes\\(ref hash, image\\.Data\\);",
-      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.repeated_lookup_cost"
+      "id": "skia.caching.native_image_exact_match",
+      "file": "src/Svg.Skia/SkiaModel.Caching.cs",
+      "pattern": "return Data is null \\|\\| Snapshot is not null && Data\\.AsSpan\\(\\)\\.SequenceEqual\\(Snapshot\\);",
+      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.snapshot_validation_exact"
     },
     {
       "id": "skia.caching.revision_combiner",
@@ -2637,6 +2637,36 @@
       "file": "src/Svg.Model/Services/PathingService.cs",
       "pattern": "return SvgGeometryService\\.CreateRectanglePath\\(svgRectangle, svgFillRule, skViewport\\);",
       "law": "SvgSkiaLean.Src.SvgModel.Services.PathingService.fixed_clip_eq_render_eq_spec"
+    },
+    {
+      "id": "skia.second_chance.sweep_unused",
+      "file": "src/Svg.Skia/SecondChanceCache.cs",
+      "pattern": "if \\(Interlocked\\.Exchange\\(ref pair\\.Value\\.Used, 0\\) == 0\\)",
+      "law": "SvgSkiaLean.Performance.SvgSkia.BoundedCaches.working_set_survives"
+    },
+    {
+      "id": "skia.second_chance.half_limit_fallback",
+      "file": "src/Svg.Skia/SecondChanceCache.cs",
+      "pattern": "var target = limit / 2;",
+      "law": "SvgSkiaLean.Performance.SvgSkia.BoundedCaches.trim_bounded"
+    },
+    {
+      "id": "custom.element_address.validated_child_index",
+      "file": "src/Svg.Custom/SceneGraph/SvgElementAddress.cs",
+      "pattern": "index < children\\.Count &&\\s*ReferenceEquals\\(children\\[index\\], child\\)",
+      "law": "SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementAddress.validated_index_sound"
+    },
+    {
+      "id": "skia.animation_layers.cached_depth_key",
+      "file": "src/Svg.Skia/SKSvg.AnimationLayers.Part01.cs",
+      "pattern": "return byDepth != 0 \\? byDepth : left\\.Index\\.CompareTo\\(right\\.Index\\);",
+      "law": "SvgSkiaLean.Src.SvgSkia.SKSvgAnimationLayers.key_lt_total"
+    },
+    {
+      "id": "skia.caching.word_wise_bytes",
+      "file": "src/Svg.Skia/SkiaModel.Caching.Part01.cs",
+      "pattern": "var words = MemoryMarshal\\.Cast<byte, ulong>\\(span\\);",
+      "law": "SvgSkiaLean.Performance.SvgSkia.RevisionHashing.word_wise_steps"
     }
   ]
 }

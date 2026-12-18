@@ -60,10 +60,10 @@ open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.Skia/SkiaModel.TextShaping"
   let file := "src/Svg.Skia/SkiaModel.TextShaping.cs"
-  [ ⟨``default_shaping_keeps_font_features, .impl, s, file, "L409-L428",
+  [ ⟨``default_shaping_keeps_font_features, .impl, s, file, "L406-L425",
       ["text.CharactersAndGlyphs#1", "text.SpacingProperties#2", "property.kerning"],
       "Default text shapes with the font's default HarfBuzz features (ligatures, kerning)."⟩,
-    ⟨``kerning_disabled_only_by_none, .impl, s, file, "L448-L462", ["text.SpacingProperties#2"],
+    ⟨``kerning_disabled_only_by_none, .impl, s, file, "L445-L459", ["text.SpacingProperties#2"],
       "Kerning is only disabled by an explicit font-kerning: none."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures

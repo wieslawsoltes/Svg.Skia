@@ -212,7 +212,7 @@ def laws : List LawEntry :=
   let g := "src/Svg.Skia/SkiaModel.Caching.Part03.cs"
   let k := "src/Svg.Skia/SkiaModel.Caching.cs"
   let p1 := "src/Svg.Skia/SkiaModel.Caching.Part01.cs"
-  [ ⟨``uncacheable_child_propagates, .impl, s, p1, "L536-L587", [], "Uncacheable children make colour filters uncacheable."⟩,
+  [ ⟨``uncacheable_child_propagates, .impl, s, p1, "L545-L596", [], "Uncacheable children make colour filters uncacheable."⟩,
     ⟨``childless_combines, .impl, s, f, "L52-L106", [], "Leaf paints combine their own fields."⟩,
     ⟨``paint_shader_poisons, .impl, s, f, "L52-L106", [], "Uncacheable shaders make the paint uncacheable."⟩,
     ⟨``all_children_cacheable, .impl, s, f, "L108-L405", [], "Cacheable inputs give a combined revision."⟩,
@@ -234,11 +234,11 @@ def laws : List LawEntry :=
     ⟨``object_cache_first, .perf, s, g, "L234-L277", [], "The object cache is checked first."⟩,
     ⟨``shared_polygon_reused, .perf, s, g, "L234-L277", [], "Equal small polygons share a native path."⟩,
     ⟨``disposed_value_converted, .memory, s, g, "L234-L277", [], "Disposed shared paths are rebuilt."⟩,
-    ⟨``registered_picture_reused, .perf, s, g, "L304-L341", [], "Registered pictures are reused."⟩,
-    ⟨``miss_without_create_fails, .impl, s, g, "L343-L389", [], "Misses fail without createIfMissing."⟩,
-    ⟨``uncacheable_picture_not_reusable, .impl, s, g, "L343-L389", [], "Uncacheable pictures are not reusable."⟩,
-    ⟨``unregister_null_noop, .impl, s, g, "L415-L426", [], "Unregistering null does nothing."⟩,
-    ⟨``unregister_removes, .memory, s, g, "L415-L426", [], "Unregistered pictures are dropped."⟩,
+    ⟨``registered_picture_reused, .perf, s, g, "L303-L340", [], "Registered pictures are reused."⟩,
+    ⟨``miss_without_create_fails, .impl, s, g, "L342-L388", [], "Misses fail without createIfMissing."⟩,
+    ⟨``uncacheable_picture_not_reusable, .impl, s, g, "L342-L388", [], "Uncacheable pictures are not reusable."⟩,
+    ⟨``unregister_null_noop, .impl, s, g, "L414-L425", [], "Unregistering null does nothing."⟩,
+    ⟨``unregister_removes, .memory, s, g, "L414-L425", [], "Unregistered pictures are dropped."⟩,
     ⟨``triangle_fourth_zero, .impl, s, k, "L195-L208", [], "Triangle keys zero the fourth point."⟩,
     ⟨``font_size_change_misses, .impl, s, k, "L159-L168", [], "Font signatures compare the size."⟩,
     ⟨``other_type_not_equal, .impl, s, k, "L108-L111", [], "Keys never equal other types."⟩,

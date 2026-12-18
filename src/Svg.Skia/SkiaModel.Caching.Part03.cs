@@ -283,12 +283,11 @@ public partial class SkiaModel
             return null;
         }
 
-        var revision = GetImageRevision(image);
-
         lock (_nativeObjectCacheLock)
         {
+            // Exact validation against the bytes the native image was made from (#602).
             if (_nativeImageCache.TryGetValue(image, out var cached) &&
-                cached.Revision == revision &&
+                cached.Matches(image) &&
                 cached.Image.Handle != IntPtr.Zero)
             {
                 return cached.Image;
@@ -296,7 +295,7 @@ public partial class SkiaModel
 
             var created = ToSKImage(image);
             _nativeImageCache.Remove(image);
-            _nativeImageCache.Add(image, new NativeImageCacheEntry(revision, created));
+            _nativeImageCache.Add(image, new NativeImageCacheEntry(image, created));
             return created;
         }
     }

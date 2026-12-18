@@ -487,15 +487,9 @@ public partial class SkiaModel
 
     private void TrimTypefaceCachesIfNeeded()
     {
-        if (_typefaceCache.Count > TypefaceCacheLimit)
-        {
-            _typefaceCache.Clear();
-        }
-
-        if (_resolvedTypefaceCache.Count > ResolvedTypefaceCacheLimit)
-        {
-            _resolvedTypefaceCache.Clear();
-        }
+        // Second-chance eviction keeps the typefaces in use (#603).
+        _typefaceCache.TrimIfOver(TypefaceCacheLimit);
+        _resolvedTypefaceCache.TrimIfOver(ResolvedTypefaceCacheLimit);
     }
 
     private SkiaSharp.SKTypeface? ResolveTypeface(string candidate, SkiaSharp.SKFontStyle style)

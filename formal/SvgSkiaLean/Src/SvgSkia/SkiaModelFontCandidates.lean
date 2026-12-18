@@ -189,10 +189,10 @@ def laws : List LawEntry :=
     ⟨``document_providers_first, .impl, s, f, "L432-L449", ["fonts.FontFaceElement"], "Document fonts come first."⟩,
     ⟨``no_providers, .impl, s, f, "L432-L449", [], "Without providers nothing is enumerated."⟩,
     ⟨``clear_resets_history, .memory, s, f, "L451-L469", [], "Clearing resets the picture history."⟩,
-    ⟨``empty_candidate_none, .impl, s, f, "L501-L577", [], "Empty candidates resolve to nothing."⟩,
-    ⟨``substitute_rejected, .impl, s, f, "L501-L577", ["text.FontPropertiesUsedBySVG"], "System substitutes for named families are rejected."⟩,
-    ⟨``generic_substitute_accepted, .impl, s, f, "L501-L577", [], "Generic names accept the system choice."⟩,
-    ⟨``shared_cache_negative_result, .perf, s, f, "L501-L577", [], "Negative shared-cache results are reused."⟩,
-    ⟨``zero_handle_missing, .impl, s, f, "L579-L599", [], "Zero-handle provider typefaces are missing."⟩ ]
+    ⟨``empty_candidate_none, .impl, s, f, "L495-L571", [], "Empty candidates resolve to nothing."⟩,
+    ⟨``substitute_rejected, .impl, s, f, "L495-L571", ["text.FontPropertiesUsedBySVG"], "System substitutes for named families are rejected."⟩,
+    ⟨``generic_substitute_accepted, .impl, s, f, "L495-L571", [], "Generic names accept the system choice."⟩,
+    ⟨``shared_cache_negative_result, .perf, s, f, "L495-L571", [], "Negative shared-cache results are reused."⟩,
+    ⟨``zero_handle_missing, .impl, s, f, "L573-L593", [], "Zero-handle provider typefaces are missing."⟩ ]
 
 end SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates

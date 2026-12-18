@@ -48,9 +48,9 @@ def laws : List LawEntry :=
   let s := "Svg.Custom/SceneGraph"
   [ ⟨``use_scope_restores_parent, .impl, s, "src/Svg.Custom/SceneGraph/SvgElement.SceneGraphRuntime.cs", "L37-L41", ["struct.UseElement"], "use instance scopes restore the parent."⟩,
     ⟨``use_scope_runs_under_use, .impl, s, "src/Svg.Custom/SceneGraph/SvgElement.SceneGraphRuntime.cs", "L37-L41", [], "use instance scopes evaluate under the use element."⟩,
-    ⟨``root_key_empty, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L52-L71", [], "The root address key is empty."⟩,
-    ⟨``nested_key_slashes, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L52-L71", [], "Address keys join indexes with slashes."⟩,
-    ⟨``single_key_plain, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L52-L71", [], "Single-index keys have no separator."⟩,
+    ⟨``root_key_empty, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L106-L125", [], "The root address key is empty."⟩,
+    ⟨``nested_key_slashes, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L106-L125", [], "Address keys join indexes with slashes."⟩,
+    ⟨``single_key_plain, .impl, s, "src/Svg.Custom/SceneGraph/SvgElementAddress.cs", "L106-L125", [], "Single-index keys have no separator."⟩,
     ⟨``null_options_reset, .impl, s, "src/Svg.Custom/Svg2/SvgDocument.Svg2.cs", "L13-L13", [], "Null load options reset to defaults."⟩,
     ⟨``options_cloned, .impl, s, "src/Svg.Custom/Svg2/SvgDocument.Svg2.cs", "L13-L13", [], "Load options are stored as a clone."⟩,
     ⟨``old_path_released, .impl, s, "src/Svg.Custom/Text/SvgText2Properties.cs", "L190-L205", [], "The old textPath path loses its owner."⟩,
