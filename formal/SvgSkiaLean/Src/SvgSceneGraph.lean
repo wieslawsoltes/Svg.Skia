@@ -200,6 +200,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping

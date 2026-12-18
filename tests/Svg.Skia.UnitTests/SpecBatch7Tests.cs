@@ -283,4 +283,79 @@ public class SpecBatch7Tests
         Assert.Equal(SKColors.Lime, direct.GetPixel(10, 10));
         Assert.Equal(0, direct.GetPixel(45, 45).Alpha);
     }
+
+    private static string DocHash(string body, int width = 100, int height = 100) => Hash(Render($"""
+        <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{width}" height="{height}">{body}</svg>
+        """, width: width, height: height));
+
+    // filters.feConvolveMatrixElement#2/#8, feDiffuseLightingElement#2/#4,
+    // feSpecularLightingElement#2 (#629): Chrome ignores kernelUnitLength (positive, zero or
+    // negative) — identical screenshots — and so does Svg.Skia.
+    [Theory]
+    [InlineData("<feConvolveMatrix order=\"3\" kernelMatrix=\"1 1 1 1 1 1 1 1 1\" {0}/>")]
+    [InlineData("<feDiffuseLighting lighting-color=\"lime\" surfaceScale=\"5\" {0}><feDistantLight azimuth=\"45\" elevation=\"30\"/></feDiffuseLighting>")]
+    [InlineData("<feSpecularLighting lighting-color=\"lime\" surfaceScale=\"5\" specularExponent=\"2\" {0}><feDistantLight azimuth=\"45\" elevation=\"30\"/></feSpecularLighting>")]
+    public void KernelUnitLength_IsIgnored(string primitive)
+    {
+        string Doc(string kul) => $"<filter id=\"f\" x=\"0\" y=\"0\" width=\"1\" height=\"1\">{string.Format(primitive, kul)}</filter><circle cx=\"30\" cy=\"30\" r=\"25\" fill=\"black\" filter=\"url(#f)\"/>";
+        var none = DocHash(Doc(""));
+        Assert.Equal(none, DocHash(Doc("kernelUnitLength=\"3\"")));
+        Assert.Equal(none, DocHash(Doc("kernelUnitLength=\"-2\"")));
+        Assert.Equal(none, DocHash(Doc("kernelUnitLength=\"0\"")));
+    }
+
+    // color.ColorProfileElement#1-#3, ColorProfileAlternatives#1, linking.processingIRI#5-#7
+    // (#625): Chrome does not apply ICC profiles: a color-profile element, the color-profile
+    // property and an @color-profile rule leave the rendering unchanged; so does Svg.Skia.
+    [Fact]
+    public void ColorProfiles_DoNotChangeRendering()
+    {
+        var plain = DocHash("<rect width=\"50\" height=\"50\" fill=\"lime\"/>");
+        Assert.Equal(plain, DocHash("<color-profile name=\"p\" xlink:href=\"missing.icc\" local=\"x\" rendering-intent=\"perceptual\"/><rect width=\"50\" height=\"50\" fill=\"lime\" color-profile=\"p\"/>"));
+        Assert.Equal(plain, DocHash("<rect width=\"50\" height=\"50\" fill=\"lime\" color-profile=\"sRGB\"/>"));
+        Assert.Equal(plain, DocHash("<style>@color-profile --p { src: url(missing.icc) }</style><rect width=\"50\" height=\"50\" fill=\"lime\" color-profile=\"--p\"/>"));
+    }
+
+    // text.TextPathElement#3, #5 (#632): Chrome lays text on a path identically for spacing="auto"
+    // and spacing="exact"; Svg.Skia does too.
+    [Fact]
+    public void TextPathSpacing_AutoRendersLikeExact()
+    {
+        static string Doc(string spacing) => $"<path id=\"c\" d=\"M5 40 H95\" fill=\"none\"/><text font-family=\"DejaVu Sans, sans-serif\" font-size=\"12\" fill=\"lime\"><textPath xlink:href=\"#c\" spacing=\"{spacing}\">Hello world</textPath></text>";
+        Assert.Equal(DocHash(Doc("exact")), DocHash(Doc("auto")));
+    }
+
+    // text.TextLayoutIntroduction#5 (#632): Chrome turns ligatures off for a non-default
+    // letter-spacing (same output as letter-spacing plus font-variant-ligatures:none) but ignores
+    // the SVG kerning property; Svg.Skia behaves the same.
+    [Fact]
+    public void LetterSpacingDisablesLigatures_KerningPropertyDoesNot()
+    {
+        static string Doc(string attrs) => $"<text x=\"2\" y=\"40\" font-family=\"DejaVu Sans, sans-serif\" font-size=\"30\" fill=\"lime\" {attrs}>ffi</text>";
+        static int InkWidth(string attrs)
+        {
+            using var bitmap = Render($"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"200\" height=\"100\">{Doc(attrs)}</svg>", width: 200, height: 100);
+            int min = int.MaxValue, max = -1;
+            for (var y = 0; y < 100; y++)
+            {
+                for (var x = 0; x < 200; x++)
+                {
+                    if (bitmap.GetPixel(x, y).Alpha > 128)
+                    {
+                        min = Math.Min(min, x);
+                        max = Math.Max(max, x);
+                    }
+                }
+            }
+
+            return max - min;
+        }
+
+        // With wide letter-spacing, three separate glyphs spread out exactly like the
+        // no-ligature rendering; a single ffi ligature would stay narrow.
+        Assert.InRange(InkWidth("letter-spacing=\"15\""),
+            InkWidth("letter-spacing=\"15\" style=\"font-variant-ligatures:none\"") - 2,
+            InkWidth("letter-spacing=\"15\" style=\"font-variant-ligatures:none\"") + 2);
+        Assert.Equal(DocHash(Doc("")), DocHash(Doc("kerning=\"3\"")));
+    }
 }

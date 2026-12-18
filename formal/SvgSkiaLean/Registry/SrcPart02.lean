@@ -208,6 +208,7 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextRotate
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow
+import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping
@@ -249,7 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode
 import SvgSkiaLean.Src.SvgSceneGraph.SvgUnicodeBidiMode
 import SvgSkiaLean.Src.SvgSceneGraph.TextPaintPhase
 import SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind
-import SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult
 
 namespace SvgSkiaLean.Registry.SrcPart02
 open SvgSkiaLean.Core.LawEntry
@@ -463,6 +463,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextSharedRuns.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextVerticalPlacement.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUaOverflow.laws,
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUnusedFeatureHints.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneUseNonPositiveSize.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutEngine.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSharedTextLayoutWrapping.laws,
@@ -503,8 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgTextWrapMode.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgUnicodeBidiMode.laws,
   SvgSkiaLean.Src.SvgSceneGraph.TextPaintPhase.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.TextPathRenderResult.laws
+  SvgSkiaLean.Src.SvgSceneGraph.TextPathGeometrySourceKind.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart02
