@@ -30,6 +30,7 @@ import SvgSkiaLean.Src.SvgSkia.SkiaModelTextBlobsPaths
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShaping
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTextShapingFeatures
 import SvgSkiaLean.Src.SvgSkia.SkiaModelTypefaceShaders
+import SvgSkiaLean.Src.SvgSkia.SkiaPictureExportProviders
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoader
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderDocumentFonts
 import SvgSkiaLean.Src.SvgSkia.SkiaSvgAssetLoaderFontFaces

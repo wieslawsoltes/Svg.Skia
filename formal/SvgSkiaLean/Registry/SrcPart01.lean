@@ -179,6 +179,8 @@ import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
 import SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
+import SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops
+import SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
@@ -248,8 +250,6 @@ import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerImagesVertices
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMarkers
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations
 import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences
-import SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -434,6 +434,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.laws,
   SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry.laws,
   SvgSkiaLean.Src.SvgModel.Services.MaskingService.laws,
+  SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops.laws,
+  SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts.laws,
   SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints.laws,
@@ -502,9 +504,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerImagesVertices.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMarkers.laws,
   SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerMutations.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerReferences.laws,
-  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerResources.laws
+  SvgSkiaLean.Src.SvgSceneGraph.SvgSceneCompilerNodes.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

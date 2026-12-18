@@ -56,6 +56,7 @@
   "src/Svg.SceneGraph/SvgTextLineBreakPlanner.cs",
   "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs",
   "src/Svg.Skia/Interaction/SvgInteractionDispatcher.cs",
+  "src/Svg.Skia/SKPictureExtensions.cs",
   "src/Svg.Skia/SKSvg.AnimationLayers.cs",
   "src/Svg.Skia/SKSvg.HitTest.cs",
   "src/Svg.Skia/SKSvg.Interaction.cs",
@@ -69,7 +70,12 @@
   "src/Svg.Skia/SkiaModel.cs",
   "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs",
   "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs",
-  "src/Svg.Skia/SkiaSvgAssetLoader.cs"
+  "src/Svg.Skia/SkiaSvgAssetLoader.cs",
+  "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs",
+  "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs",
+  "src/Svg.Skia/TypefaceProviders/DocumentFontTypefaceProvider.cs",
+  "src/Svg.Skia/TypefaceProviders/FontManagerTypefaceProvider.cs",
+  "src/Svg.Skia/TypefaceProviders/SharedTypefaceCache.cs"
  ],
  "minimum": {
   "src/ShimSkiaSharp/ClipPath.cs": 1,
@@ -123,7 +129,7 @@
   "src/Svg.Model/Services/GeometryHitTestService.cs": 38,
   "src/Svg.Model/Services/GradientMeshService.cs": 1,
   "src/Svg.Model/Services/MaskingService.cs": 14,
-  "src/Svg.Model/Services/PaintingService.cs": 7,
+  "src/Svg.Model/Services/PaintingService.cs": 28,
   "src/Svg.Model/Services/PathingService.cs": 4,
   "src/Svg.Model/Services/SvgGeometryService.cs": 27,
   "src/Svg.Model/Services/SvgService.cs": 57,
@@ -163,7 +169,7 @@
   "src/Svg.SceneGraph/SvgTextLineBreakPlanner.cs": 2,
   "src/Svg.SceneGraph/SvgTextPathLayoutPlanner.cs": 32,
   "src/Svg.Skia/Interaction/SvgInteractionDispatcher.cs": 32,
-  "src/Svg.Skia/SKPictureExtensions.cs": 4,
+  "src/Svg.Skia/SKPictureExtensions.cs": 17,
   "src/Svg.Skia/SKSvg.AnimationLayers.cs": 28,
   "src/Svg.Skia/SKSvg.HitTest.cs": 8,
   "src/Svg.Skia/SKSvg.Interaction.cs": 5,
@@ -178,10 +184,10 @@
   "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs": 15,
   "src/Svg.Skia/SkiaSvgAssetLoader.DocumentFonts.cs": 31,
   "src/Svg.Skia/SkiaSvgAssetLoader.cs": 34,
-  "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs": 1,
-  "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs": 1,
-  "src/Svg.Skia/TypefaceProviders/DocumentFontTypefaceProvider.cs": 1,
-  "src/Svg.Skia/TypefaceProviders/FontManagerTypefaceProvider.cs": 1,
-  "src/Svg.Skia/TypefaceProviders/SharedTypefaceCache.cs": 1
+  "src/Svg.Skia/TypefaceProviders/CustomTypefaceProvider.cs": 5,
+  "src/Svg.Skia/TypefaceProviders/DefaultTypefaceProvider.cs": 2,
+  "src/Svg.Skia/TypefaceProviders/DocumentFontTypefaceProvider.cs": 3,
+  "src/Svg.Skia/TypefaceProviders/FontManagerTypefaceProvider.cs": 4,
+  "src/Svg.Skia/TypefaceProviders/SharedTypefaceCache.cs": 12
  }
 }

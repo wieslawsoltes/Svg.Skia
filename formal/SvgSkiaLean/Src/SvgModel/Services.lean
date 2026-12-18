@@ -9,6 +9,8 @@ import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
 import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
 import SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry
 import SvgSkiaLean.Src.SvgModel.Services.MaskingService
+import SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops
+import SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
 import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
