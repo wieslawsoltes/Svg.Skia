@@ -356,6 +356,14 @@ public class SpecBatch7Tests
         Assert.InRange(InkWidth("letter-spacing=\"15\""),
             InkWidth("letter-spacing=\"15\" style=\"font-variant-ligatures:none\"") - 2,
             InkWidth("letter-spacing=\"15\" style=\"font-variant-ligatures:none\"") + 2);
-        Assert.Equal(DocHash(Doc("")), DocHash(Doc("kerning=\"3\"")));
+        // The kerning property may turn auto-kerning off (fonts with kerning pairs), but it never
+        // turns ligatures off: where the font has an ffi ligature, kerning="3" still renders
+        // differently from the no-ligature text.
+        var withLigatures = DocHash(Doc(""));
+        var withoutLigatures = DocHash(Doc("style=\"font-variant-ligatures:none\""));
+        if (withLigatures != withoutLigatures)
+        {
+            Assert.NotEqual(withoutLigatures, DocHash(Doc("kerning=\"3\"")));
+        }
     }
 }

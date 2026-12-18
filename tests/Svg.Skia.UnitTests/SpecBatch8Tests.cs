@@ -66,25 +66,59 @@ public class SpecBatch8Tests
         { "use-sym-zero", null },
     };
 
-    [Theory]
-    [MemberData(nameof(Cases))]
-    public void ErroneousContent_RendersLikeChrome(string name, int[]? chromeGreenBounds)
+    private static SKBitmap RenderBody(string body)
     {
         using var svg = new SKSvg();
         svg.FromSvg($"""
             <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">
-            {s_bodies[name]}
+            {body}
             <rect x="70" y="70" width="25" height="25" fill="blue"/></svg>
             """);
-        using var bitmap = new SKBitmap(100, 100);
-        using (var canvas = new SKCanvas(bitmap))
+        var bitmap = new SKBitmap(100, 100);
+        using var canvas = new SKCanvas(bitmap);
+        canvas.Clear(SKColors.Transparent);
+        canvas.DrawPicture(svg.Picture!);
+        return bitmap;
+    }
+
+    private static (int MinX, int MinY, int MaxX, int MaxY) GreenBounds(SKBitmap bitmap)
+    {
+        int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+        for (var y = 0; y < 100; y++)
         {
-            canvas.Clear(SKColors.Transparent);
-            canvas.DrawPicture(svg.Picture!);
+            for (var x = 0; x < 100; x++)
+            {
+                var c = bitmap.GetPixel(x, y);
+                if (c.Alpha > 128 && c.Green > 128 && c.Blue < 128)
+                {
+                    minX = Math.Min(minX, x);
+                    minY = Math.Min(minY, y);
+                    maxX = Math.Max(maxX, x);
+                    maxY = Math.Max(maxY, y);
+                }
+            }
         }
+
+        return (minX, minY, maxX, maxY);
+    }
+
+    [Theory]
+    [MemberData(nameof(Cases))]
+    public void ErroneousContent_RendersLikeChrome(string name, int[]? chromeGreenBounds)
+    {
+        using var bitmap = RenderBody(s_bodies[name]);
 
         // Content after the erroneous element still renders.
         Assert.Equal(SKColors.Blue, bitmap.GetPixel(80, 80));
+
+        // Text cases depend on the installed font (Chrome used DejaVu Sans): there, a negative
+        // textLength must render exactly like the same text without textLength (Chrome's result).
+        if (name.Contains("textlength", StringComparison.Ordinal))
+        {
+            using var withoutTextLength = RenderBody(s_bodies[name].Replace(" textLength=\"-50\"", string.Empty, StringComparison.Ordinal));
+            Assert.Equal(GreenBounds(withoutTextLength), GreenBounds(bitmap));
+            return;
+        }
 
         int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
         for (var y = 0; y < 100; y++)
