@@ -151,7 +151,44 @@ public partial class SkiaModel
 
     public SkiaSharp.SKImage ToSKImage(SKImage image)
     {
-        return SkiaSharp.SKImage.FromEncodedData(image.Data);
+        return DecodeColorManagedImage(image.Data) ?? SkiaSharp.SKImage.FromEncodedData(image.Data);
+    }
+
+    /// <summary>
+    /// SVG 1.1 14.4 (masking.Masking#2) and browsers: an image's transfer curve (PNG gAMA, iCCP,
+    /// or an embedded ICC profile) must be taken into account. Images tagged with a colour space
+    /// other than sRGB are decoded into sRGB, as Chrome does (a grey of 128 with gAMA 1.0 becomes
+    /// 188); untagged and sRGB images are returned as null so they keep the lazy, unconverted path.
+    /// </summary>
+    internal static SkiaSharp.SKImage? DecodeColorManagedImage(byte[]? data)
+    {
+        if (data is null || data.Length == 0)
+        {
+            return null;
+        }
+
+        using var stream = new SkiaSharp.SKMemoryStream(data);
+        using var codec = SkiaSharp.SKCodec.Create(stream);
+        var colorSpace = codec?.Info.ColorSpace;
+        if (codec is null || colorSpace is null || colorSpace.IsSrgb)
+        {
+            return null;
+        }
+
+        var info = codec.Info;
+        var alphaType = info.AlphaType == SkiaSharp.SKAlphaType.Opaque
+            ? SkiaSharp.SKAlphaType.Opaque
+            : SkiaSharp.SKAlphaType.Premul;
+        var target = new SkiaSharp.SKImageInfo(info.Width, info.Height, SkiaSharp.SKColorType.Rgba8888, alphaType, SkiaSharp.SKColorSpace.CreateSrgb());
+        using var bitmap = new SkiaSharp.SKBitmap(target);
+        var result = codec.GetPixels(target, bitmap.GetPixels());
+        if (result != SkiaSharp.SKCodecResult.Success && result != SkiaSharp.SKCodecResult.IncompleteInput)
+        {
+            return null;
+        }
+
+        bitmap.SetImmutable();
+        return SkiaSharp.SKImage.FromBitmap(bitmap);
     }
 
     public SkiaSharp.SKPaintStyle ToSKPaintStyle(SKPaintStyle paintStyle)

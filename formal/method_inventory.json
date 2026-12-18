@@ -33414,8 +33414,8 @@
       ]
     },
     "src/Svg.Skia/SkiaModel.cs": {
-      "sha256": "d37fd5ea24ec4bdbb987a513737e180eddbacea44501e8624bd41f720f3bb83c",
-      "lines": 568,
+      "sha256": "de83ddfdcdb7e7485b65bb033fd8a01d87d3d5cbb21cd0b92df6b51f5ff20720",
+      "lines": 605,
       "methods": [
         {
           "name": "SkiaModel.DrawPictureState.SaveLayerDepth.get",
@@ -33499,126 +33499,132 @@
           "name": "SkiaModel.ToSKImage",
           "start": 152,
           "end": 155,
-          "decisions": 0
+          "decisions": 1
+        },
+        {
+          "name": "SkiaModel.DecodeColorManagedImage",
+          "start": 163,
+          "end": 192,
+          "decisions": 8
         },
         {
           "name": "SkiaModel.ToSKPaintStyle",
-          "start": 157,
-          "end": 166,
+          "start": 194,
+          "end": 203,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKStrokeCap",
-          "start": 168,
-          "end": 177,
+          "start": 205,
+          "end": 214,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKStrokeJoin",
-          "start": 179,
-          "end": 188,
+          "start": 216,
+          "end": 225,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKTextAlign",
-          "start": 190,
-          "end": 199,
+          "start": 227,
+          "end": 236,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKTextEncoding",
-          "start": 201,
-          "end": 211,
+          "start": 238,
+          "end": 248,
           "decisions": 5
         },
         {
           "name": "SkiaModel.ToSKFontEdging",
-          "start": 213,
-          "end": 222,
+          "start": 250,
+          "end": 259,
           "decisions": 4
         },
         {
           "name": "SkiaModel.ToSKFontEdging",
-          "start": 224,
-          "end": 234,
+          "start": 261,
+          "end": 271,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ToSKFontStyleWeight",
-          "start": 236,
-          "end": 253,
+          "start": 273,
+          "end": 290,
           "decisions": 12
         },
         {
           "name": "SkiaModel.ToSKFontStyleWidth",
-          "start": 255,
-          "end": 270,
+          "start": 292,
+          "end": 307,
           "decisions": 10
         },
         {
           "name": "SkiaModel.ToSKFontStyleSlant",
-          "start": 272,
-          "end": 281,
+          "start": 309,
+          "end": 318,
           "decisions": 4
         },
         {
           "name": "SkiaModel.EnumerateFontFamilyCandidates",
-          "start": 283,
-          "end": 334,
+          "start": 320,
+          "end": 371,
           "decisions": 15
         },
         {
           "name": "SkiaModel.EnsureTypefaceProviderCaches",
-          "start": 336,
-          "end": 350,
+          "start": 373,
+          "end": 387,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ComputeTypefaceProviderHash",
-          "start": 352,
-          "end": 391,
+          "start": 389,
+          "end": 428,
           "decisions": 8
         },
         {
           "name": "SkiaModel.EnumerateEffectiveTypefaceProviders",
-          "start": 393,
-          "end": 410,
-          "decisions": 4
-        },
-        {
-          "name": "SkiaModel.ClearPositionedTextCache",
-          "start": 412,
-          "end": 430,
-          "decisions": 3
-        },
-        {
-          "name": "SkiaModel.TrimPositionedTextCacheRefsIfNeeded",
-          "start": 432,
+          "start": 430,
           "end": 447,
           "decisions": 4
         },
         {
-          "name": "SkiaModel.TrimTypefaceCachesIfNeeded",
+          "name": "SkiaModel.ClearPositionedTextCache",
           "start": 449,
-          "end": 460,
+          "end": 467,
+          "decisions": 3
+        },
+        {
+          "name": "SkiaModel.TrimPositionedTextCacheRefsIfNeeded",
+          "start": 469,
+          "end": 484,
+          "decisions": 4
+        },
+        {
+          "name": "SkiaModel.TrimTypefaceCachesIfNeeded",
+          "start": 486,
+          "end": 497,
           "decisions": 2
         },
         {
           "name": "SkiaModel.ResolveTypeface",
-          "start": 462,
-          "end": 538,
+          "start": 499,
+          "end": 575,
           "decisions": 16
         },
         {
           "name": "SkiaModel.ResolveProviderTypeface",
-          "start": 540,
-          "end": 560,
+          "start": 577,
+          "end": 597,
           "decisions": 3
         },
         {
           "name": "SkiaModel.ToSKTypeface",
-          "start": 562,
-          "end": 565,
+          "start": 599,
+          "end": 602,
           "decisions": 0
         }
       ]

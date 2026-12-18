@@ -22,6 +22,7 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates
 import SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers
+import SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
 import SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText

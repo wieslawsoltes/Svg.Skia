@@ -110,8 +110,8 @@ def laws : List LawEntry := [
   ⟨``s_k_font_style_width_all_exhaustive, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/ShimSkiaSharp/SKFontStyleWidth.cs", "L5-L16", [], "SKFontStyleWidth constructor list is exhaustive."⟩,
   ⟨``s_k_font_style_width_values_distinct, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/ShimSkiaSharp/SKFontStyleWidth.cs", "L5-L16", [], "SKFontStyleWidth discriminants are pairwise distinct."⟩,
   ⟨``s_k_font_style_width_of_raw_value, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/ShimSkiaSharp/SKFontStyleWidth.cs", "L5-L16", [], "SKFontStyleWidth raw values round-trip."⟩,
-  ⟨``s_k_font_style_width_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L255-L270", [], "ToSKFontStyleWidth is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_font_style_width_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L255-L270", [], "ToSKFontStyleWidth maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_font_style_width_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L255-L270", [], "Out-of-range raw SKFontStyleWidth values convert to UltraCondensed via the fallback arm."⟩ ]
+  ⟨``s_k_font_style_width_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L292-L307", [], "ToSKFontStyleWidth is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_font_style_width_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L292-L307", [], "ToSKFontStyleWidth maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_font_style_width_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleWidth", "src/Svg.Skia/SkiaModel.cs", "L292-L307", [], "Out-of-range raw SKFontStyleWidth values convert to UltraCondensed via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKFontStyleWidth

@@ -2576,6 +2576,13 @@
       "pattern": "if \\(target is null \\|\\| string\\.IsNullOrWhiteSpace\\(attributeName\\) \\|\\| (IsNonAnimatableAttribute)\\(attributeName!\\)\\)",
       "expected": "IsNonAnimatableAttribute",
       "law": "SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationColourClamping.id_not_animated"
+    },
+    {
+      "id": "skia.image.color_managed_decode",
+      "file": "src/Svg.Skia/SkiaModel.cs",
+      "pattern": "return (DecodeColorManagedImage)\\(image\\.Data\\) \\?\\? SkiaSharp\\.SKImage\\.FromEncodedData\\(image\\.Data\\);",
+      "expected": "DecodeColorManagedImage",
+      "law": "SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement.tagged_converted"
     }
   ]
 }

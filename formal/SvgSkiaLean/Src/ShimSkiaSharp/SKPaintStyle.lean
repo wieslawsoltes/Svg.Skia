@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_paint_style_all_exhaustive, .impl, "ShimSkiaSharp/SKPaintStyle", "src/ShimSkiaSharp/SKPaintStyle.cs", "L5-L10", [], "SKPaintStyle constructor list is exhaustive."⟩,
   ⟨``s_k_paint_style_values_distinct, .impl, "ShimSkiaSharp/SKPaintStyle", "src/ShimSkiaSharp/SKPaintStyle.cs", "L5-L10", [], "SKPaintStyle discriminants are pairwise distinct."⟩,
   ⟨``s_k_paint_style_of_raw_value, .impl, "ShimSkiaSharp/SKPaintStyle", "src/ShimSkiaSharp/SKPaintStyle.cs", "L5-L10", [], "SKPaintStyle raw values round-trip."⟩,
-  ⟨``s_k_paint_style_to_native_injective, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L157-L166", [], "ToSKPaintStyle is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_paint_style_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L157-L166", [], "ToSKPaintStyle maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_paint_style_fallback_arm, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L157-L166", [], "Out-of-range raw SKPaintStyle values convert to Fill via the fallback arm."⟩ ]
+  ⟨``s_k_paint_style_to_native_injective, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L194-L203", [], "ToSKPaintStyle is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_paint_style_to_native_name_preserving, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L194-L203", [], "ToSKPaintStyle maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_paint_style_fallback_arm, .impl, "ShimSkiaSharp/SKPaintStyle", "src/Svg.Skia/SkiaModel.cs", "L194-L203", [], "Out-of-range raw SKPaintStyle values convert to Fill via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKPaintStyle

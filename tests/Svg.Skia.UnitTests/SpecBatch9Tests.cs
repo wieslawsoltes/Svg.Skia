@@ -104,4 +104,36 @@ public class SpecBatch9Tests
     {
         Assert.InRange(RectBoundsAt(body, 9, measureX), expected - 1, expected + 1);
     }
+
+    // masking.Masking#2 (#648): an image's transfer curve is applied. Chrome shows a grey PNG of
+    // 128 tagged gAMA 1.0 (linear) as 188 both as an image and as a mask luminance; an untagged
+    // PNG stays 128.
+    private const string LinearGrayPng = "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAAAAACMmsGiAAAABGdBTUEAAYagMeiWXwAAAA5JREFUeJxjaAACBlQCAFAUCAFwJa4/AAAAAElFTkSuQmCC";
+    private const string UntaggedGrayPng = "iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAAAAACMmsGiAAAADklEQVR4nGNoAAIGVAIAUBQIAXAlrj8AAAAASUVORK5CYII=";
+
+    [Theory]
+    [InlineData(LinearGrayPng, 188)]
+    [InlineData(UntaggedGrayPng, 128)]
+    public void ImageTransferCurve_IsApplied(string png, int expected)
+    {
+        using var svg = new SKSvg();
+        svg.FromSvg($"""
+            <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
+              <image width="100" height="50" preserveAspectRatio="none" href="data:image/png;base64,{png}"/>
+              <mask id="m" maskUnits="userSpaceOnUse" x="0" y="50" width="100" height="50">
+                <image y="50" width="100" height="50" preserveAspectRatio="none" href="data:image/png;base64,{png}"/>
+              </mask>
+              <rect y="50" width="100" height="50" fill="lime" mask="url(#m)"/>
+            </svg>
+            """);
+        using var bitmap = new SKBitmap(new SKImageInfo(100, 100, SKColorType.Rgba8888, SKAlphaType.Unpremul));
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            canvas.Clear(SKColors.Transparent);
+            canvas.DrawPicture(svg.Picture!);
+        }
+
+        Assert.InRange(bitmap.GetPixel(50, 25).Red, expected - 2, expected + 2);
+        Assert.InRange(bitmap.GetPixel(50, 75).Alpha, expected - 2, expected + 2);
+    }
 }

@@ -29,6 +29,7 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates
 import SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers
+import SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters
 import SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling
 import SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText
@@ -87,6 +88,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers.laws,
+  SvgSkiaLean.Src.SvgSkia.SkiaModelImageColorManagement.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelImageFilters.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelImageSampling.laws,
   SvgSkiaLean.Src.SvgSkia.SkiaModelPositionedText.laws,

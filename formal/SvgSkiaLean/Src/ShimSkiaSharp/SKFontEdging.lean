@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_font_edging_all_exhaustive, .impl, "ShimSkiaSharp/SKFontEdging", "src/ShimSkiaSharp/SKFont.cs", "L7-L12", [], "SKFontEdging constructor list is exhaustive."⟩,
   ⟨``s_k_font_edging_values_distinct, .impl, "ShimSkiaSharp/SKFontEdging", "src/ShimSkiaSharp/SKFont.cs", "L7-L12", [], "SKFontEdging discriminants are pairwise distinct."⟩,
   ⟨``s_k_font_edging_of_raw_value, .impl, "ShimSkiaSharp/SKFontEdging", "src/ShimSkiaSharp/SKFont.cs", "L7-L12", [], "SKFontEdging raw values round-trip."⟩,
-  ⟨``s_k_font_edging_to_native_injective, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L213-L222", [], "ToSKFontEdging is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_font_edging_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L213-L222", [], "ToSKFontEdging maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_font_edging_fallback_arm, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L213-L222", [], "Out-of-range raw SKFontEdging values convert to Antialias via the fallback arm."⟩ ]
+  ⟨``s_k_font_edging_to_native_injective, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L250-L259", [], "ToSKFontEdging is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_font_edging_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L250-L259", [], "ToSKFontEdging maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_font_edging_fallback_arm, .impl, "ShimSkiaSharp/SKFontEdging", "src/Svg.Skia/SkiaModel.cs", "L250-L259", [], "Out-of-range raw SKFontEdging values convert to Antialias via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKFontEdging

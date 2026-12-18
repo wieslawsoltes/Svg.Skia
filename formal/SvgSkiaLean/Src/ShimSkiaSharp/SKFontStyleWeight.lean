@@ -122,8 +122,8 @@ def laws : List LawEntry := [
   ⟨``s_k_font_style_weight_all_exhaustive, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/ShimSkiaSharp/SKFontStyleWeight.cs", "L5-L18", [], "SKFontStyleWeight constructor list is exhaustive."⟩,
   ⟨``s_k_font_style_weight_values_distinct, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/ShimSkiaSharp/SKFontStyleWeight.cs", "L5-L18", [], "SKFontStyleWeight discriminants are pairwise distinct."⟩,
   ⟨``s_k_font_style_weight_of_raw_value, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/ShimSkiaSharp/SKFontStyleWeight.cs", "L5-L18", [], "SKFontStyleWeight raw values round-trip."⟩,
-  ⟨``s_k_font_style_weight_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L236-L253", [], "ToSKFontStyleWeight is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_font_style_weight_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L236-L253", [], "ToSKFontStyleWeight maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_font_style_weight_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L236-L253", [], "Out-of-range raw SKFontStyleWeight values convert to Invisible via the fallback arm."⟩ ]
+  ⟨``s_k_font_style_weight_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L273-L290", [], "ToSKFontStyleWeight is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_font_style_weight_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L273-L290", [], "ToSKFontStyleWeight maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_font_style_weight_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleWeight", "src/Svg.Skia/SkiaModel.cs", "L273-L290", [], "Out-of-range raw SKFontStyleWeight values convert to Invisible via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKFontStyleWeight

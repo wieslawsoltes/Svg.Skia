@@ -74,8 +74,8 @@ def laws : List LawEntry := [
   ⟨``s_k_font_style_slant_all_exhaustive, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/ShimSkiaSharp/SKFontStyleSlant.cs", "L5-L10", [], "SKFontStyleSlant constructor list is exhaustive."⟩,
   ⟨``s_k_font_style_slant_values_distinct, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/ShimSkiaSharp/SKFontStyleSlant.cs", "L5-L10", [], "SKFontStyleSlant discriminants are pairwise distinct."⟩,
   ⟨``s_k_font_style_slant_of_raw_value, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/ShimSkiaSharp/SKFontStyleSlant.cs", "L5-L10", [], "SKFontStyleSlant raw values round-trip."⟩,
-  ⟨``s_k_font_style_slant_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L272-L281", [], "ToSKFontStyleSlant is injective (no two shim values collapse)."⟩,
-  ⟨``s_k_font_style_slant_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L272-L281", [], "ToSKFontStyleSlant maps every member to the same-named SkiaSharp member."⟩,
-  ⟨``s_k_font_style_slant_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L272-L281", [], "Out-of-range raw SKFontStyleSlant values convert to Upright via the fallback arm."⟩ ]
+  ⟨``s_k_font_style_slant_to_native_injective, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L309-L318", [], "ToSKFontStyleSlant is injective (no two shim values collapse)."⟩,
+  ⟨``s_k_font_style_slant_to_native_name_preserving, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L309-L318", [], "ToSKFontStyleSlant maps every member to the same-named SkiaSharp member."⟩,
+  ⟨``s_k_font_style_slant_fallback_arm, .impl, "ShimSkiaSharp/SKFontStyleSlant", "src/Svg.Skia/SkiaModel.cs", "L309-L318", [], "Out-of-range raw SKFontStyleSlant values convert to Upright via the fallback arm."⟩ ]
 
 end SvgSkiaLean.Src.ShimSkiaSharp.SKFontStyleSlant

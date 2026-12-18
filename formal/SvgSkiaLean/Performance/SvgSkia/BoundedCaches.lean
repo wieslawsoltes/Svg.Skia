@@ -68,7 +68,7 @@ def laws : List LawEntry :=
       "Any insertion sequence keeps bounded caches within the limit."⟩,
     ⟨``overflow_discards_working_set, .perf, s, "src/Svg.Skia/SkiaSvgAssetLoader.Caching.cs", "L1-L200", [],
       "PERF: clear-all eviction keeps 1 entry after overflow (hot set lost; LRU would keep limit-1)."⟩,
-    ⟨``configured_limits, .memory, s, "src/Svg.Skia/SkiaModel.cs", "L440-L460", [],
+    ⟨``configured_limits, .memory, s, "src/Svg.Skia/SkiaModel.cs", "L477-L497", [],
       "Configured cache limits total 6272 entries."⟩ ]
 
 end SvgSkiaLean.Performance.SvgSkia.BoundedCaches
