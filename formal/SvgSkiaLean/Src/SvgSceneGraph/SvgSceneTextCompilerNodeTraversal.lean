@@ -147,10 +147,11 @@ def startX (useInitial : Bool) (xs dxs : List Rat) (cur : Rat) : Rat :=
   (match useInitial, xs with | true, x :: _ => x | _, _ => cur) +
   (match useInitial, dxs with | true, d :: _ => d | _, _ => 0)
 
-/-- One character-data node (non-positioned path); `visible` is the `DrawTextNodes`-only
-    `IsValidFill || IsValidStroke` test (always true when measuring or clipping). -/
-def textStep (adv : List Char → Rat) (xs dxs : List Rat) (visible : Bool) (t : List Char) (s : St) : St :=
-  if !visible || t.isEmpty then s
+/-- One character-data node (non-positioned path). `_visible` is the `IsValidFill || IsValidStroke`
+    test: it decides whether glyphs are painted, never whether the cursor advances
+    (`AdvanceInvisibleTextRun`, and the measured advance in `DrawTextString*` when nothing was painted). -/
+def textStep (adv : List Char → Rat) (xs dxs : List Rat) (_visible : Bool) (t : List Char) (s : St) : St :=
+  if t.isEmpty then s
   else { x := startX s.useInitial xs dxs s.x + adv t, useInitial := false, trim := false,
          prevSpace := t.getLast? == some ' ' }
 
@@ -162,20 +163,14 @@ theorem text_step_continues (adv : List Char → Rat) (xs dxs : List Rat) (t u :
     s1.useInitial = false ∧ s1.trim = false ∧ (textStep adv xs dxs true u s1).x = s1.x + adv u := by
   have h1 : t.isEmpty = false := by cases t <;> simp_all
   have h2 : u.isEmpty = false := by cases u <;> simp_all
-  simp only [textStep, Bool.not_true, Bool.false_or, h1, h2, Bool.false_eq_true, ite_false, startX, true_and]
+  simp only [textStep, h1, h2, Bool.false_eq_true, ite_false, startX, true_and]
   grind
 
-/-- DEFECT: `DrawTextNodes` skips a character-data node without a valid fill and stroke without
-    advancing the cursor, while `MeasureTextNodes` and `AppendTextClipPathNodes` advance it. In
-    `<text fill="none">ab<tspan fill="black">cd</tspan></text>` the visible `cd` is drawn where the
-    invisible `ab` starts, not after it (SVG 1.1 §10: painting does not affect layout). -/
-theorem defect_invisible_text_not_advanced (adv : List Char → Rat) (t : List Char) (s : St)
-    (ht : t ≠ []) (hadv : adv t ≠ 0) (hs : s.useInitial = false) :
-    (textStep adv [] [] false t s).x ≠ (textStep adv [] [] true t s).x := by
-  have h1 : t.isEmpty = false := by cases t <;> simp_all
-  simp only [textStep, Bool.not_false, Bool.true_or, ite_true, Bool.not_true, Bool.false_or, h1,
-    startX, hs]
-  intro e; apply hadv; grind
+/-- Invisible text (no valid fill or stroke) advances the cursor exactly like painted text, so in
+    `<text fill="none">ab<tspan fill="black">cd</tspan></text>` the visible `cd` follows the invisible
+    `ab` (SVG 1.1 §10: painting does not affect layout; formerly `DrawTextNodes` skipped the node). -/
+theorem invisible_text_advances (adv : List Char → Rat) (xs dxs : List Rat) (t : List Char) (s : St) :
+    textStep adv xs dxs false t s = textStep adv xs dxs true t s := rfl
 
 /-- `AppendTextClipPathBase`: the baseline shift moves the subtree but not the outer cursor. -/
 def clipBase (shift : Rat) (body : Rat → Rat) (cur : Rat) : Rat := body (cur + shift) - shift
@@ -199,10 +194,10 @@ def laws : List LawEntry :=
       "AppendTextClipPathNodes never emits a leading space after a run that ended with a space."⟩,
     ⟨``clip_base_shift_cancels, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part07.cs", "L292-L338",
       ["property.baseline-shift"], "AppendTextClipPathBase removes its baseline shift from the outer cursor."⟩,
-    ⟨``defect_invisible_text_not_advanced, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs", "L21-L402",
+    ⟨``invisible_text_advances, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs", "L21-L422",
       ["text.TextLayoutIntroduction"],
-      "DEFECT: DrawTextNodes does not advance past text without valid fill/stroke, unlike measuring."⟩,
-    ⟨``renderable_before_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs", "L575-L596", [],
+      "DrawTextNodes advances past text without valid fill/stroke exactly as measuring does."⟩,
+    ⟨``renderable_before_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs", "L595-L616", [],
       "HasRenderableTextContentBefore finds a renderable node strictly before the index."⟩,
     ⟨``renderable_after_iff, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L21-L42", [],
       "HasRenderableTextContentAfter finds a renderable node strictly after the index."⟩,

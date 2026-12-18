@@ -46,17 +46,17 @@ theorem rounding_vectors :
 open SvgSkiaLean.Core.LawEntry in
 def laws : List LawEntry :=
   let s := "Svg.SceneGraph/SvgSceneTextCompiler"
-  [ ⟨``result_permitted, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L578-L586", ["text.GlyphOrientation#4", "property.glyph-orientation-vertical"],
+  [ ⟨``result_permitted, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L587-L595", ["text.GlyphOrientation#4", "property.glyph-orientation-vertical"],
       "RoundGlyphOrientation always yields 0, 90, 180 or 270 degrees."⟩,
-    ⟨``closest_multiple, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L578-L586", ["text.GlyphOrientation#4"],
+    ⟨``closest_multiple, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L587-L595", ["text.GlyphOrientation#4"],
       "RoundGlyphOrientation picks the multiple of 90 closest to the specified angle."⟩,
-    ⟨``result_same_direction, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L578-L586", ["text.GlyphOrientation#4"],
+    ⟨``result_same_direction, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L587-L595", ["text.GlyphOrientation#4"],
       "The rounded angle is that closest multiple modulo a full turn."⟩,
-    ⟨``permitted_fixed, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L578-L586", ["text.GlyphOrientation"],
+    ⟨``permitted_fixed, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L587-L595", ["text.GlyphOrientation"],
       "Permitted glyph-orientation angles are unchanged."⟩,
-    ⟨``round_idempotent, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L578-L586", ["text.GlyphOrientation"],
+    ⟨``round_idempotent, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L587-L595", ["text.GlyphOrientation"],
       "Rounding glyph-orientation angles is idempotent."⟩,
-    ⟨``rounding_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L555-L586", ["text.GlyphOrientation#4"],
+    ⟨``rounding_vectors, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L564-L595", ["text.GlyphOrientation#4"],
       "Glyph-orientation rounding vectors shared with GlyphOrientationRoundingTests."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneGlyphOrientationRounding

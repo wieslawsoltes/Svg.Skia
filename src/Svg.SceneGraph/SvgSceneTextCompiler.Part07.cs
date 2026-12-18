@@ -336,4 +336,44 @@ internal static partial class SvgSceneTextCompiler
         currentX = localCurrentX - baselineShift.X;
         currentY = localCurrentY - baselineShift.Y;
     }
+    /// <summary>
+    /// Advances the text cursor over a run that has neither a valid fill nor a valid stroke.
+    /// SVG 1.1 §10.5: invisible glyphs still take part in text layout, so the following runs
+    /// must be placed after them (as <see cref="MeasureTextNodes"/> does).
+    /// </summary>
+    private static void AdvanceInvisibleTextRun(
+        SvgTextBase svgTextBase,
+        string text,
+        List<float> xs,
+        List<float> ys,
+        List<float> dxs,
+        List<float> dys,
+        float[]? rotations,
+        bool useInitialPosition,
+        ref float currentX,
+        ref float currentY,
+        SKRect viewport,
+        SKRect rootGeometryBounds,
+        ISvgAssetLoader assetLoader)
+    {
+        if (useInitialPosition &&
+            TryCreatePositionedCodepointPoints(svgTextBase, text, xs, ys, dxs, dys, currentX, currentY, rootGeometryBounds, assetLoader, rotations, out var positionedPoints))
+        {
+            _ = MeasurePositionedTextStringBounds(svgTextBase, text, positionedPoints, viewport, assetLoader, rotations, out var positionedAdvance);
+            MoveToAfterPositionedRun(svgTextBase, positionedPoints[positionedPoints.Length - 1], positionedAdvance, out currentX, out currentY);
+            return;
+        }
+
+        var resetX = useInitialPosition && xs.Count >= 1;
+        var resetY = useInitialPosition && ys.Count >= 1;
+        var x = resetX ? xs[0] : currentX;
+        var y = resetY ? ys[0] : currentY;
+        var dx = useInitialPosition && dxs.Count >= 1 ? dxs[0] : 0f;
+        var dy = useInitialPosition && dys.Count >= 1 ? dys[0] : 0f;
+        currentX = x + dx;
+        currentY = y + dy;
+        ApplyBaselineShiftToResetInitialAxes(svgTextBase, viewport, assetLoader, resetX, resetY, ref currentX, ref currentY);
+        _ = MeasureTextStringBounds(svgTextBase, text, currentX, currentY, viewport, assetLoader, rotations, out var advance);
+        ApplyInlineAdvance(svgTextBase, ref currentX, ref currentY, advance);
+    }
 }

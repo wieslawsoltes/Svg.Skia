@@ -133,10 +133,10 @@ def laws : List LawEntry :=
     ⟨``spacing_adds_equal_gaps, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part39.cs", "L107-L112",
       ["text.TextElement#2", "attribute.lengthAdjust"],
       "lengthAdjust=spacing adds the same extra advance to every gap."⟩,
-    ⟨``tb_progresses_vertically, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L550-L560",
+    ⟨``tb_progresses_vertically, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L559-L569",
       ["text.SettingInlineProgressionDirection#1", "property.writing-mode"],
       "writing-mode tb advances the current text position vertically."⟩,
-    ⟨``horizontal_progresses_along_x, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L550-L560",
+    ⟨``horizontal_progresses_along_x, .impl, s, "src/Svg.SceneGraph/SvgSceneTextCompiler.Part09.cs", "L559-L569",
       ["text.SettingInlineProgressionDirection#1"],
       "writing-mode lr/rl advance the current text position along x."⟩ ]
 

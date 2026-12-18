@@ -1366,10 +1366,10 @@
       "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerSequentialRunGuards.scaled_requires"
     },
     {
-      "id": "scenegraph.text_compiler.node_traversal.draw_skips_invisible_text",
+      "id": "scenegraph.text_compiler.node_traversal.draw_advances_invisible_text",
       "file": "src/Svg.SceneGraph/SvgSceneTextCompiler.Part08.cs",
-      "pattern": "if \\(\\(!isValidFill && !isValidStroke\\) \\|\\| string\\.IsNullOrEmpty\\(text\\)\\)\\s*\\{\\s*break;",
-      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal.defect_invisible_text_not_advanced"
+      "pattern": "if \\(!isValidFill && !isValidStroke\\)\\s*\\{\\s*AdvanceInvisibleTextRun\\(",
+      "law": "SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerNodeTraversal.invisible_text_advances"
     },
     {
       "id": "scenegraph.text_compiler.placement_bounds.compact_run_minimum",

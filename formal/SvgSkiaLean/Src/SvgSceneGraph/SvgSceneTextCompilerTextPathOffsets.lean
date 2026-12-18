@@ -184,7 +184,7 @@ def laws : List LawEntry :=
     ⟨``vertical_align_opposite, .impl, s, g, "L80-L96", ["property.text-anchor", "property.writing-mode"], "Vertical text-anchor start and end are opposite; rtl swaps them."⟩,
     ⟨``browser_paint_implies_run, .impl, s, g, "L98-L125", [], "The browser-compatible paint is only created for browser runs."⟩,
     ⟨``browser_run_ltr_plain, .impl, s, g, "L127-L137", ["property.direction"], "Plain LTR text and empty text do not use the browser run typeface."⟩,
-    ⟨``expand_empty, .impl, s, g, "L488-L505", [], "Empty bounds are replaced by the advance box."⟩,
-    ⟨``advance_box_width, .impl, s, g, "L507-L527", [], "The horizontal advance box spans the advance."⟩ ]
+    ⟨``expand_empty, .impl, s, g, "L497-L514", [], "Empty bounds are replaced by the advance box."⟩,
+    ⟨``advance_box_width, .impl, s, g, "L516-L536", [], "The horizontal advance box spans the advance."⟩ ]
 
 end SvgSkiaLean.Src.SvgSceneGraph.SvgSceneTextCompilerTextPathOffsets

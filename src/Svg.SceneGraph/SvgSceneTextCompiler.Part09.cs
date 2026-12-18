@@ -107,6 +107,7 @@ internal static partial class SvgSceneTextCompiler
         using var commandSource = PushTextCommandSource(canvas, svgTextBase, getElementAddressKey);
         var drawX = x;
         var drawY = y;
+        var paintedGlyphs = false;
         var advance = DrawTextPaintOrder(svgTextBase, includeFill: true, includeStroke: true, includeDecorations: true, phase =>
         {
             switch (phase)
@@ -117,6 +118,7 @@ internal static partial class SvgSceneTextCompiler
                         var fillPaint = SvgScenePaintingService.GetFillPaint(svgTextBase, geometryBounds, assetLoader, ignoreAttributes, contextPaint);
                         if (fillPaint is not null)
                         {
+                            paintedGlyphs = true;
                             return DrawTextRuns(svgTextBase, text, drawX, drawY, geometryBounds, fillPaint, canvas, assetLoader, rotations);
                         }
                     }
@@ -129,6 +131,7 @@ internal static partial class SvgSceneTextCompiler
                         var strokePaint = SvgScenePaintingService.GetStrokePaint(svgTextBase, geometryBounds, assetLoader, ignoreAttributes, contextPaint);
                         if (strokePaint is not null)
                         {
+                            paintedGlyphs = true;
                             return DrawTextRuns(svgTextBase, text, drawX, drawY, geometryBounds, strokePaint, canvas, assetLoader, rotations);
                         }
                     }
@@ -142,6 +145,12 @@ internal static partial class SvgSceneTextCompiler
 
             return 0f;
         });
+        if (!paintedGlyphs)
+        {
+            // SVG 1.1 §10.5: glyphs without a usable fill or stroke still advance the text position.
+            _ = MeasureTextStringBounds(svgTextBase, text, x, y, geometryBounds, assetLoader, rotations, out advance);
+        }
+
         ApplyInlineAdvance(svgTextBase, ref x, ref y, advance);
     }
 

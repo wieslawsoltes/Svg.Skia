@@ -93,7 +93,7 @@ internal static partial class SvgSceneTextCompiler
                     var isValidFill = SvgScenePaintingService.IsValidFill(svgTextBase);
                     var isValidStroke = SvgScenePaintingService.IsValidStroke(svgTextBase, rootGeometryBounds);
 
-                    if ((!isValidFill && !isValidStroke) || string.IsNullOrEmpty(text))
+                    if (string.IsNullOrEmpty(text))
                     {
                         break;
                     }
@@ -113,6 +113,16 @@ internal static partial class SvgSceneTextCompiler
                     GetPositionsDX(svgTextBase, viewport, assetLoader, dxs);
                     GetPositionsDY(svgTextBase, viewport, assetLoader, dys);
                     var rotations = ConsumeRotations(rotationState, text!);
+
+                    if (!isValidFill && !isValidStroke)
+                    {
+                        AdvanceInvisibleTextRun(svgTextBase, text!, xs, ys, dxs, dys, rotations, useInitialPosition, ref currentX, ref currentY, viewport, rootGeometryBounds, assetLoader);
+                        useInitialPosition = false;
+                        trimLeadingWhitespace = false;
+                        previousEndedWithSpace = text!.EndsWith(" ", StringComparison.Ordinal);
+                        absolutePositionState?.Consume(codepointCount);
+                        break;
+                    }
 
                     if (useInitialPosition &&
                         TryCreatePositionedCodepointPoints(svgTextBase, text!, xs, ys, dxs, dys, currentX, currentY, rootGeometryBounds, assetLoader, rotations, out var positionedPoints))
@@ -269,7 +279,7 @@ internal static partial class SvgSceneTextCompiler
                         var referencedText = PrepareResolvedContent(svgTextRef, rawReferencedText!, trimLeadingWhitespace, previousEndedWithSpace);
                         var referencedFill = SvgScenePaintingService.IsValidFill(svgTextRef);
                         var referencedStroke = SvgScenePaintingService.IsValidStroke(svgTextRef, rootGeometryBounds);
-                        if ((!referencedFill && !referencedStroke) || string.IsNullOrEmpty(referencedText))
+                        if (string.IsNullOrEmpty(referencedText))
                         {
                             break;
                         }
@@ -289,6 +299,16 @@ internal static partial class SvgSceneTextCompiler
                         GetPositionsDX(svgTextRef, viewport, assetLoader, referencedDxs);
                         GetPositionsDY(svgTextRef, viewport, assetLoader, referencedDys);
                         var referencedRotations = ConsumeRotations(rotationState, referencedText!);
+
+                        if (!referencedFill && !referencedStroke)
+                        {
+                            AdvanceInvisibleTextRun(svgTextRef, referencedText!, referencedXs, referencedYs, referencedDxs, referencedDys, referencedRotations, useInitialPosition, ref currentX, ref currentY, viewport, rootGeometryBounds, assetLoader);
+                            useInitialPosition = false;
+                            trimLeadingWhitespace = false;
+                            previousEndedWithSpace = referencedText!.EndsWith(" ", StringComparison.Ordinal);
+                            absolutePositionState?.Consume(referencedCodepointCount);
+                            break;
+                        }
 
                         if (useInitialPosition &&
                             TryCreatePositionedCodepointPoints(svgTextRef, referencedText!, referencedXs, referencedYs, referencedDxs, referencedDys, currentX, currentY, rootGeometryBounds, assetLoader, referencedRotations, out var referencedPoints))
