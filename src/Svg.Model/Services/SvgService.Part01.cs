@@ -343,14 +343,17 @@ public static partial class SvgService
         var isSvg = uri.LocalPath.EndsWith(".svg", StringComparison.OrdinalIgnoreCase);
         var isSvgz = uri.LocalPath.EndsWith(".svgz", StringComparison.OrdinalIgnoreCase);
 
-        if (isSvgMimeType || isSvg)
+        if (isSvgMimeType || isSvg || isSvgz)
         {
-            return LoadSvg(stream, uri, GetEffectiveSvgImageDocumentLoadOptions(svgOwnerElement));
-        }
-
-        if (isSvgMimeType || isSvgz)
-        {
-            return LoadSvgz(stream, uri, GetEffectiveSvgImageDocumentLoadOptions(svgOwnerElement));
+            // .svgz is commonly served as image/svg+xml with Content-Encoding: gzip, so the
+            // payload decides: gzip data (magic 1F 8B) is decompressed, anything else is XML.
+            using var buffer = new System.IO.MemoryStream();
+            stream.CopyTo(buffer);
+            buffer.Position = 0;
+            var loadOptions = GetEffectiveSvgImageDocumentLoadOptions(svgOwnerElement);
+            return IsGzipPayload(buffer)
+                ? LoadSvgz(buffer, uri, loadOptions)
+                : LoadSvg(buffer, uri, loadOptions);
         }
 
         return LoadImage(assetLoader, stream, uri, svgOwnerElement);

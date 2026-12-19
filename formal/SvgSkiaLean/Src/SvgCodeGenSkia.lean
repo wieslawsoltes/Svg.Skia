@@ -4,3 +4,5 @@ import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversionsGeneral
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart01Depth
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart03Depth

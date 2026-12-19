@@ -13,9 +13,16 @@ public partial class SkiaModel
     {
         lock (_pictureCacheLock)
         {
-            if (ReferenceEquals(_lastConvertedPicture, picture) ||
-                ReferenceEquals(_previousConvertedPicture, picture))
+            if (ReferenceEquals(_lastConvertedPicture, picture))
             {
+                return true;
+            }
+
+            if (ReferenceEquals(_previousConvertedPicture, picture))
+            {
+                // Promote on hit so the window tracks the two most recently converted pictures.
+                _previousConvertedPicture = _lastConvertedPicture;
+                _lastConvertedPicture = picture;
                 return true;
             }
 

@@ -2,4 +2,6 @@
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.EditMode
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPaintEditingExtensions
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions
+import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensionsDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions
+import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensionsDepth

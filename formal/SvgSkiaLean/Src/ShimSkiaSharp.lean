@@ -7,9 +7,11 @@ import SvgSkiaLean.Src.ShimSkiaSharp.IDeepCloneable
 import SvgSkiaLean.Src.ShimSkiaSharp.IsExternalInit
 import SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode
 import SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas
+import SvgSkiaLean.Src.ShimSkiaSharp.SKCanvasDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKClipOperation
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColor
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorChannel
+import SvgSkiaLean.Src.ShimSkiaSharp.SKColorDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorF
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorFilter
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorSpace
@@ -31,6 +33,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPaintStyle
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPath
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathArcSize
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper
+import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType
@@ -42,6 +45,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint3
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPointI
 import SvgSkiaLean.Src.ShimSkiaSharp.SKRect
+import SvgSkiaLean.Src.ShimSkiaSharp.SKRectDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKShader
 import SvgSkiaLean.Src.ShimSkiaSharp.SKShaderTileMode
 import SvgSkiaLean.Src.ShimSkiaSharp.SKSize

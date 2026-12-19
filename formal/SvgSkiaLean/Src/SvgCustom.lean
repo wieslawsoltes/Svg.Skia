@@ -9,6 +9,7 @@ import SvgSkiaLean.Src.SvgCustom.Paths
 import SvgSkiaLean.Src.SvgCustom.SceneGraph
 import SvgSkiaLean.Src.SvgCustom.Svg2
 import SvgSkiaLean.Src.SvgCustom.SvgAttributeCollection
+import SvgSkiaLean.Src.SvgCustom.SvgAttributeCollectionDepth
 import SvgSkiaLean.Src.SvgCustom.SvgAttributeStore
 import SvgSkiaLean.Src.SvgCustom.SvgPropertyInitialValues
 import SvgSkiaLean.Src.SvgCustom.Text

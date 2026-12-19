@@ -586,9 +586,24 @@ public class SvgDocumentCompatibilityLoaderTests
         Assert.Equal(Color.Green.ToArgb(), circleFill.Colour.ToArgb());
     }
 
+    [Fact]
+    public void RasterizeDimensions_ZeroHeightSourceKeepsWidthWhenScalingByHeight()
+    {
+        var document = new SvgDocument();
+        var size = new SizeF(100f, 0f);
+
+        document.RasterizeDimensions(ref size, 0, 50);
+
+        Assert.Equal(100f, size.Width);
+        Assert.Equal(50f, size.Height);
+    }
+
     [Theory]
     [InlineData("screen", true)]
     [InlineData("print", false)]
+    [InlineData("(min-width: 1px) and (min-height: 1px)", true)]
+    [InlineData("(min-width: 1px) (min-height: 1px)", false)]
+    [InlineData("screen (min-width: 1px)", false)]
     public void FromSvg_FiltersNestedMediaStyleRules(string media, bool shouldApply)
     {
         var svg = $$"""

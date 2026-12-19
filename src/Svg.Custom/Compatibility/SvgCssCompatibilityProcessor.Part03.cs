@@ -183,11 +183,14 @@ internal static partial class SvgCssCompatibilityProcessor
         }
 
         var expectsFeatureAfterAnd = false;
+        var hasPrecedingTerm = !mediaType.IsEmpty;
         while (index < mediaQuery.Length)
         {
             if (mediaQuery[index] == '(')
             {
-                if (!mediaType.IsEmpty && !expectsFeatureAfterAnd)
+                // Media Queries 3: every feature after the first term must follow "and";
+                // "(a) (b)" is invalid, as is "screen (a)".
+                if (hasPrecedingTerm && !expectsFeatureAfterAnd)
                 {
                     return false;
                 }
@@ -199,6 +202,7 @@ internal static partial class SvgCssCompatibilityProcessor
 
                 matchesFeatures &= EvaluateMediaFeature(mediaFeature, mediaContext);
                 expectsFeatureAfterAnd = false;
+                hasPrecedingTerm = true;
                 SkipWhitespaceAndComments(mediaQuery, ref index);
                 continue;
             }

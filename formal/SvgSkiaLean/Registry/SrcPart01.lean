@@ -5,15 +5,19 @@ import SvgSkiaLean.Src.ShimSkiaSharp.CloneHelpers
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.EditMode
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPaintEditingExtensions
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions
+import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensionsDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions
+import SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensionsDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.ICanvasCommandVisitor
 import SvgSkiaLean.Src.ShimSkiaSharp.IDeepCloneable
 import SvgSkiaLean.Src.ShimSkiaSharp.IsExternalInit
 import SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode
 import SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas
+import SvgSkiaLean.Src.ShimSkiaSharp.SKCanvasDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKClipOperation
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColor
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorChannel
+import SvgSkiaLean.Src.ShimSkiaSharp.SKColorDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorF
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorFilter
 import SvgSkiaLean.Src.ShimSkiaSharp.SKColorSpace
@@ -35,6 +39,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPaintStyle
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPath
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathArcSize
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper
+import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType
@@ -46,6 +51,7 @@ import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPoint3
 import SvgSkiaLean.Src.ShimSkiaSharp.SKPointI
 import SvgSkiaLean.Src.ShimSkiaSharp.SKRect
+import SvgSkiaLean.Src.ShimSkiaSharp.SKRectDepth
 import SvgSkiaLean.Src.ShimSkiaSharp.SKShader
 import SvgSkiaLean.Src.ShimSkiaSharp.SKShaderTileMode
 import SvgSkiaLean.Src.ShimSkiaSharp.SKSize
@@ -69,12 +75,19 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerApply
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindingsGeneral
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDepth
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerIntervals
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPacing
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart01Depth
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart04Depth
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart07Depth
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart08Depth
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart09Depth
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart10Depth
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPrimitives
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling
@@ -85,6 +98,7 @@ import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationFrameDiff
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock
+import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserDepth
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion
 import SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens
@@ -101,6 +115,8 @@ import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenConversionsGeneral
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters
 import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart01Depth
+import SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart03Depth
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive
@@ -109,15 +125,18 @@ import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeTypeIgnored
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElementSerializationDepth
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRuntimeAttributes
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgSemicolonNumberCollectionConverterDepth
 import SvgSkiaLean.Src.SvgCustom.BasicShapes.SvgShapesSvg2
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator
 import SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery
+import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQueryDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps
 import SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOpsGeneral
@@ -132,18 +151,29 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleSnapshotStor
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascadeGeneral
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleKeywords
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataLaws
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart01Depth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart02Depth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart03Depth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleResolution
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleTokens
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorDepth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart02Depth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart03Depth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart04Depth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart05Depth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriorityDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardLimits
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext
@@ -158,29 +188,42 @@ import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssStylesheetSecurity
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableLookup
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolverDepth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentDepth
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentDynamicStylesDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentLoadingCore
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyleTracking
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementCascadeStylesDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryGeneral
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryUnitCase
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleAttributeParserDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleDeclarations
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitExceptionDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitKind
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitsDepth
 import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames
+import SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNamesDepth
 import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverter
+import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverterDepth
 import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox
+import SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBoxDepth
 import SvgSkiaLean.Src.SvgCustom.Interaction.SvgPointerEvents
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgCompositingPropertiesDepth
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgContextPaintKind
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgIsolation
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientConverterDepth
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrder
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderDepth
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintReferences
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax
@@ -191,65 +234,22 @@ import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerIccFallback
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServers
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintingValueTypes
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolver
+import SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolverDepth
 import SvgSkiaLean.Src.SvgCustom.Painting.SvgVectorEffect
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilder
+import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderDepth
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefix
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefixMonotone
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderNumberScan
 import SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderParsing
 import SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementAddress
+import SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementAddressDepth
 import SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementScopesAndKeys
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgElementHrefExtensions
+import SvgSkiaLean.Src.SvgCustom.Svg2.SvgElementHrefExtensionsDepth
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourcePolicy
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolution
 import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver
-import SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolverXmlBase
-import SvgSkiaLean.Src.SvgCustom.Svg2.SvgProcessingMode
-import SvgSkiaLean.Src.SvgCustom.SvgAttributeCollection
-import SvgSkiaLean.Src.SvgCustom.SvgAttributeStore
-import SvgSkiaLean.Src.SvgCustom.SvgPropertyInitialValues
-import SvgSkiaLean.Src.SvgCustom.Text.SvgText2WhiteSpaceSerialization
-import SvgSkiaLean.Src.SvgCustom.Text.SvgTextPathSide
-import SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpace
-import SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpaceTrim
-import SvgSkiaLean.Src.SvgCustom.Transforms.SvgTransformBox
-import SvgSkiaLean.Src.SvgModel.DrawAttributes
-import SvgSkiaLean.Src.SvgModel.DrawAttributesFlags
-import SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions
-import SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates
-import SvgSkiaLean.Src.SvgModel.GradientMesh
-import SvgSkiaLean.Src.SvgModel.MaskType
-import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision
-import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables
-import SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestArcSegments
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestContours
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestFlattening
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments
-import SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService
-import SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry
-import SvgSkiaLean.Src.SvgModel.Services.MaskingService
-import SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops
-import SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts
-import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops
-import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts
-import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints
-import SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning
-import SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint
-import SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints
-import SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius
-import SvgSkiaLean.Src.SvgModel.Services.PathingSegments
-import SvgSkiaLean.Src.SvgModel.Services.PathingService
-import SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength
-import SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind
-import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths
-import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength
-import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService
-import SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors
-import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks
-import SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver
-import SvgSkiaLean.Src.SvgModel.Services.SvgService
 
 namespace SvgSkiaLean.Registry.SrcPart01
 open SvgSkiaLean.Core.LawEntry
@@ -260,15 +260,19 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.ShimSkiaSharp.Editing.EditMode.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPaintEditingExtensions.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensions.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPathEditingExtensionsDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensions.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.Editing.SKPictureEditingExtensionsDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.ICanvasCommandVisitor.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.IDeepCloneable.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.IsExternalInit.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKBlendMode.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKCanvas.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.SKCanvasDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKClipOperation.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKColor.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKColorChannel.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.SKColorDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKColorF.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKColorFilter.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKColorSpace.laws,
@@ -290,6 +294,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.ShimSkiaSharp.SKPath.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathArcSize.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathBoundsHelper.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.SKPathDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathDirection.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathEffect.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPathFillType.laws,
@@ -301,6 +306,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.ShimSkiaSharp.SKPoint3.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKPointI.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKRect.laws,
+  SvgSkiaLean.Src.ShimSkiaSharp.SKRectDepth.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKShader.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKShaderTileMode.laws,
   SvgSkiaLean.Src.ShimSkiaSharp.SKSize.laws,
@@ -324,12 +330,19 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerArithmetic.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindings.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerBindingsGeneral.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDepth.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerDistances.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerFrames.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerHelpers.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerInterpolation.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerIntervals.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPacing.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart01Depth.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart04Depth.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart07Depth.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart08Depth.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart09Depth.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPart10Depth.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerPrimitives.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerQueries.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationControllerSampling.laws,
@@ -340,6 +353,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackend.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationHostBackendResolve.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserClock.laws,
+  SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserDepth.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserEvents.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserMotion.laws,
   SvgSkiaLean.Src.SvgAnimation.Animation.SvgAnimationParserTokens.laws,
@@ -356,6 +370,8 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpCodeGenCounter.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelEmitters.laws,
   SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensions.laws,
+  SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart01Depth.laws,
+  SvgSkiaLean.Src.SvgCodeGenSkia.SkiaCSharpModelExtensionsPart03Depth.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimateTransformType.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAccumulate.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAdditive.laws,
@@ -364,15 +380,18 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeTypeIgnored.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement.laws,
+  SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElementSerializationDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRuntimeAttributes.laws,
   SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution.laws,
+  SvgSkiaLean.Src.SvgCustom.Animation.SvgSemicolonNumberCollectionConverterDepth.laws,
   SvgSkiaLean.Src.SvgCustom.BasicShapes.SvgShapesSvg2.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.CssAtRuleKind.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.CssStatementTerminator.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.CustomPropertyValueKind.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuery.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQueryDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExCssQuerySelectors.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOps.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.ExSvgElementOpsGeneral.laws,
@@ -387,18 +406,29 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCompatibilityStyleTokenScan.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascade.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleCascadeGeneral.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleKeywords.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleMetadataLaws.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart01Depth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart02Depth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStylePart03Depth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleResolution.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleTokens.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidation.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgComputedStyleValidators.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgConditionalProcessingFeatureFlags.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgContentStyleTypeIgnored.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorDepth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart02Depth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart03Depth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart04Depth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssCompatibilityProcessorPart05Depth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriority.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationPriorityDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssDeclarationScanning.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssImportScanning.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssInputGuardLimits.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssLengthUnitsAndKeywordCase.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssMediaContext.laws,
@@ -413,29 +443,42 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssTopLevelStatements.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableLookup.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolution.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgCssVariableResolverDepth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentDepth.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentDynamicStylesDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentLoadingCore.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyleTracking.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgDocumentStyles.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementCascadeStylesDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactory.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryAttributeRouting.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryGeneral.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryPropertyValues.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementFactoryUnitCase.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgElementStyleSnapshots.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleAttributeParserDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgInlineStyleDeclarations.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgPresentationAttributeCase.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitExceptionDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitKind.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimits.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgProcessingLimitsDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNames.laws,
+  SvgSkiaLean.Src.SvgCustom.Compatibility.SvgStyleAttributeNamesDepth.laws,
   SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverter.laws,
+  SvgSkiaLean.Src.SvgCustom.DataTypes.SvgAspectRatioConverterDepth.laws,
   SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBox.laws,
+  SvgSkiaLean.Src.SvgCustom.DataTypes.SvgViewBoxDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Interaction.SvgPointerEvents.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgAngleUnitCase.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgCompositingPropertiesDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgContextPaintKind.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgIsolation.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgMixBlendMode.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientAngleParse.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgOrientConverterDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrder.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintOrderParse.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintReferences.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServerColorSyntax.laws,
@@ -446,65 +489,22 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintServers.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgPaintingValueTypes.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolver.laws,
+  SvgSkiaLean.Src.SvgCustom.Painting.SvgStopInheritanceResolverDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Painting.SvgVectorEffect.laws,
   SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilder.laws,
+  SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefix.laws,
   SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderErrorPrefixMonotone.laws,
   SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderNumberScan.laws,
   SvgSkiaLean.Src.SvgCustom.Paths.SvgPathBuilderParsing.laws,
   SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementAddress.laws,
+  SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementAddressDepth.laws,
   SvgSkiaLean.Src.SvgCustom.SceneGraph.SvgElementScopesAndKeys.laws,
   SvgSkiaLean.Src.SvgCustom.Svg2.SvgElementHrefExtensions.laws,
+  SvgSkiaLean.Src.SvgCustom.Svg2.SvgElementHrefExtensionsDepth.laws,
   SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourcePolicy.laws,
   SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolution.laws,
-  SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver.laws,
-  SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolverXmlBase.laws,
-  SvgSkiaLean.Src.SvgCustom.Svg2.SvgProcessingMode.laws,
-  SvgSkiaLean.Src.SvgCustom.SvgAttributeCollection.laws,
-  SvgSkiaLean.Src.SvgCustom.SvgAttributeStore.laws,
-  SvgSkiaLean.Src.SvgCustom.SvgPropertyInitialValues.laws,
-  SvgSkiaLean.Src.SvgCustom.Text.SvgText2WhiteSpaceSerialization.laws,
-  SvgSkiaLean.Src.SvgCustom.Text.SvgTextPathSide.laws,
-  SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpace.laws,
-  SvgSkiaLean.Src.SvgCustom.Text.SvgWhiteSpaceTrim.laws,
-  SvgSkiaLean.Src.SvgCustom.Transforms.SvgTransformBox.laws,
-  SvgSkiaLean.Src.SvgModel.DrawAttributes.laws,
-  SvgSkiaLean.Src.SvgModel.DrawAttributesFlags.laws,
-  SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingExtensions.laws,
-  SvgSkiaLean.Src.SvgModel.Editing.SvgDocumentEditingStyleUpdates.laws,
-  SvgSkiaLean.Src.SvgModel.GradientMesh.laws,
-  SvgSkiaLean.Src.SvgModel.MaskType.laws,
-  SvgSkiaLean.Src.SvgModel.Services.FilterEffectsGammaPrecision.laws,
-  SvgSkiaLean.Src.SvgModel.Services.FilterEffectsServiceTables.laws,
-  SvgSkiaLean.Src.SvgModel.Services.FilterEffectsTransferFunctions.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestArcSegments.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestContours.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestFlattening.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestQueries.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestSegments.laws,
-  SvgSkiaLean.Src.SvgModel.Services.GeometryHitTestService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.MaskingClipGeometry.laws,
-  SvgSkiaLean.Src.SvgModel.Services.MaskingService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingGradientStops.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingRadialAndFonts.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingServiceColorAndStops.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingServiceFonts.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingServiceRenderingHints.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingServiceSvgKerning.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingTextPaint.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PaintingTextRenderingHints.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PathingArcRadius.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PathingSegments.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PathingService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.PathingServiceZeroLength.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgCompressionKind.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryEquivalentPaths.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryPathLength.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryService.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgGeometryServiceShapeErrors.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateLinks.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgPatternPaintStateResolver.laws,
-  SvgSkiaLean.Src.SvgModel.Services.SvgService.laws
+  SvgSkiaLean.Src.SvgCustom.Svg2.SvgExternalResourceResolver.laws
 ]
 
 end SvgSkiaLean.Registry.SrcPart01

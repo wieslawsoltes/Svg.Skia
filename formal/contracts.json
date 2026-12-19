@@ -810,7 +810,7 @@
     {
       "id": "model.svg_service.get_image_dispatch",
       "file": "src/Svg.Model/Services/SvgService.Part01.cs",
-      "pattern": "if \\(uri\\.IsAbsoluteUri && uri\\.Scheme == \"data\"\\)\\s*\\{\\s*return GetImageFromDataUri\\(uriString, svgOwnerElement, assetLoader\\);.*?if \\(isSvgMimeType \\|\\| isSvg\\)\\s*\\{\\s*return LoadSvg\\(",
+      "pattern": "if \\(uri\\.IsAbsoluteUri && uri\\.Scheme == \"data\"\\)\\s*\\{\\s*return GetImageFromDataUri\\(uriString, svgOwnerElement, assetLoader\\);.*?if \\(isSvgMimeType \\|\\| isSvg \\|\\| isSvgz\\)\\s*\\{.*?return IsGzipPayload\\(buffer\\)\\s*\\?\\s*LoadSvgz\\(buffer",
       "law": "SvgSkiaLean.Src.SvgModel.Services.SvgServiceImageResources.image_references_any_resource"
     },
     {

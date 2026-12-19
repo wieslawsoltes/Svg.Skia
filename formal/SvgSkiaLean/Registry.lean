@@ -5,6 +5,7 @@ import SvgSkiaLean.Registry.Backend
 import SvgSkiaLean.Registry.SrcPart01
 import SvgSkiaLean.Registry.SrcPart02
 import SvgSkiaLean.Registry.SrcPart03
+import SvgSkiaLean.Registry.SrcPart04
 import SvgSkiaLean.Registry.Performance
 
 namespace SvgSkiaLean.Registry
@@ -16,6 +17,7 @@ def allLaws : List LawEntry := List.flatten [
   SrcPart01.laws,
   SrcPart02.laws,
   SrcPart03.laws,
+  SrcPart04.laws,
   Performance.laws
 ]
 

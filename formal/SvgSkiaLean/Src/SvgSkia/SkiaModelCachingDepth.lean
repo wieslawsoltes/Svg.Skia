@@ -67,6 +67,19 @@ theorem dispose_clears_and_bounds_all (limit count : Nat) :
     (dispose limit count).1 = 0 ∧ ((dispose limit count).2 = true ↔ count ≤ limit) := by
   simp [dispose]
 
+/-- The pool holds no set or an empty one; `Dispose` returns a set to the pool only cleared. -/
+def poolOk {α : Type} (pool : Option (List α)) : Prop := pool = none ∨ pool = some []
+
+def disposeLease {α : Type} (limit : Nat) (pool : Option (List α)) (set : List α) : Option (List α) :=
+  if set.length > limit then pool else some []
+
+theorem dispose_lease_pool_ok {α : Type} (limit : Nat) (pool : Option (List α)) (set : List α)
+    (h : poolOk pool) : poolOk (disposeLease limit pool set) := by
+  unfold disposeLease
+  split
+  · exact h
+  · exact Or.inr rfl
+
 /-- The shaped-text layout cache as an association list keyed by text and signature. -/
 def get (cache : List (Nat × Nat)) (k : Nat) : Option Nat := (cache.find? (·.1 == k)).map (·.2)
 
@@ -125,6 +138,7 @@ def laws : List LawEntry :=
     ⟨``length_byte_round_trip_all, .impl, s, f, "L99-L115", [], "The message length in the final block is read back unchanged."⟩,
     ⟨``init_recovers_key_all, .impl, s, f, "L135-L147", [], "The initial SipHash state determines the key."⟩,
     ⟨``dispose_clears_and_bounds_all, .memory, s, f, "L182-L192", [], "The revision visited set is cleared and retained only within its limit."⟩,
+    ⟨``dispose_lease_pool_ok, .impl, s, f, "L182-L192", [], "Only cleared visited sets return to the pool."⟩,
     ⟨``cache_then_get_all, .impl, s, f, "L634-L656", [], "A cached shaped-text layout is returned for its key."⟩,
     ⟨``put_other_key_all, .impl, s, f, "L658-L683", [], "Caching a layout leaves other keys' entries unchanged."⟩,
     ⟨``uncacheable_leaves_cache_all, .impl, s, f, "L658-L683", [], "Uncacheable layouts leave the cache unchanged."⟩,

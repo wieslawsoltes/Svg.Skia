@@ -588,8 +588,9 @@ namespace Svg
             {
                 size.Height = (int)(rasterWidth * ratio);
             }
-            else if (rasterHeight > 0 && rasterWidth == 0)
+            else if (rasterHeight > 0 && rasterWidth == 0 && ratio != 0)
             {
+                // A zero-height source has no aspect ratio to scale the width by.
                 size.Width = (int)(rasterHeight / ratio);
             }
         }

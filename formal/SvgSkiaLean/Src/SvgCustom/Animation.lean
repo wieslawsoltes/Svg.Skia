@@ -7,7 +7,9 @@ import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeType
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationAttributeTypeIgnored
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationCalcMode
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElement
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationElementSerializationDepth
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationFill
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRestart
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationRuntimeAttributes
 import SvgSkiaLean.Src.SvgCustom.Animation.SvgAnimationTargetResolution
+import SvgSkiaLean.Src.SvgCustom.Animation.SvgSemicolonNumberCollectionConverterDepth
