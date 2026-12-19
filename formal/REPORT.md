@@ -27,7 +27,7 @@
 
 **Totals:** 7791 kernel-audited laws (6429 impl, 949 spec, 158 backend, 173 perf, 82 memory),
 0 `sorry`, only `propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 889 proof
-files, all ≤ 300 lines (generated tables ≤ 600); 440 source contracts; 348/348 production files and 3690/3690 methods covered.
+files, all ≤ 300 lines (generated tables ≤ 600); 439 source contracts; 348/348 production files and 3690/3690 methods covered.
 
 ## Layout recap
 
