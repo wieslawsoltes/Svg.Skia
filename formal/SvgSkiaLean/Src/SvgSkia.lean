@@ -21,6 +21,7 @@ import SvgSkiaLean.Src.SvgSkia.SKSvgTextCharnumRange
 import SvgSkiaLean.Src.SvgSkia.SKSvgTextSelection
 import SvgSkiaLean.Src.SvgSkia.SKSvgViewerNavigation
 import SvgSkiaLean.Src.SvgSkia.SKSvgViewerRuntime
+import SvgSkiaLean.Src.SvgSkia.SkiaModelCachingDepth
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFilterReplay
 import SvgSkiaLean.Src.SvgSkia.SkiaModelFontCandidates
 import SvgSkiaLean.Src.SvgSkia.SkiaModelHelpers
