@@ -208,7 +208,23 @@ internal static class SvgGeometryService
         }
     }
 
-    private static SKPath? CreateRectanglePath(SvgRectangle svgRectangle, SvgFillRule fillRule, SKRect viewport)
+    /// <summary>
+    /// The authored corner radius. The <see cref="SvgRectangle.CornerRadiusX"/>/<see cref="SvgRectangle.CornerRadiusY"/>
+    /// getters replace an explicit <c>0</c> with the other radius, so <c>rx="0" ry="5"</c> would be rounded (#596);
+    /// a missing radius is <c>auto</c> and is resolved from the other one by the caller.
+    /// </summary>
+    internal static SvgUnit GetAuthoredCornerRadius(SvgRectangle svgRectangle, string name)
+    {
+        return svgRectangle.Attributes.TryGetValue(name, out var value) && value is SvgUnit unit
+            ? unit
+            : SvgUnit.None;
+    }
+
+    /// <summary>
+    /// The rectangle outline shared by rendering and clip paths: radii are resolved once (auto, negative,
+    /// zero and clamping rules) so a clipped rectangle has the same corners as the drawn one.
+    /// </summary>
+    internal static SKPath? CreateRectanglePath(SvgRectangle svgRectangle, SvgFillRule fillRule, SKRect viewport)
     {
         var mayHaveGeometryLengthCssDeclarations = svgRectangle.MayHaveGeometryLengthCssDeclarations();
         var x = GetComputedUnit(svgRectangle, "x", svgRectangle.X, mayHaveGeometryLengthCssDeclarations);
@@ -218,14 +234,14 @@ internal static class SvgGeometryService
         var rx = GetComputedUnit(
             svgRectangle,
             "rx",
-            svgRectangle.CornerRadiusX,
+            GetAuthoredCornerRadius(svgRectangle, "rx"),
             mayHaveGeometryLengthCssDeclarations,
             out var rxAuto,
             defaultAuto: true);
         var ry = GetComputedUnit(
             svgRectangle,
             "ry",
-            svgRectangle.CornerRadiusY,
+            GetAuthoredCornerRadius(svgRectangle, "ry"),
             mayHaveGeometryLengthCssDeclarations,
             out var ryAuto,
             defaultAuto: true);
@@ -242,6 +258,18 @@ internal static class SvgGeometryService
             return null;
         }
 
+        // SVG 1.1 9.2 (shapes.RectElement#1) / SVG 2: a negative rx or ry is an error; it is ignored
+        // and the radius behaves as auto, as in browsers.
+        if (!rxAuto && deviceRx < 0f)
+        {
+            rxAuto = true;
+        }
+
+        if (!ryAuto && deviceRy < 0f)
+        {
+            ryAuto = true;
+        }
+
         if (rxAuto && ryAuto)
         {
             deviceRx = 0f;
@@ -256,26 +284,10 @@ internal static class SvgGeometryService
             deviceRy = deviceRx;
         }
 
-        if (deviceRx < 0f && deviceRy < 0f)
-        {
-            deviceRx = 0f;
-            deviceRy = 0f;
-        }
-
         if (deviceRx == 0f || deviceRy == 0f)
         {
             deviceRx = 0f;
             deviceRy = 0f;
-        }
-
-        if (deviceRx < 0f)
-        {
-            deviceRx = Math.Abs(deviceRx);
-        }
-
-        if (deviceRy < 0f)
-        {
-            deviceRy = Math.Abs(deviceRy);
         }
 
         if (deviceRx > 0f)
@@ -350,6 +362,19 @@ internal static class SvgGeometryService
             defaultAuto: true);
         var rx = rxUnit.ToDeviceValue(UnitRenderingType.Horizontal, svgEllipse, viewport);
         var ry = ryUnit.ToDeviceValue(UnitRenderingType.Vertical, svgEllipse, viewport);
+
+        // SVG 1.1 9.4 (shapes.EllipseElement#1) / SVG 2: a negative rx or ry is an error; it is
+        // ignored and the radius behaves as auto, as in browsers.
+        if (!rxAuto && rx < 0f)
+        {
+            rxAuto = true;
+        }
+
+        if (!ryAuto && ry < 0f)
+        {
+            ryAuto = true;
+        }
+
         if (rxAuto && ryAuto)
         {
             return null;
@@ -362,21 +387,6 @@ internal static class SvgGeometryService
         else if (ryAuto)
         {
             ry = rx;
-        }
-
-        if (rx < 0f && ry < 0f)
-        {
-            return null;
-        }
-
-        if (rx < 0f)
-        {
-            rx = Math.Abs(rx);
-        }
-
-        if (ry < 0f)
-        {
-            ry = Math.Abs(ry);
         }
 
         if (rx <= 0f || ry <= 0f)

@@ -316,20 +316,27 @@ public class SKCanvas : ICloneable, IDeepCloneable<SKCanvas>
         return _saveCount;
     }
 
+    /// <summary>
+    /// Restores the most recent save. Like Skia, a restore without a matching save is ignored, so
+    /// recorded pictures never pop the state they are drawn with (#589).
+    /// </summary>
     public void Restore()
     {
         if (_totalMatrices.Count == 0)
         {
             Debug.WriteLine($"Invalid Save and Restore balance.");
-        }
-        else
-        {
-            TotalMatrix = _totalMatrices.Pop();
-            _saveCount--;
+            return;
         }
 
+        TotalMatrix = _totalMatrices.Pop();
+        _saveCount--;
         AddCommand(new RestoreCanvasCommand(_saveCount));
     }
+
+    /// <summary>
+    /// Gets the number of saves that have not been restored.
+    /// </summary>
+    internal int OpenSaveCount => _totalMatrices.Count;
 
     private void AddCommand(CanvasCommand command)
     {

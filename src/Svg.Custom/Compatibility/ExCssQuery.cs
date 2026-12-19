@@ -61,11 +61,6 @@ namespace Svg.Css
             var step = selector.Step;
             var offset = selector.Offset;
 
-            if (offset == 0)
-            {
-                return ops.FirstChild();
-            }
-
             return ops.NthChild(step, offset);
         }
 
@@ -95,11 +90,6 @@ namespace Svg.Css
         {
             var step = selector.Step;
             var offset = selector.Offset;
-
-            if (offset == 0)
-            {
-                return ops.LastChild();
-            }
 
             return ops.NthLastChild(step, offset);
         }
@@ -328,6 +318,7 @@ namespace Svg.Css
                 ChildSelector => ops.Child(),
                 ListSelector listSelector => GetFunc(listSelector, ops, inFunc),
                 NamespaceSelector => throw new NotImplementedException(),
+                NotSelector notSelector => GetNotFunc(notSelector.Inner, ops),
                 PseudoClassSelector pseudoClassSelector => GetFunc(pseudoClassSelector, ops, inFunc),
                 PseudoElementSelector => throw new NotImplementedException(),
                 TypeSelector typeSelector => ops.Type(typeSelector.Name),
@@ -343,6 +334,39 @@ namespace Svg.Css
             }
 
             return f => func(inFunc(f));
+        }
+
+        /// <summary>
+        /// Selectors Level 3 §6.6.7 / Level 4 §4.3: <c>:not(X)</c> matches every candidate that
+        /// <c>X</c> does not match. ExCSS parses it into a <see cref="NotSelector"/>, so the inner
+        /// selector is evaluated over the candidate's whole tree (root included) once per tree and
+        /// the candidates it matched are removed.
+        /// </summary>
+        private static Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> GetNotFunc(ISelector inner, ExSvgElementOps ops)
+        {
+            SvgCssInputGuard.ValidateSelector(inner);
+            var innerFunc = GetFunc(inner, ops, ops.Universal());
+            var descendants = ops.Descendant();
+            SvgElement cachedRoot = null;
+            HashSet<SvgElement> innerMatches = null;
+
+            return nodes => nodes.Where(element =>
+            {
+                var root = element;
+                while (root.Parent is SvgElement parent)
+                {
+                    root = parent;
+                }
+
+                if (innerMatches is null || !ReferenceEquals(root, cachedRoot))
+                {
+                    var tree = Enumerable.Repeat(root, 1).Concat(descendants(Enumerable.Repeat(root, 1)));
+                    innerMatches = new HashSet<SvgElement>(innerFunc(tree));
+                    cachedRoot = root;
+                }
+
+                return !innerMatches.Contains(element);
+            });
         }
 
         private static Func<IEnumerable<SvgElement>, IEnumerable<SvgElement>> NoMatches()
@@ -454,11 +478,20 @@ namespace Svg.Css
         public static int GetSpecificity(this ISelector selector)
         {
             SvgCssInputGuard.ValidateSelector(selector);
-            var specificity = 0x0;
-            specificity |= (1 << 12) * selector.Specificity.Ids;
-            specificity |= (1 << 8) * selector.Specificity.Classes;
-            specificity |= (1 << 4) * selector.Specificity.Tags;
-            return specificity;
+            return EncodeSpecificity(selector.Specificity.Ids, selector.Specificity.Classes, selector.Specificity.Tags);
+        }
+
+        /// <summary>
+        /// Packs (ids, classes, tags) into 4-bit fields below the inline-style specificity (1 &lt;&lt; 16).
+        /// Each component saturates at 15 (browsers likewise cap components), so 16 or more classes
+        /// can no longer overflow into the id field and outrank an id selector.
+        /// </summary>
+        internal static int EncodeSpecificity(int ids, int classes, int tags)
+        {
+            const int max = 15;
+            return (Math.Min(Math.Max(ids, 0), max) << 12)
+                + (Math.Min(Math.Max(classes, 0), max) << 8)
+                + (Math.Min(Math.Max(tags, 0), max) << 4);
         }
     }
 }

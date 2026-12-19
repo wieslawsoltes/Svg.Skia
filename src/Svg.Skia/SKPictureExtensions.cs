@@ -9,6 +9,13 @@ public static class SKPictureExtensions
     private const float DownsampleRasterOversample = 4f;
     private const long MaxDownsampleRasterPixels = 16L * 1024L * 1024L;
 
+    /// <summary>
+    /// Largest raster that <see cref="ToBitmap(SkiaSharp.SKPicture, SkiaSharp.SKColor, float, float, SkiaSharp.SKColorType, SkiaSharp.SKAlphaType, SkiaSharp.SKColorSpace)"/>
+    /// and <c>ToImage</c> allocate: 2^28 pixels (1 GiB of RGBA8). Larger targets, including up-scaled
+    /// exports, are rejected instead of allocating.
+    /// </summary>
+    public const long MaxRasterPixels = 1L << 28;
+
     public static void Draw(this SkiaSharp.SKPicture skPicture, SkiaSharp.SKColor background, float scaleX, float scaleY, SkiaSharp.SKCanvas skCanvas)
     {
         skCanvas.Clear(background);
@@ -230,7 +237,9 @@ public static class SKPictureExtensions
     {
         var width = skPicture.CullRect.Width * scaleX;
         var height = skPicture.CullRect.Height * scaleY;
-        if (!(width > 0) || !(height > 0))
+        if (!(width > 0) || !(height > 0) ||
+            width >= int.MaxValue || height >= int.MaxValue ||
+            (double)(int)width * (int)height > MaxRasterPixels)
         {
             skImageInfo = default;
             return false;

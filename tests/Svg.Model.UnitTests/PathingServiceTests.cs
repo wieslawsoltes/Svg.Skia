@@ -12,7 +12,7 @@ namespace Svg.Model.UnitTests;
 public class PathingServiceTests
 {
     [Fact]
-    public void TryCreateEquivalentPath_EllipseWithOneNegativeRadius_UsesAbsoluteRadius()
+    public void TryCreateEquivalentPath_EllipseWithOneNegativeRadius_BehavesAsAuto()
     {
         var ellipse = new SvgEllipse
         {
@@ -179,7 +179,7 @@ public class PathingServiceTests
     }
 
     [Fact]
-    public void ToPath_EllipseWithOneNegativeRadius_UsesAbsoluteRadius()
+    public void ToPath_EllipseWithOneNegativeRadius_TreatsItAsAuto()
     {
         var document = SvgService.FromSvg("""
             <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
@@ -192,7 +192,8 @@ public class PathingServiceTests
         var command = Assert.Single(Assert.IsAssignableFrom<IList<PathCommand>>(path.Commands));
         var oval = Assert.IsType<AddOvalPathCommand>(command);
 
-        Assert.Equal(SKRect.Create(30f, 40f, 40f, 20f), oval.Rect);
+        // SVG 1.1 9.4 / SVG 2: a negative rx is an error and behaves as auto (rx = ry), as in Chrome.
+        Assert.Equal(SKRect.Create(40f, 40f, 20f, 20f), oval.Rect);
     }
 
     [Fact]

@@ -1,0 +1,16 @@
+{
+  "suite": "SvgSkiaLean",
+  "description": "Units of the Svg.Skia core and rendering libraries covered by per-file Lean laws.",
+  "units": [
+    {"path": "src/ShimSkiaSharp", "lean": "SvgSkiaLean/Src/ShimSkiaSharp", "domain": "core", "role": "Backend-neutral recording canvas (shim) and drawing model"},
+    {"path": "src/Svg.Model", "lean": "SvgSkiaLean/Src/SvgModel", "domain": "core", "role": "SVG DOM to drawing-model services"},
+    {"path": "src/Svg.SceneGraph", "lean": "SvgSkiaLean/Src/SvgSceneGraph", "domain": "core", "role": "Retained scene graph, text layout, filters, hit testing"},
+    {"path": "src/Svg.Custom", "lean": "SvgSkiaLean/Src/SvgCustom", "domain": "core", "role": "SVG DOM extensions (SVG 2, filters, text, animation elements)"},
+    {"path": "src/Svg.Animation", "lean": "SvgSkiaLean/Src/SvgAnimation", "domain": "core", "role": "SMIL animation clock and evaluation"},
+    {"path": "src/Svg.Skia", "lean": "SvgSkiaLean/Src/SvgSkia", "domain": "rendering", "role": "SkiaSharp rendering backend"},
+    {"path": "src/Svg.CodeGen.Skia", "lean": "SvgSkiaLean/Src/SvgCodeGenSkia", "domain": "rendering", "role": "C# code generation for SkiaSharp"}
+  ],
+  "excludedFiles": {
+    "**/Properties/AssemblyInfo.cs": "Assembly metadata attributes only; no executable code."
+  }
+}

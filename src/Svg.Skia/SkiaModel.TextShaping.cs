@@ -19,7 +19,7 @@ public partial class SkiaModel
     private const int HarfBuzzFontScale = 512;
     private const float MinimumStableTextMeasureSize = 16f;
     private const int TextAdvanceCacheLimit = 4096;
-    private static readonly ConcurrentDictionary<TextAdvanceCacheKey, float> s_textAdvanceCache = new();
+    private static readonly SecondChanceCache<TextAdvanceCacheKey, float> s_textAdvanceCache = new();
 
     private readonly struct TextAdvanceCacheKey : IEquatable<TextAdvanceCacheKey>
     {
@@ -201,10 +201,7 @@ public partial class SkiaModel
 
     private static void TrimTextAdvanceCacheIfNeeded()
     {
-        if (s_textAdvanceCache.Count > TextAdvanceCacheLimit)
-        {
-            s_textAdvanceCache.Clear();
-        }
+        s_textAdvanceCache.TrimIfOver(TextAdvanceCacheLimit);
     }
 
     private static bool TryCreateStableMeasureFont(

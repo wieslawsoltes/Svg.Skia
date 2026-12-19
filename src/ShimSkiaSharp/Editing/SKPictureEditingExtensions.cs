@@ -75,7 +75,8 @@ public static class SKPictureEditingExtensions
             throw new ArgumentNullException(nameof(replace));
         }
 
-        return ReplaceCommandsRecursive(picture, replace);
+        var visitedPictures = new HashSet<SKPicture>(ReferenceEqualityComparer<SKPicture>.Instance) { picture };
+        return ReplaceCommandsRecursive(picture, replace, visitedPictures);
     }
 
     public static int UpdatePaints(
@@ -101,7 +102,8 @@ public static class SKPictureEditingExtensions
 
         var context = mode == EditMode.CloneOnWrite ? new CloneContext() : null;
         var visited = new HashSet<SKPaint>(ReferenceEqualityComparer<SKPaint>.Instance);
-        return UpdatePaintsRecursive(picture, predicate, update, mode, context, visited);
+        var visitedPictures = new HashSet<SKPicture>(ReferenceEqualityComparer<SKPicture>.Instance) { picture };
+        return UpdatePaintsRecursive(picture, predicate, update, mode, context, visited, visitedPictures);
     }
 
     public static int UpdatePaths(
@@ -127,10 +129,18 @@ public static class SKPictureEditingExtensions
 
         var context = mode == EditMode.CloneOnWrite ? new CloneContext() : null;
         var visited = new HashSet<SKPath>(ReferenceEqualityComparer<SKPath>.Instance);
-        return UpdatePathsRecursive(picture, predicate, update, mode, context, visited);
+        var visitedPictures = new HashSet<SKPicture>(ReferenceEqualityComparer<SKPicture>.Instance) { picture };
+        return UpdatePathsRecursive(picture, predicate, update, mode, context, visited, visitedPictures);
     }
 
     private static IEnumerable<CanvasCommand> EnumerateCommands(SKPicture picture)
+    {
+        var visitedPictures = new HashSet<SKPicture>(ReferenceEqualityComparer<SKPicture>.Instance) { picture };
+        return EnumerateCommands(picture, visitedPictures);
+    }
+
+    // Shared nested pictures are walked once (#590): linear on DAGs, and cycles terminate.
+    private static IEnumerable<CanvasCommand> EnumerateCommands(SKPicture picture, HashSet<SKPicture> visitedPictures)
     {
         if (picture.Commands is null)
         {
@@ -141,9 +151,9 @@ public static class SKPictureEditingExtensions
         {
             yield return command;
 
-            if (command is DrawPictureCanvasCommand { Picture: { } nestedPicture })
+            if (command is DrawPictureCanvasCommand { Picture: { } nestedPicture } && visitedPictures.Add(nestedPicture))
             {
-                foreach (var nestedCommand in EnumerateCommands(nestedPicture))
+                foreach (var nestedCommand in EnumerateCommands(nestedPicture, visitedPictures))
                 {
                     yield return nestedCommand;
                 }
@@ -151,7 +161,11 @@ public static class SKPictureEditingExtensions
         }
     }
 
-    private static int ReplaceCommandsRecursive(SKPicture picture, Func<CanvasCommand, CanvasCommand?> replace)
+    // A picture shared by several parents is edited once (#590).
+    private static int ReplaceCommandsRecursive(
+        SKPicture picture,
+        Func<CanvasCommand, CanvasCommand?> replace,
+        HashSet<SKPicture> visitedPictures)
     {
         var commands = picture.Commands;
         if (commands is null)
@@ -178,9 +192,9 @@ public static class SKPictureEditingExtensions
                 count++;
             }
 
-            if (next is DrawPictureCanvasCommand { Picture: { } nestedPicture })
+            if (next is DrawPictureCanvasCommand { Picture: { } nestedPicture } && visitedPictures.Add(nestedPicture))
             {
-                count += ReplaceCommandsRecursive(nestedPicture, replace);
+                count += ReplaceCommandsRecursive(nestedPicture, replace, visitedPictures);
             }
         }
 
@@ -193,7 +207,8 @@ public static class SKPictureEditingExtensions
         Action<SKPaint> update,
         EditMode mode,
         CloneContext? context,
-        HashSet<SKPaint> visited)
+        HashSet<SKPaint> visited,
+        HashSet<SKPicture> visitedPictures)
     {
         var commands = picture.Commands;
         if (commands is null)
@@ -218,7 +233,10 @@ public static class SKPictureEditingExtensions
                     }
                 }
 
-                count += UpdatePaintsRecursive(nestedPicture, predicate, update, mode, context, visited);
+                if (visitedPictures.Add(nestedPicture))
+                {
+                    count += UpdatePaintsRecursive(nestedPicture, predicate, update, mode, context, visited, visitedPictures);
+                }
             }
 
             if (!TryGetPaint(command, out var paint) || paint is null || !predicate(paint))
@@ -257,7 +275,8 @@ public static class SKPictureEditingExtensions
         Action<SKPath> update,
         EditMode mode,
         CloneContext? context,
-        HashSet<SKPath> visited)
+        HashSet<SKPath> visited,
+        HashSet<SKPicture> visitedPictures)
     {
         var commands = picture.Commands;
         if (commands is null)
@@ -282,7 +301,10 @@ public static class SKPictureEditingExtensions
                     }
                 }
 
-                count += UpdatePathsRecursive(nestedPicture, predicate, update, mode, context, visited);
+                if (visitedPictures.Add(nestedPicture))
+                {
+                    count += UpdatePathsRecursive(nestedPicture, predicate, update, mode, context, visited, visitedPictures);
+                }
             }
 
             if (TryGetPath(command, out var path) && path is { } && predicate(path))

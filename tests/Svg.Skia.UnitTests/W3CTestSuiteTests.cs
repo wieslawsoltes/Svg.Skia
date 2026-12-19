@@ -917,7 +917,7 @@ public class W3CTestSuiteTests : SvgUnitTest
                 AssertBasicNumberFixtureParsesScientificStrokeWidths(svg.SourceDocument!);
                 return true;
             case "types-basic-02-f":
-                AssertBasicLengthFixtureHonorsPresentationAndCssUnitCase(svg.SourceDocument!);
+                AssertBasicLengthFixtureParsesUnitsCaseInsensitivelyLikeChrome(svg.SourceDocument!);
                 return true;
             default:
                 return false;
@@ -1775,14 +1775,13 @@ public class W3CTestSuiteTests : SvgUnitTest
         Assert.Equal(new[] { 50f, 50f, 50f }, widePolylines);
     }
 
-    private static void AssertBasicLengthFixtureHonorsPresentationAndCssUnitCase(SvgDocument document)
+    private static void AssertBasicLengthFixtureParsesUnitsCaseInsensitivelyLikeChrome(SvgDocument document)
     {
         foreach (var id in new[]
         {
             "swNoUnit",
             "swUnit",
             "swPresAttr",
-            "swUpperCaseUnitPresAttr",
             "swUpperCaseUnit",
             "swUpperCaseUnitInline"
         })
@@ -1790,6 +1789,11 @@ public class W3CTestSuiteTests : SvgUnitTest
             var circle = Assert.IsType<SvgCircle>(document.GetElementById(id)!);
             Assert.Equal(20f, circle.StrokeWidth.Value);
         }
+
+        // types.BasicDataTypes#7/#8 are Chrome-aligned (#637): Chrome parses presentation-attribute
+        // lengths case-insensitively, so stroke-width="10PX" is used instead of being ignored.
+        var upperCasePresentationAttribute = Assert.IsType<SvgCircle>(document.GetElementById("swUpperCaseUnitPresAttr")!);
+        Assert.Equal(10f, upperCasePresentationAttribute.StrokeWidth.Value);
     }
 
     private static SvgDocument CreateAnimatedDocument(SKSvg svg, TimeSpan time)

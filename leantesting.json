@@ -1,0 +1,12 @@
+{
+  "$schema": "https://wieslawsoltes.github.io/LeanTesting/schema/leantesting.schema.json",
+  "leanDirectory": "formal",
+  "leanSources": [ "formal/SvgSkiaLean" ],
+  "sources": { "manifest": "formal/codebase_manifest.json" },
+  "inventory": "formal/method_inventory.json",
+  "lawsManifest": "formal/build/laws-manifest.json",
+  "contracts": "formal/contracts.json",
+  "coverageBaseline": "formal/method_coverage_baseline.json",
+  "conformanceVectors": "formal/conformance_vectors.json",
+  "preprocessorSymbols": [ "NET", "NET6_0_OR_GREATER", "NET8_0_OR_GREATER", "NETCOREAPP2_1_OR_GREATER" ]
+}

@@ -118,7 +118,14 @@ public sealed class HostingSecurityTests
             return ValueTask.CompletedTask;
         }, cancellationToken: timeout.Token);
         // The subscribe response has completed; updates must use the session's active GET stream.
-        target.Change("unodraw://selection");
+        // That stream may still be connecting on a slow runner, and a notification sent before it
+        // is open has nowhere to go, so repeat the change until one arrives (within the timeout).
+        while (!updated.Task.IsCompleted && !timeout.IsCancellationRequested)
+        {
+            target.Change("unodraw://selection");
+            await Task.WhenAny(updated.Task, Task.Delay(TimeSpan.FromMilliseconds(250), timeout.Token).ContinueWith(static _ => { }, TaskScheduler.Default));
+        }
+
         Assert.Equal("unodraw://selection", await updated.Task.WaitAsync(TimeSpan.FromSeconds(5)));
     }
 

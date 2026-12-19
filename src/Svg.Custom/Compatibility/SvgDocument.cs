@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
-using System.IO;
-using System.Text;
-using System.Xml;
-using System.Linq;
-using Svg.Css;
-using System.Threading;
 using System.Globalization;
+using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+using System.Xml;
 using ExCSS;
+using Svg.Css;
 
 namespace Svg
 {
@@ -363,10 +363,18 @@ namespace Svg
                 throw new ArgumentNullException("reader");
             }
 
+            // Same contract as SvgDocumentCompatibilityLoader.Open<T>(XmlReader): a caller-supplied
+            // reader may not re-enable DTD processing once DisableDtdProcessing is set.
+            if (DisableDtdProcessing &&
+                reader.Settings?.DtdProcessing == DtdProcessing.Parse)
+            {
+                throw new InvalidOperationException("XmlReader input must not enable DTD processing when SvgDocument.DisableDtdProcessing is true.");
+            }
+
             using (var svgReader = XmlReader.Create(reader, new XmlReaderSettings()
             {
                 XmlResolver = new SvgDtdResolver(),
-                DtdProcessing = DtdProcessing.Parse,
+                DtdProcessing = DisableDtdProcessing ? DtdProcessing.Ignore : DtdProcessing.Parse,
             }))
             {
                 return Create<T>(svgReader);
@@ -580,8 +588,9 @@ namespace Svg
             {
                 size.Height = (int)(rasterWidth * ratio);
             }
-            else if (rasterHeight > 0 && rasterWidth == 0)
+            else if (rasterHeight > 0 && rasterWidth == 0 && ratio != 0)
             {
+                // A zero-height source has no aspect ratio to scale the width by.
                 size.Width = (int)(rasterHeight / ratio);
             }
         }

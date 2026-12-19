@@ -19,6 +19,12 @@ public partial class SkiaSvgAssetLoader : ISvgDocumentFontLoader
 {
     private const uint WoffSignature = 0x774F4646;
 
+    /// <summary>
+    /// Upper bound for the decoded sfnt size of one WOFF font (64 MiB). The declared table lengths
+    /// come from the file, so they are checked against this cap before any buffer is allocated.
+    /// </summary>
+    internal const int MaxWoffSfntLength = 64 * 1024 * 1024;
+
     private sealed class CssFontFace
     {
         public CssFontFace(
@@ -595,6 +601,8 @@ public partial class SkiaSvgAssetLoader : ISvgDocumentFontLoader
         }
 
         var tables = new List<WoffTable>(numTables);
+        var tableDirectoryLength = 12L + numTables * 16L;
+        var outputLength = Align4(tableDirectoryLength);
         for (var i = 0; i < numTables; i++)
         {
             var recordOffset = 44 + i * 20;
@@ -612,28 +620,36 @@ public partial class SkiaSvgAssetLoader : ISvgDocumentFontLoader
                 return false;
             }
 
-            var table = new WoffTable(tag, checksum, tableOffset, compressedLength, originalLength);
-            if (!TryReadWoffTableData(woffBytes, table, out var tableData))
+            // The decoded size is bounded before any table is inflated or any buffer is allocated.
+            outputLength = Align4(outputLength + originalLength);
+            if (outputLength > MaxWoffSfntLength)
             {
                 return false;
             }
 
-            table.Data = tableData;
-            tables.Add(table);
+            tables.Add(new WoffTable(tag, checksum, tableOffset, compressedLength, originalLength));
+        }
+
+        for (var i = 0; i < tables.Count; i++)
+        {
+            if (!TryReadWoffTableData(woffBytes, tables[i], out var tableData))
+            {
+                return false;
+            }
+
+            tables[i].Data = tableData;
         }
 
         tables.Sort(static (left, right) => left.Tag.CompareTo(right.Tag));
 
-        var tableDirectoryLength = 12 + tables.Count * 16;
-        var tableDataOffset = Align4(tableDirectoryLength);
-        var outputLength = tableDataOffset;
+        var nextOffset = Align4(tableDirectoryLength);
         for (var i = 0; i < tables.Count; i++)
         {
-            tables[i].OutputOffset = outputLength;
-            outputLength = Align4(outputLength + tables[i].OriginalLength);
+            tables[i].OutputOffset = (int)nextOffset;
+            nextOffset = Align4(nextOffset + tables[i].OriginalLength);
         }
 
-        sfntBytes = new byte[outputLength];
+        sfntBytes = new byte[(int)outputLength];
         WriteUInt32BigEndian(sfntBytes, 0, flavor);
         WriteUInt16BigEndian(sfntBytes, 4, (ushort)tables.Count);
         var entrySelector = GetEntrySelector(tables.Count);
@@ -676,10 +692,27 @@ public partial class SkiaSvgAssetLoader : ISvgDocumentFontLoader
         {
             using var compressedStream = new MemoryStream(woffBytes, table.Offset + 2, table.CompressedLength - 6);
             using var deflateStream = new DeflateStream(compressedStream, CompressionMode.Decompress);
-            using var outputStream = new MemoryStream(table.OriginalLength);
-            deflateStream.CopyTo(outputStream);
-            tableData = outputStream.ToArray();
-            return tableData.Length == table.OriginalLength;
+            var buffer = new byte[table.OriginalLength];
+            var read = 0;
+            while (read < buffer.Length)
+            {
+                var count = deflateStream.Read(buffer, read, buffer.Length - read);
+                if (count <= 0)
+                {
+                    return false;
+                }
+
+                read += count;
+            }
+
+            // Inflating stops at the declared length: data beyond it is never buffered.
+            if (deflateStream.ReadByte() >= 0)
+            {
+                return false;
+            }
+
+            tableData = buffer;
+            return true;
         }
         catch (Exception ex)
         {
@@ -849,9 +882,9 @@ public partial class SkiaSvgAssetLoader : ISvgDocumentFontLoader
                count <= length - offset;
     }
 
-    private static int Align4(int value)
+    private static long Align4(long value)
     {
-        return (value + 3) & ~3;
+        return (value + 3L) & ~3L;
     }
 
     private static int CheckedUInt32ToInt(uint value)

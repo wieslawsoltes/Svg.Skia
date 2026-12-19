@@ -476,8 +476,7 @@ public static class SvgDocumentCompatibilityLoader
                             element.Nodes.Clear();
                         }
 
-                        if ((element is SvgStyle ||
-                             element is SvgUnknownElement { ElementName: "style" }) &&
+                        if (IsStyleSheetElement(element, "style") &&
                             SvgCssCompatibilityProcessor.ShouldApplyStyleElement(element))
                         {
                             // Preserve the document base URI with every collected <style> block so
@@ -486,9 +485,8 @@ public static class SvgDocumentCompatibilityLoader
                             (styles ??= new List<SvgCssStyleSource>()).Add(new SvgCssStyleSource(element.Content ?? string.Empty, svgDocument?.BaseUri));
                         }
                         else if (loadLinkedStylesheets &&
-                                 element is SvgUnknownElement link &&
-                                 link.ElementName == "link" &&
-                                 TryGetLinkedStylesheetHref(link, svgDocument, out var href) &&
+                                 IsStyleSheetElement(element, "link") &&
+                                 TryGetLinkedStylesheetHref(element, svgDocument, out var href) &&
                                  SvgCssCompatibilityProcessor.TryLoadLinkedStylesheet(href, svgDocument?.BaseUri ?? baseUri, loadOptions) is { } linkedStylesheet)
                         {
                             (styles ??= new List<SvgCssStyleSource>()).Add(linkedStylesheet);
@@ -581,7 +579,23 @@ public static class SvgDocumentCompatibilityLoader
         }
     }
 
-    private static bool TryGetLinkedStylesheetHref(SvgUnknownElement link, SvgDocument? svgDocument, out string href)
+    private const string XhtmlNamespace = "http://www.w3.org/1999/xhtml";
+
+    // `<style>` and `<link>` are recognised unprefixed (SVG namespace or none, a long-standing
+    // compatibility extension for `<link>`) and in the XHTML namespace, where browsers apply them.
+    private static bool IsStyleSheetElement(SvgElement element, string name)
+    {
+        return element switch
+        {
+            SvgStyle => name == "style",
+            SvgUnknownElement unknown => unknown.ElementName == name,
+            NonSvgElement foreign => foreign.ElementName == name &&
+                                     string.Equals(foreign.ElementNamespace, XhtmlNamespace, StringComparison.Ordinal),
+            _ => false
+        };
+    }
+
+    private static bool TryGetLinkedStylesheetHref(SvgElement link, SvgDocument? svgDocument, out string href)
     {
         href = string.Empty;
 
@@ -614,6 +628,14 @@ public static class SvgDocumentCompatibilityLoader
 
         if (attributes.TryGetValue("type", out var type) &&
             !IsCssStylesheetType(type))
+        {
+            return false;
+        }
+
+        // Associating Style Sheets with XML documents §3: `alternate="yes"` declares an alternate
+        // style sheet, which (like `rel="alternate stylesheet"`) is not applied by default.
+        if (attributes.TryGetValue("alternate", out var alternate) &&
+            alternate.Trim().Equals("yes", StringComparison.Ordinal))
         {
             return false;
         }
@@ -657,15 +679,21 @@ public static class SvgDocumentCompatibilityLoader
 
     private static bool ContainsStylesheetRel(string rel)
     {
+        var stylesheet = false;
         foreach (var token in rel.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries))
         {
             if (token.Equals("stylesheet", StringComparison.OrdinalIgnoreCase))
             {
-                return true;
+                stylesheet = true;
+            }
+            else if (token.Equals("alternate", StringComparison.OrdinalIgnoreCase))
+            {
+                // HTML §4.6.7.1: alternate style sheets are disabled until the user selects them.
+                return false;
             }
         }
 
-        return false;
+        return stylesheet;
     }
 
     private static bool IsCssStylesheetType(string type)

@@ -257,8 +257,9 @@ public class Svg2StaticPaintServerTests
     }
 
     [Fact]
-    public void RadialGradient_CorrectsFocalPointOutsideCircle()
+    public void RadialGradient_KeepsFocalPointOutsideCircleLikeChrome()
     {
+        // pservers.RadialGradients#2 is Chrome-aligned (#652): the authored focal point is kept.
         const string svg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">
               <defs>
@@ -286,13 +287,10 @@ public class Svg2StaticPaintServerTests
                 DrawAttributes.None,
                 SKColorSpace.Srgb));
 
-        var dx = shader.Start.X - shader.End.X;
-        var dy = shader.Start.Y - shader.End.Y;
-        var correctedDistance = MathF.Sqrt((dx * dx) + (dy * dy));
-
-        Assert.InRange(correctedDistance, 74.99f, 75.01f);
-        Assert.True(shader.Start.X < 83.33f);
-        Assert.True(shader.Start.Y < 75f);
+        Assert.InRange(shader.Start.X, 83.32f, 83.34f);
+        Assert.InRange(shader.Start.Y, 74.99f, 75.01f);
+        Assert.InRange(shader.End.X, 9.99f, 10.01f);
+        Assert.InRange(shader.End.Y, 9.99f, 10.01f);
     }
 
 }

@@ -30,8 +30,11 @@ public class SvgTextPaintOrderTests
         Assert.Equal(SKPaintStyle.Fill, commands[1].Paint!.Style);
     }
 
+    // SVG 1.1 10.12 (text.TextDecorationProperties#2, #3), CSS 2.1 16.3.1 and resvg: underline and
+    // overline are painted before the text, line-through after it; paint-order only orders the
+    // fill and stroke of the glyphs and of each decoration.
     [Fact]
-    public void RetainedText_TreatsDecorationsAsMarkerPhaseForPaintOrder()
+    public void RetainedText_PaintsUnderlineBeforeTheTextWhateverThePaintOrder()
     {
         const string svgMarkup = """
             <svg xmlns="http://www.w3.org/2000/svg" width="160" height="90">
@@ -46,10 +49,33 @@ public class SvgTextPaintOrderTests
 
         Assert.Equal(
             [
-                (typeof(DrawTextCanvasCommand), SKPaintStyle.Stroke),
                 (typeof(DrawPathCanvasCommand), SKPaintStyle.Stroke),
                 (typeof(DrawPathCanvasCommand), SKPaintStyle.Fill),
+                (typeof(DrawTextCanvasCommand), SKPaintStyle.Stroke),
                 (typeof(DrawTextCanvasCommand), SKPaintStyle.Fill)
+            ],
+            commands);
+    }
+
+    [Fact]
+    public void RetainedText_PaintsLineThroughAfterTheText()
+    {
+        const string svgMarkup = """
+            <svg xmlns="http://www.w3.org/2000/svg" width="160" height="90">
+              <text id="target" x="12" y="58" font-family="sans-serif" font-size="48" fill="red" text-decoration="line-through underline">A</text>
+            </svg>
+            """;
+
+        using var svg = new SKSvg();
+        svg.FromSvg(svgMarkup);
+
+        var commands = GetTextAndDecorationPaintCommands(svg.Model!, "target");
+
+        Assert.Equal(
+            [
+                (typeof(DrawPathCanvasCommand), SKPaintStyle.Fill),
+                (typeof(DrawTextCanvasCommand), SKPaintStyle.Fill),
+                (typeof(DrawPathCanvasCommand), SKPaintStyle.Fill)
             ],
             commands);
     }

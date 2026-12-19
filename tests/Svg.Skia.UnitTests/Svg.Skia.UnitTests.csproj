@@ -18,6 +18,8 @@
     <ProjectReference Include="..\..\src\Svg.JavaScript\Svg.JavaScript.csproj" />
     <ProjectReference Include="..\..\src\Svg.Skia\Svg.Skia.csproj" />
     <ProjectReference Include="..\..\src\Svg.Skia.JavaScript\Svg.Skia.JavaScript.csproj" />
+    <!-- Lean proof integration (vectors, LeanAssert) from the Soltes.LeanTesting NuGet packages. -->
+    <PackageReference Include="Soltes.LeanTesting.Xunit" />
   </ItemGroup>
 
 </Project>

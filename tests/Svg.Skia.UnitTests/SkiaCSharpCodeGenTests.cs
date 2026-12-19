@@ -17,6 +17,93 @@ public class SkiaCSharpCodeGenTests
         Assert.Equal("new string[1] { @\"\"\"Black Ops One\"\"\",  }", code);
     }
 
+    [Theory]
+    [InlineData("\\\"); Evil(); (\"")]
+    [InlineData("line1\nline2\r\u2028end")]
+    [InlineData("trailing backslash\\")]
+    [InlineData("tab\there \u0001 \"quoted\"")]
+    public void Generate_EscapesDrawTextLiteral(string text)
+    {
+        var paint = new SKPaint { Color = new SKColor(0, 0, 0, 255) };
+        var picture = new SKPicture(SKRect.Create(0f, 0f, 10f, 10f), new List<CanvasCommand>
+        {
+            new DrawTextCanvasCommand(text, 1f, 2f, paint)
+        });
+
+        var code = SkiaCSharpCodeGen.Generate(picture, "Svg", "Generated");
+
+        var line = Assert.Single(code.Split('\n'), l => l.Contains(".DrawText(\""));
+        var start = line.IndexOf(".DrawText(\"", System.StringComparison.Ordinal) + ".DrawText(\"".Length;
+        var (decoded, end) = DecodeRegularLiteral(line, start);
+        Assert.Equal(text, decoded);
+        Assert.StartsWith(", 1f, 2f,", line.Substring(end + 1));
+    }
+
+    private static (string Value, int End) DecodeRegularLiteral(string line, int start)
+    {
+        var sb = new System.Text.StringBuilder();
+        for (var i = start; i < line.Length; i++)
+        {
+            var ch = line[i];
+            Assert.False(ch is '\r' or '\n' or '\u0085' or '\u2028' or '\u2029' || ch < ' ');
+            if (ch == '"')
+            {
+                return (sb.ToString(), i);
+            }
+
+            if (ch != '\\')
+            {
+                sb.Append(ch);
+                continue;
+            }
+
+            var e = line[++i];
+            switch (e)
+            {
+                case '\\':
+                    sb.Append('\\');
+                    break;
+                case '"':
+                    sb.Append('"');
+                    break;
+                case '0':
+                    sb.Append('\0');
+                    break;
+                case 'a':
+                    sb.Append('\a');
+                    break;
+                case 'b':
+                    sb.Append('\b');
+                    break;
+                case 'f':
+                    sb.Append('\f');
+                    break;
+                case 'n':
+                    sb.Append('\n');
+                    break;
+                case 'r':
+                    sb.Append('\r');
+                    break;
+                case 't':
+                    sb.Append('\t');
+                    break;
+                case 'v':
+                    sb.Append('\v');
+                    break;
+                case 'u':
+                    sb.Append((char)System.Convert.ToInt32(line.Substring(i + 1, 4), 16));
+                    i += 4;
+                    break;
+                default:
+                    Assert.Fail($"Unknown escape \\{e}");
+                    break;
+            }
+        }
+
+        Assert.Fail("Unterminated literal");
+        return (string.Empty, -1);
+    }
+
     [Fact]
     public void ToFloatArray_EmitsValidSpecialFloatConstants()
     {

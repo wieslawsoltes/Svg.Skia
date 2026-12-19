@@ -118,7 +118,7 @@ namespace Svg
             switch (externalResourcePolicy)
             {
                 case SvgExternalResourcePolicy.Enabled:
-                    return true;
+                    return !IsRemoteToLocalFileAccess(GetPolicyBaseUri(ownerElement), uri);
                 case SvgExternalResourcePolicy.SameOrigin:
                     return IsDataUri(uri) ||
                            IsSameDocumentResource(ownerElement, uri) ||
@@ -153,10 +153,32 @@ namespace Svg
                     return IsDataUri(stylesheetUri) ||
                            IsSameOriginResource(stylesheetUri, policyBaseUri);
                 case SvgExternalResourcePolicy.Enabled:
-                    return true;
+                    return !IsRemoteToLocalFileAccess(policyBaseUri, stylesheetUri);
                 default:
                     return false;
             }
+        }
+
+        /// <summary>
+        /// Returns whether a document loaded from a non-file origin (for example <c>http:</c> or
+        /// <c>https:</c>) would read a local <c>file:</c> resource. Such reads are never allowed,
+        /// whatever the policy, so rendering a remote SVG cannot disclose local files (as in browsers).
+        /// </summary>
+        public static bool IsRemoteToLocalFileAccess(Uri documentBaseUri, Uri resourceUri)
+        {
+            return documentBaseUri is not null &&
+                   documentBaseUri.IsAbsoluteUri &&
+                   !documentBaseUri.IsFile &&
+                   !IsDataUri(documentBaseUri) &&
+                   resourceUri is not null &&
+                   resourceUri.IsAbsoluteUri &&
+                   resourceUri.IsFile;
+        }
+
+        private static Uri GetPolicyBaseUri(SvgElement ownerElement)
+        {
+            var document = ownerElement as SvgDocument ?? ownerElement.OwnerDocument;
+            return document?.BaseUri;
         }
 
         private static string UnwrapUrlReference(string reference)

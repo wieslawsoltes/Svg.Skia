@@ -86,6 +86,33 @@ public record AddPolyPathCommand : PathCommand, IList<SKPoint>
 
     public IList<SKPoint>? Points => _points ?? (_inlinePointCount > 0 ? this : null);
 
+    /// <summary>
+    /// Prints the points by value. The synthesized record printer would follow <see cref="Points"/>,
+    /// which returns this command for inline points, and recurse without end.
+    /// </summary>
+    protected override bool PrintMembers(System.Text.StringBuilder builder)
+    {
+        if (base.PrintMembers(builder))
+        {
+            builder.Append(", ");
+        }
+
+        builder.Append("Points = [");
+        for (var i = 0; i < Count; i++)
+        {
+            if (i > 0)
+            {
+                builder.Append(", ");
+            }
+
+            builder.Append(this[i]);
+        }
+
+        builder.Append("], Close = ");
+        builder.Append(Close ? "True" : "False");
+        return true;
+    }
+
     public bool Close { get; init; }
 
     public int Count => _points?.Count ?? _inlinePointCount;
@@ -634,6 +661,13 @@ public class SKPath : ICloneable, IDeepCloneable<SKPath>, IList<PathCommand>
                     }
                     break;
             }
+        }
+
+        // A path whose commands contribute no point (only Close, an empty poly) is empty, as in
+        // Skia, instead of the inverted MaxValue/MinValue sentinel (#585).
+        if (bounds.Left > bounds.Right || bounds.Top > bounds.Bottom)
+        {
+            return SKRect.Empty;
         }
 
         return bounds;

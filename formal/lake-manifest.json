@@ -1,0 +1,16 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/wieslawsoltes/LeanTesting",
+   "type": "git",
+   "subDir": "lean",
+   "scope": "",
+   "rev": "d920414c036145de7ae30ad4df749e0832c2e616",
+   "name": "LeanTesting",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "d920414c036145de7ae30ad4df749e0832c2e616",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "svgskialean",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

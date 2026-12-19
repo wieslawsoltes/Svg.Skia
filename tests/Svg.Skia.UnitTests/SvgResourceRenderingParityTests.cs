@@ -20,8 +20,10 @@ namespace Svg.Skia.UnitTests;
 public class SvgResourceRenderingParityTests
 {
     [Fact]
-    public void RetainedSceneGraph_ClampsOutOfCircleRadialGradientFocalPoint()
+    public void RetainedSceneGraph_KeepsOutOfCircleRadialGradientFocalPointLikeChrome()
     {
+        // pservers.RadialGradients#2: SVG 1.1 asks for clamping, but Chrome (and Skia) keep the
+        // authored focal point and draw the two-point cone; Svg.Skia is Chrome-aligned (#652).
         const string radialGradientSvg = """
             <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">
               <defs>
@@ -48,7 +50,7 @@ public class SvgResourceRenderingParityTests
             static command => command.Paint?.Style == SKPaintStyle.Fill);
         var shader = Assert.IsType<TwoPointConicalGradientShader>(command.Paint!.Shader);
 
-        AssertApproximately(60f, shader.Start.X);
+        AssertApproximately(100f, shader.Start.X);
         AssertApproximately(40f, shader.Start.Y);
         AssertApproximately(0f, shader.StartRadius);
         AssertApproximately(40f, shader.End.X);

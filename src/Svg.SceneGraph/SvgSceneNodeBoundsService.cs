@@ -62,6 +62,34 @@ internal static class SvgSceneNodeBoundsService
         return SKRect.Create(left, top, right - left, bottom - top);
     }
 
+    /// <summary>
+    /// How far the painted stroke can reach beyond the geometry, in half stroke widths (#587): miter
+    /// joins reach up to the miter limit, square caps up to √2, everything else 1.
+    /// </summary>
+    internal static float GetStrokeOutsetFactor(SKPaint? stroke)
+    {
+        var factor = 1f;
+        if (stroke is null)
+        {
+            return factor;
+        }
+
+        if (stroke.StrokeJoin == SKStrokeJoin.Miter && stroke.StrokeMiter > factor)
+        {
+            factor = stroke.StrokeMiter;
+        }
+
+        if (stroke.StrokeCap == SKStrokeCap.Square && factor < Sqrt2)
+        {
+            factor = Sqrt2;
+        }
+
+        return factor;
+    }
+
+    // Rounded up from √2 so that the square-cap outset never falls short of the corner.
+    private const float Sqrt2 = 1.4142136f;
+
     public static SKRect GetInflatedBounds(SvgSceneNode node, SKRect bounds)
     {
         if (bounds.IsEmpty || node.StrokeWidth <= 0f)
@@ -69,7 +97,7 @@ internal static class SvgSceneNodeBoundsService
             return bounds;
         }
 
-        var inflation = node.StrokeWidth / 2f;
+        var inflation = node.StrokeWidth / 2f * GetStrokeOutsetFactor(node.Stroke);
         if (!node.IsStrokeNonScaling)
         {
             var scaleX = Math.Sqrt((node.TotalTransform.ScaleX * node.TotalTransform.ScaleX) + (node.TotalTransform.SkewY * node.TotalTransform.SkewY));

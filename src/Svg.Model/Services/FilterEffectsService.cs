@@ -106,13 +106,17 @@ internal static class FilterEffectsService
         return (float)Math.Pow((srgb + 0.055f) / 1.055f, 2.4f);
     }
 
+    // SVG 1.1 conform.ConformingSVGViewers#16, filters.feDisplacementMapElement#1: colour-space
+    // conversions between filter primitives use the backend's floating-point transfer functions
+    // (Skia's SRGBToLinearGamma/LinearToSRGBGamma, as Chrome does) instead of 8-bit lookup tables,
+    // whose round trip lost more than one sRGB component value in the dark range.
     internal static SKColorFilter LinearToSRGBGamma()
     {
-        return SKColorFilter.CreateTable(s_Identity, s_linearRGBtoSRGB, s_linearRGBtoSRGB, s_linearRGBtoSRGB);
+        return SKColorFilter.CreateLinearToSrgbGamma();
     }
 
     internal static SKColorFilter SRGBToLinearGamma()
     {
-        return SKColorFilter.CreateTable(s_Identity, s_sRGBtoLinearRGB, s_sRGBtoLinearRGB, s_sRGBtoLinearRGB);
+        return SKColorFilter.CreateSrgbToLinearGamma();
     }
 }

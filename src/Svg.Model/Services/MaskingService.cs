@@ -28,20 +28,27 @@ internal static class MaskingService
 
     private static SvgFillRule ToFillRule(SvgVisualElement svgVisualElement, SvgClipRule? svgClipPathClipRule)
     {
-        var svgClipRule = svgClipPathClipRule ?? svgVisualElement.ClipRule;
+        // clip-rule is inherited: a value on the child itself wins over the <clipPath> element's.
+        var svgClipRule = SvgService.TryGetAttribute(svgVisualElement, "clip-rule", out var ownClipRule) &&
+                          ParseExplicitClipRule(ownClipRule) is { } explicitClipRule
+            ? explicitClipRule
+            : svgClipPathClipRule ?? svgVisualElement.ClipRule;
         return svgClipRule == SvgClipRule.EvenOdd ? SvgFillRule.EvenOdd : SvgFillRule.NonZero;
     }
 
     private static SvgClipRule? GetSvgClipRule(SvgClipPath svgClipPath)
     {
         SvgService.TryGetAttribute(svgClipPath, "clip-rule", out var clipRuleString);
+        return ParseExplicitClipRule(clipRuleString);
+    }
 
-        return clipRuleString switch
+    // `inherit` and unknown values are not explicit: the inherited value applies.
+    private static SvgClipRule? ParseExplicitClipRule(string? value)
+    {
+        return value?.Trim().ToLowerInvariant() switch
         {
             "nonzero" => SvgClipRule.NonZero,
             "evenodd" => SvgClipRule.EvenOdd,
-            // TODO: SvgClipRule.Inherit
-            "inherit" => SvgClipRule.Inherit,
             _ => null
         };
     }
@@ -449,25 +456,12 @@ internal static class MaskingService
             return default;
         }
 
-        if (value.IndexOf(',') >= 0)
-        {
-            return CreateLegacyOffsetClipRect(parts, skRectBounds);
-        }
-
-        if (!TryResolveClipEdge(parts[0], 0f, out var top) ||
-            !TryResolveClipEdge(parts[1], skRectBounds.Width, out var right) ||
-            !TryResolveClipEdge(parts[2], skRectBounds.Height, out var bottom) ||
-            !TryResolveClipEdge(parts[3], 0f, out var left))
-        {
-            return default;
-        }
-
-        var width = Math.Max(0f, right - left);
-        var height = Math.Max(0f, bottom - top);
-        return SKRect.Create(skRectBounds.Left + left, skRectBounds.Top + top, width, height);
+        // SVG 1.1 (CSS 2 'clip'): each value is an offset inward from the matching side of the box, whatever
+        // the separator. Commas and whitespace mean the same thing (#597), as the W3C and resvg suites expect.
+        return CreateOffsetClipRect(parts, skRectBounds);
     }
 
-    private static SKRect? CreateLegacyOffsetClipRect(string[] parts, SKRect skRectBounds)
+    private static SKRect? CreateOffsetClipRect(string[] parts, SKRect skRectBounds)
     {
         if (!TryResolveClipEdge(parts[0], 0f, out var topOffset) ||
             !TryResolveClipEdge(parts[1], 0f, out var rightOffset) ||

@@ -82,7 +82,166 @@ namespace Svg
                 Trace.TraceError("Error parsing path \"{0}\": {1}", path.ToString(), exc.Message);
             }
 
+            // SVG 1.1 F.6 / 8.3.9: render the path up to (but not including) the command that
+            // contains the first error. Each argument group of an implicitly repeated command is a
+            // command of its own (8.3.2), and every group produces exactly one segment, so the
+            // segments before the first error are a prefix of the parsed list.
+            var validSegments = CountValidSegments(path);
+            while (segments.Count > validSegments)
+            {
+                segments.RemoveAt(segments.Count - 1);
+            }
+
             return segments;
+        }
+
+        /// <summary>
+        /// Returns the number of path segments produced by the commands that precede the first
+        /// error in <paramref name="path"/> according to the SVG 1.1 path data grammar (8.3.9).
+        /// </summary>
+        /// <remarks>
+        /// Errors are: data that does not start with a moveto, an unknown command letter, a command
+        /// letter without a complete argument group, an incomplete or malformed argument group,
+        /// and numbers following a closepath. Commas are accepted wherever white space is.
+        /// </remarks>
+        internal static int CountValidSegments(ReadOnlySpan<char> path)
+        {
+            var i = 0;
+            var count = 0;
+            var command = '\0';
+            SkipSeparators(path, ref i);
+            while (i < path.Length)
+            {
+                var c = path[i];
+                var arity = PathCommandArity(c);
+                if (arity >= 0)
+                {
+                    if (command == '\0' && c != 'M' && c != 'm')
+                    {
+                        return count;
+                    }
+                    command = c;
+                    ++i;
+                    if (arity == 0)
+                    {
+                        ++count;
+                        SkipSeparators(path, ref i);
+                        continue;
+                    }
+                }
+                else if (char.IsLetter(c) || command == '\0' || PathCommandArity(command) == 0)
+                {
+                    // Unknown command letter, data before the first command, or numbers after Z.
+                    return count;
+                }
+
+                if (!TryScanArgumentGroup(path, ref i, command))
+                {
+                    return count;
+                }
+                if (command != 'B' && command != 'b')
+                {
+                    ++count;
+                }
+                SkipSeparators(path, ref i);
+            }
+
+            return count;
+        }
+
+        private static int PathCommandArity(char command) => command switch
+        {
+            'Z' or 'z' => 0,
+            'H' or 'h' or 'V' or 'v' or 'B' or 'b' => 1,
+            'M' or 'm' or 'L' or 'l' or 'T' or 't' => 2,
+            'Q' or 'q' or 'S' or 's' => 4,
+            'C' or 'c' => 6,
+            'A' or 'a' => 7,
+            _ => -1,
+        };
+
+        private static bool TryScanArgumentGroup(ReadOnlySpan<char> path, ref int i, char command)
+        {
+            var arity = PathCommandArity(command);
+            var isArc = command == 'A' || command == 'a';
+            for (var argument = 0; argument < arity; ++argument)
+            {
+                SkipSeparators(path, ref i);
+                var ok = isArc && (argument == 3 || argument == 4)
+                    ? TryScanFlag(path, ref i)
+                    : TryScanNumber(path, ref i);
+                if (!ok)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static bool TryScanFlag(ReadOnlySpan<char> path, ref int i)
+        {
+            if (i < path.Length && (path[i] == '0' || path[i] == '1'))
+            {
+                ++i;
+                return true;
+            }
+
+            return false;
+        }
+
+        private static bool TryScanNumber(ReadOnlySpan<char> path, ref int i)
+        {
+            var j = i;
+            if (j < path.Length && (path[j] == '+' || path[j] == '-'))
+            {
+                ++j;
+            }
+            var integerDigits = ScanDigits(path, ref j);
+            var fractionDigits = 0;
+            if (j < path.Length && path[j] == '.')
+            {
+                ++j;
+                fractionDigits = ScanDigits(path, ref j);
+            }
+            if (integerDigits == 0 && fractionDigits == 0)
+            {
+                return false;
+            }
+            if (j < path.Length && (path[j] == 'e' || path[j] == 'E'))
+            {
+                var k = j + 1;
+                if (k < path.Length && (path[k] == '+' || path[k] == '-'))
+                {
+                    ++k;
+                }
+                if (ScanDigits(path, ref k) == 0)
+                {
+                    return false;
+                }
+                j = k;
+            }
+            i = j;
+            return true;
+        }
+
+        private static int ScanDigits(ReadOnlySpan<char> path, ref int i)
+        {
+            var start = i;
+            while (i < path.Length && path[i] >= '0' && path[i] <= '9')
+            {
+                ++i;
+            }
+
+            return i - start;
+        }
+
+        private static void SkipSeparators(ReadOnlySpan<char> path, ref int i)
+        {
+            while (i < path.Length && (path[i] == ' ' || path[i] == '\t' || path[i] == '\n' || path[i] == '\r' || path[i] == '\f' || path[i] == ','))
+            {
+                ++i;
+            }
         }
 
         private static void CreatePathSegment(char command, SvgPathSegmentList segments, ref CoordinateParserState state, ReadOnlySpan<char> chars, ref ParserContext parserContext)
@@ -313,6 +472,30 @@ namespace Svg
             return new PointF((x * cos) - (y * sin), (x * sin) + (y * cos));
         }
 
+        /// <summary>
+        /// The CSS <c>d</c> property carries path data as <c>path("...")</c> (SVG 2 / CSS Shapes);
+        /// returns the quoted path data string, or the input unchanged.
+        /// </summary>
+        internal static ReadOnlySpan<char> UnwrapCssPathFunction(ReadOnlySpan<char> value)
+        {
+            var trimmed = value.Trim();
+            if (trimmed.Length < 6
+                || !trimmed.Slice(0, 5).Equals("path(".AsSpan(), StringComparison.OrdinalIgnoreCase)
+                || trimmed[trimmed.Length - 1] != ')')
+            {
+                return value;
+            }
+
+            var inner = trimmed.Slice(5, trimmed.Length - 6).Trim();
+            if (inner.Length >= 2
+                && ((inner[0] == '\'' && inner[inner.Length - 1] == '\'') || (inner[0] == '"' && inner[inner.Length - 1] == '"')))
+            {
+                return inner.Slice(1, inner.Length - 2);
+            }
+
+            return inner;
+        }
+
         private struct ParserContext
         {
             public PointF Current;
@@ -325,7 +508,7 @@ namespace Svg
         public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         {
             if (value is string s)
-                return Parse(s.AsSpan());
+                return Parse(UnwrapCssPathFunction(s.AsSpan()));
 
             return base.ConvertFrom(context, culture, value);
         }

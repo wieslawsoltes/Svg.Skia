@@ -8,7 +8,7 @@ using Svg.Model.Services;
 
 namespace Svg.Skia;
 
-internal static class SvgSceneClipCompiler
+internal static partial class SvgSceneClipCompiler
 {
     private enum BasicShapeRadiusMode
     {
@@ -408,7 +408,7 @@ internal static class SvgSceneClipCompiler
                 }
             }
 
-            if (centerText.Length > 0 && !TryResolvePosition(centerText, owner, referenceBox, out centerX, out centerY))
+            if (centerText.Length > 0 && !TryResolveShapePosition(centerText, owner, referenceBox, out centerX, out centerY))
             {
                 return false;
             }
@@ -462,7 +462,7 @@ internal static class SvgSceneClipCompiler
                 }
             }
 
-            if (centerText.Length > 0 && !TryResolvePosition(centerText, owner, referenceBox, out centerX, out centerY))
+            if (centerText.Length > 0 && !TryResolveShapePosition(centerText, owner, referenceBox, out centerX, out centerY))
             {
                 return false;
             }
@@ -573,521 +573,120 @@ internal static class SvgSceneClipCompiler
             return false;
         }
 
+        var radii = new float[8];
+        if (roundIndex >= 0 &&
+            !TryResolveInsetRadii(owner, arguments.Substring(roundIndex + "round".Length), referenceBox, rect, radii))
+        {
+            return false;
+        }
+
         path = new SKPath { FillType = SKPathFillType.Winding };
-        path.AddRect(rect);
+        AddInsetRoundRect(path, rect, radii);
         return true;
     }
 
-    private static bool TryCreatePolygonClipPath(SvgElement owner, string arguments, SKRect referenceBox, out SKPath? path)
+    // CSS Shapes 1 inset(): `round <border-radius>`, i.e. one to four horizontal radii, optionally
+    // followed by `/` and one to four vertical radii, expanded like border-radius and scaled down
+    // together when adjacent radii exceed the box (CSS Backgrounds 3 §5.5).
+    private static bool TryResolveInsetRadii(SvgElement owner, string text, SKRect referenceBox, SKRect rect, float[] radii)
     {
-        path = null;
-        var fillType = SKPathFillType.Winding;
-        var values = arguments.Trim();
-        if (values.StartsWith("evenodd,", StringComparison.OrdinalIgnoreCase))
+        var slashIndex = text.IndexOf('/');
+        var horizontalText = slashIndex >= 0 ? text.Substring(0, slashIndex) : text;
+        var verticalText = slashIndex >= 0 ? text.Substring(slashIndex + 1) : text;
+        if (!TryResolveCornerRadii(owner, horizontalText, referenceBox, UnitRenderingType.Horizontal, radii, 0) ||
+            !TryResolveCornerRadii(owner, verticalText, referenceBox, UnitRenderingType.Vertical, radii, 1))
         {
-            fillType = SKPathFillType.EvenOdd;
-            values = values.Substring("evenodd,".Length).Trim();
-        }
-        else if (values.StartsWith("nonzero,", StringComparison.OrdinalIgnoreCase))
-        {
-            values = values.Substring("nonzero,".Length).Trim();
+            return false;
         }
 
-        path = new SKPath { FillType = fillType };
-        var pointCount = 0;
-        var pointStart = 0;
-        for (var i = 0; i <= values.Length; i++)
+        var factor = 1f;
+        ReduceRadiusFactor(ref factor, radii[0] + radii[2], rect.Width);
+        ReduceRadiusFactor(ref factor, radii[6] + radii[4], rect.Width);
+        ReduceRadiusFactor(ref factor, radii[1] + radii[7], rect.Height);
+        ReduceRadiusFactor(ref factor, radii[3] + radii[5], rect.Height);
+        if (factor < 1f)
         {
-            if (i < values.Length && values[i] != ',')
+            for (var i = 0; i < radii.Length; i++)
             {
-                continue;
+                radii[i] *= factor;
             }
+        }
 
-            var pointToken = values.Substring(pointStart, i - pointStart).Trim();
-            pointStart = i + 1;
-            if (pointToken.Length == 0)
-            {
-                continue;
-            }
+        return true;
+    }
 
-            if (!TryResolvePosition(pointToken, owner, referenceBox, out var x, out var y))
+    // Fills radii[offset], radii[offset + 2], ... for top-left, top-right, bottom-right, bottom-left.
+    private static bool TryResolveCornerRadii(SvgElement owner, string text, SKRect referenceBox, UnitRenderingType renderType, float[] radii, int offset)
+    {
+        var tokens = SplitShapeTokens(text);
+        if (tokens.Length is < 1 or > 4)
+        {
+            return false;
+        }
+
+        var values = new float[tokens.Length];
+        for (var i = 0; i < tokens.Length; i++)
+        {
+            if (!TryResolveLength(tokens[i], owner, referenceBox, renderType, out values[i]) || values[i] < 0f)
             {
-                path = null;
                 return false;
             }
+        }
 
-            if (pointCount == 0)
+        radii[offset] = values[0];
+        radii[offset + 2] = values.Length >= 2 ? values[1] : values[0];
+        radii[offset + 4] = values.Length >= 3 ? values[2] : values[0];
+        radii[offset + 6] = values.Length >= 4 ? values[3] : radii[offset + 2];
+        return true;
+    }
+
+    private static void ReduceRadiusFactor(ref float factor, float sum, float available)
+    {
+        if (sum > 0f && sum > available)
+        {
+            factor = Math.Min(factor, available / sum);
+        }
+    }
+
+    private static void AddInsetRoundRect(SKPath path, SKRect rect, float[] radii)
+    {
+        var uniform = true;
+        for (var i = 2; i < radii.Length; i++)
+        {
+            if (radii[i] != radii[i % 2])
             {
-                path.MoveTo(x, y);
+                uniform = false;
+                break;
+            }
+        }
+
+        if (uniform)
+        {
+            if (radii[0] <= 0f || radii[1] <= 0f)
+            {
+                path.AddRect(rect);
             }
             else
             {
-                path.LineTo(x, y);
+                path.AddRoundRect(rect, radii[0], radii[1]);
             }
 
-            pointCount++;
+            return;
         }
 
-        if (pointCount < 3)
-        {
-            path = null;
-            return false;
-        }
-
+        // Quarter ellipses approximated by cubic Béziers.
+        const float k = 0.5522848f;
+        float tlx = radii[0], tly = radii[1], trx = radii[2], tr_y = radii[3];
+        float brx = radii[4], bry = radii[5], blx = radii[6], bly = radii[7];
+        path.MoveTo(rect.Left + tlx, rect.Top);
+        path.LineTo(rect.Right - trx, rect.Top);
+        path.CubicTo(rect.Right - trx + (k * trx), rect.Top, rect.Right, rect.Top + tr_y - (k * tr_y), rect.Right, rect.Top + tr_y);
+        path.LineTo(rect.Right, rect.Bottom - bry);
+        path.CubicTo(rect.Right, rect.Bottom - bry + (k * bry), rect.Right - brx + (k * brx), rect.Bottom, rect.Right - brx, rect.Bottom);
+        path.LineTo(rect.Left + blx, rect.Bottom);
+        path.CubicTo(rect.Left + blx - (k * blx), rect.Bottom, rect.Left, rect.Bottom - bly + (k * bly), rect.Left, rect.Bottom - bly);
+        path.LineTo(rect.Left, rect.Top + tly);
+        path.CubicTo(rect.Left, rect.Top + tly - (k * tly), rect.Left + tlx - (k * tlx), rect.Top, rect.Left + tlx, rect.Top);
         path.Close();
-        return true;
-    }
-
-    private static bool TryCreatePathClipPath(string arguments, out SKPath? path)
-    {
-        path = null;
-        var pathData = arguments.Trim();
-        var fillRule = SvgFillRule.NonZero;
-        if (TryConsumePathFillRule(ref pathData, out var parsedFillRule))
-        {
-            fillRule = parsedFillRule;
-        }
-
-        if (pathData.Length >= 2 &&
-            ((pathData[0] == '\'' && pathData[pathData.Length - 1] == '\'') ||
-             (pathData[0] == '"' && pathData[pathData.Length - 1] == '"')))
-        {
-            pathData = pathData.Substring(1, pathData.Length - 2);
-        }
-
-        if (string.IsNullOrWhiteSpace(pathData))
-        {
-            return false;
-        }
-
-        var segments = SvgPathBuilder.Parse(pathData.AsSpan());
-        path = segments.ToPath(fillRule);
-        return path is not null && !path.IsEmpty;
-    }
-
-    private static bool TryConsumePathFillRule(ref string pathData, out SvgFillRule fillRule)
-    {
-        fillRule = SvgFillRule.NonZero;
-
-        if (!TryConsumePathFillRule(pathData, "evenodd", SvgFillRule.EvenOdd, out var consumedPathData, out fillRule) &&
-            !TryConsumePathFillRule(pathData, "nonzero", SvgFillRule.NonZero, out consumedPathData, out fillRule))
-        {
-            return false;
-        }
-
-        pathData = consumedPathData;
-        return true;
-    }
-
-    private static bool TryConsumePathFillRule(
-        string pathData,
-        string keyword,
-        SvgFillRule keywordFillRule,
-        out string consumedPathData,
-        out SvgFillRule fillRule)
-    {
-        consumedPathData = pathData;
-        fillRule = SvgFillRule.NonZero;
-
-        if (!pathData.StartsWith(keyword, StringComparison.OrdinalIgnoreCase))
-        {
-            return false;
-        }
-
-        var index = keyword.Length;
-        while (index < pathData.Length && char.IsWhiteSpace(pathData[index]))
-        {
-            index++;
-        }
-
-        if (index >= pathData.Length || pathData[index] != ',')
-        {
-            return false;
-        }
-
-        fillRule = keywordFillRule;
-        consumedPathData = pathData.Substring(index + 1).Trim();
-        return true;
-    }
-
-    private static int IndexOfAtKeyword(string value)
-    {
-        var tokens = SplitShapeTokens(value);
-        var offset = 0;
-        foreach (var token in tokens)
-        {
-            var index = value.IndexOf(token, offset, StringComparison.Ordinal);
-            if (index < 0)
-            {
-                return -1;
-            }
-
-            if (string.Equals(token, "at", StringComparison.OrdinalIgnoreCase))
-            {
-                return index;
-            }
-
-            offset = index + token.Length;
-        }
-
-        return -1;
-    }
-
-    private static string[] SplitShapeTokens(string value)
-    {
-        List<string>? tokens = null;
-        var tokenStart = -1;
-        for (var i = 0; i <= value.Length; i++)
-        {
-            if (i < value.Length && !char.IsWhiteSpace(value[i]))
-            {
-                if (tokenStart < 0)
-                {
-                    tokenStart = i;
-                }
-
-                continue;
-            }
-
-            if (tokenStart < 0)
-            {
-                continue;
-            }
-
-            tokens ??= new List<string>();
-            tokens.Add(value.Substring(tokenStart, i - tokenStart));
-            tokenStart = -1;
-        }
-
-        return tokens?.ToArray() ?? Array.Empty<string>();
-    }
-
-    private static bool TryGetFirstToken(string value, int start, out int tokenStart, out int tokenLength)
-    {
-        tokenStart = -1;
-        tokenLength = 0;
-
-        while (start < value.Length && char.IsWhiteSpace(value[start]))
-        {
-            start++;
-        }
-
-        if (start >= value.Length)
-        {
-            return false;
-        }
-
-        var end = start;
-        while (end < value.Length && !char.IsWhiteSpace(value[end]))
-        {
-            end++;
-        }
-
-        tokenStart = start;
-        tokenLength = end - start;
-        return tokenLength > 0;
-    }
-
-    private static bool TryResolvePosition(string value, SvgElement owner, SKRect referenceBox, out float x, out float y)
-    {
-        var tokens = SplitShapeTokens(value);
-        if (tokens.Length != 2)
-        {
-            x = 0f;
-            y = 0f;
-            return false;
-        }
-
-        if (!TryResolveLength(tokens[0], owner, referenceBox, UnitRenderingType.Horizontal, out var xOffset) ||
-            !TryResolveLength(tokens[1], owner, referenceBox, UnitRenderingType.Vertical, out var yOffset))
-        {
-            x = 0f;
-            y = 0f;
-            return false;
-        }
-
-        x = referenceBox.Left + xOffset;
-        y = referenceBox.Top + yOffset;
-        return true;
-    }
-
-    private static bool TryResolveLength(
-        string value,
-        SvgElement owner,
-        SKRect referenceBox,
-        UnitRenderingType renderType,
-        out float resolvedValue)
-    {
-        resolvedValue = 0f;
-        SvgUnit unit;
-        try
-        {
-            unit = SvgUnitConverter.Parse(value.AsSpan().Trim());
-        }
-        catch (FormatException)
-        {
-            return false;
-        }
-
-        resolvedValue = unit.ToDeviceValue(renderType, owner, referenceBox);
-        return !float.IsNaN(resolvedValue) && !float.IsInfinity(resolvedValue);
-    }
-
-    private static bool HasClipGeometry(ClipPath? clipPath)
-    {
-        using var processingScope = SvgProcessingLimits.Enter("clip path processing");
-        if (clipPath is null)
-        {
-            return false;
-        }
-
-        if (clipPath.Clips is { Count: > 0 })
-        {
-            return true;
-        }
-
-        return HasClipGeometry(clipPath.Clip);
-    }
-
-    private static void PopulateClipChildren(
-        SvgElementCollection children,
-        SKRect targetBounds,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath,
-        SvgClipRule? svgClipPathClipRule)
-    {
-        foreach (var child in children)
-        {
-            if (child is not SvgVisualElement visualChild ||
-                !visualChild.PassesConditionalProcessing(DrawAttributes.None) ||
-                !MaskingService.CanDraw(visualChild, DrawAttributes.None))
-            {
-                continue;
-            }
-
-            PopulateVisualClip(visualChild, targetBounds, assetLoader, new HashSet<SvgService.ReferenceKey>(uris), clipPath, svgClipPathClipRule);
-        }
-    }
-
-    private static void PopulateVisualClip(
-        SvgVisualElement visualElement,
-        SKRect targetBounds,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath,
-        SvgClipRule? svgClipPathClipRule)
-    {
-        using var processingScope = SvgProcessingLimits.Enter("clip path processing");
-        switch (visualElement)
-        {
-            case SvgPath svgPath:
-                AddVisualPathClip(svgPath, svgPath.PathData?.ToPath(ToFillRule(svgPath, svgClipPathClipRule)), assetLoader, uris, clipPath);
-                break;
-            case SvgRectangle svgRectangle:
-                AddVisualPathClip(svgRectangle, svgRectangle.ToPath(ToFillRule(svgRectangle, svgClipPathClipRule), targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgCircle svgCircle:
-                AddVisualPathClip(svgCircle, svgCircle.ToPath(ToFillRule(svgCircle, svgClipPathClipRule), targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgEllipse svgEllipse:
-                AddVisualPathClip(svgEllipse, svgEllipse.ToPath(ToFillRule(svgEllipse, svgClipPathClipRule), targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgLine svgLine:
-                AddVisualPathClip(svgLine, svgLine.ToPath(ToFillRule(svgLine, svgClipPathClipRule), targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgPolyline svgPolyline:
-                AddVisualPathClip(svgPolyline, svgPolyline.Points?.ToPath(ToFillRule(svgPolyline, svgClipPathClipRule), false, targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgPolygon svgPolygon:
-                AddVisualPathClip(svgPolygon, svgPolygon.Points?.ToPath(ToFillRule(svgPolygon, svgClipPathClipRule), true, targetBounds), assetLoader, uris, clipPath);
-                break;
-            case SvgUse svgUse:
-                PopulateUseClip(svgUse, targetBounds, assetLoader, uris, clipPath, svgClipPathClipRule);
-                break;
-            case SvgText svgText:
-                AddTextClip(svgText, targetBounds, assetLoader, uris, clipPath);
-                break;
-        }
-    }
-
-    private static void AddVisualPathClip(
-        SvgVisualElement visualElement,
-        SKPath? path,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath)
-    {
-        if (path is null)
-        {
-            return;
-        }
-
-        var pathClip = new PathClip
-        {
-            Path = path,
-            Transform = TransformsService.ToMatrix(visualElement.Transforms, visualElement, path.Bounds, path.Bounds),
-            Clip = new ClipPath
-            {
-                Clip = new ClipPath()
-            }
-        };
-
-        clipPath.Clips?.Add(pathClip);
-        PopulateNestedClipPath(visualElement, path.Bounds, assetLoader, uris, pathClip.Clip!);
-    }
-
-    private static void PopulateUseClip(
-        SvgUse svgUse,
-        SKRect targetBounds,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath,
-        SvgClipRule? svgClipPathClipRule)
-    {
-        if (SvgService.HasRecursiveReference(svgUse, static e => SvgService.GetEffectiveReferenceUri(e, e.ReferencedElement), new HashSet<Uri>()))
-        {
-            return;
-        }
-
-        var referencedVisualElement = SvgService.GetReference<SvgVisualElement>(svgUse, SvgService.GetEffectiveReferenceUri(svgUse, svgUse.ReferencedElement));
-        if (referencedVisualElement is null ||
-            referencedVisualElement is SvgSymbol ||
-            !referencedVisualElement.PassesConditionalProcessing(DrawAttributes.None))
-        {
-            return;
-        }
-
-        WithUseInstanceStyleScope(referencedVisualElement, svgUse, () =>
-        {
-            if (!referencedVisualElement.PassesConditionalProcessing(DrawAttributes.None) ||
-                !MaskingService.CanDraw(referencedVisualElement, DrawAttributes.None))
-            {
-                return;
-            }
-
-            var previousClipCount = clipPath.Clips?.Count ?? 0;
-            PopulateVisualClip(referencedVisualElement, targetBounds, assetLoader, uris, clipPath, svgClipPathClipRule);
-            if (clipPath.Clips is { Count: > 0 } populatedClips &&
-                populatedClips.Count > previousClipCount)
-            {
-                var useTransform = CreateUseClipTransform(svgUse, targetBounds);
-                ApplyUseClipTransform(populatedClips, previousClipCount, useTransform);
-            }
-
-            if (clipPath.Clips is { Count: > 0 } clips &&
-                clips.Count > previousClipCount &&
-                clips[clips.Count - 1].Clip is { } lastClip)
-            {
-                PopulateNestedClipPath(svgUse, targetBounds, assetLoader, uris, lastClip);
-            }
-        });
-    }
-
-    private static SKMatrix CreateUseClipTransform(SvgUse svgUse, SKRect targetBounds)
-    {
-        var mayHaveGeometryLengthCssDeclarations = svgUse.MayHaveGeometryLengthCssDeclarations();
-        var x = SvgGeometryService.GetComputedUnit(svgUse, "x", svgUse.X, mayHaveGeometryLengthCssDeclarations).ToDeviceValue(UnitRenderingType.Horizontal, svgUse, targetBounds);
-        var y = SvgGeometryService.GetComputedUnit(svgUse, "y", svgUse.Y, mayHaveGeometryLengthCssDeclarations).ToDeviceValue(UnitRenderingType.Vertical, svgUse, targetBounds);
-        var useBounds = SKRect.Create(x, y, targetBounds.Width, targetBounds.Height);
-        return TransformsService.ToMatrix(svgUse.Transforms, svgUse, useBounds, targetBounds).PreConcat(SKMatrix.CreateTranslation(x, y));
-    }
-
-    private static void ApplyUseClipTransform(IList<PathClip> clips, int startIndex, SKMatrix useTransform)
-    {
-        if (useTransform.IsIdentity)
-        {
-            return;
-        }
-
-        for (var i = startIndex; i < clips.Count; i++)
-        {
-            var clip = clips[i];
-            clip.Transform = useTransform.PreConcat(clip.Transform ?? SKMatrix.CreateIdentity());
-        }
-    }
-
-    private static void WithUseInstanceStyleScope(SvgElement element, SvgUse useElement, Action action)
-    {
-        _ = element.WithUseInstanceStyleScope(useElement, () =>
-        {
-            action();
-            return true;
-        });
-    }
-
-    private static void AddTextClip(
-        SvgText svgText,
-        SKRect targetBounds,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath)
-    {
-        var path = SvgSceneTextCompiler.CreateClipPath(svgText, targetBounds, assetLoader);
-        if (path is null || path.IsEmpty)
-        {
-            return;
-        }
-
-        var pathClip = new PathClip
-        {
-            Path = path,
-            Transform = TransformsService.ToMatrix(svgText.Transforms, svgText, path.Bounds, path.Bounds),
-            Clip = new ClipPath
-            {
-                Clip = new ClipPath()
-            }
-        };
-
-        clipPath.Clips?.Add(pathClip);
-        PopulateNestedClipPath(svgText, path.Bounds, assetLoader, uris, pathClip.Clip!);
-    }
-
-    private static void PopulateNestedClipPath(
-        SvgVisualElement visualElement,
-        SKRect targetBounds,
-        ISvgAssetLoader assetLoader,
-        HashSet<SvgService.ReferenceKey> uris,
-        ClipPath clipPath)
-    {
-        var referenceUri = GetReferenceUri(visualElement, "clip-path");
-        if (referenceUri is null ||
-            !uris.Add(SvgService.GetReferenceKey(referenceUri, visualElement)))
-        {
-            return;
-        }
-
-        var referencedClipPath = SvgService.GetReference<SvgClipPath>(visualElement, referenceUri);
-        if (referencedClipPath?.Children is null ||
-            !referencedClipPath.PassesConditionalProcessing(DrawAttributes.None))
-        {
-            return;
-        }
-
-        PopulateClipPath(referencedClipPath, targetBounds, assetLoader, uris, clipPath, svgClipPathClipRule: null);
-    }
-
-    private static SvgFillRule ToFillRule(SvgVisualElement visualElement, SvgClipRule? svgClipPathClipRule)
-    {
-        var svgClipRule = svgClipPathClipRule ?? visualElement.ClipRule;
-        return svgClipRule == SvgClipRule.EvenOdd
-            ? SvgFillRule.EvenOdd
-            : SvgFillRule.NonZero;
-    }
-
-    private static SvgClipRule? GetSvgClipRule(SvgClipPath svgClipPath)
-    {
-        if (!SvgService.TryGetAttribute(svgClipPath, "clip-rule", out var clipRuleString))
-        {
-            return null;
-        }
-
-        return clipRuleString switch
-        {
-            "nonzero" => SvgClipRule.NonZero,
-            "evenodd" => SvgClipRule.EvenOdd,
-            "inherit" => SvgClipRule.Inherit,
-            _ => null
-        };
     }
 }
