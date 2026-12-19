@@ -11,7 +11,7 @@
 | Scaffold (`lakefile`, strict flags, Audit, generated index/registry) | ✅ done | Lean 4.36.0, zero Lake packages, `warningAsError`, co-located name-checked law registry |
 | Core models | ✅ done | exact `Rat` geometry, affine matrices, colors/premultiplied, IEEE special values, versioned caches |
 | W3C SVG 1.1 spec (all 23 chapters + Appendix F/G) | ✅ done | **870/870** catalog ids (515 sections, 80 elements, 61 properties, 214 attributes) and **467/467** normative sentences each formalised by a universally quantified `.spec` law citing the sentence id; 926 `.spec` laws |
-| Backend-agnostic rendering contract | ✅ done | `RenderBackend`/`LawfulRenderBackend`, reference semantics, lawful SkiaSharp backend, template backend for future renderers |
+| Backend-agnostic rendering contract | ✅ done | `RenderBackend`/`LawfulRenderBackend`, reference semantics, lawful SkiaSharp backend, a lawful non-SkiaSharp parallel-stack backend (GPU/PDF style), and their proved agreement (`CrossBackend.flattened_agrees_with_skia`) |
 | Implementation proofs (7 units) | ✅ done | **346/346** production files after splitting 29 large files into partial-class parts (`Name.PartNN.cs`, code moved verbatim); 317 with functional laws, 29 declaration-only enum files |
 | Method-level coverage | ✅ done | **3671/3671** non-trivial methods (100%) in **283/283** files are covered by a law anchored to their own line range (Roslyn inventory; a law counts when it overlaps ≥ 50% of the method and is at most twice its length + 10 lines). Gate: `check_method_coverage.py` (fresh inventory + per-family ratchet in `method_coverage_baseline.json`) |
 | Roslyn tooling | ✅ extracted | Shared [LeanTesting](https://github.com/wieslawsoltes/LeanTesting) repository, consumed as release 0.2.0: the `Soltes.LeanTesting.Tool` .NET tool (`.config/dotnet-tools.json`, run as `dotnet leantesting`), the `Soltes.LeanTesting.Xunit` NuGet package, and the Lean package via Lake (`git` + `subDir = "lean"`, pinned to the release commit). It provides: `LeanTesting.CodeAnalysis` + the `leantesting` tool (inventory, coverage in Markdown/JSON/Cobertura/lcov/SARIF, ratchet gate, contracts, split, remap-anchors; configured by `/leantesting.json`), `LeanTesting.Analyzers` (`[LeanLaw]` checks LT0001/LT0002, uncovered-method LT0003, generated `LeanLaws` catalog), `LeanTesting.Xunit`/`.V3` (`[LeanVectors]`, `[VerifiesLaw]`, `LeanAssert`, Lean-oracle differential tests) and the Lean package (`LawEntry`, the kernel auditor `Audit.lean` now calls, oracle server, vector export). The in-repo `formal/tools/dotnet` was removed |
@@ -25,9 +25,9 @@
 | W3C + resvg corpus validation | ✅ done | 2103/2103 in-scope tests map to proved groups; invariant run over 2240 files (below) |
 | GitHub epics & issues | ✅ filed | 7 epics, 79 child issues (see "Issues"); 28 epic items checked off as fixed by this PR |
 
-**Totals:** 7111 kernel-audited laws (5840 impl, 928 spec, 105 backend, 163 perf, 75 memory),
-0 `sorry`, only `propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 827 proof
-files, all ≤ 300 lines (generated tables ≤ 600); 395 source contracts; 346/346 production files and 3673/3673 methods covered.
+**Totals:** 7791 kernel-audited laws (6429 impl, 949 spec, 158 backend, 173 perf, 82 memory),
+0 `sorry`, only `propext`/`Classical.choice`/`Quot.sound`; `leanchecker --fresh SvgSkiaLean` replay passes; 889 proof
+files, all ≤ 300 lines (generated tables ≤ 600); 440 source contracts; 348/348 production files and 3690/3690 methods covered.
 
 ## Layout recap
 
@@ -35,7 +35,7 @@ files, all ≤ 300 lines (generated tables ≤ 600); 395 source contracts; 346/3
 formal/
   SvgSkiaLean/Core      shared exact models (Rat, Geometry, Affine, Color, FloatModel, Versioned)
   SvgSkiaLean/Spec      W3C SVG 1.1, one directory per chapter (Types, Coords, Paths, …, Implnote, Conform)
-  SvgSkiaLean/Backend   Commands, CanvasState, Interface, Compositing, SkiaSharp/, Template/
+  SvgSkiaLean/Backend   Commands, CanvasState, Interface, Compositing, CrossBackend, SkiaSharp/, Template/
   SvgSkiaLean/Src       1:1 mirror of src/<Unit>/… (ShimSkiaSharp, SvgModel, SvgSceneGraph, SvgCustom, …)
   SvgSkiaLean/Performance  complexity and memory bounds
   tools/                verify, generators (index, enums, LUTs, style names), gates

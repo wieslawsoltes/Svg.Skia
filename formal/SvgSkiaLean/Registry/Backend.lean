@@ -3,6 +3,7 @@ import SvgSkiaLean.Core.LawEntry
 import SvgSkiaLean.Backend.CanvasState
 import SvgSkiaLean.Backend.Commands
 import SvgSkiaLean.Backend.Compositing
+import SvgSkiaLean.Backend.CrossBackend
 import SvgSkiaLean.Backend.Interface
 import SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend
 import SvgSkiaLean.Backend.Template.FlattenedBackend
@@ -14,6 +15,7 @@ def laws : List LawEntry := List.flatten [
   SvgSkiaLean.Backend.CanvasState.laws,
   SvgSkiaLean.Backend.Commands.laws,
   SvgSkiaLean.Backend.Compositing.laws,
+  SvgSkiaLean.Backend.CrossBackend.laws,
   SvgSkiaLean.Backend.Interface.laws,
   SvgSkiaLean.Backend.SkiaSharp.SkiaModelBackend.laws,
   SvgSkiaLean.Backend.Template.FlattenedBackend.laws

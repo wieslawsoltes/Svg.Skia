@@ -2,6 +2,7 @@
 import SvgSkiaLean.Backend.CanvasState
 import SvgSkiaLean.Backend.Commands
 import SvgSkiaLean.Backend.Compositing
+import SvgSkiaLean.Backend.CrossBackend
 import SvgSkiaLean.Backend.Interface
 import SvgSkiaLean.Backend.SkiaSharp
 import SvgSkiaLean.Backend.Template
